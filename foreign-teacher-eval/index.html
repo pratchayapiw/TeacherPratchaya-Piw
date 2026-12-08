@@ -70,6 +70,8 @@ label.r:has(input:checked){background:var(--blue);color:var(--bg);border-color:v
 .fig1 .l{font-size:14px;color:var(--mut)}
 .lvl{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.secH{margin:22px 0 2px;padding:8px 12px;background:var(--blue2);border-radius:6px}
+.secB{margin:12px 0 2px;font-weight:700;color:var(--blue)}
 .bar{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .bar .n{color:var(--blue);font-weight:700;text-align:right}
 .bar .t{font-size:15px;line-height:1.35}
@@ -132,7 +134,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 
 <div class="panel">
 <h2>เกณฑ์การประเมิน <span class="en" style="font-size:16px;font-weight:400">Evaluation criteria</span></h2>
-<p style="margin:0 0 8px">นักเรียน ครู ผู้บริหาร และบุคลากรใช้แบบนี้ประเมินความพึงพอใจได้ทุกกลุ่ม ผู้ประเมินให้คะแนน 1–5 ของแต่ละประเด็นการประเมิน ซึ่งมี 12 รายการ</p>
+<p style="margin:0 0 8px">นักเรียน ครู ผู้บริหาร และบุคลากรใช้แบบนี้ประเมินความพึงพอใจได้ทุกกลุ่ม ผู้ประเมินให้คะแนน 1–5 ของแต่ละประเด็นการประเมิน ซึ่งมี 21 รายการ ใน 3 ด้าน</p>
 <div class="legend"><span><b>5</b> ดีมาก / Very good</span><span><b>4</b> ดี / Good</span><span><b>3</b> ปานกลาง / Average</span><span><b>2</b> น้อย / Weak</span><span><b>1</b> ปรับปรุง / Need improvement</span></div>
 <div id="items"></div>
 </div>
@@ -164,7 +166,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="fig1"><div class="l">ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า</div><div class="v" id="kC">–</div><div class="l" id="kCs"></div></div>
 </div>
 <div class="two" style="margin-top:20px">
-<div class="panel" style="margin:0"><h3>ค่าเฉลี่ยรายข้อ</h3><div id="bars"></div><p class="note">แปลผล: 4.51–5.00 ดีมาก · 3.51–4.50 ดี · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 ปรับปรุง</p></div>
+<div class="panel" style="margin:0"><h3>ค่าเฉลี่ยรายด้าน</h3><div class="scroll"><table><thead><tr><th>ด้าน</th><th class="num">ข้อ</th><th class="num">เฉลี่ย</th><th>ระดับ</th></tr></thead><tbody id="secT"></tbody></table></div><h3 style="margin-top:16px">ค่าเฉลี่ยรายข้อ</h3><div id="bars"></div><p class="note">แปลผล: 4.51–5.00 ดีมาก · 3.51–4.50 ดี · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 ปรับปรุง</p></div>
 <div>
 <div class="panel" style="margin:0"><h3>แยกตามกลุ่มผู้ประเมิน</h3><div class="scroll"><table><thead><tr><th>กลุ่ม</th><th class="num">คน</th><th class="num">เฉลี่ย</th></tr></thead><tbody id="grp"></tbody></table></div>
 <h3 style="margin-top:14px">แยกตามเพศ</h3><div class="scroll"><table><thead><tr><th>เพศ</th><th class="num">คน</th><th class="num">เฉลี่ย</th></tr></thead><tbody id="sexT"></tbody></table></div>
@@ -197,7 +199,17 @@ const DEF_T=[{name:'Lilain',desc:'สอน ม.1, ม.3, ม.5'},{name:'Lizzy',
 let T=DEF_T.map(x=>x.name);
 const R=['นักเรียน','ครูผู้สอน วิชาภาษาอังกฤษ','ครูผู้สอน รายวิชาอื่น ๆ','ผู้บริหาร','บุคลากรทางการศึกษา'];
 let EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นางสาวนุชจรินทร์ แสนข่วง','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
-const IT=[['มีความรู้ความสามารถดีในรายวิชาที่สอน','Good knowledge in the field of teaching.'],['จัดทำแผนการเรียนการสอนและชี้แจงจุดประสงค์ของเนื้อหา','Conduct lesson plan and make clear what is expected from the lesson.'],['จัดกิจกรรมการเรียนการสอนอย่างหลากหลาย','Use various teaching activities.'],['ใช้สื่อการเรียนการสอนที่เหมาะสมและพัฒนาสื่อการสอน','Use educational aids in a proper way and develop educational aids.'],['กระตุ้นนักเรียนให้คิดอย่างสร้างสรรค์และมีเหตุผล','Encourage students to think critically in class.'],['เปิดโอกาสให้นักเรียนตอบคำถามระหว่างการเรียนการสอน','Encourage students to answer the question in class.'],['เปิดโอกาสให้นักเรียนเสนอความรู้และแสดงความคิดเห็นของตนเอง','Encourage students to express their ideas/opinion.'],['ชมเชยและยกย่องนักเรียนที่มีผลงานดีและให้กำลังใจนักเรียนที่ยังมีผลงานไม่ดีพอ','Praise students who perform well in class and encourage other students to perform better.'],['อธิบายโดยใช้ภาษาในการสื่อสารได้ชัดเจนและเข้าใจง่าย','Give detail and communicate to students clearly.'],['การจัดการเรียนการสอนน่าสนใจ','Create a suitable atmosphere in class.'],['สรุปบทเรียนก่อนหมดคาบเรียนทุกครั้ง','Summarize the lesson at the end of class period.'],['มีการวัดและประเมินตามสภาพจริง ตามตัวชี้วัด/เป้าหมายการเรียนรู้','Measurement and assessment according to the indicators and learning objectives.']];
+const IT=[['มีความรู้ความสามารถดีในรายวิชาที่สอน','Good knowledge in the field of teaching.'],['จัดทำแผนการเรียนการสอนและชี้แจงจุดประสงค์ของเนื้อหา','Conduct lesson plan and make clear what is expected from the lesson.'],['จัดกิจกรรมการเรียนการสอนอย่างหลากหลาย','Use various teaching activities.'],['ใช้สื่อการเรียนการสอนที่เหมาะสมและพัฒนาสื่อการสอน','Use educational aids in a proper way and develop educational aids.'],['กระตุ้นนักเรียนให้คิดอย่างสร้างสรรค์และมีเหตุผล','Encourage students to think critically in class.'],['เปิดโอกาสให้นักเรียนตอบคำถามระหว่างการเรียนการสอน','Encourage students to answer the question in class.'],['เปิดโอกาสให้นักเรียนเสนอความรู้และแสดงความคิดเห็นของตนเอง','Encourage students to express their ideas/opinion.'],['ชมเชยและยกย่องนักเรียนที่มีผลงานดีและให้กำลังใจนักเรียนที่ยังมีผลงานไม่ดีพอ','Praise students who perform well in class and encourage other students to perform better.'],['อธิบายโดยใช้ภาษาในการสื่อสารได้ชัดเจนและเข้าใจง่าย','Give detail and communicate to students clearly.'],['การจัดการเรียนการสอนน่าสนใจ','Create a suitable atmosphere in class.'],['สรุปบทเรียนก่อนหมดคาบเรียนทุกครั้ง','Summarize the lesson at the end of class period.'],['มีการวัดและประเมินตามสภาพจริง ตามตัวชี้วัด/เป้าหมายการเรียนรู้','Measurement and assessment according to the indicators and learning objectives.'],
+['ตรงต่อเวลาในการเข้าสอนและการปฏิบัติงาน','Is punctual for classes and duties.'],
+['แต่งกายสุภาพ เรียบร้อย เหมาะสมกับความเป็นครู','Dresses neatly and appropriately as a teacher.'],
+['เคารพและปรับตัวเข้ากับวัฒนธรรมไทยและวัฒนธรรมของโรงเรียน','Respects and adapts to Thai culture and the school culture.'],
+['ปฏิบัติตามระเบียบ ข้อบังคับ และนโยบายของโรงเรียน','Follows school rules, regulations and policies.'],
+['มีมนุษยสัมพันธ์ที่ดี ทำงานร่วมกับครูและบุคลากรได้ดี','Builds good relationships and works well with teachers and staff.'],
+['เข้าร่วมกิจกรรม งานพิธี และงานพิเศษของโรงเรียนตามที่ได้รับมอบหมาย','Takes part in school activities, ceremonies and special events as assigned.'],
+['สนับสนุนกิจกรรมภาษาอังกฤษนอกห้องเรียน เช่น ค่ายภาษาอังกฤษ การแข่งขัน','Supports English activities outside class, such as English camps and competitions.'],
+['รับผิดชอบงานที่ได้รับมอบหมายและส่งงานตรงตามกำหนด','Is responsible for assigned work and meets deadlines.'],
+['ให้ความร่วมมือและช่วยเหลืองานของกลุ่มสาระและโรงเรียน','Cooperates with and helps the department and the school.']];
+const SECS=[{n:'ด้านการจัดการเรียนการสอน',en:'Teaching and learning management',a:0,b:12},{n:'ด้านการปฏิบัติตน',en:'Personal conduct',a:12,b:17},{n:'ด้านภาระงานอื่นๆ',en:'Other duties',a:17,b:21}];
 const KEY='nitet-foreign-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -240,7 +252,7 @@ $('oR').innerHTML=R.slice(1).map(r=>`<label class="o"><input type="radio" name="
 function drawRaters(){const cur=$('sName').value;$('sName').innerHTML='<option value="">— เลือกชื่อ —</option>'+EN_T.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
  $('rEd').innerHTML=EN_T.map((n,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><input data-ri="${i}" value="${esc(n)}" aria-label="ชื่อครูผู้ประเมิน"><button type="button" class="btn ghost" data-rdel="${i}">ลบ</button></div>`).join('')}
 function saveRaters(ren){api('rpc/fte_save_raters',{p:KEYP,list:EN_T,ren_from:ren?ren.from:null,ren_to:ren?ren.to:null}).catch(()=>toast('บันทึกรายชื่อไม่สำเร็จ'))}
-$('items').innerHTML=IT.map(([th,en],i)=>`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
+$('items').innerHTML=IT.map(([th,en],i)=>(SECS.find(s=>s.a===i)?`<h3 class="secH">${SECS.find(s=>s.a===i).n} <span class="en">${SECS.find(s=>s.a===i).en}</span></h3>`:'')+`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
 const val=n=>$('f').querySelector(`input[name="${n}"]:checked`)?.value||'';
 function branch(){const g=val('g'),r=val('r');$('rest').hidden=!g;$('qGr').hidden=g!=='st';$('qRole').hidden=g!=='sf';$('qName').hidden=!(g==='sf'&&r===R[1])}
 $('f').addEventListener('change',e=>{branch();const m=/^q(\d+)$/.exec(e.target.name||'');if(m)$('it'+m[1]).classList.remove('miss')});
@@ -299,15 +311,17 @@ function render(){
  const gm=f=>{const g=rows.filter(f);return{g,m:mean(g.flatMap(x=>x.s.filter(v=>v>0))),im:IT.map((_,i)=>mean(g.map(x=>x.s[i]).filter(v=>v>0)))}};
  const ST=gm(x=>x.r===R[0]),TE=gm(x=>x.r===R[1]||x.r===R[2]),AD=gm(x=>x.r===R[3]||x.r===R[4]);
  [[ST,'kSt'],[TE,'kTe']].forEach(([o,k])=>{$(k).textContent=o.g.length?o.m.toFixed(2):'–';const [l,c]=lvl(o.m);$(k+'L').textContent=o.g.length?l+' · '+o.g.length+' คน':'ยังไม่มีผู้ตอบ';$(k+'L').style.background=o.g.length?c:'var(--mut)'});
- const f2=(o,i)=>o.g.length?o.im[i].toFixed(2):'–';
- $('cmp').innerHTML=IT.map(([th],i)=>`<tr><td class="num">${i+1}</td><td>${th}</td><td class="num">${f2(ST,i)}</td><td class="num">${f2(TE,i)}</td><td class="num">${f2(AD,i)}</td><td class="num"><b>${n?im[i].toFixed(2):'–'}</b></td></tr>`).join('')+`<tr><th></th><th>เฉลี่ยรวม</th><th class="num">${ST.g.length?ST.m.toFixed(2):'–'}</th><th class="num">${TE.g.length?TE.m.toFixed(2):'–'}</th><th class="num">${AD.g.length?AD.m.toFixed(2):'–'}</th><th class="num">${n?om.toFixed(2):'–'}</th></tr>`;
+ const f2=(o,i)=>o.im[i]?o.im[i].toFixed(2):'–';
+ $('cmp').innerHTML=IT.map(([th],i)=>`<tr><td class="num">${i+1}</td><td>${th}</td><td class="num">${f2(ST,i)}</td><td class="num">${f2(TE,i)}</td><td class="num">${f2(AD,i)}</td><td class="num"><b>${im[i]?im[i].toFixed(2):'–'}</b></td></tr>`).join('')+`<tr><th></th><th>เฉลี่ยรวม</th><th class="num">${ST.g.length?ST.m.toFixed(2):'–'}</th><th class="num">${TE.g.length?TE.m.toFixed(2):'–'}</th><th class="num">${AD.g.length?AD.m.toFixed(2):'–'}</th><th class="num">${n?om.toFixed(2):'–'}</th></tr>`;
  $('kC').textContent=ans?Math.round(yes/ans*100)+'%':'–';$('kCs').textContent=ans?`${yes} จาก ${ans} คน`:'';
- $('bars').innerHTML=IT.map(([th],i)=>`<div class="bar"><div class="n">${i+1}</div><div class="t">${th}</div><div class="v">${n?im[i].toFixed(2):'–'}</div><div class="track"><i style="width:${im[i]/5*100}%"></i></div></div>`).join('');
+ const sm=SECS.map(s=>({...s,m:mean(rows.flatMap(x=>x.s.slice(s.a,s.b).filter(v=>v>0)))}));
+ $('secT').innerHTML=sm.map(s=>`<tr><td>${s.n}</td><td class="num">${s.a+1}–${s.b}</td><td class="num">${s.m?s.m.toFixed(2):'–'}</td><td>${s.m?'<span class="lvl" style="background:'+lvl(s.m)[1]+'">'+lvl(s.m)[0]+'</span>':''}</td></tr>`).join('');
+ $('bars').innerHTML=IT.map(([th],i)=>(SECS.find(s=>s.a===i)?`<div class="secB">${SECS.find(s=>s.a===i).n}</div>`:'')+`<div class="bar"><div class="n">${i+1}</div><div class="t">${th}</div><div class="v">${im[i]?im[i].toFixed(2):'–'}</div><div class="track"><i style="width:${im[i]/5*100}%"></i></div></div>`).join('');
  $('grp').innerHTML=R.map(r=>{const g=rows.filter(x=>x.r===r);return`<tr><td>${r}</td><td class="num">${g.length}</td><td class="num">${g.length?mean(g.flatMap(x=>x.s.filter(v=>v>0))).toFixed(2):'–'}</td></tr>`}).join('');
  const by=(f,keys)=>keys.map(k=>{const g=rows.filter(x=>f(x)===k);return g.length?`<tr><td>${esc(k)}</td><td class="num">${g.length}</td><td class="num">${mean(g.flatMap(x=>x.s.filter(v=>v>0))).toFixed(2)}</td></tr>`:''}).join('');
  $('sexT').innerHTML=by(x=>x.sex||'ไม่ระบุ',['ชาย','หญิง','ไม่ระบุ'])||'<tr><td colspan="3" class="note">ยังไม่มีข้อมูล</td></tr>';
  $('grT2').innerHTML=by(x=>x.r===R[0]?x.grade||'ไม่ระบุ':null,[...GR,'ไม่ระบุ'])||'<tr><td colspan="3" class="note">ยังไม่มีข้อมูล</td></tr>';
- const ord=IT.map((it,i)=>[i,im[i]]).sort((a,b)=>b[1]-a[1]);
+ const ord=IT.map((it,i)=>[i,im[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
  $('good').innerHTML=n?ord.slice(0,3).map(([i,m])=>`<li>ข้อ ${i+1} ${IT[i][0]} (${m.toFixed(2)})</li>`).join(''):'<li class="note">ยังไม่มีข้อมูล</li>';
  $('dev').innerHTML=n?ord.slice(-3).reverse().map(([i,m])=>`<li>ข้อ ${i+1} ${IT[i][0]} (${m.toFixed(2)})</li>`).join(''):'<li class="note">ยังไม่มีข้อมูล</li>';
  const done=new Set(rows.filter(x=>x.r===R[1]).map(x=>x.name));
@@ -330,7 +344,7 @@ $('csv').addEventListener('change',async e=>{const file=e.target.files[0];if(!fi
   const cX=find(x=>x.includes('เพศ')),cP=find(x=>x.includes('ชั้นประถม')),cS=find(x=>x.includes('ชั้นมัธยม')),cG=find(x=>x.includes('ชั้นปี')&&!x.includes('ประถม')&&!x.includes('มัธยม'));
   const grOf=r=>{const p=cP>=0?(r[cP]||'').trim():'',m=cS>=0?(r[cS]||'').trim():'',g=cG>=0?(r[cG]||'').trim():'';return p?'ป.'+p.replace(/\D/g,''):m?'ม.'+m.replace(/\D/g,''):g};
   const cI=IT.map((_,i)=>find(x=>new RegExp('^'+(i+1)+'\\.\\s').test(x)));
-  if(cT<0||cI.some(x=>x<0))throw new Error('หาคอลัมน์ไม่ครบ');
+  if(cT<0||cI.slice(0,12).some(x=>x<0))throw new Error('หาคอลัมน์ไม่ครบ');
   const tOf=v=>T.find(t=>v.includes(t))||v.trim();
   D.csv=rows.slice(1).map(r=>({t:tOf(r[cT]||''),r:(R.find(x=>(r[cR]||'').trim()===x)||(r[cR]||'').trim()),name:cN>=0?(r[cN]||'').trim():'',s:cI.map(c=>parseInt(r[c],10)||0),cm:cM>=0?(r[cM]||'').trim():'',cont:cC<0?'':/ไม่ประสงค์/.test(r[cC]||'')?'ไม่ประสงค์':/ประสงค์/.test(r[cC]||'')?'ประสงค์':'',sex:cX>=0?(r[cX]||'').trim():'',grade:grOf(r),src:'csv'}));
   D.sample=false;save();render();toast(`นำเข้า ${D.csv.length} คำตอบแล้ว`)}
@@ -340,7 +354,7 @@ let armed=false;
 $('bClr').onclick=()=>{if(!armed){armed=true;$('bClr').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด'},3000);return}
  armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด';D={csv:[],local:[],sample:false};save();render()};
 $('bCopy').onclick=async()=>{const {rows,im,om,yes,ans}=stats();
- const txt=[$('sT').textContent,`จำนวนผู้ประเมิน ${rows.length} คน`,`ค่าเฉลี่ยรวม ${om.toFixed(2)} (${lvl(om)[0]}) ร้อยละ ${(om/5*100).toFixed(1)}`,`ความพึงพอใจของนักเรียน ${$('kSt').textContent} · ของครู ${$('kTe').textContent}`,ans?`ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า ร้อยละ ${Math.round(yes/ans*100)} (${yes}/${ans})`:'',...IT.map(([th],i)=>`${i+1}. ${th} ${im[i].toFixed(2)}`),'จุดเด่น:',...[...$('good').children].map(l=>'- '+l.textContent),'ควรพัฒนา:',...[...$('dev').children].map(l=>'- '+l.textContent)].filter(Boolean).join('\n');
+ const txt=[$('sT').textContent,`จำนวนผู้ประเมิน ${rows.length} คน`,`ค่าเฉลี่ยรวม ${om.toFixed(2)} (${lvl(om)[0]}) ร้อยละ ${(om/5*100).toFixed(1)}`,`ความพึงพอใจของนักเรียน ${$('kSt').textContent} · ของครู ${$('kTe').textContent}`,ans?`ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า ร้อยละ ${Math.round(yes/ans*100)} (${yes}/${ans})`:'',...IT.map(([th],i)=>`${i+1}. ${th} ${im[i].toFixed(2)}`),...SECS.map(s=>`${s.n} ${mean(rows.flatMap(x=>x.s.slice(s.a,s.b).filter(v=>v>0))).toFixed(2)}`),'จุดเด่น:',...[...$('good').children].map(l=>'- '+l.textContent),'ควรพัฒนา:',...[...$('dev').children].map(l=>'- '+l.textContent)].filter(Boolean).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('คัดลอกแล้ว')}catch(e){toast('คัดลอกไม่ได้')}};
 let view='form';
 function route(){const s=view==='summary'&&ADMIN;$('vS').hidden=!s;$('vF').hidden=s;$('tS').classList.toggle('on',s);$('tF').classList.toggle('on',!s)}
