@@ -179,6 +179,10 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <p style="margin:0" class="note">แก้ชื่อหรือรายละเอียดได้ทันที คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่ ถ้าจะใช้กับคำตอบจาก Google ฟอร์ม ชื่อที่นี่ต้องตรงกับตัวเลือกในฟอร์ม</p>
 <div id="tEd"></div>
 <div class="row"><button type="button" class="btn ghost" id="bAddT">+ เพิ่มผู้รับการประเมิน</button></div></div>
+<div class="panel"><h3>จัดการรายชื่อครูอังกฤษผู้ประเมิน</h3>
+<p style="margin:0" class="note">รายชื่อนี้แสดงในข้อ "ชื่อครูอังกฤษผู้ประเมิน" ถ้าแก้ชื่อ คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่</p>
+<div id="rEd"></div>
+<div class="row"><button type="button" class="btn ghost" id="bAddR">+ เพิ่มครูผู้ประเมิน</button></div></div>
 <div class="panel" id="csvP"><h3>นำเข้าคำตอบจาก Google ฟอร์ม</h3>
 <p style="margin:0 0 8px">ใน Google ฟอร์ม แท็บ “คำตอบ” กด “ลิงก์ไปยังชีต” แล้วใน Google ชีตเลือก ไฟล์ › ดาวน์โหลด › CSV จากนั้นเลือกไฟล์ที่นี่ (นำเข้าใหม่จะแทนข้อมูลชุดเดิมจาก CSV)</p>
 <input type="file" id="csv" accept=".csv,text/csv">
@@ -192,7 +196,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 const DEF_T=[{name:'Lilain',desc:'สอน ม.1, ม.3, ม.5'},{name:'Lizzy',desc:'สอน ม.2, ม.4, ม.6'},{name:'Brinsee',desc:'สอนประถม'}];
 let T=DEF_T.map(x=>x.name);
 const R=['นักเรียน','ครูผู้สอน วิชาภาษาอังกฤษ','ครูผู้สอน รายวิชาอื่น ๆ','ผู้บริหาร','บุคลากรทางการศึกษา'];
-const EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นางสาวนุชจรินทร์ แสนข่วง','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
+let EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นางสาวนุชจรินทร์ แสนข่วง','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
 const IT=[['มีความรู้ความสามารถดีในรายวิชาที่สอน','Good knowledge in the field of teaching.'],['จัดทำแผนการเรียนการสอนและชี้แจงจุดประสงค์ของเนื้อหา','Conduct lesson plan and make clear what is expected from the lesson.'],['จัดกิจกรรมการเรียนการสอนอย่างหลากหลาย','Use various teaching activities.'],['ใช้สื่อการเรียนการสอนที่เหมาะสมและพัฒนาสื่อการสอน','Use educational aids in a proper way and develop educational aids.'],['กระตุ้นนักเรียนให้คิดอย่างสร้างสรรค์และมีเหตุผล','Encourage students to think critically in class.'],['เปิดโอกาสให้นักเรียนตอบคำถามระหว่างการเรียนการสอน','Encourage students to answer the question in class.'],['เปิดโอกาสให้นักเรียนเสนอความรู้และแสดงความคิดเห็นของตนเอง','Encourage students to express their ideas/opinion.'],['ชมเชยและยกย่องนักเรียนที่มีผลงานดีและให้กำลังใจนักเรียนที่ยังมีผลงานไม่ดีพอ','Praise students who perform well in class and encourage other students to perform better.'],['อธิบายโดยใช้ภาษาในการสื่อสารได้ชัดเจนและเข้าใจง่าย','Give detail and communicate to students clearly.'],['การจัดการเรียนการสอนน่าสนใจ','Create a suitable atmosphere in class.'],['สรุปบทเรียนก่อนหมดคาบเรียนทุกครั้ง','Summarize the lesson at the end of class period.'],['มีการวัดและประเมินตามสภาพจริง ตามตัวชี้วัด/เป้าหมายการเรียนรู้','Measurement and assessment according to the indicators and learning objectives.']];
 const KEY='nitet-foreign-v1';
 const $=id=>document.getElementById(id);
@@ -233,7 +237,9 @@ function drawEd(){
 const GR=['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6'];
 $('oGr').innerHTML=GR.map(g=>`<label class="o"><input type="radio" name="gr" value="${g}">${g}</label>`).join('');
 $('oR').innerHTML=R.slice(1).map(r=>`<label class="o"><input type="radio" name="r" value="${r}">${r}</label>`).join('');
-$('sName').innerHTML='<option value="">— เลือกชื่อ —</option>'+EN_T.map(n=>`<option>${n}</option>`).join('');
+function drawRaters(){const cur=$('sName').value;$('sName').innerHTML='<option value="">— เลือกชื่อ —</option>'+EN_T.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
+ $('rEd').innerHTML=EN_T.map((n,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><input data-ri="${i}" value="${esc(n)}" aria-label="ชื่อครูผู้ประเมิน"><button type="button" class="btn ghost" data-rdel="${i}">ลบ</button></div>`).join('')}
+function saveRaters(ren){api('rpc/fte_save_raters',{p:KEYP,list:EN_T,ren_from:ren?ren.from:null,ren_to:ren?ren.to:null}).catch(()=>toast('บันทึกรายชื่อไม่สำเร็จ'))}
 $('items').innerHTML=IT.map(([th,en],i)=>`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
 const val=n=>$('f').querySelector(`input[name="${n}"]:checked`)?.value||'';
 function branch(){const g=val('g'),r=val('r');$('rest').hidden=!g;$('qGr').hidden=g!=='st';$('qRole').hidden=g!=='sf';$('qName').hidden=!(g==='sf'&&r===R[1])}
@@ -266,6 +272,14 @@ const armedDel={};
 $('tEd').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;
  if(!armedDel[i]){armedDel[i]=1;e.target.textContent='ยืนยันลบ';setTimeout(()=>{delete armedDel[i];if(e.target.isConnected)e.target.textContent='ลบ'},3000);return}
  delete armedDel[i];D.teachers.splice(+i,1);syncT();save();drawEd();drawT();render();toast('ลบรายชื่อแล้ว คำตอบเดิมยังเก็บไว้')});
+$('rEd').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i==null)return;const v=e.target.value.trim(),old=EN_T[i];
+ if(!v||(v!==old&&EN_T.includes(v))){e.target.value=old;toast(v?'มีชื่อนี้แล้ว':'ชื่อห้ามว่าง');return}
+ EN_T[i]=v;[...D.csv,...D.local].forEach(r=>{if(r.name===old)r.name=v});drawRaters();render();saveRaters({from:old,to:v});toast('บันทึกแล้ว')});
+const armedR={};
+$('rEd').addEventListener('click',e=>{const i=e.target.dataset.rdel;if(i==null)return;
+ if(!armedR[i]){armedR[i]=1;e.target.textContent='ยืนยันลบ';setTimeout(()=>{delete armedR[i];if(e.target.isConnected)e.target.textContent='ลบ'},3000);return}
+ delete armedR[i];EN_T.splice(+i,1);drawRaters();render();saveRaters(null);toast('ลบรายชื่อแล้ว คำตอบเดิมยังเก็บไว้')});
+$('bAddR').onclick=()=>{let n=1;while(EN_T.includes('ครูผู้ประเมินคนใหม่ '+n))n++;EN_T.push('ครูผู้ประเมินคนใหม่ '+n);drawRaters();render();saveRaters(null);const ins=$('rEd').querySelectorAll('input');ins[ins.length-1].select();ins[ins.length-1].focus()};
 $('bAddT').onclick=()=>{let n=1;while(T.includes('ครูคนใหม่ '+n))n++;D.teachers.push({name:'ครูคนใหม่ '+n,desc:''});syncT();save();drawEd();drawT();const ins=$('tEd').querySelectorAll('input[data-k=name]');ins[ins.length-1].select();ins[ins.length-1].focus()};
 $('fT').addEventListener('change',e=>{cur=e.target.value;render()});
 function stats(){
@@ -331,13 +345,15 @@ $('bCopy').onclick=async()=>{const {rows,im,om,yes,ans}=stats();
 let view='form';
 function route(){const s=view==='summary'&&ADMIN;$('vS').hidden=!s;$('vF').hidden=s;$('tS').classList.toggle('on',s);$('tF').classList.toggle('on',!s)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#form"],a[href="#summary"]');if(!a)return;e.preventDefault();view=a.getAttribute('href').slice(1);route();window.scrollTo(0,0)});
-function loadAll(){$('sample').textContent='กำลังโหลดคำตอบ…';return api('rpc/fte_get_all',{p:KEYP}).then(res=>{ADMIN=true;D.csv=res.rows||[];if(res.teachers)D.teachers=res.teachers;syncT();drawT();drawEd();render();$('tS').hidden=false;$('adm').hidden=true;$('reloadRow').hidden=false;route()})}
+function loadAll(){$('sample').textContent='กำลังโหลดคำตอบ…';return api('rpc/fte_get_all',{p:KEYP}).then(res=>{ADMIN=true;if(Array.isArray(res.raters))EN_T=res.raters;drawRaters();D.csv=res.rows||[];if(res.teachers)D.teachers=res.teachers;syncT();drawT();drawEd();render();$('tS').hidden=false;$('adm').hidden=true;$('reloadRow').hidden=false;route()})}
 {const P=$('csvP');P.querySelector('h3').textContent='คัดลอกสรุป';P.querySelector('p').hidden=true;$('csv').hidden=true;$('bClr').hidden=true}
 $('tS').hidden=true;$('bReload').onclick=()=>loadAll().catch(err=>{$('sample').textContent='โหลดไม่สำเร็จ: '+err.message});
 $('admLink').onclick=e=>{e.preventDefault();$('admBox').hidden=false;$('admPass').focus()};
 $('admGo').onclick=()=>{KEYP=$('admPass').value.trim();$('admErr').textContent='กำลังตรวจสอบ…';loadAll().then(()=>{try{sessionStorage.setItem('fte-key',KEYP)}catch(e){}view='summary';route();window.scrollTo(0,0)}).catch(err=>{$('admErr').textContent=err.message||'รหัสไม่ถูกต้อง'})};
 $('admPass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('admGo').click()}});
 if(KEYP)loadAll().catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}catch(e){}});
+drawRaters();
+api('rpc/fte_get_raters',{}).then(list=>{if(Array.isArray(list)&&list.length&&!ADMIN){EN_T=list;drawRaters();render()}}).catch(()=>{});
 api('rpc/fte_get_teachers',{}).then(list=>{if(list&&list.length&&!ADMIN){D.teachers=list;syncT();drawT();drawEd();render()}}).catch(()=>{});
 branch();render();route();
 }
