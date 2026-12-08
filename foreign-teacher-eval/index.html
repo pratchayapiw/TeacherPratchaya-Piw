@@ -154,7 +154,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="q"><b>ท่านประสงค์ให้คุณครูดังกล่าว ปฏิบัติหน้าที่สอนและภาระงานอื่นๆ ในปีการศึกษาหน้า หรือไม่ <span class="req">*</span></b><span class="en">Would you like this teacher to continue teaching and other duties next academic year?</span><div class="opts"><label class="o"><input type="radio" name="cont" value="ประสงค์">ประสงค์ / Yes</label><label class="o"><input type="radio" name="cont" value="ไม่ประสงค์">ไม่ประสงค์ / No</label></div></div>
 </div>
 <div class="row"><button class="btn" type="submit">ส่งคำตอบ / Submit</button><span class="err" id="err"></span></div>
-<p class="note">ขอบคุณที่ร่วมประเมิน คำตอบของท่านจะถูกส่งถึงฝ่ายวิชาการโดยตรง</p>
+<p class="thanks" style="margin:20px 0 0;padding:14px 16px;border-left:4px solid var(--gold);background:var(--paper);border-radius:8px">ขอขอบคุณทุกท่านที่สละเวลาร่วมประเมิน ความคิดเห็นของท่านมีคุณค่าอย่างยิ่งต่อการพัฒนาการจัดการเรียนการสอนของโรงเรียน<br><span class="en">Thank you for taking the time to complete this evaluation. Your feedback is greatly valued and will help us improve teaching and learning at our school.</span></p>
 </form>
 <div id="adm" style="margin-top:40px;border-top:1px solid var(--line);padding-top:14px">
 <a href="#" id="admLink" class="note">สำหรับผู้ดูแล: ดูสรุปผล</a>
@@ -297,7 +297,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  if(miss.length){$('err').textContent='ยังไม่ได้ตอบ: '+miss.join(' · ');return}
  $('err').textContent='';
  const rec={g,t,r,name:r===R[1]?$('sName').value:'',grade:r===R[0]?val('gr'):'',sex:val('sex'),s,cm:$('cm').value.trim(),cont:val('cont'),src:'local'};
- const done=()=>{$('f').reset();branch();window.scrollTo(0,0);toast('ส่งคำตอบแล้ว ขอบคุณครับ/ค่ะ / Thank you')};
+ const done=()=>{$('f').reset();branch();window.scrollTo(0,0);toast('ส่งคำตอบเรียบร้อยแล้ว ขอขอบคุณที่ร่วมประเมิน / Thank you for your feedback')};
  if(GAS){const b=$('f').querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง…';
   api('fte_responses',{grp:g==='st'?'นักเรียน':'ผู้บริหาร ครูและบุคลากร',teacher:t,role:r,rater_name:rec.name,sex:rec.sex,grade:rec.grade,scores:s,comment:rec.cm,cont:rec.cont}).then(()=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';done();if(ADMIN)loadAll()}).catch(err=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';$('err').textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง ('+(err&&err.message||err)+')'});return}
  D.local.push(rec);save();done();render()});
