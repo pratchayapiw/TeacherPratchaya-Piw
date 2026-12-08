@@ -139,7 +139,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 
 <div class="panel">
 <div class="q" style="margin-top:0"><b>ความคิดเห็น ข้อเสนอแนะเพิ่มเติม</b><span class="en">Comments and suggestions</span><textarea id="cm"></textarea></div>
-<div class="q"><b>ท่านประสงค์ให้คุณครูดังกล่าว สอนในภาคเรียนหน้า หรือไม่ <span class="req">*</span></b><span class="en">Would you like this teacher to teach next semester?</span><div class="opts"><label class="o"><input type="radio" name="cont" value="ประสงค์">ประสงค์ / Yes</label><label class="o"><input type="radio" name="cont" value="ไม่ประสงค์">ไม่ประสงค์ / No</label></div></div>
+<div class="q"><b>ท่านประสงค์ให้คุณครูดังกล่าว ปฏิบัติหน้าที่สอนและภาระงานอื่นๆ ในปีการศึกษาหน้า หรือไม่ <span class="req">*</span></b><span class="en">Would you like this teacher to continue teaching and other duties next academic year?</span><div class="opts"><label class="o"><input type="radio" name="cont" value="ประสงค์">ประสงค์ / Yes</label><label class="o"><input type="radio" name="cont" value="ไม่ประสงค์">ไม่ประสงค์ / No</label></div></div>
 </div>
 <div class="row"><button class="btn" type="submit">ส่งคำตอบ / Submit</button><span class="err" id="err"></span></div>
 <p class="note">ขอบคุณที่ร่วมประเมิน คำตอบของท่านจะถูกส่งถึงฝ่ายวิชาการโดยตรง</p>
@@ -161,7 +161,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="fig1"><div class="l">จำนวนผู้ประเมิน</div><div class="v" id="kN">0</div><div class="l" id="kNs"></div></div>
 <div class="fig1"><div class="l">ความพึงพอใจของนักเรียน</div><div class="v" id="kSt">–</div><span class="lvl" id="kStL"></span></div>
 <div class="fig1"><div class="l">ความพึงพอใจของครู</div><div class="v" id="kTe">–</div><span class="lvl" id="kTeL"></span></div>
-<div class="fig1"><div class="l">ประสงค์ให้สอนภาคเรียนหน้า</div><div class="v" id="kC">–</div><div class="l" id="kCs"></div></div>
+<div class="fig1"><div class="l">ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า</div><div class="v" id="kC">–</div><div class="l" id="kCs"></div></div>
 </div>
 <div class="two" style="margin-top:20px">
 <div class="panel" style="margin:0"><h3>ค่าเฉลี่ยรายข้อ</h3><div id="bars"></div><p class="note">แปลผล: 4.51–5.00 ดีมาก · 3.51–4.50 ดี · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 ปรับปรุง</p></div>
@@ -245,7 +245,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  if(r===R[1]&&!$('sName').value)miss.push('ชื่อครูผู้ประเมิน');
  if(g==='st'&&!val('gr'))miss.push('ชั้นปี');
  s.forEach((v,i)=>{$('it'+i).classList.toggle('miss',!v)});if(s.some(v=>!v))miss.push('คะแนนข้อ '+s.map((v,i)=>v?0:i+1).filter(Boolean).join(', '));
- if(!val('cont'))miss.push('ความประสงค์ภาคเรียนหน้า');
+ if(!val('cont'))miss.push('ความประสงค์ปีการศึกษาหน้า');
  if(miss.length){$('err').textContent='ยังไม่ได้ตอบ: '+miss.join(' · ');return}
  $('err').textContent='';
  const rec={g,t,r,name:r===R[1]?$('sName').value:'',grade:r===R[0]?val('gr'):'',sex:val('sex'),s,cm:$('cm').value.trim(),cont:val('cont'),src:'local'};
@@ -326,7 +326,7 @@ let armed=false;
 $('bClr').onclick=()=>{if(!armed){armed=true;$('bClr').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด'},3000);return}
  armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด';D={csv:[],local:[],sample:false};save();render()};
 $('bCopy').onclick=async()=>{const {rows,im,om,yes,ans}=stats();
- const txt=[$('sT').textContent,`จำนวนผู้ประเมิน ${rows.length} คน`,`ค่าเฉลี่ยรวม ${om.toFixed(2)} (${lvl(om)[0]}) ร้อยละ ${(om/5*100).toFixed(1)}`,`ความพึงพอใจของนักเรียน ${$('kSt').textContent} · ของครู ${$('kTe').textContent}`,ans?`ประสงค์ให้สอนภาคเรียนหน้า ร้อยละ ${Math.round(yes/ans*100)} (${yes}/${ans})`:'',...IT.map(([th],i)=>`${i+1}. ${th} ${im[i].toFixed(2)}`),'จุดเด่น:',...[...$('good').children].map(l=>'- '+l.textContent),'ควรพัฒนา:',...[...$('dev').children].map(l=>'- '+l.textContent)].filter(Boolean).join('\n');
+ const txt=[$('sT').textContent,`จำนวนผู้ประเมิน ${rows.length} คน`,`ค่าเฉลี่ยรวม ${om.toFixed(2)} (${lvl(om)[0]}) ร้อยละ ${(om/5*100).toFixed(1)}`,`ความพึงพอใจของนักเรียน ${$('kSt').textContent} · ของครู ${$('kTe').textContent}`,ans?`ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า ร้อยละ ${Math.round(yes/ans*100)} (${yes}/${ans})`:'',...IT.map(([th],i)=>`${i+1}. ${th} ${im[i].toFixed(2)}`),'จุดเด่น:',...[...$('good').children].map(l=>'- '+l.textContent),'ควรพัฒนา:',...[...$('dev').children].map(l=>'- '+l.textContent)].filter(Boolean).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('คัดลอกแล้ว')}catch(e){toast('คัดลอกไม่ได้')}};
 let view='form';
 function route(){const s=view==='summary'&&ADMIN;$('vS').hidden=!s;$('vF').hidden=s;$('tS').classList.toggle('on',s);$('tF').classList.toggle('on',!s)}
