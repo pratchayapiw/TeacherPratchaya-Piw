@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบประเมินนิเทศครูต่างชาติ</title>
+<meta name="claude:search" content="แบบประเมินนิเทศการสอนครูต่างชาติ สองภาษาไทย-อังกฤษ 12 ข้อ คะแนน 1-5 ผู้ประเมินเป็นนักเรียน ครู ผู้บริหาร และบุคลากร พร้อมหน้าสรุปผลรายครู ความพึงพอใจแยกนักเรียนกับครู ค่าเฉลี่ยรายข้อ ระดับคุณภาพ จำนวนผู้ประเมินแต่ละกลุ่ม และความคิดเห็น นำเข้าคำตอบจาก Google ฟอร์มเป็นไฟล์ CSV ได้ หน้าตาเป็นทางการโทนม่วง ชมพู และทอง มีภาพประกอบหนังสือ ลูกโลก และบทสนทนาสองภาษา แก้ไขรายชื่อครูผู้รับการประเมินได้ในหน้า">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal school paperwork with a ceremonial finish
+   IDEA a school certificate: plum band, gold rules, rose accents
+   PICTURE header illustration: open book, globe and speech bubbles in gold line; live summary below
+   COLOUR plum ground band, white paper, rose support, gold accent rules; level colours only for results
+   TYPE Sarabun, as on Thai official documents
+   LAYOUT tabs on a blue band; form in one column; summary as figures row then item bars beside rater breakdown */
+:root{color-scheme:light;--bg:#ffffff;--paper:#fbf6fa;--ink:#2a1433;--mut:#6b5573;--line:#e6d6e6;--blue:#6a2c82;--blue2:#f4e6f1;--plum:#4b1d5c;--rose:#c2477e;--gold:#a8802a;--good:#11734b;--fair:#a35a00;--bad:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,44px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+.en{color:var(--mut);font-size:15px}
+.top{background:linear-gradient(135deg,var(--plum),#7a2a6e 60%,#a33a78);color:#fff;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
+.hd svg{width:100%;height:auto;display:block}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 0 14px;border:0}
+.panel{border-top:3px solid var(--gold)!important}
+h2,h3{color:var(--blue)}
+@media(max-width:700px){.hd{grid-template-columns:minmax(0,1fr)}.hd svg{max-width:240px;margin:0 auto}}
+.top .en{color:#f3d9ea}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 16px "Sarabun",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.tabs a{color:#fff;border-color:#ffffff66}
+.tabs a.on{background:#fff;color:#4b1d5c;box-shadow:inset 0 -3px 0 #d8b25a}
+.btn{background:var(--blue);color:var(--bg);border:0}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn:focus-visible,.tabs a:focus-visible,select:focus-visible,textarea:focus-visible,label.r:focus-within,label.o:focus-within{outline:3px solid var(--fair);outline-offset:2px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.q{margin-top:18px}
+.q>b{display:block}
+.req{color:var(--bad)}
+.big label.o{min-height:64px;font-size:18px;font-weight:600;flex:1 1 240px;justify-content:center;border-width:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+label.o{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+label.o:has(input:checked){border-color:var(--blue);background:var(--blue2);font-weight:600}
+select,textarea{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+textarea{min-height:90px;resize:vertical}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.it{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:center}
+.it .n{font-weight:700;color:var(--blue);text-align:right}
+.it .en{display:block}
+.rs{display:flex;gap:4px}
+label.r{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700;background:var(--bg)}
+label.r input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+label.r:has(input:checked){background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.it.miss .n{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.err{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:16px}
+.fig1{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--rose);border-radius:10px;padding:14px 16px}
+.fig1 .v{color:var(--blue)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;margin-top:8px}
+.ed input{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+@media(max-width:600px){.ed{grid-template-columns:minmax(0,1fr) auto}.ed input:nth-child(2){grid-column:1/2}}
+.fig1 .v{font-size:clamp(32px,5vw,46px);font-weight:700;line-height:1.1;white-space:nowrap}
+.fig1 .l{font-size:14px;color:var(--mut)}
+.lvl{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.bar{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bar .n{color:var(--blue);font-weight:700;text-align:right}
+.bar .t{font-size:15px;line-height:1.35}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.track{grid-column:2/3;height:9px;background:var(--blue2);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--blue));border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+ul{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:14px}
+.chip.y{background:var(--blue2);border-color:var(--blue)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.it{grid-template-columns:2em minmax(0,1fr)}.it .rs{grid-column:2/3}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap hd"><div>
+<h1>แบบประเมินนิเทศการสอนและความพึงพอใจต่อครูต่างชาติ</h1>
+<div class="en">The Evaluation for teaching and learning management of foreign teachers · โรงเรียนวรราชาทินัดดามาตุวิทยา</div>
+<nav class="tabs"><a href="#form" id="tF">แบบประเมิน / Form</a><a href="#summary" id="tS">สรุปผล / Summary</a></nav>
+</div>
+<svg viewBox="0 0 300 200" role="img" aria-label="ภาพประกอบ หนังสือ ลูกโลก และบทสนทนาสองภาษา">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d88a"/><stop offset="1" stop-color="#b8892b"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f6e3ee"/></linearGradient></defs>
+<circle cx="150" cy="96" r="88" fill="#ffffff14" stroke="url(#gd)" stroke-width="1.5"/>
+<circle cx="150" cy="96" r="78" fill="none" stroke="#e9c873" stroke-opacity=".5" stroke-dasharray="2 6"/>
+<g transform="translate(150 70)"><circle r="34" fill="#c2477e" stroke="url(#gd)" stroke-width="3"/>
+<ellipse rx="14" ry="34" fill="none" stroke="#f3d88a" stroke-width="1.6"/><ellipse rx="30" ry="34" fill="none" stroke="#f3d88a" stroke-width="1.2" stroke-opacity=".7"/>
+<path d="M-34 0H34M-29-17H29M-29 17H29" stroke="#f3d88a" stroke-width="1.4"/><path d="M-22-28A40 40 0 0 1 22-28" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/></g>
+<path d="M60 170Q105 148 148 162V112Q105 98 60 120Z" fill="url(#pg)" stroke="url(#gd)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M240 170Q195 148 152 162V112Q195 98 240 120Z" fill="url(#pg)" stroke="url(#gd)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 128Q105 114 138 124M72 140Q105 126 138 136M72 152Q105 138 138 148M162 124Q195 114 228 128M162 136Q195 126 228 140M162 148Q195 138 228 152" stroke="#c9a3c4" stroke-width="2" fill="none"/>
+<path d="M56 176Q104 152 150 168Q196 152 244 176" fill="none" stroke="#4b1d5c" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(34 40)"><path d="M0 0h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H18l-10 10V36H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="url(#gd)" stroke-width="2"/><text x="28" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#6a2c82" font-family="Sarabun,sans-serif">ABC</text></g>
+<g transform="translate(212 34)"><path d="M8 0h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-8v10L38 36H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="url(#gd)" stroke-width="2"/><text x="32" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#c2477e" font-family="Sarabun,sans-serif">กขค</text></g>
+<g fill="#f3d88a"><path d="M262 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M30 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
+</div></header>
+
+<main id="vF" class="band"><div class="wrap">
+<form id="f" autocomplete="off">
+<div class="panel" style="margin-top:0">
+<div class="q" style="margin-top:0"><b>ท่านคือ <span class="req">*</span></b><span class="en">I am a…</span><div class="opts big" id="oG"><label class="o"><input type="radio" name="g" value="st">นักเรียน / Student</label><label class="o"><input type="radio" name="g" value="sf">ผู้บริหาร ครูและบุคลากร / Administrator, teacher or staff</label></div></div>
+<div id="rest" hidden>
+<div class="q"><b>ผู้รับการประเมิน <span class="req">*</span></b><span class="en">Teacher being evaluated</span><div class="opts" id="oT"></div></div>
+<div class="q"><b>เพศผู้ประเมิน <span class="req">*</span></b><span class="en">Gender</span><div class="opts"><label class="o"><input type="radio" name="sex" value="ชาย">ชาย / Male</label><label class="o"><input type="radio" name="sex" value="หญิง">หญิง / Female</label><label class="o"><input type="radio" name="sex" value="ไม่ระบุ">ไม่ระบุ / Prefer not to say</label></div></div>
+<div class="q" id="qGr" hidden><b>นักเรียนชั้นปีที่ <span class="req">*</span></b><span class="en">Grade</span><div class="opts" id="oGr"></div></div>
+<div class="q" id="qRole" hidden><b>ตำแหน่งผู้ประเมิน <span class="req">*</span></b><span class="en">Position</span><div class="opts" id="oR"></div></div>
+<div class="q" id="qName" hidden><b>ชื่อครูอังกฤษผู้ประเมิน <span class="req">*</span></b><span class="en">ขออนุญาตรวบรวมรายชื่อครู เนื่องจากคุณครูเป็นกรรมการประเมินการสอนครูต่างชาติ</span><select id="sName"></select></div>
+</div></div>
+
+<div class="panel">
+<h2>เกณฑ์การประเมิน <span class="en" style="font-size:16px;font-weight:400">Evaluation criteria</span></h2>
+<p style="margin:0 0 8px">นักเรียน ครู ผู้บริหาร และบุคลากรใช้แบบนี้ประเมินความพึงพอใจได้ทุกกลุ่ม ผู้ประเมินให้คะแนน 1–5 ของแต่ละประเด็นการประเมิน ซึ่งมี 12 รายการ</p>
+<div class="legend"><span><b>5</b> ดีมาก / Very good</span><span><b>4</b> ดี / Good</span><span><b>3</b> ปานกลาง / Average</span><span><b>2</b> น้อย / Weak</span><span><b>1</b> ปรับปรุง / Need improvement</span></div>
+<div id="items"></div>
+</div>
+
+<div class="panel">
+<div class="q" style="margin-top:0"><b>ความคิดเห็น ข้อเสนอแนะเพิ่มเติม</b><span class="en">Comments and suggestions</span><textarea id="cm"></textarea></div>
+<div class="q"><b>ท่านประสงค์ให้คุณครูดังกล่าว สอนในภาคเรียนหน้า หรือไม่ <span class="req">*</span></b><span class="en">Would you like this teacher to teach next semester?</span><div class="opts"><label class="o"><input type="radio" name="cont" value="ประสงค์">ประสงค์ / Yes</label><label class="o"><input type="radio" name="cont" value="ไม่ประสงค์">ไม่ประสงค์ / No</label></div></div>
+</div>
+<div class="row"><button class="btn" type="submit">ส่งคำตอบ / Submit</button><span class="err" id="err"></span></div>
+<p class="note">ขอบคุณที่ร่วมประเมิน คำตอบของท่านจะถูกส่งถึงฝ่ายวิชาการโดยตรง</p>
+</form>
+<div id="adm" style="margin-top:40px;border-top:1px solid var(--line);padding-top:14px">
+<a href="#" id="admLink" class="note">สำหรับผู้ดูแล: ดูสรุปผล</a>
+<div id="admBox" hidden class="row" style="margin-top:8px"><input type="password" id="admPass" placeholder="รหัสผู้ดูแล" aria-label="รหัสผู้ดูแล" style="font:16px Sarabun,sans-serif;padding:10px;border:1px solid var(--line);border-radius:6px;max-width:220px"><button type="button" class="btn" id="admGo">เข้าสู่ระบบ</button><span class="err" id="admErr"></span></div>
+</div>
+</div></main>
+
+<section id="vS" class="band" hidden><div class="wrap">
+<div class="row" style="margin-top:0;justify-content:space-between">
+<h2 style="margin:0" id="sT">สรุปผลการประเมิน</h2>
+<div class="opts" id="fT" style="margin:0"></div>
+</div>
+<p class="note" id="sample"></p><div class="row" id="reloadRow" hidden style="margin-top:6px"><button type="button" class="btn ghost" id="bReload">โหลดคำตอบล่าสุด</button></div>
+<div class="figs">
+<div class="fig1"><div class="l">ค่าเฉลี่ยรวม (เต็ม 5)</div><div class="v" id="kM">–</div><span class="lvl" id="kL"></span></div>
+<div class="fig1"><div class="l">จำนวนผู้ประเมิน</div><div class="v" id="kN">0</div><div class="l" id="kNs"></div></div>
+<div class="fig1"><div class="l">ความพึงพอใจของนักเรียน</div><div class="v" id="kSt">–</div><span class="lvl" id="kStL"></span></div>
+<div class="fig1"><div class="l">ความพึงพอใจของครู</div><div class="v" id="kTe">–</div><span class="lvl" id="kTeL"></span></div>
+<div class="fig1"><div class="l">ประสงค์ให้สอนภาคเรียนหน้า</div><div class="v" id="kC">–</div><div class="l" id="kCs"></div></div>
+</div>
+<div class="two" style="margin-top:20px">
+<div class="panel" style="margin:0"><h3>ค่าเฉลี่ยรายข้อ</h3><div id="bars"></div><p class="note">แปลผล: 4.51–5.00 ดีมาก · 3.51–4.50 ดี · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 ปรับปรุง</p></div>
+<div>
+<div class="panel" style="margin:0"><h3>แยกตามกลุ่มผู้ประเมิน</h3><div class="scroll"><table><thead><tr><th>กลุ่ม</th><th class="num">คน</th><th class="num">เฉลี่ย</th></tr></thead><tbody id="grp"></tbody></table></div>
+<h3 style="margin-top:14px">แยกตามเพศ</h3><div class="scroll"><table><thead><tr><th>เพศ</th><th class="num">คน</th><th class="num">เฉลี่ย</th></tr></thead><tbody id="sexT"></tbody></table></div>
+<h3 style="margin-top:14px">นักเรียนแยกตามชั้นปี</h3><div class="scroll"><table><thead><tr><th>ชั้น</th><th class="num">คน</th><th class="num">เฉลี่ย</th></tr></thead><tbody id="grT2"></tbody></table></div></div>
+<div class="panel"><h3>จุดเด่น</h3><ul id="good"></ul><h3 style="margin-top:14px">ควรพัฒนา</h3><ul id="dev"></ul></div>
+</div>
+</div>
+<div class="panel"><h3>ความพึงพอใจรายข้อ แยกนักเรียนกับครู</h3><div class="scroll"><table><thead><tr><th>ข้อ</th><th>ประเด็น</th><th class="num">นักเรียน</th><th class="num">ครู</th><th class="num">ผู้บริหาร/บุคลากร</th><th class="num">รวม</th></tr></thead><tbody id="cmp"></tbody></table></div><p class="note">ครู = ครูภาษาอังกฤษและครูรายวิชาอื่น</p></div>
+<div class="panel"><h3>ครูภาษาอังกฤษ (กรรมการ) ที่ประเมินแล้ว</h3><div class="chips" id="com"></div><p class="note" id="comN"></p></div>
+<div class="panel"><h3>ความคิดเห็น ข้อเสนอแนะ</h3><ul id="cms"></ul></div>
+<div class="panel"><h3>จัดการรายชื่อผู้รับการประเมิน</h3>
+<p style="margin:0" class="note">แก้ชื่อหรือรายละเอียดได้ทันที คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่ ถ้าจะใช้กับคำตอบจาก Google ฟอร์ม ชื่อที่นี่ต้องตรงกับตัวเลือกในฟอร์ม</p>
+<div id="tEd"></div>
+<div class="row"><button type="button" class="btn ghost" id="bAddT">+ เพิ่มผู้รับการประเมิน</button></div></div>
+<div class="panel" id="csvP"><h3>นำเข้าคำตอบจาก Google ฟอร์ม</h3>
+<p style="margin:0 0 8px">ใน Google ฟอร์ม แท็บ “คำตอบ” กด “ลิงก์ไปยังชีต” แล้วใน Google ชีตเลือก ไฟล์ › ดาวน์โหลด › CSV จากนั้นเลือกไฟล์ที่นี่ (นำเข้าใหม่จะแทนข้อมูลชุดเดิมจาก CSV)</p>
+<input type="file" id="csv" accept=".csv,text/csv">
+<div class="row"><button type="button" class="btn" id="bCopy">คัดลอกสรุปเป็นข้อความ</button><button type="button" class="btn ghost" id="bClr">ล้างข้อมูลทั้งหมด</button></div>
+</div>
+</div></section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const DEF_T=[{name:'Lilain',desc:'สอน ม.1, ม.3, ม.5'},{name:'Lizzy',desc:'สอน ม.2, ม.4, ม.6'},{name:'Brinsee',desc:'สอนประถม'}];
+let T=DEF_T.map(x=>x.name);
+const R=['นักเรียน','ครูผู้สอน วิชาภาษาอังกฤษ','ครูผู้สอน รายวิชาอื่น ๆ','ผู้บริหาร','บุคลากรทางการศึกษา'];
+const EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นางสาวนุชจรินทร์ แสนข่วง','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
+const IT=[['มีความรู้ความสามารถดีในรายวิชาที่สอน','Good knowledge in the field of teaching.'],['จัดทำแผนการเรียนการสอนและชี้แจงจุดประสงค์ของเนื้อหา','Conduct lesson plan and make clear what is expected from the lesson.'],['จัดกิจกรรมการเรียนการสอนอย่างหลากหลาย','Use various teaching activities.'],['ใช้สื่อการเรียนการสอนที่เหมาะสมและพัฒนาสื่อการสอน','Use educational aids in a proper way and develop educational aids.'],['กระตุ้นนักเรียนให้คิดอย่างสร้างสรรค์และมีเหตุผล','Encourage students to think critically in class.'],['เปิดโอกาสให้นักเรียนตอบคำถามระหว่างการเรียนการสอน','Encourage students to answer the question in class.'],['เปิดโอกาสให้นักเรียนเสนอความรู้และแสดงความคิดเห็นของตนเอง','Encourage students to express their ideas/opinion.'],['ชมเชยและยกย่องนักเรียนที่มีผลงานดีและให้กำลังใจนักเรียนที่ยังมีผลงานไม่ดีพอ','Praise students who perform well in class and encourage other students to perform better.'],['อธิบายโดยใช้ภาษาในการสื่อสารได้ชัดเจนและเข้าใจง่าย','Give detail and communicate to students clearly.'],['การจัดการเรียนการสอนน่าสนใจ','Create a suitable atmosphere in class.'],['สรุปบทเรียนก่อนหมดคาบเรียนทุกครั้ง','Summarize the lesson at the end of class period.'],['มีการวัดและประเมินตามสภาพจริง ตามตัวชี้วัด/เป้าหมายการเรียนรู้','Measurement and assessment according to the indicators and learning objectives.']];
+const KEY='nitet-foreign-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2000)};
+
+// sample data (marked in UI); replaced when a CSV is imported
+const SAMPLE=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];const base={Lilain:4.5,Lizzy:4.3,Brinsee:4.6};
+ T.forEach(t=>{for(let k=0;k<14;k++){const r=k<9?R[0]:k<12?R[1]:k<13?R[2]:R[3];const sc=IT.map((_,i)=>Math.max(2,Math.min(5,Math.round(base[t]+(rnd()-.5)*1.6-(i===10?.5:0)))));
+ const GRs={Lilain:['ม.1','ม.3','ม.5'],Lizzy:['ม.2','ม.4','ม.6'],Brinsee:['ป.4','ป.5','ป.6']}[t];
+ out.push({sex:rnd()<.55?'หญิง':'ชาย',grade:r===R[0]?GRs[k%3]:'',t,r,name:r===R[1]?EN_T[(k*5+T.indexOf(t)*3)%13]:'',s:sc,cm:'',cont:rnd()<.9?'ประสงค์':'ไม่ประสงค์',src:'sample'})}});
+ out[0].cm='Teacher speaks clearly and the games make class fun.';out[15].cm='อยากให้มีกิจกรรมพูดเป็นคู่มากขึ้น';out[30].cm='ควรสรุปบทเรียนท้ายคาบให้ชัดเจนขึ้น';return out})();
+const GAS=true;
+const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
+async function api(path,body){const r=await fetch(SB+'/rest/v1/'+path,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+ const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
+let KEYP='';try{KEYP=sessionStorage.getItem('fte-key')||''}catch(e){}
+let ADMIN=false;
+let pendingRen=null;
+let D=GAS?{csv:[],local:[],sample:false}:{csv:SAMPLE,local:[],sample:true};
+if(!GAS){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.csv))D=x}catch(e){}}
+if(!Array.isArray(D.teachers))D.teachers=DEF_T.map(x=>({...x}));
+const syncT=()=>{T=D.teachers.map(x=>x.name).filter(Boolean)};syncT();
+let cur='ทั้งหมด';
+const save=()=>{if(GAS){if(ADMIN)api('rpc/fte_save_teachers',{p:KEYP,list:D.teachers,ren_from:pendingRen?pendingRen.from:null,ren_to:pendingRen?pendingRen.to:null}).catch(()=>toast('บันทึกรายชื่อไม่สำเร็จ'));pendingRen=null;return}try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const all=()=>[...D.csv,...D.local];
+
+// form
+function drawT(){
+ const sel=val('t');
+ $('oT').innerHTML=D.teachers.filter(x=>x.name).map(x=>`<label class="o"><input type="radio" name="t" value="${esc(x.name)}" ${x.name===sel?'checked':''}>${esc(x.name)}${x.desc?` <span class="en">(${esc(x.desc)})</span>`:''}</label>`).join('')||'<span class="note">ยังไม่มีรายชื่อ เพิ่มได้ที่แท็บสรุปผล</span>';
+ if(!T.includes(cur))cur='ทั้งหมด';
+ $('fT').innerHTML=['ทั้งหมด',...T].map(t=>`<label class="o"><input type="radio" name="ft" value="${esc(t)}" ${t===cur?'checked':''}>${esc(t)}</label>`).join('');
+}
+function drawEd(){
+ $('tEd').innerHTML=D.teachers.map((x,i)=>`<div class="ed"><input data-i="${i}" data-k="name" value="${esc(x.name)}" aria-label="ชื่อ" placeholder="ชื่อ"><input data-i="${i}" data-k="desc" value="${esc(x.desc)}" aria-label="รายละเอียด" placeholder="รายละเอียด เช่น สอน ม.1"><button type="button" class="btn ghost" data-del="${i}">ลบ</button></div>`).join('');
+}
+const GR=['ป.1','ป.2','ป.3','ป.4','ป.5','ป.6','ม.1','ม.2','ม.3','ม.4','ม.5','ม.6'];
+$('oGr').innerHTML=GR.map(g=>`<label class="o"><input type="radio" name="gr" value="${g}">${g}</label>`).join('');
+$('oR').innerHTML=R.slice(1).map(r=>`<label class="o"><input type="radio" name="r" value="${r}">${r}</label>`).join('');
+$('sName').innerHTML='<option value="">— เลือกชื่อ —</option>'+EN_T.map(n=>`<option>${n}</option>`).join('');
+$('items').innerHTML=IT.map(([th,en],i)=>`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
+const val=n=>$('f').querySelector(`input[name="${n}"]:checked`)?.value||'';
+function branch(){const g=val('g'),r=val('r');$('rest').hidden=!g;$('qGr').hidden=g!=='st';$('qRole').hidden=g!=='sf';$('qName').hidden=!(g==='sf'&&r===R[1])}
+$('f').addEventListener('change',e=>{branch();const m=/^q(\d+)$/.exec(e.target.name||'');if(m)$('it'+m[1]).classList.remove('miss')});
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const g=val('g'),t=val('t'),r=g==='st'?R[0]:val('r'),s=IT.map((_,i)=>+val('q'+i)||0),miss=[];
+ if(!g)miss.push('กลุ่มผู้ประเมิน');if(!t)miss.push('ผู้รับการประเมิน');if(!val('sex'))miss.push('เพศ');
+ if(g==='sf'&&!val('r'))miss.push('ตำแหน่ง');
+ if(r===R[1]&&!$('sName').value)miss.push('ชื่อครูผู้ประเมิน');
+ if(g==='st'&&!val('gr'))miss.push('ชั้นปี');
+ s.forEach((v,i)=>{$('it'+i).classList.toggle('miss',!v)});if(s.some(v=>!v))miss.push('คะแนนข้อ '+s.map((v,i)=>v?0:i+1).filter(Boolean).join(', '));
+ if(!val('cont'))miss.push('ความประสงค์ภาคเรียนหน้า');
+ if(miss.length){$('err').textContent='ยังไม่ได้ตอบ: '+miss.join(' · ');return}
+ $('err').textContent='';
+ const rec={g,t,r,name:r===R[1]?$('sName').value:'',grade:r===R[0]?val('gr'):'',sex:val('sex'),s,cm:$('cm').value.trim(),cont:val('cont'),src:'local'};
+ const done=()=>{$('f').reset();branch();window.scrollTo(0,0);toast('ส่งคำตอบแล้ว ขอบคุณครับ/ค่ะ / Thank you')};
+ if(GAS){const b=$('f').querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง…';
+  api('fte_responses',{grp:g==='st'?'นักเรียน':'ผู้บริหาร ครูและบุคลากร',teacher:t,role:r,rater_name:rec.name,sex:rec.sex,grade:rec.grade,scores:s,comment:rec.cm,cont:rec.cont}).then(()=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';done();if(ADMIN)loadAll()}).catch(err=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';$('err').textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง ('+(err&&err.message||err)+')'});return}
+ D.local.push(rec);save();done();render()});
+
+// summary
+const lvl=m=>m>=4.51?['ดีมาก','var(--good)']:m>=3.51?['ดี','var(--blue)']:m>=2.51?['ปานกลาง','var(--fair)']:m>=1.51?['น้อย','var(--bad)']:['ปรับปรุง','var(--bad)'];
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+drawT();drawEd();
+$('tEd').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const k=e.target.dataset.k,v=e.target.value.trim(),old=D.teachers[i][k];
+ if(k==='name'){if(!v||(v!==old&&T.includes(v))){e.target.value=old;toast(v?'มีชื่อนี้แล้ว':'ชื่อห้ามว่าง');return}
+  [...D.csv,...D.local].forEach(r=>{if(r.t===old)r.t=v});pendingRen={from:old,to:v};if(cur===old)cur=v}
+ D.teachers[i][k]=v;syncT();save();drawT();render();toast('บันทึกแล้ว')});
+const armedDel={};
+$('tEd').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;
+ if(!armedDel[i]){armedDel[i]=1;e.target.textContent='ยืนยันลบ';setTimeout(()=>{delete armedDel[i];if(e.target.isConnected)e.target.textContent='ลบ'},3000);return}
+ delete armedDel[i];D.teachers.splice(+i,1);syncT();save();drawEd();drawT();render();toast('ลบรายชื่อแล้ว คำตอบเดิมยังเก็บไว้')});
+$('bAddT').onclick=()=>{let n=1;while(T.includes('ครูคนใหม่ '+n))n++;D.teachers.push({name:'ครูคนใหม่ '+n,desc:''});syncT();save();drawEd();drawT();const ins=$('tEd').querySelectorAll('input[data-k=name]');ins[ins.length-1].select();ins[ins.length-1].focus()};
+$('fT').addEventListener('change',e=>{cur=e.target.value;render()});
+function stats(){
+ const rows=all().filter(x=>cur==='ทั้งหมด'||x.t===cur);
+ const im=IT.map((_,i)=>mean(rows.map(x=>x.s[i]).filter(v=>v>0)));
+ const om=mean(rows.flatMap(x=>x.s.filter(v=>v>0)));
+ const yes=rows.filter(x=>x.cont==='ประสงค์').length,ans=rows.filter(x=>x.cont).length;
+ return{rows,im,om,yes,ans};
+}
+function render(){
+ const {rows,im,om,yes,ans}=stats(),n=rows.length;
+ $('sT').textContent='สรุปผลการประเมินและความพึงพอใจ'+(cur==='ทั้งหมด'?' ครูต่างชาติทั้ง 3 คน':' '+cur);
+ $('sample').textContent=GAS?`คำตอบจาก Google ชีตทั้งหมด ${D.csv.length} คำตอบ`:D.sample?'ตอนนี้เป็นข้อมูลตัวอย่าง ยังไม่ใช่ผลจริง นำเข้าไฟล์ CSV จาก Google ฟอร์มด้านล่างเพื่อดูผลจริง':`ข้อมูลจาก CSV ${D.csv.length} คำตอบ และบันทึกในหน้านี้ ${D.local.length} คำตอบ`;
+ const [L,C]=lvl(om);
+ $('kM').textContent=n?om.toFixed(2):'–';$('kL').textContent=n?L:'';$('kL').style.background=C;
+ $('kN').textContent=n;$('kNs').textContent=R.map(r=>[r,rows.filter(x=>x.r===r).length]).filter(x=>x[1]).map(([r,c])=>r.replace('ครูผู้สอน ','ครู')+' '+c).join(' · ');
+ const gm=f=>{const g=rows.filter(f);return{g,m:mean(g.flatMap(x=>x.s.filter(v=>v>0))),im:IT.map((_,i)=>mean(g.map(x=>x.s[i]).filter(v=>v>0)))}};
+ const ST=gm(x=>x.r===R[0]),TE=gm(x=>x.r===R[1]||x.r===R[2]),AD=gm(x=>x.r===R[3]||x.r===R[4]);
+ [[ST,'kSt'],[TE,'kTe']].forEach(([o,k])=>{$(k).textContent=o.g.length?o.m.toFixed(2):'–';const [l,c]=lvl(o.m);$(k+'L').textContent=o.g.length?l+' · '+o.g.length+' คน':'ยังไม่มีผู้ตอบ';$(k+'L').style.background=o.g.length?c:'var(--mut)'});
+ const f2=(o,i)=>o.g.length?o.im[i].toFixed(2):'–';
+ $('cmp').innerHTML=IT.map(([th],i)=>`<tr><td class="num">${i+1}</td><td>${th}</td><td class="num">${f2(ST,i)}</td><td class="num">${f2(TE,i)}</td><td class="num">${f2(AD,i)}</td><td class="num"><b>${n?im[i].toFixed(2):'–'}</b></td></tr>`).join('')+`<tr><th></th><th>เฉลี่ยรวม</th><th class="num">${ST.g.length?ST.m.toFixed(2):'–'}</th><th class="num">${TE.g.length?TE.m.toFixed(2):'–'}</th><th class="num">${AD.g.length?AD.m.toFixed(2):'–'}</th><th class="num">${n?om.toFixed(2):'–'}</th></tr>`;
+ $('kC').textContent=ans?Math.round(yes/ans*100)+'%':'–';$('kCs').textContent=ans?`${yes} จาก ${ans} คน`:'';
+ $('bars').innerHTML=IT.map(([th],i)=>`<div class="bar"><div class="n">${i+1}</div><div class="t">${th}</div><div class="v">${n?im[i].toFixed(2):'–'}</div><div class="track"><i style="width:${im[i]/5*100}%"></i></div></div>`).join('');
+ $('grp').innerHTML=R.map(r=>{const g=rows.filter(x=>x.r===r);return`<tr><td>${r}</td><td class="num">${g.length}</td><td class="num">${g.length?mean(g.flatMap(x=>x.s.filter(v=>v>0))).toFixed(2):'–'}</td></tr>`}).join('');
+ const by=(f,keys)=>keys.map(k=>{const g=rows.filter(x=>f(x)===k);return g.length?`<tr><td>${esc(k)}</td><td class="num">${g.length}</td><td class="num">${mean(g.flatMap(x=>x.s.filter(v=>v>0))).toFixed(2)}</td></tr>`:''}).join('');
+ $('sexT').innerHTML=by(x=>x.sex||'ไม่ระบุ',['ชาย','หญิง','ไม่ระบุ'])||'<tr><td colspan="3" class="note">ยังไม่มีข้อมูล</td></tr>';
+ $('grT2').innerHTML=by(x=>x.r===R[0]?x.grade||'ไม่ระบุ':null,[...GR,'ไม่ระบุ'])||'<tr><td colspan="3" class="note">ยังไม่มีข้อมูล</td></tr>';
+ const ord=IT.map((it,i)=>[i,im[i]]).sort((a,b)=>b[1]-a[1]);
+ $('good').innerHTML=n?ord.slice(0,3).map(([i,m])=>`<li>ข้อ ${i+1} ${IT[i][0]} (${m.toFixed(2)})</li>`).join(''):'<li class="note">ยังไม่มีข้อมูล</li>';
+ $('dev').innerHTML=n?ord.slice(-3).reverse().map(([i,m])=>`<li>ข้อ ${i+1} ${IT[i][0]} (${m.toFixed(2)})</li>`).join(''):'<li class="note">ยังไม่มีข้อมูล</li>';
+ const done=new Set(rows.filter(x=>x.r===R[1]).map(x=>x.name));
+ $('com').innerHTML=EN_T.map(nm=>`<span class="chip ${done.has(nm)?'y':''}">${done.has(nm)?'✓ ':''}${esc(nm)}</span>`).join('');
+ $('comN').textContent=`ประเมินแล้ว ${EN_T.filter(x=>done.has(x)).length} จาก ${EN_T.length} คน`;
+ const cms=rows.filter(x=>x.cm);
+ $('cms').innerHTML=cms.length?cms.map(x=>`<li>${esc(x.cm)} <span class="note">(${esc(x.r)}${cur==='ทั้งหมด'?' · '+esc(x.t):''})</span></li>`).join(''):'<li class="note">ไม่มีความคิดเห็น</li>';
+}
+
+// CSV import (Google Forms export)
+function parseCSV(t){const rows=[];let row=[],f='',q=false;t=t.replace(/^﻿/,'');
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+$('csv').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;
+ try{const rows=parseCSV(await file.text()),h=rows[0].map(x=>x.trim());
+  const find=fn=>h.findIndex(fn);
+  const cT=find(x=>x.includes('ผู้รับการประเมิน')),cR=find(x=>x.startsWith('ผู้ประเมิน')),cN=find(x=>x.includes('ชื่อครูอังกฤษ')),cC=find(x=>x.includes('ประสงค์')),cM=find(x=>x.startsWith('ความคิดเห็น'));
+  const cX=find(x=>x.includes('เพศ')),cP=find(x=>x.includes('ชั้นประถม')),cS=find(x=>x.includes('ชั้นมัธยม')),cG=find(x=>x.includes('ชั้นปี')&&!x.includes('ประถม')&&!x.includes('มัธยม'));
+  const grOf=r=>{const p=cP>=0?(r[cP]||'').trim():'',m=cS>=0?(r[cS]||'').trim():'',g=cG>=0?(r[cG]||'').trim():'';return p?'ป.'+p.replace(/\D/g,''):m?'ม.'+m.replace(/\D/g,''):g};
+  const cI=IT.map((_,i)=>find(x=>new RegExp('^'+(i+1)+'\\.\\s').test(x)));
+  if(cT<0||cI.some(x=>x<0))throw new Error('หาคอลัมน์ไม่ครบ');
+  const tOf=v=>T.find(t=>v.includes(t))||v.trim();
+  D.csv=rows.slice(1).map(r=>({t:tOf(r[cT]||''),r:(R.find(x=>(r[cR]||'').trim()===x)||(r[cR]||'').trim()),name:cN>=0?(r[cN]||'').trim():'',s:cI.map(c=>parseInt(r[c],10)||0),cm:cM>=0?(r[cM]||'').trim():'',cont:cC<0?'':/ไม่ประสงค์/.test(r[cC]||'')?'ไม่ประสงค์':/ประสงค์/.test(r[cC]||'')?'ประสงค์':'',sex:cX>=0?(r[cX]||'').trim():'',grade:grOf(r),src:'csv'}));
+  D.sample=false;save();render();toast(`นำเข้า ${D.csv.length} คำตอบแล้ว`)}
+ catch(err){toast('อ่านไฟล์ไม่ได้: ต้องเป็น CSV ที่ดาวน์โหลดจากชีตคำตอบของฟอร์มนี้')}
+ e.target.value=''});
+let armed=false;
+$('bClr').onclick=()=>{if(!armed){armed=true;$('bClr').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด'},3000);return}
+ armed=false;$('bClr').textContent='ล้างข้อมูลทั้งหมด';D={csv:[],local:[],sample:false};save();render()};
+$('bCopy').onclick=async()=>{const {rows,im,om,yes,ans}=stats();
+ const txt=[$('sT').textContent,`จำนวนผู้ประเมิน ${rows.length} คน`,`ค่าเฉลี่ยรวม ${om.toFixed(2)} (${lvl(om)[0]}) ร้อยละ ${(om/5*100).toFixed(1)}`,`ความพึงพอใจของนักเรียน ${$('kSt').textContent} · ของครู ${$('kTe').textContent}`,ans?`ประสงค์ให้สอนภาคเรียนหน้า ร้อยละ ${Math.round(yes/ans*100)} (${yes}/${ans})`:'',...IT.map(([th],i)=>`${i+1}. ${th} ${im[i].toFixed(2)}`),'จุดเด่น:',...[...$('good').children].map(l=>'- '+l.textContent),'ควรพัฒนา:',...[...$('dev').children].map(l=>'- '+l.textContent)].filter(Boolean).join('\n');
+ try{await navigator.clipboard.writeText(txt);toast('คัดลอกแล้ว')}catch(e){toast('คัดลอกไม่ได้')}};
+let view='form';
+function route(){const s=view==='summary'&&ADMIN;$('vS').hidden=!s;$('vF').hidden=s;$('tS').classList.toggle('on',s);$('tF').classList.toggle('on',!s)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#form"],a[href="#summary"]');if(!a)return;e.preventDefault();view=a.getAttribute('href').slice(1);route();window.scrollTo(0,0)});
+function loadAll(){$('sample').textContent='กำลังโหลดคำตอบ…';return api('rpc/fte_get_all',{p:KEYP}).then(res=>{ADMIN=true;D.csv=res.rows||[];if(res.teachers)D.teachers=res.teachers;syncT();drawT();drawEd();render();$('tS').hidden=false;$('adm').hidden=true;$('reloadRow').hidden=false;route()})}
+{const P=$('csvP');P.querySelector('h3').textContent='คัดลอกสรุป';P.querySelector('p').hidden=true;$('csv').hidden=true;$('bClr').hidden=true}
+$('tS').hidden=true;$('bReload').onclick=()=>loadAll().catch(err=>{$('sample').textContent='โหลดไม่สำเร็จ: '+err.message});
+$('admLink').onclick=e=>{e.preventDefault();$('admBox').hidden=false;$('admPass').focus()};
+$('admGo').onclick=()=>{KEYP=$('admPass').value.trim();$('admErr').textContent='กำลังตรวจสอบ…';loadAll().then(()=>{try{sessionStorage.setItem('fte-key',KEYP)}catch(e){}view='summary';route();window.scrollTo(0,0)}).catch(err=>{$('admErr').textContent=err.message||'รหัสไม่ถูกต้อง'})};
+$('admPass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('admGo').click()}});
+if(KEYP)loadAll().catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}catch(e){}});
+api('rpc/fte_get_teachers',{}).then(list=>{if(list&&list.length&&!ADMIN){D.teachers=list;syncT();drawT();drawEd();render()}}).catch(()=>{});
+branch();render();route();
+}
+</script>
+</body>
+</html>
