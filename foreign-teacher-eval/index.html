@@ -208,7 +208,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 
 <script>
 {
-const DEF_T=[{name:'Imee',desc:''},{name:'Wilbert',desc:''},{name:'Lany',desc:''}];
+const DEF_T=[{name:'Imee',desc:'สอน ม.1, ม.3, ม.5'},{name:'Wilbert',desc:'สอน ม.2, ม.4, ม.6'},{name:'Lany',desc:'สอน ป.1–ป.6'}];
 let T=DEF_T.map(x=>x.name);
 const R=['นักเรียน','ครูผู้สอน วิชาภาษาอังกฤษ','ครูผู้สอน รายวิชาอื่น ๆ','ผู้บริหาร','บุคลากรทางการศึกษา'];
 let EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นายภูริภัทร พรหมพินิจ','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
@@ -248,7 +248,7 @@ const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeo
 // sample data (marked in UI); replaced when a CSV is imported
 const SAMPLE=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];const base={Imee:4.5,Wilbert:3.3,Lany:4.6};
  T.forEach(t=>{for(let k=0;k<20;k++){const r=k<9?R[0]:k<12?R[1]:k<13?R[2]:R[3];const sc=IT.map((_,i)=>Math.max(2,Math.min(5,Math.round(base[t]+(rnd()-.5)*1.6-(i===10?.5:0)))));
- const GRs={Imee:['ม.1','ม.3','ม.5'],Wilbert:['ม.2','ม.4','ม.6'],Lany:['ป.4','ป.5','ป.6']}[t];
+ const GRs={Imee:['ม.1','ม.3','ม.5'],Wilbert:['ม.2','ม.4','ม.6'],Lany:['ป.2','ป.4','ป.6']}[t];
  out.push({sex:rnd()<.55?'หญิง':'ชาย',grade:r===R[0]?GRs[k%3]:'',t,r,name:r===R[1]?EN_T[(k*5+T.indexOf(t)*3)%13]:'',s:sc,cm:'',cont:rnd()<.9?'ประสงค์':'ไม่ประสงค์',src:'sample'})}});
  out[0].cm='Teacher speaks clearly and the games make class fun.';out[15].cm='อยากให้มีกิจกรรมพูดเป็นคู่มากขึ้น';out[30].cm='ควรสรุปบทเรียนท้ายคาบให้ชัดเจนขึ้น';return out})();
 const GAS=true;
