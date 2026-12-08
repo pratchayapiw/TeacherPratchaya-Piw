@@ -70,6 +70,9 @@ label.r:has(input:checked){background:var(--blue);color:var(--bg);border-color:v
 .fig1 .l{font-size:14px;color:var(--mut)}
 .lvl{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
 .two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:99px;background:var(--blue2);color:var(--blue);font-weight:600}
+.bad{color:#fff;background:var(--bad);border-radius:6px;padding:1px 6px;font-weight:700}
+.ok{color:var(--good);font-weight:700}
 .secH{margin:22px 0 2px;padding:8px 12px;background:var(--blue2);border-radius:6px}
 .secB{margin:12px 0 2px;font-weight:700;color:var(--blue)}
 .bar{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -125,6 +128,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="panel" style="margin-top:0">
 <div class="q" style="margin-top:0"><b>ท่านคือ <span class="req">*</span></b><span class="en">I am a…</span><div class="opts big" id="oG"><label class="o"><input type="radio" name="g" value="st">นักเรียน / Student</label><label class="o"><input type="radio" name="g" value="sf">ผู้บริหาร ครูและบุคลากร / Administrator, teacher or staff</label></div></div>
 <div id="rest" hidden>
+<div class="q"><b>ประเมินประจำเดือน <span class="req">*</span></b><span class="en">Month of evaluation</span><select id="sMonth"></select></div>
 <div class="q"><b>ผู้รับการประเมิน <span class="req">*</span></b><span class="en">Teacher being evaluated</span><div class="opts" id="oT"></div></div>
 <div class="q"><b>เพศผู้ประเมิน <span class="req">*</span></b><span class="en">Gender</span><div class="opts"><label class="o"><input type="radio" name="sex" value="ชาย">ชาย / Male</label><label class="o"><input type="radio" name="sex" value="หญิง">หญิง / Female</label><label class="o"><input type="radio" name="sex" value="ไม่ระบุ">ไม่ระบุ / Prefer not to say</label></div></div>
 <div class="q" id="qGr" hidden><b>นักเรียนชั้นปีที่ <span class="req">*</span></b><span class="en">Grade</span><div class="opts" id="oGr"></div></div>
@@ -134,8 +138,15 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 
 <div class="panel">
 <h2>เกณฑ์การประเมิน <span class="en" style="font-size:16px;font-weight:400">Evaluation criteria</span></h2>
-<p style="margin:0 0 8px">นักเรียน ครู ผู้บริหาร และบุคลากรใช้แบบนี้ประเมินความพึงพอใจได้ทุกกลุ่ม ผู้ประเมินให้คะแนน 1–5 ของแต่ละประเด็นการประเมิน ซึ่งมี 21 รายการ ใน 3 ด้าน</p>
+<p style="margin:0 0 8px">นักเรียน ครู ผู้บริหาร และบุคลากรใช้แบบนี้ประเมินความพึงพอใจได้ทุกกลุ่ม ผู้ประเมินให้คะแนน 1–5 ของแต่ละประเด็นการประเมิน ซึ่งมี 19 รายการ ใน 4 ด้าน ข้อ 1–10 ปรับตามเกณฑ์การสาธิตการสอน TOR ส่วนที่ 3 และประเมินเดือนละ 1 ครั้งตาม TOR ข้อ 6.14</p>
 <div class="legend"><span><b>5</b> ดีมาก / Very good</span><span><b>4</b> ดี / Good</span><span><b>3</b> ปานกลาง / Average</span><span><b>2</b> น้อย / Weak</span><span><b>1</b> ปรับปรุง / Need improvement</span></div>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--blue)">ดูเกณฑ์ระดับคะแนนตาม TOR ส่วนที่ 3 (ข้อ 1–10)</summary><div class="scroll"><table style="font-size:14px;margin-top:8px"><thead><tr><th>เกณฑ์</th><th>5 ดีมาก</th><th>3 ปานกลาง</th><th>1 ปรับปรุง</th></tr></thead><tbody>
+<tr><td>แผนการสอน</td><td>แผนสมบูรณ์ ระบุวัตถุประสงค์และสื่อชัดเจน สอดคล้องกับเวลา</td><td>แผนอ่านเข้าใจง่าย มีขั้นตอนการสอนเป็นลำดับ</td><td>ไม่มีแผนการสอน</td></tr>
+<tr><td>สำเนียงและการสื่อสาร</td><td>สำเนียงชัดเจนถูกต้อง สื่อสารมั่นใจ ภาษาเหมาะกับระดับที่สอน</td><td>สื่อสารได้ตามมาตรฐานทั่วไป แต่ขาดความมั่นใจ</td><td>สื่อสารติดขัด หรือผิดไวยากรณ์บ่อยครั้ง</td></tr>
+<tr><td>การคุมชั้นเรียนและปฏิสัมพันธ์</td><td>ผู้เรียนมีส่วนร่วม เสริมแรงทางบวก แก้ปัญหาเฉพาะหน้าได้</td><td>ผู้สอนเป็นศูนย์กลาง ผู้เรียนมีส่วนร่วมบ้าง</td><td>ควบคุมชั้นเรียนไม่ได้ หรือขาดปฏิสัมพันธ์กับผู้เรียน</td></tr>
+<tr><td>การใช้สื่อ นวัตกรรม</td><td>ใช้สื่อหลากหลาย ผสมผสานเทคโนโลยีสมัยใหม่</td><td>มีสื่อทั่วไป เช่น บัตรคำศัพท์ สื่อนำเสนอ</td><td>ไม่มีการเตรียมสื่อ</td></tr>
+<tr><td>บุคลิกภาพและทัศนคติ</td><td>บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม กระตือรือร้น ใช้ภาษากายเป็นธรรมชาติ</td><td>บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม</td><td>ขาดบุคลิกภาพที่เหมาะสมกับการเป็นบุคลากรทางการศึกษา</td></tr>
+</tbody></table></div></details>
 <div id="items"></div>
 </div>
 
@@ -156,6 +167,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="row" style="margin-top:0;justify-content:space-between">
 <h2 style="margin:0" id="sT">สรุปผลการประเมิน</h2>
 <div class="opts" id="fT" style="margin:0"></div>
+<select id="fM" aria-label="เลือกเดือน" style="max-width:220px;margin:0"></select>
 </div>
 <p class="note" id="sample"></p><div class="row" id="reloadRow" hidden style="margin-top:6px"><button type="button" class="btn ghost" id="bReload">โหลดคำตอบล่าสุด</button></div>
 <div class="figs">
@@ -165,6 +177,9 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="fig1"><div class="l">ความพึงพอใจของครู</div><div class="v" id="kTe">–</div><span class="lvl" id="kTeL"></span></div>
 <div class="fig1"><div class="l">ประสงค์ให้ปฏิบัติหน้าที่ต่อในปีการศึกษาหน้า</div><div class="v" id="kC">–</div><div class="l" id="kCs"></div></div>
 </div>
+<div class="panel"><h3>ผลรายเดือนตาม TOR ข้อ 6.14 (ร้อยละของคะแนนเต็ม)</h3>
+<p class="note" style="margin:0 0 8px">ประเมินเดือนละ 1 ครั้ง หากผลเฉลี่ยต่ำกว่าร้อยละ 70 เป็นเวลา 2 เดือนติดต่อกัน โรงเรียนมีสิทธิแจ้งให้ผู้เสนอราคาเปลี่ยนตัวบุคลากรภายใน 7 วัน</p>
+<div class="scroll"><table><thead id="mHead"></thead><tbody id="mBody"></tbody></table></div><div id="mWarn" style="margin-top:10px"></div></div>
 <div class="two" style="margin-top:20px">
 <div class="panel" style="margin:0"><h3>ค่าเฉลี่ยรายด้าน</h3><div class="scroll"><table><thead><tr><th>ด้าน</th><th class="num">ข้อ</th><th class="num">เฉลี่ย</th><th>ระดับ</th></tr></thead><tbody id="secT"></tbody></table></div><h3 style="margin-top:16px">ค่าเฉลี่ยรายข้อ</h3><div id="bars"></div><p class="note">แปลผล: 4.51–5.00 ดีมาก · 3.51–4.50 ดี · 2.51–3.50 ปานกลาง · 1.51–2.50 น้อย · 1.00–1.50 ปรับปรุง</p></div>
 <div>
@@ -199,27 +214,45 @@ const DEF_T=[{name:'Lilain',desc:'สอน ม.1, ม.3, ม.5'},{name:'Lizzy',
 let T=DEF_T.map(x=>x.name);
 const R=['นักเรียน','ครูผู้สอน วิชาภาษาอังกฤษ','ครูผู้สอน รายวิชาอื่น ๆ','ผู้บริหาร','บุคลากรทางการศึกษา'];
 let EN_T=['นางสาวสุธาทิพย์ สิถิลวัน','นางสาววรารัตน์ สุราจร','นางสาวอิสริยา ศรีหะราช','นางสาวกรกนก หุ่นทอง','นางสาวอุมาพร ช้อยสำนาค','นางสาวดารณี ปราบชะนะ','นางสาวนุชจรินทร์ แสนข่วง','นายศรุติวงศ์ ลาภวงศ์','นายภัทรดิฐ ลิ่มหลัก','นางสาวจริยา บุญธรรม','นางสาวบงกช พึ่งสามัคคี','นางสาวปรัชญา ทรงบรรพต','นางสาวเมทินี ท่าจีน'];
-const IT=[['มีความรู้ความสามารถดีในรายวิชาที่สอน','Good knowledge in the field of teaching.'],['จัดทำแผนการเรียนการสอนและชี้แจงจุดประสงค์ของเนื้อหา','Conduct lesson plan and make clear what is expected from the lesson.'],['จัดกิจกรรมการเรียนการสอนอย่างหลากหลาย','Use various teaching activities.'],['ใช้สื่อการเรียนการสอนที่เหมาะสมและพัฒนาสื่อการสอน','Use educational aids in a proper way and develop educational aids.'],['กระตุ้นนักเรียนให้คิดอย่างสร้างสรรค์และมีเหตุผล','Encourage students to think critically in class.'],['เปิดโอกาสให้นักเรียนตอบคำถามระหว่างการเรียนการสอน','Encourage students to answer the question in class.'],['เปิดโอกาสให้นักเรียนเสนอความรู้และแสดงความคิดเห็นของตนเอง','Encourage students to express their ideas/opinion.'],['ชมเชยและยกย่องนักเรียนที่มีผลงานดีและให้กำลังใจนักเรียนที่ยังมีผลงานไม่ดีพอ','Praise students who perform well in class and encourage other students to perform better.'],['อธิบายโดยใช้ภาษาในการสื่อสารได้ชัดเจนและเข้าใจง่าย','Give detail and communicate to students clearly.'],['การจัดการเรียนการสอนน่าสนใจ','Create a suitable atmosphere in class.'],['สรุปบทเรียนก่อนหมดคาบเรียนทุกครั้ง','Summarize the lesson at the end of class period.'],['มีการวัดและประเมินตามสภาพจริง ตามตัวชี้วัด/เป้าหมายการเรียนรู้','Measurement and assessment according to the indicators and learning objectives.'],
+const IT=[
+['มีแผนการสอนที่ระบุวัตถุประสงค์ สื่อ และการวัดผลชัดเจน สอดคล้องกับเวลา','Has a lesson plan with clear objectives, materials and assessment that fit the time.'],
+['สอนเป็นลำดับขั้นตอนตามแผน สรุปบทเรียน และวัดผลตามตัวชี้วัด/เป้าหมายการเรียนรู้','Teaches step by step, summarizes the lesson and assesses against the learning objectives.'],
+['ออกเสียงชัดเจน ถูกต้อง และสื่อสารได้อย่างมั่นใจ','Speaks with clear, accurate pronunciation and communicates confidently.'],
+['ใช้ภาษาเหมาะกับระดับชั้นของผู้เรียน อธิบายเข้าใจง่าย','Uses language suited to the students\' level and explains clearly.'],
+['ควบคุมชั้นเรียนได้ดีและแก้ปัญหาเฉพาะหน้าได้','Manages the class well and handles problems as they arise.'],
+['เปิดโอกาสให้ผู้เรียนมีส่วนร่วม ตอบคำถาม และแสดงความคิดเห็น','Gets students involved: answering questions and sharing ideas.'],
+['เสริมแรงทางบวก ชมเชยและให้กำลังใจผู้เรียน','Uses positive reinforcement, praising and encouraging students.'],
+['ใช้สื่อที่หลากหลาย น่าสนใจ สัมพันธ์กับเนื้อหา และผสานเทคโนโลยีสมัยใหม่','Uses varied, engaging materials linked to the content, including modern technology.'],
+['จัดกิจกรรมการเรียนรู้ที่หลากหลายและน่าสนใจ','Runs varied and engaging learning activities.'],
+['มีบุคลิกภาพดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้มแจ่มใส กระตือรือร้น และใช้ภาษากายประกอบการสอน','Has a good personality, dresses neatly, is confident, cheerful and enthusiastic, and uses body language naturally.'],
 ['ตรงต่อเวลาในการเข้าสอนและการปฏิบัติงาน','Is punctual for classes and duties.'],
-['แต่งกายสุภาพ เรียบร้อย เหมาะสมกับความเป็นครู','Dresses neatly and appropriately as a teacher.'],
 ['เคารพและปรับตัวเข้ากับวัฒนธรรมไทยและวัฒนธรรมของโรงเรียน','Respects and adapts to Thai culture and the school culture.'],
 ['ปฏิบัติตามระเบียบ ข้อบังคับ และนโยบายของโรงเรียน','Follows school rules, regulations and policies.'],
 ['มีมนุษยสัมพันธ์ที่ดี ทำงานร่วมกับครูและบุคลากรได้ดี','Builds good relationships and works well with teachers and staff.'],
 ['เข้าร่วมกิจกรรม งานพิธี และงานพิเศษของโรงเรียนตามที่ได้รับมอบหมาย','Takes part in school activities, ceremonies and special events as assigned.'],
 ['สนับสนุนกิจกรรมภาษาอังกฤษนอกห้องเรียน เช่น ค่ายภาษาอังกฤษ การแข่งขัน','Supports English activities outside class, such as English camps and competitions.'],
 ['รับผิดชอบงานที่ได้รับมอบหมายและส่งงานตรงตามกำหนด','Is responsible for assigned work and meets deadlines.'],
-['ให้ความร่วมมือและช่วยเหลืองานของกลุ่มสาระและโรงเรียน','Cooperates with and helps the department and the school.']];
-const SECS=[{n:'ด้านการจัดการเรียนการสอน',en:'Teaching and learning management',a:0,b:12},{n:'ด้านการปฏิบัติตน',en:'Personal conduct',a:12,b:17},{n:'ด้านภาระงานอื่นๆ',en:'Other duties',a:17,b:21}];
+['ให้ความร่วมมือและช่วยเหลืองานของกลุ่มสาระและโรงเรียน','Cooperates with and helps the department and the school.'],
+['ความพึงพอใจต่อการปฏิบัติงานของครูท่านนี้ในภาพรวม','Overall satisfaction with this teacher\'s work.']];
+const TG=['TOR 1 แผนการสอน','TOR 1 แผนการสอน','TOR 2 สำเนียงและการสื่อสาร','TOR 2 สำเนียงและการสื่อสาร','TOR 3 การคุมชั้นเรียนและปฏิสัมพันธ์','TOR 3 การคุมชั้นเรียนและปฏิสัมพันธ์','TOR 3 การคุมชั้นเรียนและปฏิสัมพันธ์','TOR 4 การใช้สื่อ นวัตกรรม','TOR 4 การใช้สื่อ นวัตกรรม','TOR 5 บุคลิกภาพและทัศนคติ'];
+const SECS=[{n:'ด้านการสอน (ตาม TOR ส่วนที่ 3)',en:'Teaching, based on the TOR teaching demonstration criteria',a:0,b:10},{n:'ด้านการปฏิบัติตน',en:'Personal conduct',a:10,b:14},{n:'ด้านภาระงานอื่นๆ',en:'Other duties',a:14,b:18},{n:'ภาพรวม',en:'Overall',a:18,b:19}];
+const NIT=IT.length;
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const mLabel=m=>{const r=/^(\d{4})-(\d{2})$/.exec(m||'');return r?TH_M[+r[2]-1]+' '+(+r[1]+543):'ไม่ระบุเดือน'};
+const nowM=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const addM=(m,k)=>{let [y,mo]=m.split('-').map(Number);mo+=k;while(mo<1){mo+=12;y--}while(mo>12){mo-=12;y++}return y+'-'+String(mo).padStart(2,'0')};
+const pct=a=>{const v=a.filter(x=>x>0);return v.length?mean(v)/5*100:null};
 const KEY='nitet-foreign-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2000)};
 
 // sample data (marked in UI); replaced when a CSV is imported
-const SAMPLE=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];const base={Lilain:4.5,Lizzy:4.3,Brinsee:4.6};
- T.forEach(t=>{for(let k=0;k<14;k++){const r=k<9?R[0]:k<12?R[1]:k<13?R[2]:R[3];const sc=IT.map((_,i)=>Math.max(2,Math.min(5,Math.round(base[t]+(rnd()-.5)*1.6-(i===10?.5:0)))));
+{const n=nowM();$('sMonth').innerHTML=[-2,-1,0,1].map(k=>addM(n,k)).map(m=>`<option value="${m}" ${m===n?'selected':''}>${mLabel(m)}</option>`).join('')}
+const SAMPLE=(()=>{let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];const base={Lilain:4.5,Lizzy:3.3,Brinsee:4.6};
+ T.forEach(t=>{for(let k=0;k<20;k++){const r=k<9?R[0]:k<12?R[1]:k<13?R[2]:R[3];const sc=IT.map((_,i)=>Math.max(2,Math.min(5,Math.round(base[t]+(rnd()-.5)*1.6-(i===10?.5:0)))));
  const GRs={Lilain:['ม.1','ม.3','ม.5'],Lizzy:['ม.2','ม.4','ม.6'],Brinsee:['ป.4','ป.5','ป.6']}[t];
- out.push({sex:rnd()<.55?'หญิง':'ชาย',grade:r===R[0]?GRs[k%3]:'',t,r,name:r===R[1]?EN_T[(k*5+T.indexOf(t)*3)%13]:'',s:sc,cm:'',cont:rnd()<.9?'ประสงค์':'ไม่ประสงค์',src:'sample'})}});
+ out.push({m:addM(nowM(),k%2?0:-1),sex:rnd()<.55?'หญิง':'ชาย',grade:r===R[0]?GRs[k%3]:'',t,r,name:r===R[1]?EN_T[(k*5+T.indexOf(t)*3)%13]:'',s:sc,cm:'',cont:rnd()<.9?'ประสงค์':'ไม่ประสงค์',src:'sample'})}});
  out[0].cm='Teacher speaks clearly and the games make class fun.';out[15].cm='อยากให้มีกิจกรรมพูดเป็นคู่มากขึ้น';out[30].cm='ควรสรุปบทเรียนท้ายคาบให้ชัดเจนขึ้น';return out})();
 const GAS=true;
 const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
@@ -252,7 +285,7 @@ $('oR').innerHTML=R.slice(1).map(r=>`<label class="o"><input type="radio" name="
 function drawRaters(){const cur=$('sName').value;$('sName').innerHTML='<option value="">— เลือกชื่อ —</option>'+EN_T.map(n=>`<option ${n===cur?'selected':''}>${esc(n)}</option>`).join('');
  $('rEd').innerHTML=EN_T.map((n,i)=>`<div class="ed" style="grid-template-columns:minmax(0,1fr) auto"><input data-ri="${i}" value="${esc(n)}" aria-label="ชื่อครูผู้ประเมิน"><button type="button" class="btn ghost" data-rdel="${i}">ลบ</button></div>`).join('')}
 function saveRaters(ren){api('rpc/fte_save_raters',{p:KEYP,list:EN_T,ren_from:ren?ren.from:null,ren_to:ren?ren.to:null}).catch(()=>toast('บันทึกรายชื่อไม่สำเร็จ'))}
-$('items').innerHTML=IT.map(([th,en],i)=>(SECS.find(s=>s.a===i)?`<h3 class="secH">${SECS.find(s=>s.a===i).n} <span class="en">${SECS.find(s=>s.a===i).en}</span></h3>`:'')+`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
+$('items').innerHTML=IT.map(([th,en],i)=>(SECS.find(s=>s.a===i)?`<h3 class="secH">${SECS.find(s=>s.a===i).n} <span class="en">${SECS.find(s=>s.a===i).en}</span></h3>`:'')+`<div class="it" id="it${i}"><div class="n">${i+1}</div><div>${TG[i]?`<span class="tag">${TG[i]}</span><br>`:''}${th} <span class="req">*</span><span class="en">${en}</span></div><div class="rs">${[5,4,3,2,1].map(v=>`<label class="r"><input type="radio" name="q${i}" value="${v}" aria-label="ข้อ ${i+1} ${v} คะแนน">${v}</label>`).join('')}</div></div>`).join('');
 const val=n=>$('f').querySelector(`input[name="${n}"]:checked`)?.value||'';
 function branch(){const g=val('g'),r=val('r');$('rest').hidden=!g;$('qGr').hidden=g!=='st';$('qRole').hidden=g!=='sf';$('qName').hidden=!(g==='sf'&&r===R[1])}
 $('f').addEventListener('change',e=>{branch();const m=/^q(\d+)$/.exec(e.target.name||'');if(m)$('it'+m[1]).classList.remove('miss')});
@@ -266,10 +299,10 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  if(!val('cont'))miss.push('ความประสงค์ปีการศึกษาหน้า');
  if(miss.length){$('err').textContent='ยังไม่ได้ตอบ: '+miss.join(' · ');return}
  $('err').textContent='';
- const rec={g,t,r,name:r===R[1]?$('sName').value:'',grade:r===R[0]?val('gr'):'',sex:val('sex'),s,cm:$('cm').value.trim(),cont:val('cont'),src:'local'};
- const done=()=>{$('f').reset();branch();window.scrollTo(0,0);toast('ส่งคำตอบแล้ว ขอบคุณครับ/ค่ะ / Thank you')};
+ const rec={m:$('sMonth').value,g,t,r,name:r===R[1]?$('sName').value:'',grade:r===R[0]?val('gr'):'',sex:val('sex'),s,cm:$('cm').value.trim(),cont:val('cont'),src:'local'};
+ const done=()=>{const mm=$('sMonth').value;$('f').reset();$('sMonth').value=mm;branch();window.scrollTo(0,0);toast('ส่งคำตอบแล้ว ขอบคุณครับ/ค่ะ / Thank you')};
  if(GAS){const b=$('f').querySelector('button[type=submit]');b.disabled=true;b.textContent='กำลังส่ง…';
-  api('fte_responses',{grp:g==='st'?'นักเรียน':'ผู้บริหาร ครูและบุคลากร',teacher:t,role:r,rater_name:rec.name,sex:rec.sex,grade:rec.grade,scores:s,comment:rec.cm,cont:rec.cont}).then(()=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';done();if(ADMIN)loadAll()}).catch(err=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';$('err').textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง ('+(err&&err.message||err)+')'});return}
+  api('fte_responses',{grp:g==='st'?'นักเรียน':'ผู้บริหาร ครูและบุคลากร',month:rec.m,teacher:t,role:r,rater_name:rec.name,sex:rec.sex,grade:rec.grade,scores:s,comment:rec.cm,cont:rec.cont}).then(()=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';done();if(ADMIN)loadAll()}).catch(err=>{b.disabled=false;b.textContent='ส่งคำตอบ / Submit';$('err').textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง ('+(err&&err.message||err)+')'});return}
  D.local.push(rec);save();done();render()});
 
 // summary
@@ -294,14 +327,27 @@ $('rEd').addEventListener('click',e=>{const i=e.target.dataset.rdel;if(i==null)r
 $('bAddR').onclick=()=>{let n=1;while(EN_T.includes('ครูผู้ประเมินคนใหม่ '+n))n++;EN_T.push('ครูผู้ประเมินคนใหม่ '+n);drawRaters();render();saveRaters(null);const ins=$('rEd').querySelectorAll('input');ins[ins.length-1].select();ins[ins.length-1].focus()};
 $('bAddT').onclick=()=>{let n=1;while(T.includes('ครูคนใหม่ '+n))n++;D.teachers.push({name:'ครูคนใหม่ '+n,desc:''});syncT();save();drawEd();drawT();const ins=$('tEd').querySelectorAll('input[data-k=name]');ins[ins.length-1].select();ins[ins.length-1].focus()};
 $('fT').addEventListener('change',e=>{cur=e.target.value;render()});
+let curM='all';$('fM').addEventListener('change',e=>{curM=e.target.value;render()});
 function stats(){
- const rows=all().filter(x=>cur==='ทั้งหมด'||x.t===cur);
+ const rows=all().filter(x=>(x.s||[]).length===NIT&&(cur==='ทั้งหมด'||x.t===cur)&&(curM==='all'||x.m===curM));
  const im=IT.map((_,i)=>mean(rows.map(x=>x.s[i]).filter(v=>v>0)));
  const om=mean(rows.flatMap(x=>x.s.filter(v=>v>0)));
  const yes=rows.filter(x=>x.cont==='ประสงค์').length,ans=rows.filter(x=>x.cont).length;
  return{rows,im,om,yes,ans};
 }
-function render(){
+function renderMonthly(){
+ const rows=all().filter(x=>(x.s||[]).length===NIT);
+ const ms=[...new Set(rows.map(x=>x.m||''))].sort();
+ const sel=$('fM').value||curM;$('fM').innerHTML='<option value="all">ทุกเดือน</option>'+ms.map(m=>`<option value="${esc(m)}">${mLabel(m)}</option>`).join('');$('fM').value=ms.includes(sel)?sel:'all';curM=$('fM').value;
+ $('mHead').innerHTML='<tr><th>ครู</th>'+ms.map(m=>`<th class="num">${mLabel(m)}</th>`).join('')+'</tr>';
+ const warn=[];
+ const cell=v=>v==null?'<td class="num note">–</td>':`<td class="num">${v<70?`<span class="bad">${v.toFixed(1)}%</span>`:`<span class="ok">${v.toFixed(1)}%</span>`}</td>`;
+ $('mBody').innerHTML=T.map(t=>{const vs=ms.map(m=>pct(rows.filter(x=>x.t===t&&x.m===m).flatMap(x=>x.s)));
+  for(let i=1;i<ms.length;i++)if(vs[i]!=null&&vs[i-1]!=null&&vs[i]<70&&vs[i-1]<70&&addM(ms[i-1],1)===ms[i])warn.push(`${esc(t)}: ต่ำกว่าร้อยละ 70 ติดต่อกัน 2 เดือน (${mLabel(ms[i-1])} ${vs[i-1].toFixed(1)}%, ${mLabel(ms[i])} ${vs[i].toFixed(1)}%)`);
+  return `<tr><td>${esc(t)}</td>${vs.map(cell).join('')}</tr>`}).join('')+`<tr><th>ภาพรวมทุกคน</th>${ms.map(m=>cell(pct(rows.filter(x=>x.m===m).flatMap(x=>x.s)))).join('')}</tr>`;
+ $('mWarn').innerHTML=warn.length?warn.map(w=>`<p style="margin:4px 0"><span class="bad">⚠ เข้าเงื่อนไขข้อ 6.14</span> ${w}</p>`).join(''):(ms.length?'<p class="ok" style="margin:0">ยังไม่มีครูที่ต่ำกว่าร้อยละ 70 ติดต่อกัน 2 เดือน</p>':'<p class="note">ยังไม่มีข้อมูล</p>');
+}
+function render(){renderMonthly();
  const {rows,im,om,yes,ans}=stats(),n=rows.length;
  $('sT').textContent='สรุปผลการประเมินและความพึงพอใจ'+(cur==='ทั้งหมด'?' ครูต่างชาติทั้ง 3 คน':' '+cur);
  $('sample').textContent=GAS?`คำตอบจาก Google ชีตทั้งหมด ${D.csv.length} คำตอบ`:D.sample?'ตอนนี้เป็นข้อมูลตัวอย่าง ยังไม่ใช่ผลจริง นำเข้าไฟล์ CSV จาก Google ฟอร์มด้านล่างเพื่อดูผลจริง':`ข้อมูลจาก CSV ${D.csv.length} คำตอบ และบันทึกในหน้านี้ ${D.local.length} คำตอบ`;
