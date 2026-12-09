@@ -44,6 +44,7 @@
   .sp{flex:1}
   button.primary{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
   button.primary:disabled{background:#94a3b8;cursor:not-allowed}
+  button.primary.done,button.primary.done:disabled{background:var(--ok);cursor:default}
   button.ghost{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
   .msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
   .msg.ok{background:#dcfce7;color:var(--ok)} .msg.err{background:#fee2e2;color:#b91c1c} .msg.info{background:var(--soft);color:var(--brand)}
@@ -202,9 +203,14 @@ function refresh(){
   $("sTot").textContent = `${TH(s.total)} / ๑๐๐`;
   $("sLvl").textContent = done===ALL.length ? band(s.total) : "–";
   $("sDone").textContent = `${TH(done)} / ${TH(ALL.length)}`;
-  $("send").disabled = !(done===ALL.length && $("who").value && $("tch").value);
+  const b = $("send");
+  b.classList.toggle("done", SAVED);
+  b.textContent = SAVED ? "✓ ส่งแบบประเมินแล้ว" : "บันทึกผลการประเมิน";
+  b.disabled = SAVED || !(done===ALL.length && $("who").value && $("tch").value);
 }
-document.addEventListener("change", e => { if (e.target.type==="radio" || e.target.tagName==="SELECT") refresh(); });
+let SAVED = false;   // true = current committee × teacher already submitted and unchanged
+document.addEventListener("change", e => { if (e.target.type==="radio") SAVED = false; if (e.target.type==="radio" || e.target.tagName==="SELECT") refresh(); });
+document.addEventListener("input", e => { if (e.target.id==="note" && SAVED){ SAVED = false; refresh(); } });
 
 // load an existing evaluation when committee+teacher are chosen
 let CACHE = [];
@@ -212,10 +218,11 @@ async function loadExisting(){
   if (!$("who").value || !$("tch").value) return;
   try { CACHE = await api("getEvaluations"); } catch(e){}
   const r = CACHE.find(x => x.committee===$("who").value && x.teacher===$("tch").value);
+  SAVED = !!r;
   document.querySelectorAll('#parts input[type=radio]').forEach(i => i.checked=false);
   $("note").value = "";
   if (r){ ALL.forEach(i => { const L = r[i.code]; if (L) { const el = $(`${i.code}_${L}`); if (el) el.checked = true; } }); $("note").value = r.note||"";
-    msg("fmsg","info","พบผลการประเมินเดิมของท่านสำหรับครูคนนี้ — แก้ไขแล้วกดบันทึกเพื่อแทนที่ได้"); } else $("fmsg").innerHTML="";
+    msg("fmsg","info","ท่านส่งแบบประเมินครูคนนี้แล้ว — หากต้องการแก้ไข เปลี่ยนคะแนนแล้วกดบันทึกอีกครั้ง"); } else $("fmsg").innerHTML="";
   refresh();
 }
 $("who").addEventListener("change", loadExisting); $("tch").addEventListener("change", loadExisting);
@@ -227,10 +234,10 @@ $("send").addEventListener("click", async () => {
   const rec = {committee:$("who").value, teacher:$("tch").value, note:$("note").value.trim(), ...v,
     p1a:s.p1a, p1b:s.p1b, p1:s.p1, p2:s.p2, p3:s.p3, total:s.total, level:band(s.total)};
   $("send").disabled = true; $("send").textContent = "กำลังบันทึก…";
-  try { await api("submitEvaluation", rec);
+  try { await api("submitEvaluation", rec); SAVED = true;
     msg("fmsg","ok",`บันทึกผลการประเมิน ${rec.teacher} เรียบร้อย (${TH(rec.total)} คะแนน · ${rec.level})`); window.scrollTo({top:0,behavior:"smooth"});
   } catch(e){ msg("fmsg","err","บันทึกไม่สำเร็จ: "+(e.message||e)); }
-  $("send").textContent = "บันทึกผลการประเมิน"; refresh();
+  refresh();
 });
 
 // ---------- summary ----------
