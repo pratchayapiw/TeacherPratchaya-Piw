@@ -156,7 +156,8 @@ const CODES = () => ALL.map(i => i.code);
 async function sb(path, opt = {}){
   const res = await fetch(`${SB_URL}/rest/v1/${path}`, {...opt, headers:{apikey:SB_KEY, Authorization:`Bearer ${SB_KEY}`, "Content-Type":"application/json", ...(opt.headers||{})}});
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
-  return res.status === 204 ? null : res.json();
+  const text = await res.text();          // POST returns 201 with an empty body
+  return text ? JSON.parse(text) : null;
 }
 async function api(fn, rec){
   if (fn === "submitEvaluation"){
