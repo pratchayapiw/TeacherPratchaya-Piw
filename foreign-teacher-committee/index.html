@@ -44,6 +44,7 @@
   .sp{flex:1}
   button.primary{background:var(--brand2);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
   button.primary:disabled{background:#94a3b8;cursor:not-allowed}
+  button.primary.done,button.primary.done:disabled{background:var(--ok);cursor:default}
   button.ghost{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer}
   .msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
   .msg.ok{background:#dcfce7;color:var(--ok)} .msg.err{background:#fee2e2;color:#b91c1c} .msg.info{background:var(--soft);color:var(--brand)}
@@ -56,7 +57,20 @@
   .pill.ok{background:#dcfce7;color:var(--ok)} .pill.no{background:#fef3c7;color:var(--warn)}
   .hide{display:none}
   .demo{background:#fef3c7;color:#92400e;font-size:13px;padding:6px 14px;text-align:center}
-  @media print{header .tabs,.bar,#vForm,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+  @media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:var(--soft);border-radius:10px;padding:10px 12px}
+  .kpi span{font-size:13px;color:var(--muted)} .kpi b{display:block;font-size:24px;color:var(--brand)}
+  .sec-title{font-size:20px;font-weight:700;color:var(--ink);margin:26px 2px 10px;padding-bottom:6px;border-bottom:2px solid var(--brand)}
+  .ind-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .ind-head .big{font-size:30px;font-weight:700;color:var(--brand);line-height:1}
+  tr.part td{background:#f8fafc;font-weight:700;text-align:left}
+  .sig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;text-align:center;font-size:14px}
+  .sig div{padding-top:26px}
+  .printonly{display:none}
+  @media print{header .tabs,.bar,#vForm,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}
+    .printonly{display:block}.ind{page-break-before:always}.sig{display:grid}
+    table{font-size:12px} th,td{padding:2px 6px} h2{font-size:16px} .sec-title{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -92,10 +106,14 @@
       <button class="ghost" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
       <span class="legend" id="stamp"></span>
     </div>
+    <div class="sec-title">ส่วนที่ ๑ รายงานภาพรวม</div>
+    <div class="card"><h2>ผลการประเมินภาพรวม</h2><div class="sub">ค่าเฉลี่ยของกรรมการตรวจรับพัสดุ · TOR ส่วนที่ ๑–๓ (๑๐๐ คะแนน)</div><div id="overview"></div></div>
     <div class="card"><h2>สถานะการประเมิน</h2><div class="sub">✓ = ส่งแล้ว</div><div id="status"></div></div>
     <div class="card"><h2>สรุปผลการประเมิน TOR ส่วนที่ ๑–๓ (คะแนนเฉลี่ยของกรรมการ)</h2><div class="sub">เต็ม ๑๐๐ คะแนน · ผ่านเกณฑ์ร้อยละ ๗๐ ตาม TOR ข้อ ๖.๑๔</div><div id="sumA"></div></div>
     <div class="card"><h2>สรุปผลด้านการสอน (ส่วนที่ ๓)</h2><div id="sumB"></div></div>
     <div class="card"><h2>ความเห็นของกรรมการ</h2><div id="notes"></div></div>
+    <div class="sec-title">ส่วนที่ ๒ รายงานรายบุคคล</div>
+    <div id="indiv"></div>
   </section>
 </main>
 
@@ -202,9 +220,14 @@ function refresh(){
   $("sTot").textContent = `${TH(s.total)} / ๑๐๐`;
   $("sLvl").textContent = done===ALL.length ? band(s.total) : "–";
   $("sDone").textContent = `${TH(done)} / ${TH(ALL.length)}`;
-  $("send").disabled = !(done===ALL.length && $("who").value && $("tch").value);
+  const b = $("send");
+  b.classList.toggle("done", SAVED);
+  b.textContent = SAVED ? "✓ ส่งแบบประเมินแล้ว" : "บันทึกผลการประเมิน";
+  b.disabled = SAVED || !(done===ALL.length && $("who").value && $("tch").value);
 }
-document.addEventListener("change", e => { if (e.target.type==="radio" || e.target.tagName==="SELECT") refresh(); });
+let SAVED = false;   // true = current committee × teacher already submitted and unchanged
+document.addEventListener("change", e => { if (e.target.type==="radio") SAVED = false; if (e.target.type==="radio" || e.target.tagName==="SELECT") refresh(); });
+document.addEventListener("input", e => { if (e.target.id==="note" && SAVED){ SAVED = false; refresh(); } });
 
 // load an existing evaluation when committee+teacher are chosen
 let CACHE = [];
@@ -212,10 +235,11 @@ async function loadExisting(){
   if (!$("who").value || !$("tch").value) return;
   try { CACHE = await api("getEvaluations"); } catch(e){}
   const r = CACHE.find(x => x.committee===$("who").value && x.teacher===$("tch").value);
+  SAVED = !!r;
   document.querySelectorAll('#parts input[type=radio]').forEach(i => i.checked=false);
   $("note").value = "";
   if (r){ ALL.forEach(i => { const L = r[i.code]; if (L) { const el = $(`${i.code}_${L}`); if (el) el.checked = true; } }); $("note").value = r.note||"";
-    msg("fmsg","info","พบผลการประเมินเดิมของท่านสำหรับครูคนนี้ — แก้ไขแล้วกดบันทึกเพื่อแทนที่ได้"); } else $("fmsg").innerHTML="";
+    msg("fmsg","info","ท่านส่งแบบประเมินครูคนนี้แล้ว — หากต้องการแก้ไข เปลี่ยนคะแนนแล้วกดบันทึกอีกครั้ง"); } else $("fmsg").innerHTML="";
   refresh();
 }
 $("who").addEventListener("change", loadExisting); $("tch").addEventListener("change", loadExisting);
@@ -227,10 +251,10 @@ $("send").addEventListener("click", async () => {
   const rec = {committee:$("who").value, teacher:$("tch").value, note:$("note").value.trim(), ...v,
     p1a:s.p1a, p1b:s.p1b, p1:s.p1, p2:s.p2, p3:s.p3, total:s.total, level:band(s.total)};
   $("send").disabled = true; $("send").textContent = "กำลังบันทึก…";
-  try { await api("submitEvaluation", rec);
+  try { await api("submitEvaluation", rec); SAVED = true;
     msg("fmsg","ok",`บันทึกผลการประเมิน ${rec.teacher} เรียบร้อย (${TH(rec.total)} คะแนน · ${rec.level})`); window.scrollTo({top:0,behavior:"smooth"});
   } catch(e){ msg("fmsg","err","บันทึกไม่สำเร็จ: "+(e.message||e)); }
-  $("send").textContent = "บันทึกผลการประเมิน"; refresh();
+  refresh();
 });
 
 // ---------- summary ----------
@@ -274,6 +298,52 @@ async function loadSummary(){
   // notes
   const ns = rows.filter(r => (r.note||"").trim());
   $("notes").innerHTML = ns.length ? ns.map(r => `<p><b>${esc(r.teacher)}</b> — ${esc(r.note)} <span class="legend">(${esc(r.committee)})</span></p>`).join("") : `<span class="legend">ยังไม่มีความเห็น</span>`;
+
+  // ----- overview KPIs -----
+  const done = A.filter(o => o.total != null);
+  const allAvg = avg(done.map(o => o.total));
+  const pass = done.filter(o => o.total >= 70).length;
+  const best = done.length ? TEACHERS[A.indexOf(done.reduce((a,b) => b.total > a.total ? b : a))].name : "–";
+  const partAvg = k => avg(done.map(o => o[k]));
+  $("overview").innerHTML = `<div class="kpis">
+      <div class="kpi"><span>ประเมินแล้ว</span><b>${TH(rows.length)} / ${TH(COMMITTEE.length*TEACHERS.length)}</b></div>
+      <div class="kpi"><span>คะแนนเฉลี่ยรวม (ครู ${TH(done.length)} คน)</span><b>${f2(allAvg)}</b></div>
+      <div class="kpi"><span>ผ่านเกณฑ์ร้อยละ ๗๐</span><b>${TH(pass)} / ${TH(done.length)} คน</b></div>
+      <div class="kpi"><span>คะแนนสูงสุด</span><b style="font-size:18px">${best}</b></div></div>
+    <table style="margin-top:12px"><tr><th class="l">ส่วนการประเมิน</th><th>เต็ม</th><th>เฉลี่ยครูทุกคน</th><th>ร้อยละ</th><th>ระดับ</th></tr>
+    ${[["ส่วนที่ ๑ คุณสมบัติผู้เสนอราคาและครู",40,"p1"],["ส่วนที่ ๒ การส่งเสริมสนับสนุนกิจกรรมอื่น ๆ",30,"p2"],["ส่วนที่ ๓ ด้านการสอน",30,"p3"],["รวม",100,"total"]]
+      .map(([lab,mx,k]) => { const a = k==="p1" ? avg(done.map(o => o.p1a + o.p1b)) : partAvg(k);
+        return `<tr${k==="total"?' class="tot"':""}><td class="l">${lab}</td><td>${TH(mx)}</td><td>${f2(a)}</td><td>${a==null?"–":f2(a/mx*100)}</td><td>${a==null?"–":band(a/mx*100)}</td></tr>`; }).join("")}
+    </table>
+    <p style="margin:12px 0 0">${done.length ? `ครูชาวต่างชาติที่ได้รับการประเมิน ${TH(done.length)} คน มีคะแนนเฉลี่ยรวม ${f2(allAvg)} คะแนน ระดับ${band(allAvg)} ผ่านเกณฑ์ร้อยละ ๗๐ ตาม TOR ข้อ ๖.๑๔ จำนวน ${TH(pass)} คน${pass===done.length ? " คณะกรรมการเห็นควรต่อสัญญาจ้างครูทุกคน" : ""}` : "ยังไม่มีผลการประเมิน"}</p>`;
+
+  // ----- individual reports -----
+  const sigBlock = `<div class="sig printonly">${COMMITTEE.map(c => `<div>ลงชื่อ ............................<br>(${c.name})<br>${c.role}ตรวจรับพัสดุ</div>`).join("")}</div>`;
+  $("indiv").innerHTML = TEACHERS.map((t, ti) => {
+    const rs = by(t.name), o = A[ti];
+    const byC = COMMITTEE.map(c => rs.find(r => r.committee === c.name));
+    const cell = (r, c, w) => r && r[c] != null ? TH(r[c]*w) : "–";
+    const body = PARTS.map(p => {
+      const sub = byC.map(r => r ? TH(r[p.id]) : "–");
+      return `<tr class="part"><td colspan="${3+COMMITTEE.length+1}">${p.title} (${TH(p.max)} คะแนน)</td></tr>` +
+        p.items.map(([c,lab,w]) => `<tr><td class="l">${lab}</td><td>${TH(w)}</td><td>${TH(5*w)}</td>${byC.map(r => `<td>${cell(r,c,w)}</td>`).join("")}<td><b>${f2(avg(rs.map(r => (+r[c])*w)))}</b></td></tr>`).join("") +
+        `<tr><td class="l legend">รวม${p.title.replace(/^(ส่วนที่ \S+(?: \(\S\))?).*$/,"$1")}</td><td></td><td>${TH(p.max)}</td>${sub.map(x => `<td>${x}</td>`).join("")}<td><b>${f2(avg(rs.map(r => +r[p.id])))}</b></td></tr>`;
+    }).join("");
+    const notes = rs.filter(r => (r.note||"").trim());
+    return `<div class="card ind">
+      <div class="printonly" style="text-align:center;font-weight:700;margin-bottom:6px">รายงานผลการประเมินครูชาวต่างชาติรายบุคคล ปีการศึกษา ๒๕๖๙ · คณะกรรมการตรวจรับพัสดุ</div>
+      <div class="ind-head"><div><h2 style="font-size:22px">${TH(ti+1)}. ${t.name}</h2><div class="sub">${t.lvl} · ประเมินแล้ว ${TH(rs.length)} / ${TH(COMMITTEE.length)} ท่าน</div></div>
+        <div style="text-align:right"><div class="big">${f2(o.total)}</div><div class="legend">จาก ๑๐๐ คะแนน</div>
+        ${o.total==null ? "" : `<div style="margin-top:4px">ระดับ <b>${band(o.total)}</b> · ${o.total>=70?'<span class="pill ok">ต่อสัญญา</span>':'<span class="pill no">ไม่ผ่านเกณฑ์</span>'}</div>`}</div></div>
+      ${rs.length ? `<table style="margin-top:10px"><tr><th class="l">รายการประเมิน</th><th>น้ำหนัก</th><th>เต็ม</th>${COMMITTEE.map(c => `<th>${c.name.replace(/^(นางสาว|นาย|นาง)/,"")}<br><small class="legend">${c.role}</small></th>`).join("")}<th>เฉลี่ย</th></tr>
+        ${body}
+        <tr class="tot"><td class="l">รวมทั้งสิ้น</td><td></td><td>๑๐๐</td>${byC.map(r => `<td>${r ? TH(r.total) : "–"}</td>`).join("")}<td>${f2(o.total)}</td></tr>
+        <tr class="tot"><td class="l">ระดับคุณภาพ</td><td></td><td></td>${byC.map(r => `<td>${r ? band(+r.total) : "–"}</td>`).join("")}<td>${o.total==null?"–":band(o.total)}</td></tr></table>
+        <p style="margin:12px 0 4px"><b>ข้อสรุป</b> ${t.name} ได้คะแนนเฉลี่ย ${f2(o.total)} คะแนน (ส่วนที่ ๑ ${f2(avg(rs.map(r=>+r.p1)))} · ส่วนที่ ๒ ${f2(o.p2)} · ส่วนที่ ๓ ${f2(o.p3)}) อยู่ในระดับ${band(o.total)} ${o.total>=70 ? "ผ่านเกณฑ์ร้อยละ ๗๐ ตาม TOR ข้อ ๖.๑๔ เห็นควรต่อสัญญาจ้าง" : "ต่ำกว่าเกณฑ์ร้อยละ ๗๐ ตาม TOR ข้อ ๖.๑๔"}</p>
+        <div><b>ความเห็นของกรรมการ</b>${notes.length ? notes.map(r => `<div>• ${esc(r.note)} <span class="legend">(${esc(r.committee)})</span></div>`).join("") : ` <span class="legend">–</span>`}</div>
+        ${sigBlock}` : `<p class="legend">ยังไม่มีกรรมการประเมินครูคนนี้</p>`}
+    </div>`;
+  }).join("");
 }
 refresh();
 </script>
