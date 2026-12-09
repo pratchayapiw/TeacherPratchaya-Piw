@@ -52,6 +52,7 @@ button{font-family:inherit;cursor:pointer}
 .ocr .pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6fb7ff,#173e8a);transition:width .3s}
 .ocr .pb span{font-family:'Kanit';font-size:13.5px;color:#456}
 textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;padding:12px;font-family:'Nunito';font-weight:800;font-size:21px;color:#123;resize:vertical;min-height:84px;background:#fff}
+.aig{display:none;margin-top:10px;padding:12px;border-radius:16px;background:#fff6d6;border:3px dashed #e0a400;text-align:center;font-family:'Kanit'}.aig.show{display:block}.aig button{border:0;border-radius:14px;padding:12px 16px;width:100%;font-family:'Kanit';font-weight:700;font-size:18px;background:#173e8a;color:#fff}.aig small{display:block;margin:6px 0;color:#6a5400;font-size:13px}.aig a{color:#8a6a00;font-size:13.5px}
 .hint{font-size:13.5px;color:#a86c00;font-family:'Kanit';min-height:18px;margin-top:4px}
 .check{margin-top:8px}
 /* poster */
@@ -123,6 +124,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
       <label>🖼️ เลือกรูป<input type="file" id="pick" accept="image/*"></label>
     </div>
     <div class="ocr" id="ocr"><img id="thumb" alt=""><div class="pb"><div><i id="ocrBar"></i></div><span id="ocrTxt">กำลังอ่านประโยค…</span></div></div>
+    <div class="aig" id="aiGate"><button id="aiOn">🔓 แตะเพื่อเปิด AI อ่านลายมือ (ฟรี)</button><small>ครั้งแรกในเครื่องนี้ ระบบจะเปิดหน้าต่าง Puter ให้กด Continue/สร้างบัญชีฟรี หลังจากนั้นใช้ได้เลย</small><a href="javascript:void 0" id="aiSkip">ข้าม ใช้เครื่องอ่านสำรอง</a></div>
     <textarea id="sent" placeholder="หรือพิมพ์ประโยค เช่น If we plant more trees, the air will be cleaner."></textarea>
     <div class="hint" id="hint"></div>
     <button class="go check" id="check">🔎 ตรวจประโยค</button>
@@ -268,6 +270,16 @@ function prep(file){return new Promise((res,rej)=>{const img=new Image();img.onl
   const d=x.getImageData(0,0,c.width,c.height),p=d.data;let mn=255,mx=0;for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=g;if(g<mn)mn=g;if(g>mx)mx=g}
   const r=Math.max(1,mx-mn);for(let i=0;i<p.length;i+=4){let g=(p[i]-mn)/r*255;g=g<128?Math.max(0,g*.75):Math.min(255,g*1.15);p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);res(c)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function cleanText(t){return t.replace(/[|]/g,'I').replace(/[“”]/g,'"').replace(/[‘’`]/g,"'").replace(/\s*\n+\s*/g,' ').replace(/[^A-Za-z0-9 ,.'!?-]/g,' ').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/\bi\b/g,'I').replace(/^\W+/,'').trim().replace(/^./,c=>c.toUpperCase())}
+let puterP=null;
+function loadPuter(){if(!puterP)puterP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://js.puter.com/v2/';s.onload=()=>res(window.puter);s.onerror=rej;document.head.appendChild(s)});return puterP}
+function toDataURL(file){return shrink(file).then(b=>'data:image/jpeg;base64,'+b)}
+function askSignIn(P){return new Promise(res=>{const box=$('#aiGate');box.classList.add('show');
+  $('#aiOn').onclick=async()=>{$('#aiOn').disabled=true;$('#aiOn').textContent='กำลังเปิด…';try{await P.auth.signIn();box.classList.remove('show');res(true)}catch(e){box.classList.remove('show');res(false)}finally{$('#aiOn').disabled=false;$('#aiOn').textContent='🔓 แตะเพื่อเปิด AI อ่านลายมือ (ฟรี)'}};
+  $('#aiSkip').onclick=()=>{box.classList.remove('show');res(false)}})}
+async function puterRead(file){const P=await loadPuter();
+  if(!P.auth.isSignedIn()){$('#ocrTxt').textContent='ครั้งแรก: เปิด AI อ่านลายมือก่อนนะ';const ok=await askSignIn(P);if(!ok)return null;$('#ocrTxt').textContent='🤖 AI กำลังอ่านลายมือ…'}
+  const t=await Promise.race([P.ai.img2txt(await toDataURL(file)),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),30000))]);
+  return typeof t==='string'?t:(t&&t.text)||''}
 const AI_URL='https://rwvgunkkcrddijkxguej.supabase.co/functions/v1/eh-read',PK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85).split(',')[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 async function aiRead(file){const image=await shrink(file);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);
@@ -277,7 +289,9 @@ function fill(t,src){$('#ocrBar').style.width='100%';
   $('#sent').value=t;$('#ocrTxt').textContent=src+' อ่านเสร็จแล้ว ✓';$('#hint').textContent='👀 เทียบกับลายมือของทีม ถ้าระบบอ่านผิดให้แก้ในช่องนี้ แล้วกด 🔎 ตรวจประโยค';beep('pop')}
 async function ocr(file){if(!file)return;const o=$('#ocr');o.classList.add('show');$('#thumb').src=URL.createObjectURL(file);$('#hint').textContent='';
   let p=5;$('#ocrBar').style.width=p+'%';$('#ocrTxt').textContent='🤖 AI กำลังอ่านลายมือ…';const tick=setInterval(()=>{p=Math.min(92,p+(95-p)*.12);$('#ocrBar').style.width=p+'%'},300);
-  try{const t=await aiRead(file);clearInterval(tick);fill(cleanText(t),'🤖 AI');return}catch(e){clearInterval(tick);console.warn('AI read failed',e)}
+  try{const t=await aiRead(file);clearInterval(tick);fill(cleanText(t),'🤖 AI');return}catch(e){console.warn('AI read (server) failed',e)}
+  try{const t=await puterRead(file);clearInterval(tick);if(t!==null){fill(cleanText(t),'🤖 AI');return}}catch(e){console.warn('AI read (free) failed',e)}
+  clearInterval(tick);
   // fallback: on-device reader (best for neat print)
   $('#ocrTxt').textContent='กำลังอ่านด้วยเครื่องอ่านสำรอง…';
   try{const T=await loadTess();const c=await prep(file);
