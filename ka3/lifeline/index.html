@@ -119,7 +119,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   <div class="card">
     <h2>✍️ ส่งประโยคของทีม</h2>
     <div class="cam">
-      <label class="main">📷 ถ่ายรูปประโยค<input type="file" id="snap" accept="image/*" capture="environment"></label>
+      <label class="main">📷 ถ่ายรูปลายมือ<input type="file" id="snap" accept="image/*" capture="environment"></label>
       <label>🖼️ เลือกรูป<input type="file" id="pick" accept="image/*"></label>
     </div>
     <div class="ocr" id="ocr"><img id="thumb" alt=""><div class="pb"><div><i id="ocrBar"></i></div><span id="ocrTxt">กำลังอ่านประโยค…</span></div></div>
@@ -268,12 +268,21 @@ function prep(file){return new Promise((res,rej)=>{const img=new Image();img.onl
   const d=x.getImageData(0,0,c.width,c.height),p=d.data;let mn=255,mx=0;for(let i=0;i<p.length;i+=4){const g=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=g;if(g<mn)mn=g;if(g>mx)mx=g}
   const r=Math.max(1,mx-mn);for(let i=0;i<p.length;i+=4){let g=(p[i]-mn)/r*255;g=g<128?Math.max(0,g*.75):Math.min(255,g*1.15);p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);res(c)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 function cleanText(t){return t.replace(/[|]/g,'I').replace(/[“”]/g,'"').replace(/[‘’`]/g,"'").replace(/\s*\n+\s*/g,' ').replace(/[^A-Za-z0-9 ,.'!?-]/g,' ').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/\bi\b/g,'I').replace(/^\W+/,'').trim().replace(/^./,c=>c.toUpperCase())}
-async function ocr(file){if(!file)return;const o=$('#ocr');o.classList.add('show');$('#thumb').src=URL.createObjectURL(file);$('#ocrBar').style.width='5%';$('#ocrTxt').textContent='กำลังเตรียมเครื่องอ่านประโยค…';$('#hint').textContent='';
+const AI_URL='https://rwvgunkkcrddijkxguej.supabase.co/functions/v1/eh-read',PK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85).split(',')[1])};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+async function aiRead(file){const image=await shrink(file);const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(AI_URL,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',apikey:PK,authorization:'Bearer '+PK},body:JSON.stringify({image,mime:'image/jpeg',room,team})});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j.text||''}finally{clearTimeout(to)}}
+function fill(t,src){$('#ocrBar').style.width='100%';
+  if(!t){$('#ocrTxt').textContent='อ่านลายมือไม่ออก ลองถ่ายใหม่ให้ชัด (แสงพอ ตัวหนังสือเต็มจอ) หรือพิมพ์ประโยค';return}
+  $('#sent').value=t;$('#ocrTxt').textContent=src+' อ่านเสร็จแล้ว ✓';$('#hint').textContent='👀 เทียบกับลายมือของทีม ถ้าระบบอ่านผิดให้แก้ในช่องนี้ แล้วกด 🔎 ตรวจประโยค';beep('pop')}
+async function ocr(file){if(!file)return;const o=$('#ocr');o.classList.add('show');$('#thumb').src=URL.createObjectURL(file);$('#hint').textContent='';
+  let p=5;$('#ocrBar').style.width=p+'%';$('#ocrTxt').textContent='🤖 AI กำลังอ่านลายมือ…';const tick=setInterval(()=>{p=Math.min(92,p+(95-p)*.12);$('#ocrBar').style.width=p+'%'},300);
+  try{const t=await aiRead(file);clearInterval(tick);fill(cleanText(t),'🤖 AI');return}catch(e){clearInterval(tick);console.warn('AI read failed',e)}
+  // fallback: on-device reader (best for neat print)
+  $('#ocrTxt').textContent='กำลังอ่านด้วยเครื่องอ่านสำรอง…';
   try{const T=await loadTess();const c=await prep(file);
-    const {data}=await T.recognize(c,'eng',{logger:m=>{if(m.status==='recognizing text'){$('#ocrBar').style.width=(10+m.progress*90)+'%';$('#ocrTxt').textContent='กำลังอ่านประโยค… '+Math.round(m.progress*100)+'%'}else if(m.progress!=null)$('#ocrTxt').textContent='กำลังโหลดเครื่องอ่าน… '+Math.round(m.progress*100)+'%'}});
-    const t=cleanText(data.text||'');$('#ocrBar').style.width='100%';
-    if(!t){$('#ocrTxt').textContent='อ่านไม่ออก ลองถ่ายใหม่ให้ชัดขึ้น หรือพิมพ์ประโยค';return}
-    $('#sent').value=t;$('#ocrTxt').textContent='อ่านเสร็จแล้ว ✓';$('#hint').textContent='👀 ตรวจคำที่ระบบอ่านให้ตรงกับที่เขียน แก้ได้ในช่องนี้ แล้วกด 🔎 ตรวจประโยค';beep('pop');$('#sent').focus()}
+    const {data}=await T.recognize(c,'eng',{logger:m=>{if(m.status==='recognizing text'){$('#ocrBar').style.width=(10+m.progress*90)+'%';$('#ocrTxt').textContent='เครื่องอ่านสำรอง… '+Math.round(m.progress*100)+'%'}}});
+    fill(cleanText(data.text||''),'เครื่องอ่านสำรอง')}
   catch(e){$('#ocrTxt').textContent='สแกนไม่สำเร็จ (ต้องต่ออินเทอร์เน็ต) ลองใหม่ หรือพิมพ์ประโยค'}}
 $('#snap').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};$('#pick').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};
 
