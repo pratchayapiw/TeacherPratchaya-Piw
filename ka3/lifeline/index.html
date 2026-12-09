@@ -41,9 +41,9 @@ button{font-family:inherit;cursor:pointer}
 .bar .tm{font-size:17px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;padding:6px 10px;font-size:14px}
 .cam{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cam label{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;padding:14px 6px;font-family:'Kanit';font-weight:600;font-size:17px;cursor:pointer;border:3px dashed #8fb0d8;background:#fff;color:#173e8a}
+.cam label{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;padding:14px 6px;font-family:'Kanit';font-weight:600;font-size:17px;cursor:pointer;border:3px dashed #8fb0d8;background:#fff;color:#173e8a}
 .cam label.main{background:#173e8a;color:#fff;border:3px solid #173e8a}
-.cam input{display:none}
+.cam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:200px}
 .ocr{display:none;margin-top:10px;align-items:center;gap:10px}
 .ocr.show{display:flex}
 .ocr img{width:86px;height:64px;object-fit:cover;border-radius:10px;border:2px solid #e2d3ad}
@@ -55,7 +55,7 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 .hint{font-size:13.5px;color:#a86c00;font-family:'Kanit';min-height:18px;margin-top:4px}
 .check{margin-top:8px}
 /* poster */
-.pz{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);background:#0b4f95;transition:height 1s cubic-bezier(.5,0,.2,1)}
+.pz{position:relative;scroll-margin-top:64px;margin-top:16px;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);background:#0b4f95;transition:height 1s cubic-bezier(.5,0,.2,1)}
 .pzi{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.5,0,.2,1);container-type:inline-size}
 .pzi>img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
 .dim{position:absolute;inset:0;pointer-events:none}
@@ -64,8 +64,8 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 @keyframes glw{50%{box-shadow:0 0 0 .45cqw #fff,0 0 3.6cqw 1.8cqw var(--gc)}}
 .dim .hl{position:absolute;top:10.5%;height:9.5%;border-radius:1cqw;background:var(--gc);mix-blend-mode:screen;opacity:.35}
 .trk{position:absolute;left:8.6%;width:85.6%;top:19.8%;height:8.4%}
-.trk img{position:absolute;top:50%;left:10.15%;width:6.6cqw;transform:translate(-50%,-38%);transition:left 1s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.45));animation:tb 2.4s ease-in-out infinite}
-@keyframes tb{0%,100%{transform:translate(-50%,-38%)}50%{transform:translate(-50%,-46%) rotate(-3deg)}}
+.trk img{position:absolute;top:50%;left:10.15%;width:13.2cqw;transform:translate(-50%,-58%);transition:left 1.6s cubic-bezier(.45,.1,.35,1);filter:drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.45));animation:tb 2.4s ease-in-out infinite}
+@keyframes tb{0%,100%{transform:translate(-50%,-58%)}50%{transform:translate(-50%,-64%) rotate(-3deg)}}
 .lock{position:absolute;left:36.6%;width:26.8%;top:29.6%;height:6.6%;border-radius:3cqw;background:#fbf3e3;display:none;align-items:center;justify-content:center;font-family:'Kanit';font-weight:600;font-size:1.9cqw;box-shadow:inset 0 0 0 .25cqw #e8d9b5}
 .lock.show{display:flex;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
@@ -89,6 +89,7 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 .stat{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .stat span{background:#fff;border-radius:12px;padding:4px 10px;font-family:'Kanit';font-size:14px;box-shadow:inset 0 0 0 2px #e2d3ad}
 .hidden{display:none!important}
+#main{padding-bottom:70vh}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 </style>
 </head>
@@ -277,15 +278,23 @@ async function ocr(file){if(!file)return;const o=$('#ocr');o.classList.add('show
 $('#snap').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};$('#pick').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};
 
 /* ---------- poster + zoom ---------- */
-const AR=1206/1774,CT=42.3,CH=52.5;let zoomed=-1;
-function layout(){const W=$('#pz').clientWidth;$('#pzi').style.width=W+'px';$('#pzi').style.height=W*AR+'px';if(zoomed<0)$('#pz').style.height=W*AR+'px';else zoomTo(zoomed,true)}
-function zoomTo(z,now){const W=$('#pz').clientWidth,H=W*AR,c=PZ_CARD[z];const S=100/c.w;const pz=$('#pz'),pi=$('#pzi');
-  if(now){pz.style.transition='none';pi.style.transition='none'}
-  pi.style.transform=`translate(${-c.l/100*W*S}px,${-CT/100*H*S}px) scale(${S})`;pz.style.height=(CH/100*H*S)+'px';zoomed=z;$('#zbtn').classList.add('show');$('#zbtn').textContent='🔍 ดูทั้งกระดาน';
+const AR=1206/1774;let cur=null,lastZone=-1,tz=0;
+const TX=x=>8.6+x*.856,SEG=[0,20.3,48.5,79.0,100];
+function zoneRect(z){const a=Math.min(TX(SEG[z]),PZ_CARD[z].l),b=Math.max(TX(SEG[z+1]),PZ_CARD[z].l+PZ_CARD[z].w);return{l:a-.5,w:b-a+1,t:8.5,h:87}}
+function follow(z){const c=TX(PZ_CTR[z]);return{l:c-20,w:40,t:7,h:30}}
+function cam(r,now,dur){const pz=$('#pz'),pi=$('#pzi'),W=pz.clientWidth,H=W*AR;
+  pi.style.width=W+'px';pi.style.height=H+'px';
+  if(now){pz.style.transition='none';pi.style.transition='none'}else if(dur){const e=`${dur}s cubic-bezier(.45,.1,.35,1)`;pz.style.transition='height '+e;pi.style.transition='transform '+e}
+  else{pz.style.transition='';pi.style.transition=''}
+  if(!r){pi.style.transform='none';pz.style.height=H+'px';cur=null;$('#zbtn').textContent='🔎 ซูมโซนที่ตรวจเจอ'}
+  else{const rw=r.w/100*W,rh=r.h/100*H,maxH=Math.max(260,innerHeight-80);let S=Math.min(W/rw,maxH/rh);S=Math.max(1,S);
+    let x=-(r.l/100*W)*S+(W-rw*S)/2;x=Math.min(0,Math.max(W-W*S,x));const y=-(r.t/100*H)*S;
+    pi.style.transform=`translate(${x}px,${y}px) scale(${S})`;pz.style.height=Math.min(rh*S,H*S+y)+'px';cur=r;$('#zbtn').textContent='🔍 ดูทั้งกระดาน'}
   if(now){void pz.offsetWidth;pz.style.transition='';pi.style.transition=''}}
-function zoomOut(now){const W=$('#pz').clientWidth;const pz=$('#pz'),pi=$('#pzi');if(now){pz.style.transition='none';pi.style.transition='none'}pi.style.transform='none';pz.style.height=W*AR+'px';zoomed=-1;if(now){void pz.offsetWidth;pz.style.transition='';pi.style.transition=''}}
-let lastZone=-1;
-$('#zbtn').onclick=()=>{if(zoomed>=0){zoomOut();$('#zbtn').textContent='🔎 ซูมคำใบ้'}else if(lastZone>=0)zoomTo(lastZone)};
+function glide(el){const y0=scrollY,y1=Math.max(0,el.getBoundingClientRect().top+scrollY-62),t0=performance.now(),D=600;(function f(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,y0+(y1-y0)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function layout(){cam(cur,true)}
+function zoomOut(now){cam(null,now)}
+$('#zbtn').onclick=()=>{if(cur)cam(null);else if(lastZone>=0)cam(zoneRect(lastZone))};
 addEventListener('resize',()=>layout());
 function paint(z,hits){
   $('#dim').innerHTML=PZ_CARD.map((c,i)=>i===z?`<div class="gl" style="left:${c.l}%;width:${c.w}%;--gc:${PZ_GLOW[i]}"></div>`:`<div class="dz" style="left:${c.l}%;width:${c.w}%"></div>`).join('')+`<div class="hl" style="left:${PZ_HEAD[z].l}%;width:${PZ_HEAD[z].w}%;--gc:${PZ_GLOW[z]}"></div>`;
@@ -300,13 +309,14 @@ $('#check').onclick=async()=>{
   const txt=$('#sent').value.trim();if(!txt){$('#hint').textContent='✍️ ถ่ายรูปหรือพิมพ์ประโยคก่อนนะ';$('#sent').focus();return}
   if(busy)return;busy=true;
   const h=analyze(txt);let z=0;h.forEach((_,n)=>z=Math.max(z,CP_ZONE[n]));lastZone=z;
-  zoomOut();$('#res').classList.remove('show');
-  $('#pz').scrollIntoView({behavior:'smooth',block:'start'});
-  await new Promise(r=>setTimeout(r,550));
-  paint(z,h.keys());beep(z?'no':'ok');
-  await new Promise(r=>setTimeout(r,1100));
-  zoomTo(z);
-  setTimeout(()=>{showRes(z,h);if(!z)confetti();busy=false},900);
+  $('#res').classList.remove('show');$('#zbtn').classList.add('show');
+  cam(null,false,.5);glide($('#pz'));
+  await new Promise(r=>setTimeout(r,650));
+  cam(follow(tz),false,.7);await new Promise(r=>setTimeout(r,800));
+  paint(z,h.keys());cam(follow(z),false,1.6);tz=z;
+  await new Promise(r=>setTimeout(r,1700));beep(z?'no':'ok');
+  cam(zoneRect(z),false,1.1);
+  setTimeout(()=>{showRes(z,h);if(!z)confetti();busy=false},1200);
   save({room,team,student_no:null,sentence:txt.slice(0,400),zone:z,auto_zone:z,cps:[...h.keys()].sort((a,b)=>a-b),ctype:/\b(would|wouldn't)\b|'d\b/i.test(txt)?2:/\b(will|won't)\b|'ll\b/i.test(txt)?1:0});
 };
 function showRes(z,h){const r=$('#res');r.style.background=ZC[z];r.innerHTML=`<div class="z">${ZONES[z].ic} ${ZN[z]} ZONE</div><p>${ZMSG[z]}</p>${z?`<small>📍 พบจุดต้องแก้ ${h.size} จุด — ดูหมุดบนการ์ดคำใบ้ด้านบน</small>`:'<small>ลองแต่งประโยคใหม่อีกแบบ (Type 1 / Type 2 / Main Clause ขึ้นก่อน) ได้เลย!</small>'}`;r.classList.add('show')}
