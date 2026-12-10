@@ -50,6 +50,14 @@ h3{font-family:'Kanit';color:#173e8a;font-size:17px;margin:14px 0 8px}
 .track{position:relative;flex:1;min-height:calc(var(--u)*44);max-height:calc(var(--u)*110);margin:calc(var(--u)*6) 0;border-radius:14px;background:linear-gradient(90deg,#2e9a52 0 25%,#e0a400 25% 50%,#d8432f 50% 75%,#222 75%);overflow:hidden}
 .track span{position:absolute;top:calc(var(--u)*3);font-family:'Kanit';font-weight:600;font-size:min(calc(var(--u)*14),4.4cqw);color:#fff;width:25%;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden}
 @container (min-width:0px){.track span{top:2px!important;font-size:calc(var(--u)*12)!important}.track span em{display:none}.track img{top:64%!important;height:62%!important}.track{min-height:calc(var(--u)*40)}
+/* fixed inner layout: every team box identical whatever the text length */
+.lane h4{flex:0 0 auto;flex-wrap:wrap}
+.lane h4 .tn{display:block;flex:1 1 0;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.lane h4 .n{display:block;flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.lane .ms{flex:0 0 auto;height:1.6em;overflow:hidden;align-items:center}
+.lane .last{flex:0 0 auto;height:2.6em;line-height:1.3;-webkit-line-clamp:2!important}
+.lane .track{flex:1 1 0;max-height:none}
+.lanes.auto .lane h4 .tn{white-space:nowrap}
 .lane h4{flex-wrap:wrap;row-gap:0;font-size:calc(var(--u)*16.5)}.lane h4 .tn{white-space:nowrap}.lane h4 .n{flex-basis:100%;font-size:calc(var(--u)*12.5)!important}
 .lane .ms.ms{flex-wrap:nowrap;gap:3px;font-size:calc(var(--u)*12)}.lane .ms.ms i{padding:0 4px;font-size:calc(var(--u)*12)}.lane .ms.ms i.w{display:none}
 .lane .last{font-size:calc(var(--u)*13.5);-webkit-line-clamp:2}.lane .last .zb{font-size:calc(var(--u)*11)}}
@@ -252,7 +260,7 @@ function renderLive(){const r=$('#fRoom').value;const G=groups(ROWS);
 `;bindFs();fitLive()}
 function fitLive(){const P=$('#p-live'),L=P.querySelector('.lanes');if(!L||!P.classList.contains('on'))return;
   const n=L.children.length,top=L.getBoundingClientRect().top,H=Math.max(260,innerHeight-top-(innerWidth<600?40:28)),Wd=L.clientWidth;
-  let best=null;for(let c=1;c<=Math.min(n,6);c++){const r=Math.ceil(n/c),w=(Wd-(c-1)*10)/c,h=(H-(r-1)*10)/r;const u=Math.min(w/175,h/160);const sc=u*(1-.12*(c*r-n));if(!best||sc>best.sc)best={c,r,u,sc}}
+  let best=null;for(let c=1;c<=Math.min(n,6);c++){const r=Math.ceil(n/c),w=(Wd-(c-1)*10)/c,h=(H-(r-1)*10)/r;const u=Math.min(w/175,h/178);const sc=u*(1-.12*(c*r-n));if(!best||sc>best.sc)best={c,r,u,sc}}
   L.style.gridTemplateColumns=`repeat(${best.c},minmax(0,1fr))`;L.style.gridTemplateRows=`repeat(${best.r},minmax(0,1fr))`;L.style.height=H+'px';L.style.setProperty("--u",Math.max(.7,Math.min(3,best.u)).toFixed(3)+'px')}
 addEventListener('resize',()=>{if(TAB==='live')fitLive()});document.addEventListener('fullscreenchange',()=>setTimeout(fitLive,80));
 function bindFs(){const b=$('#fsBtn');if(!b)return;b.onclick=()=>{document.body.classList.add('fs');setTimeout(fitLive,60);(document.documentElement.requestFullscreen?.()||Promise.resolve()).catch(()=>{})};}
