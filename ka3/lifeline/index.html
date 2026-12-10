@@ -90,12 +90,34 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 .stat{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .stat span{background:#fff;border-radius:12px;padding:4px 10px;font-family:'Kanit';font-size:14px;box-shadow:inset 0 0 0 2px #e2d3ad}
 .hidden{display:none!important}
+.crop{position:fixed;inset:0;z-index:200;background:#0a1f3d;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));gap:10px;touch-action:none}
+.crop.show{display:flex}
+.cbar{color:#fff;font-family:'Kanit';text-align:center}.cbar b{display:block;font-size:19px}.cbar small{opacity:.75;font-size:13px}
+.cstage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cstage img{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cshade{position:absolute;pointer-events:none;box-shadow:0 0 0 9999px rgba(5,15,35,.62)}
+.cbox{position:absolute;border:3px solid #ffd23f;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.4);cursor:move;touch-action:none}
+.cbox i{position:absolute;width:30px;height:30px;touch-action:none}
+.cbox i::after{content:'';position:absolute;inset:8px;background:#ffd23f;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cbox i[data-h=nw]{left:-16px;top:-16px}.cbox i[data-h=ne]{right:-16px;top:-16px}.cbox i[data-h=sw]{left:-16px;bottom:-16px}.cbox i[data-h=se]{right:-16px;bottom:-16px}
+.cbox i[data-h=n]{left:50%;top:-16px;margin-left:-15px}.cbox i[data-h=s]{left:50%;bottom:-16px;margin-left:-15px}.cbox i[data-h=w]{top:50%;left:-16px;margin-top:-15px}.cbox i[data-h=e]{top:50%;right:-16px;margin-top:-15px}
+.cbox.sh i[data-h=n],.cbox.sh i[data-h=s],.cbox.sw i[data-h=w],.cbox.sw i[data-h=e]{display:none}
+.ctools,.cact{display:flex;gap:8px}
+.ctools button{flex:1;border:0;border-radius:12px;padding:9px 4px;background:rgba(255,255,255,.16);color:#fff;font-family:'Kanit';font-size:15px}
+.cact button{flex:1;border:0;border-radius:16px;padding:14px;font-family:'Kanit';font-weight:700;font-size:18px}
+.cno{background:rgba(255,255,255,.2);color:#fff}.cok{flex:2!important;background:#ffd23f;color:#3d2c00;box-shadow:0 4px 0 #b48a00}
 #main{padding-bottom:70vh}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 </style>
 </head>
 <body>
 <canvas id="cf"></canvas>
+<div class="crop" id="crop">
+  <div class="cbar"><b>✂️ ครอบเฉพาะประโยคที่ต้องการ</b><small>ลากกรอบ/มุมให้พอดีประโยค · ใช้ 2 นิ้วไม่ได้ ให้ลากมุม</small></div>
+  <div class="cstage" id="cstage"><img id="cimg" alt=""><div class="cshade" id="cshade"></div><div class="cbox" id="cbox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i></div></div>
+  <div class="ctools"><button id="cRot">↻ หมุน</button><button id="cBand">▭ แถบกลาง</button><button id="cAll">⛶ ทั้งรูป</button></div>
+  <div class="cact"><button class="cno" id="cCancel">ยกเลิก</button><button class="cok" id="cOk">✂️ อ่านเฉพาะส่วนนี้</button></div>
+</div>
 <div class="wrap">
 
 <!-- ===== GATE ===== -->
@@ -298,7 +320,38 @@ async function ocr(file){if(!file)return;const o=$('#ocr');o.classList.add('show
     const {data}=await T.recognize(c,'eng',{logger:m=>{if(m.status==='recognizing text'){$('#ocrBar').style.width=(10+m.progress*90)+'%';$('#ocrTxt').textContent='เครื่องอ่านสำรอง… '+Math.round(m.progress*100)+'%'}}});
     fill(cleanText(data.text||''),'เครื่องอ่านสำรอง')}
   catch(e){$('#ocrTxt').textContent='สแกนไม่สำเร็จ (ต้องต่ออินเทอร์เน็ต) ลองใหม่ หรือพิมพ์ประโยค'}}
-$('#snap').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};$('#pick').onchange=e=>{ocr(e.target.files[0]);e.target.value=''};
+/* ---------- crop ---------- */
+const CR={src:null,img:null,rot:0,box:null,res:null};
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+async function rotated(img,rot){if(!rot)return img;const c=document.createElement('canvas'),q=rot%180!==0;c.width=q?img.height:img.width;c.height=q?img.width:img.height;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(img,-img.width/2,-img.height/2);return loadImg(c.toDataURL('image/jpeg',.92))}
+function cDraw(){const im=$('#cimg'),st=$('#cstage').getBoundingClientRect(),r=im.getBoundingClientRect(),b=CR.box;
+  const L=r.left-st.left+b.x*r.width,T=r.top-st.top+b.y*r.height,W=b.w*r.width,H=b.h*r.height;
+  for(const el of [$('#cbox'),$('#cshade')])Object.assign(el.style,{left:L+'px',top:T+'px',width:W+'px',height:H+'px'});$('#cbox').classList.toggle('sh',H<80);$('#cbox').classList.toggle('sw',W<80)}
+function cBand(){CR.box={x:.03,y:.36,w:.94,h:.28};cDraw()}
+async function cShow(){CR.img=await rotated(CR.src,CR.rot);$('#cimg').src=CR.img.src;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));cDraw()}
+function openCrop(file){return new Promise(async res=>{CR.res=res;CR.rot=0;CR.src=await loadImg(URL.createObjectURL(file));
+  const a=CR.src.width/CR.src.height;CR.box=a>2.2?{x:.02,y:.05,w:.96,h:.9}:{x:.03,y:.36,w:.94,h:.28};
+  $('#crop').classList.add('show');await cShow()})}
+(()=>{let drag=null;const box=$('#cbox');let MIN=.04;
+  box.addEventListener('pointerdown',e=>{e.preventDefault();const r=$('#cimg').getBoundingClientRect();MIN=Math.max(.03,36/Math.min(r.width,r.height));drag={h:e.target.dataset.h||'m',x:e.clientX,y:e.clientY,b:{...CR.box},W:r.width,H:r.height};box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/drag.W,dy=(e.clientY-drag.y)/drag.H,o=drag.b;let {x,y,w,h}=o;const hd=drag.h;
+    if(hd==='m'){x=Math.min(1-w,Math.max(0,o.x+dx));y=Math.min(1-h,Math.max(0,o.y+dy))}
+    else{if(hd.includes('w')){x=Math.min(o.x+o.w-MIN,Math.max(0,o.x+dx));w=o.x+o.w-x}
+      if(hd.includes('e')){w=Math.min(1-o.x,Math.max(MIN,o.w+dx))}
+      if(hd.includes('n')){y=Math.min(o.y+o.h-MIN,Math.max(0,o.y+dy));h=o.y+o.h-y}
+      if(hd.includes('s')){h=Math.min(1-o.y,Math.max(MIN,o.h+dy))}}
+    CR.box={x,y,w,h};cDraw()});
+  const up=()=>drag=null;box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',()=>{if($('#crop').classList.contains('show'))cDraw()})})();
+function cClose(v){$('#crop').classList.remove('show');const r=CR.res;CR.res=null;r&&r(v)}
+$('#cRot').onclick=async()=>{CR.rot=(CR.rot+90)%360;const b=CR.box;CR.box={x:1-b.y-b.h,y:b.x,w:b.h,h:b.w};await cShow()};
+$('#cBand').onclick=cBand;$('#cAll').onclick=()=>{CR.box={x:0,y:0,w:1,h:1};cDraw()};
+$('#cCancel').onclick=()=>cClose(null);
+$('#cOk').onclick=()=>{const im=CR.img,b=CR.box;const sx=b.x*im.width,sy=b.y*im.height,sw=b.w*im.width,sh=b.h*im.height;
+  const k=Math.min(1,2400/sw),c=document.createElement('canvas');c.width=Math.max(1,sw*k|0);c.height=Math.max(1,sh*k|0);
+  c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);c.toBlob(bl=>cClose(bl),'image/jpeg',.92)};
+async function pickPhoto(f){if(!f)return;const bl=await openCrop(f);if(bl)ocr(bl)}
+$('#snap').onchange=e=>{pickPhoto(e.target.files[0]);e.target.value=''};$('#pick').onchange=e=>{pickPhoto(e.target.files[0]);e.target.value=''};
 
 /* ---------- poster + zoom ---------- */
 const AR=1206/1774;let cur=null,lastZone=-1,tz=0;
