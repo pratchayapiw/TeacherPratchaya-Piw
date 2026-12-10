@@ -90,6 +90,30 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 .stat{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .stat span{background:#fff;border-radius:12px;padding:4px 10px;font-family:'Kanit';font-size:14px;box-shadow:inset 0 0 0 2px #e2d3ad}
 .hidden{display:none!important}
+.prac{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;color:#e7f1ff;font-family:'Kanit';font-size:14.5px}
+.prac input{width:20px;height:20px}
+.pbadge{background:#ffd23f;color:#3d2c00;border-radius:10px;padding:2px 8px;font-size:13px}
+.msn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.msn div{border-radius:14px;padding:8px 6px;text-align:center;background:#fff;box-shadow:inset 0 0 0 2px #e2d3ad;font-family:'Kanit';font-size:13.5px;line-height:1.25;color:#5a6470;transition:.3s}
+.msn div i{display:block;font-style:normal;font-size:24px;filter:grayscale(1);opacity:.5}
+.msn div b{display:block;color:#173e8a;font-size:14.5px}
+.msn div.done{background:#e7f7ec;box-shadow:inset 0 0 0 3px #2e9a52;color:#1d6b38}
+.msn div.done i{filter:none;opacity:1;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.fix{margin-top:8px;font-family:'Kanit';font-size:14px;color:#8a5a00;min-height:4px}
+.res .lv{display:inline-block;background:rgba(255,255,255,.22);border-radius:10px;padding:1px 8px;font-size:12.5px;margin-left:6px;vertical-align:middle}
+.res .sent{background:#fff;color:#123;border-radius:12px;padding:8px 10px;margin-top:8px;font-family:'Nunito';font-weight:800;font-size:18px;line-height:1.7}
+.res .sent u{text-decoration:none;border-bottom:4px solid #ff3b30;background:#ffe3e0;border-radius:4px;padding:0 2px}
+.res .sent .car{color:#ff3b30;font-weight:900;margin-left:2px}
+.res .rule{background:rgba(0,0,0,.18);border-radius:12px;padding:8px 10px;margin-top:8px;font-family:'Sarabun';font-size:15px;line-height:1.55}
+.res .rule li{margin:2px 0}
+.res .steps{display:flex;gap:4px;margin-top:8px}.res .steps i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.3)}.res .steps i.on{background:#fff}
+.fxo{position:fixed;inset:0;z-index:150;background:rgba(5,25,55,.7);display:none;align-items:center;justify-content:center}
+.fxo.show{display:flex}
+.fxo>div{background:linear-gradient(160deg,#fff7d1,#ffe07a);border-radius:26px;padding:22px 20px;text-align:center;max-width:86vw;font-family:'Kanit';box-shadow:0 20px 50px rgba(0,0,0,.4);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.fxm{font-size:84px;animation:spin 1.6s ease-in-out infinite}@keyframes spin{50%{transform:rotate(-12deg) scale(1.12)}}
+.fxo b{display:block;font-size:30px;color:#8a5a00;letter-spacing:1px}.fxo p{font-size:16px;color:#5a4300;margin:6px 0 12px}
+.fxo button{border:0;border-radius:14px;padding:11px 22px;font-family:'Kanit';font-weight:700;font-size:17px;background:#2e9a52;color:#fff}
+.hist .ph{width:44px;height:30px;object-fit:cover;border-radius:6px;flex:0 0 auto}
 .crop{position:fixed;inset:0;z-index:200;background:#0a1f3d;display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));gap:10px;touch-action:none}
 .crop.show{display:flex}
 .cbar{color:#fff;font-family:'Kanit';text-align:center}.cbar b{display:block;font-size:19px}.cbar small{opacity:.75;font-size:13px}
@@ -132,13 +156,19 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
     <div class="teams" id="teams"></div>
     <div class="note">🤝 ทีมคละ เก่ง · กลาง · อ่อน — ช่วยกันแต่งและแก้ประโยคจนเต่ากลับเข้า SAFE ZONE ทุกประโยคจะถูกบันทึกเป็นผลงานของทีม</div>
   </div>
+  <label class="prac"><input type="checkbox" id="practice"> 🧪 โหมดซ้อม — ลองใช้ได้ แต่ไม่นับในผลวิเคราะห์</label>
   <button class="go" id="enter" disabled>🚀 เข้าสู่ภารกิจ</button>
-  <a class="tlink" href="../eco-heroes/#lfa">👩‍🏫 ครู: ดูผลวิเคราะห์ของทุกทีม</a>
+  <a class="tlink" href="teacher.html">👩‍🏫 ครู: Live Board · วิเคราะห์ · รายงาน PA</a>
 </section>
 
 <!-- ===== MAIN ===== -->
 <section id="main" class="hidden">
-  <div class="bar"><span class="tm" id="who"></span><button id="change">เปลี่ยนทีม</button></div>
+  <div class="bar"><span class="tm" id="who"></span><span class="pbadge hidden" id="pbadge">🧪 ซ้อม</span><button id="change">เปลี่ยนทีม</button></div>
+  <div class="card mis">
+    <h2>🗺️ ภารกิจช่วยโลก 3 ด่าน</h2>
+    <div class="msn" id="msn"></div>
+    <div class="fix" id="fix"></div>
+  </div>
   <div class="card">
     <h2>✍️ ส่งประโยคของทีม</h2>
     <div class="cam">
@@ -164,6 +194,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   </div>
 
   <div class="res" id="res"></div>
+  <div class="fxo" id="fxo"><div><div class="fxm">🏅</div><b>ECO-FIXER!</b><p id="fxt"></p><button id="fxok">เยี่ยม! ไปต่อ</button></div></div>
 
   <div class="card">
     <h2>📜 บันทึกภารกิจของทีม</h2>
@@ -202,29 +233,30 @@ const THIRD=new Set('he she it everyone everybody someone somebody nobody everyt
 const DET=['the','my','your','our','their','his','her','this','that','these','those','a','an','some','many','all','no','every','each'];
 const isPast=v=>PAST.has(v)||(/[a-z]{2,}ed$/.test(v)&&!BADV2[v]);
 function analyze(raw){
-  const hits=new Map();const add=(n,msg)=>{if(!hits.has(n))hits.set(n,[]);hits.get(n).push(msg)};
+  const hits=new Map();hits.marks=[];const add=(n,msg,w)=>{if(!hits.has(n))hits.set(n,[]);hits.get(n).push(msg);if(w)hits.marks.push({n,w})};
   const s=raw.trim();if(!s)return null;
   const low=s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ,.!?]/g,' ').replace(/\s+/g,' ').trim();
-  if(!/\bif\b/.test(low)){add(8,'ไม่พบคำว่า If — ยังไม่ใช่ประโยคเงื่อนไข');return hits}
+  if(!/\bif\b/.test(low)){add(8,'ไม่พบคำว่า If — ยังไม่ใช่ประโยคเงื่อนไข','*ALL');return hits}
+  hits.ifFirst=/^if\b/.test(low);
   let ifc,mainc;const ifFirst=/^if\b/.test(low);
   if(ifFirst){const k=low.indexOf(',');
-    if(k<0){add(7,'If อยู่หน้าประโยค แต่ไม่มีคอมม่าคั่นกลาง');
-      const m=low.match(/^(if .*?)\s((?:[a-z]+ )?(?:will|won't|would|wouldn't|[a-z]+'ll|[a-z]+'d)\b.*)$/);
-      if(m){ifc=m[1];mainc=m[2]}else{ifc=low;mainc=''}}
+    if(k<0){const ws=low.replace(/[.!?]/g,'').split(' '),wi=[];ws.forEach((w,i)=>{if(i>1&&/^(will|won't|would|wouldn't)$|'ll$|'d$/.test(w))wi.push(i)});
+      if(wi.length){const L=wi[wi.length-1];let st=/'ll$|'d$/.test(ws[L])?L:L-1;if(st>2&&DET.includes(ws[st-1]))st--;ifc=ws.slice(0,st).join(' ');mainc=ws.slice(st).join(' ')}else{ifc=low;mainc=''}
+      add(7,'If อยู่หน้าประโยค แต่ไม่มีคอมม่าคั่นกลาง','^'+ifc.split(' ').pop())}
     else{ifc=low.slice(0,k);mainc=low.slice(k+1)}}
   else{const k=low.search(/\bif\b/);mainc=low.slice(0,k);ifc=low.slice(k);
-    if(/,\s*$/.test(mainc.trim())||/,\s*if\b/.test(low))add(7,'If อยู่กลางประโยค แต่ใส่คอมม่าหน้า If');}
+    if(/,\s*$/.test(mainc.trim())||/,\s*if\b/.test(low))add(7,'If อยู่กลางประโยค แต่ใส่คอมม่าหน้า If',',');}
   ifc=ifc.replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();mainc=(mainc||'').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
   const iw=ifc.split(' ').slice(1),mw=mainc?mainc.split(' '):[];
   const isWill=w=>/^(will|won't)$/.test(w)||/'ll$/.test(w), isWould=w=>/^(would|wouldn't)$/.test(w)||/'d$/.test(w);
   const ifWill=iw.some(isWill),ifWould=iw.some(isWould),mWill=mw.some(isWill),mWould=mw.some(isWould);
-  if(ifWould&&!mWould&&!mWill)add(6,'would อยู่ในส่วน If แต่ส่วนผลไม่มี would — สลับที่กัน');
-  else if(ifWill||ifWould)add(4,`มี ${ifWill?'will':'would'} อยู่หลัง If`);
+  if(ifWould&&!mWould&&!mWill)add(6,'would อยู่ในส่วน If แต่ส่วนผลไม่มี would — สลับที่กัน','if:'+iw.find(isWould));
+  else if(ifWill||ifWould)add(4,`มี ${ifWill?'will':'would'} อยู่หลัง If`,'if:'+iw.find(w=>isWill(w)||isWould(w)));
   const type=mWill&&!mWould?1:mWould&&!mWill?2:0;
   if(!mainc)add(8,'ยังไม่มีส่วนผลลัพธ์ (main clause)');
-  else if(!type&&!(ifWould&&!mWould))add(5,'ส่วนผลไม่มี will (Type 1) หรือ would (Type 2)');
+  else if(!type&&!(ifWould&&!mWould))add(5,'ส่วนผลไม่มี will (Type 1) หรือ would (Type 2)','*MAIN');
   // misspelled V2 anywhere
-  [...iw,...mw].forEach(w=>{if(BADV2[w])add(3,`${w} → ควรเป็น ${BADV2[w]}`)});
+  [...iw,...mw].forEach(w=>{if(BADV2[w])add(3,`${w} → ควรเป็น ${BADV2[w]}`,w)});
   // subject / verb in if-clause
   let si=1;if(DET.includes(iw[0]))si=2;
   const subj=iw.slice(0,si).join(' ');let verb=iw[si]||'';
@@ -233,17 +265,17 @@ function analyze(raw){
   const third=!plural&&(THIRD.has(subj)||(si===2&&!/s$/.test(iw[1]||'')&&!['these','those','many','all','some'].includes(iw[0])&&!['fish','sheep','people','children'].includes(iw[1])));
   if(!(ifWill||ifWould)&&verb&&!BADV2[verb]){
     if(type===1){
-      if(verb==="didn't"||(isPast(verb)&&!['read','put','cut','let','set','hit','hurt','cost','shut'].includes(verb)))add(5,`Type 1 (will) แต่หลัง If ใช้ ${verb} (อดีต) — มิติเวลาไม่ตรงกัน`);
-      else if(third&&verb==="don't")add(1,`ประธาน ${subj} เป็นเอกพจน์ → doesn't`);
-      else if(third&&!/s$/.test(verb)&&!["doesn't",'can','must','was','were','had','did'].includes(verb))add(1,`ประธาน ${subj} เป็นเอกพจน์ → ${verb} ต้องเติม s/es`);
-      else if(plural&&verb==="doesn't")add(1,`ประธาน ${subj} → ใช้ don't`);
-      else if(subj==='i'&&verb==='is')add(1,'ประธาน I → ใช้ am');
-      else if(plural&&subj!=='i'&&verb==='is')add(1,`ประธาน ${subj} → ใช้ are`);
-      else if(plural&&(verb==='has'||verb==='does'||(/[^s]s$/.test(verb)&&!/(us|is)$/.test(verb)&&verb.length>2)))add(1,`ประธาน ${subj} ไม่ใช่เอกพจน์บุรุษที่ 3 → ${verb} ห้ามเติม s/es`);
+      if(verb==="didn't"||(isPast(verb)&&!['read','put','cut','let','set','hit','hurt','cost','shut'].includes(verb)))add(5,`Type 1 (will) แต่หลัง If ใช้ ${verb} (อดีต) — มิติเวลาไม่ตรงกัน`,'if:'+verb);
+      else if(third&&verb==="don't")add(1,`ประธาน ${subj} เป็นเอกพจน์ → doesn't`,'if:'+verb);
+      else if(third&&!/s$/.test(verb)&&!["doesn't",'can','must','was','were','had','did'].includes(verb))add(1,`ประธาน ${subj} เป็นเอกพจน์ → ${verb} ต้องเติม s/es`,'if:'+verb);
+      else if(plural&&verb==="doesn't")add(1,`ประธาน ${subj} → ใช้ don't`,'if:'+verb);
+      else if(subj==='i'&&verb==='is')add(1,'ประธาน I → ใช้ am','if:'+verb);
+      else if(plural&&subj!=='i'&&verb==='is')add(1,`ประธาน ${subj} → ใช้ are`,'if:'+verb);
+      else if(plural&&(verb==='has'||verb==='does'||(/[^s]s$/.test(verb)&&!/(us|is)$/.test(verb)&&verb.length>2)))add(1,`ประธาน ${subj} ไม่ใช่เอกพจน์บุรุษที่ 3 → ${verb} ห้ามเติม s/es`,'if:'+verb);
     }
     if(type===2){
-      if(PRES.has(verb)||verb==="don't"||verb==="doesn't"||(!isPast(verb)&&verb!=="didn't"&&!/^(could|might)$/.test(verb)))add(5,`Type 2 (would) แต่หลัง If ใช้ ${verb} — ต้องเป็นช่อง 2 หรือ WERE`);
-      else if(verb==='was')add(5,'Type 2 ใช้ WERE กับทุกประธาน (If I were…)');
+      if(PRES.has(verb)||verb==="don't"||verb==="doesn't"||(!isPast(verb)&&verb!=="didn't"&&!/^(could|might)$/.test(verb)))add(5,`Type 2 (would) แต่หลัง If ใช้ ${verb} — ต้องเป็นช่อง 2 หรือ WERE`,'if:'+verb);
+      else if(verb==='was')add(5,'Type 2 ใช้ WERE กับทุกประธาน (If I were…)','if:was');
     }
   }
   // verb after will/would
@@ -252,9 +284,9 @@ function analyze(raw){
     const okS=['this','is','was','has','us','plus','bus','gas','focus','discuss','pass','miss','kiss','cross','express','process','dress','guess','less','toss','boss'];
     const okEd=['need','feed','seed','bleed','breed','speed','succeed','proceed','exceed','shed','bed','red'];
     if(!nx)add(8,'หลัง will / would ยังไม่มีกริยา');
-    else if(BADV2[nx]||(/ed$/.test(nx)&&nx.length>3&&!okEd.includes(nx))||PAST.has(nx)&&!['read','put','cut','let','set','hit','hurt','cost','shut'].includes(nx))add(2,`${nx} หลัง will/would ต้องเป็น V.inf`);
-    else if(/ing$/.test(nx)&&nx.length>4)add(2,`${nx} หลัง will/would ต้องเป็น V.inf`);
-    else if(/[^s]s$/.test(nx)&&nx.length>3&&!okS.includes(nx))add(2,`${nx} หลัง will/would ต้องไม่เติม s/es`);
+    else if(BADV2[nx]||(/ed$/.test(nx)&&nx.length>3&&!okEd.includes(nx))||PAST.has(nx)&&!['read','put','cut','let','set','hit','hurt','cost','shut'].includes(nx))add(2,`${nx} หลัง will/would ต้องเป็น V.inf`,'m:'+nx);
+    else if(/ing$/.test(nx)&&nx.length>4)add(2,`${nx} หลัง will/would ต้องเป็น V.inf`,'m:'+nx);
+    else if(/[^s]s$/.test(nx)&&nx.length>3&&!okS.includes(nx))add(2,`${nx} หลัง will/would ต้องไม่เติม s/es`,'m:'+nx);
   }
   return hits;
 }
@@ -281,9 +313,10 @@ function gate(){
   ok();
 }
 function ok(){$('#enter').disabled=!(room&&team)}
+$('#practice').checked=store.get('practice',false);$('#practice').onchange=e=>store.set('practice',e.target.checked);
 $('#enter').onclick=()=>{store.set('room',room);store.set('team',team);enter()};
 $('#change').onclick=()=>{$('#main').classList.add('hidden');$('#gate').classList.remove('hidden');gate();scrollTo(0,0)};
-function enter(){const t=TEAMS.find(x=>x[1]===team)||['🌍',team];$('#who').textContent=`${t[0]} ${team} · ม.4/${room}`;$('#gate').classList.add('hidden');$('#main').classList.remove('hidden');scrollTo(0,0);layout();zoomOut(true);hist();flush()}
+function enter(){$('#pbadge').classList.toggle('hidden',!PRACTICE());setTimeout(drawMissions,0);const t=TEAMS.find(x=>x[1]===team)||['🌍',team];$('#who').textContent=`${t[0]} ${team} · ม.4/${room}`;$('#gate').classList.add('hidden');$('#main').classList.remove('hidden');scrollTo(0,0);layout();zoomOut(true);hist();flush()}
 
 /* ---------- OCR ---------- */
 let tessP=null;
@@ -350,7 +383,7 @@ $('#cCancel').onclick=()=>cClose(null);
 $('#cOk').onclick=()=>{const im=CR.img,b=CR.box;const sx=b.x*im.width,sy=b.y*im.height,sw=b.w*im.width,sh=b.h*im.height;
   const k=Math.min(1,2400/sw),c=document.createElement('canvas');c.width=Math.max(1,sw*k|0);c.height=Math.max(1,sh*k|0);
   c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);c.toBlob(bl=>cClose(bl),'image/jpeg',.92)};
-async function pickPhoto(f){if(!f)return;const bl=await openCrop(f);if(bl)ocr(bl)}
+async function pickPhoto(f){if(!f)return;const bl=await openCrop(f);if(bl){lastPhoto=bl;ocr(bl)}}
 $('#snap').onchange=e=>{pickPhoto(e.target.files[0]);e.target.value=''};$('#pick').onchange=e=>{pickPhoto(e.target.files[0]);e.target.value=''};
 
 /* ---------- poster + zoom ---------- */
@@ -381,28 +414,74 @@ function paint(z,hits){
 
 /* ---------- check ---------- */
 let busy=false;
+const MIS=[['🌱','ด่าน 1','Type 1 (will)'],['🌈','ด่าน 2','Type 2 (would)'],['🔄','ด่าน 3','Main clause ขึ้นต้น']];
+const PRACTICE=()=>store.get('practice',false);
+function skey(k){return k+'_'+room+'_'+team}
+function streak(){return store.get(skey('streak'),0)}function setStreak(v){store.set(skey('streak'),v)}
+function missions(){return store.get(skey('mis'),[false,false,false])}
+function fixes(){return store.get(skey('fixes'),0)}
+function drawMissions(){const m=missions();$('#msn').innerHTML=MIS.map((x,i)=>`<div class="${m[i]?'done':''}"><i>${m[i]?'✅':x[0]}</i><b>${x[1]}</b>${x[2]}</div>`).join('');
+  const f=fixes();$('#fix').innerHTML=(m.every(Boolean)?'🌍 <b>ช่วยโลกสำเร็จ!</b> ครบทั้ง 3 ด่าน · ':'')+(f?`🏅 Eco-Fixer ${f} ครั้ง — แก้ประโยคผิดจนถูกได้เอง`:'💡 ส่งประโยค SAFE ให้ครบ 3 แบบ เพื่อช่วยโลก')}
+function norm(w){return w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')}
+function markSentence(raw,h){const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const tk=raw.trim().split(/(\s+)/);const words=tk.map((t,i)=>i%2?null:norm(t));
+  const ifIdx=words.findIndex(w=>w==='if');const ifFirst=ifIdx===0;
+  let ifEnd=tk.length;if(ifIdx>=0){if(ifFirst){const c=tk.findIndex((t,i)=>i%2===0&&/,$/.test(t));if(c>=0)ifEnd=c+1;else{let L=-1;words.forEach((w,i)=>{if(i>2&&w&&/^(will|won't|would|wouldn't)$|'ll$|'d$/.test(w))L=i});if(L<0)ifEnd=tk.length;else{let st=/'ll$|'d$/.test(words[L])?L:L-2;if(st>4&&DET.includes(words[st-2]))st-=2;ifEnd=st}}}}
+  const inIf=i=>ifIdx>=0&&(ifFirst?i>=ifIdx&&i<ifEnd:i>=ifIdx);
+  const U=new Set(),C=new Set();
+  (h.marks||[]).forEach(({w})=>{
+    if(w==='*ALL'){tk.forEach((_,i)=>{if(i%2===0)U.add(i)});return}
+    if(w==='*MAIN'){tk.forEach((_,i)=>{if(i%2===0&&!inIf(i))U.add(i)});return}
+    if(w===','){const i=tk.findIndex((t,i)=>i%2===0&&/,$/.test(t)&&words[i+2]==='if');if(i>=0)C.add(i+'c');return}
+    if(w.startsWith('^')){const t=w.slice(1);const i=words.findIndex((x,i)=>x===t&&inIf(i));if(i>=0)C.add(i);return}
+    let t=w,scope=null;if(w.startsWith('if:')){t=w.slice(3);scope='if'}else if(w.startsWith('m:')){t=w.slice(2);scope='m'}
+    const i=words.findIndex((x,i)=>x===t&&(scope==='if'?inIf(i)&&i!==ifIdx:scope==='m'?!inIf(i):true));if(i>=0)U.add(i)});
+  return tk.map((t,i)=>{if(i%2)return t;let o=esc(t);if(C.has(i+'c'))o=esc(t.slice(0,-1))+'<u>,</u>';if(U.has(i))o=`<u>${o}</u>`;if(C.has(i))o+='<span class="car">⌃,</span>';return o}).join('')}
+function ctypeOf(t){return /\b(would|wouldn't)\b|'d\b/i.test(t)?2:/\b(will|won't)\b|'ll\b/i.test(t)?1:0}
 $('#check').onclick=async()=>{
   const txt=$('#sent').value.trim();if(!txt){$('#hint').textContent='✍️ ถ่ายรูปหรือพิมพ์ประโยคก่อนนะ';$('#sent').focus();return}
   if(busy)return;busy=true;
   const h=analyze(txt);let z=0;h.forEach((_,n)=>z=Math.max(z,CP_ZONE[n]));lastZone=z;
+  const prev=streak();const lv=z?Math.min(4,prev+1):0;
   $('#res').classList.remove('show');$('#zbtn').classList.add('show');
   cam(null,false,.5);glide($('#pz'));
   await new Promise(r=>setTimeout(r,650));
   cam(follow(tz),false,.7);await new Promise(r=>setTimeout(r,800));
-  paint(z,h.keys());cam(follow(z),false,1.6);tz=z;
+  paint(z,lv>=2?h.keys():[]);cam(follow(z),false,1.6);tz=z;
   await new Promise(r=>setTimeout(r,1700));beep(z?'no':'ok');
-  cam(zoneRect(z),false,1.1);
-  setTimeout(()=>{showRes(z,h);if(!z)confetti();busy=false},1200);
-  save({room,team,student_no:null,sentence:txt.slice(0,400),zone:z,auto_zone:z,cps:[...h.keys()].sort((a,b)=>a-b),ctype:/\b(would|wouldn't)\b|'d\b/i.test(txt)?2:/\b(will|won't)\b|'ll\b/i.test(txt)?1:0});
+  if(!z||lv>=2)cam(zoneRect(z),false,1.1);
+  const ct=ctypeOf(txt),mf=!(h.ifFirst===true);
+  let fixed=false,newMis=[];
+  if(!z){if(prev>0){fixed=true;store.set(skey('fixes'),fixes()+1)}setStreak(0);
+    const m=missions();if(ct===1&&!m[0]){m[0]=true;newMis.push(0)}if(ct===2&&!m[1]){m[1]=true;newMis.push(1)}if(mf&&ct&&!m[2]){m[2]=true;newMis.push(2)}store.set(skey('mis'),m)}
+  else setStreak(prev+1);
+  setTimeout(()=>{showRes(z,h,lv,txt,newMis);drawMissions();if(lv>=3)setTimeout(()=>glide($('#res')),900);
+    if(!z){confetti();if(fixed){$('#fxt').textContent=`ทีมแก้ประโยคจนกลับเข้า SAFE ได้เอง หลังพยายาม ${prev} ครั้ง — นี่แหละฮีโร่ตัวจริง!`;setTimeout(()=>$('#fxo').classList.add('show'),700)}}
+    busy=false},z&&lv<2?200:1200);
+  save({room,team,student_no:null,sentence:txt.slice(0,400),zone:z,auto_zone:z,cps:[...h.keys()].sort((a,b)=>a-b),ctype:ct,hint_level:lv,attempt:z?prev+1:prev,main_first:mf,practice:PRACTICE()});
 };
-function showRes(z,h){const r=$('#res');r.style.background=ZC[z];r.innerHTML=`<div class="z">${ZONES[z].ic} ${ZN[z]} ZONE</div><p>${ZMSG[z]}</p>${z?`<small>📍 พบจุดต้องแก้ ${h.size} จุด — ดูหมุดบนการ์ดคำใบ้ด้านบน</small>`:'<small>ลองแต่งประโยคใหม่อีกแบบ (Type 1 / Type 2 / Main Clause ขึ้นก่อน) ได้เลย!</small>'}`;r.classList.add('show')}
+$('#fxok').onclick=()=>$('#fxo').classList.remove('show');
+const LVTXT=['','คำใบ้ขั้น 1: บอกโซน','คำใบ้ขั้น 2: ชี้ตำแหน่งในโซน','คำใบ้ขั้น 3: ขีดเส้นใต้คำที่ผิด','คำใบ้ขั้น 4: บอกกฎ'];
+const LVNEXT=['','ลองช่วยกันหาเองก่อน ถ้ายังผิด ครั้งหน้าจะมีหมุดชี้ตำแหน่งบนการ์ด','ดูหมุด 📍 บนการ์ดคำใบ้ แล้วช่วยกันหาคำที่ผิด','คำที่ขีดเส้นใต้คือจุดที่ต้องแก้ ลองแก้ให้ถูก','อ่านกฎด้านล่าง แล้วแก้ประโยคให้ถูก'];
+function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=ZC[z];
+  let body='';
+  if(!z)body=`<p>${ZMSG[0]}</p>`+(newMis.length?`<small>🎉 ผ่าน${newMis.map(i=>MIS[i][1]+' ('+MIS[i][2]+')').join(' และ ')}!</small>`:'<small>ลองแต่งอีกแบบให้ครบ 3 ด่าน (Type 1 / Type 2 / Main clause ขึ้นต้น)</small>');
+  else{body=`<p>ประโยคอยู่ใน ${ZN[z]} ZONE — ${ZONES[z].big}</p><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div><small>${LVNEXT[lv]}</small>`;
+    if(lv>=3)body+=`<div class="sent">${markSentence(txt,h)}</div>`;
+    if(lv>=4)body+=`<div class="rule"><b>📘 กฎที่ต้องใช้</b><ul style="margin:4px 0 0;padding-left:18px">${[...h.entries()].map(([n,ms])=>`<li><b>จุดที่ ${CP_NO[n]}:</b> ${CPS[n]}<br><span style="opacity:.9">→ ${ms.join(' · ')}</span></li>`).join('')}</ul></div>`}
+  r.innerHTML=`<div class="z">${ZONES[z].ic} ${ZN[z]} ZONE${z?`<span class="lv">${LVTXT[lv]}</span>`:''}</div>${body}`;r.classList.add('show')}
 
 /* ---------- evidence ---------- */
 const LT='eh_lifeline_logs';
 function q(){return store.get('q',[])}function qs(v){store.set('q',v)}
 function mine(){return store.get('mine',[])}
+let lastPhoto=null,lastPhotoText='';
+async function upPhoto(){if(!lastPhoto||!SBX)return null;const bl=lastPhoto;lastPhoto=null;
+  try{const img=await loadImg(URL.createObjectURL(bl));const k=Math.min(1,1200/img.width),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const small=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));const path=`m4-${room}/${team.replace(/\W+/g,'-')}/${Date.now()}.jpg`;
+    const {error}=await SBX.storage.from('eh-lifeline-photos').upload(path,small,{contentType:'image/jpeg'});return error?null:path}catch(e){return null}}
 async function save(row){const m=mine();m.push({...row,t:Date.now()});store.set('mine',m.slice(-200));hist();
-  try{if(!SBX)throw 0;const {error}=await SBX.from(LT).insert(row);if(error)throw error;flush()}catch(e){const a=q();a.push(row);qs(a)}}
+  try{if(!SBX)throw 0;if(lastPhoto)row.photo_path=await upPhoto();const {error}=await SBX.from(LT).insert(row);if(error)throw error;flush()}catch(e){const a=q();a.push(row);qs(a)}}
 async function flush(){const a=q();if(!a.length||!SBX)return;try{const {error}=await SBX.from(LT).insert(a);if(!error)qs([])}catch(e){}}
 function hist(){const today=new Date();today.setHours(0,0,0,0);
   const m=mine().filter(r=>r.team===team&&r.room===room&&r.t>=today.getTime());
