@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b4f95">
+<meta name="theme-color" content="#04142b">
 <title>THE ECO-CRISIS LIFELINE · Eco-Heroes</title>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -133,8 +133,11 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 #main{padding-bottom:70vh}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 </style>
+<link rel="stylesheet" href="lumi.css">
 </head>
-<body>
+<body class="lumi">
+<div class="lg-bg" aria-hidden="true"><div class="lg-orb a"></div><div class="lg-orb b"></div><div class="lg-orb c"></div><div class="lg-rays"></div><div class="lg-caustic"></div><div class="lg-grain"></div></div>
+<script>(()=>{const b=document.querySelector('.lg-bg');const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:16;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='lg-bub';const s=4+Math.random()*14;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*80}px;opacity:${.35+Math.random()*.5}`;b.appendChild(e)}})()</script>
 <canvas id="cf"></canvas>
 <div class="crop" id="crop">
   <div class="cbar"><b>✂️ ครอบเฉพาะประโยคที่ต้องการ</b><small>ลากกรอบ/มุมให้พอดีประโยค · ใช้ 2 นิ้วไม่ได้ ให้ลากมุม</small></div>
@@ -463,7 +466,7 @@ $('#check').onclick=async()=>{
 $('#fxok').onclick=()=>$('#fxo').classList.remove('show');
 const LVTXT=['','คำใบ้ขั้น 1: บอกโซน','คำใบ้ขั้น 2: ชี้ตำแหน่งในโซน','คำใบ้ขั้น 3: ขีดเส้นใต้คำที่ผิด','คำใบ้ขั้น 4: บอกกฎ'];
 const LVNEXT=['','ลองช่วยกันหาเองก่อน ถ้ายังผิด ครั้งหน้าจะมีหมุดชี้ตำแหน่งบนการ์ด','ดูหมุด 📍 บนการ์ดคำใบ้ แล้วช่วยกันหาคำที่ผิด','คำที่ขีดเส้นใต้คือจุดที่ต้องแก้ ลองแก้ให้ถูก','อ่านกฎด้านล่าง แล้วแก้ประโยคให้ถูก'];
-function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=ZC[z];
+function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=`linear-gradient(140deg,${ZC[z]}e6,${ZC[z]}99)`;r.style.boxShadow=`0 0 34px ${ZC[z]}aa,0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)`;
   let body='';
   if(!z)body=`<p>${ZMSG[0]}</p>`+(newMis.length?`<small>🎉 ผ่าน${newMis.map(i=>MIS[i][1]+' ('+MIS[i][2]+')').join(' และ ')}!</small>`:'<small>ลองแต่งอีกแบบให้ครบ 3 ด่าน (Type 1 / Type 2 / Main clause ขึ้นต้น)</small>');
   else{body=`<p>ประโยคอยู่ใน ${ZN[z]} ZONE — ${ZONES[z].big}</p><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div><small>${LVNEXT[lv]}</small>`;
