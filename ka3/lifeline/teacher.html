@@ -49,11 +49,13 @@ h3{font-family:'Kanit';color:#173e8a;font-size:17px;margin:14px 0 8px}
 @container (max-width:330px){.lane h4{flex-wrap:wrap;row-gap:0}.lane h4 .n{flex-basis:100%;font-size:max(13px,calc(var(--u)*14))}}
 .track{position:relative;flex:1;min-height:calc(var(--u)*44);max-height:calc(var(--u)*110);margin:calc(var(--u)*6) 0;border-radius:14px;background:linear-gradient(90deg,#2e9a52 0 25%,#e0a400 25% 50%,#d8432f 50% 75%,#222 75%);overflow:hidden}
 .track span{position:absolute;top:calc(var(--u)*3);font-family:'Kanit';font-weight:600;font-size:min(calc(var(--u)*14),4.4cqw);color:#fff;width:25%;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.4);white-space:nowrap;overflow:hidden}
-@container (max-width:330px){.lane .ms.ms{flex-wrap:nowrap;gap:3px}.lane .ms.ms i{padding:0 4px}.lane .ms i.w{display:none}.track span em{display:none}.track span{font-size:max(15px,calc(var(--u)*16))}}
+@container (max-width:330px){.track span{top:2px!important}.track img{top:64%!important;height:62%!important}.lane .ms.ms{flex-wrap:nowrap;gap:3px}.lane .ms.ms i{padding:0 4px;font-size:max(12.5px,calc(var(--u)*13))}.lane .ms i.w{display:none}.track span em{display:none}.track span{font-size:max(13px,calc(var(--u)*13))}}
 .track span em{font-style:normal}
+.lanes.auto .track{flex:none;height:64px}
+.lanes.auto .lane h4{font-size:18px}.lanes.auto .lane h4 .tn{white-space:normal;line-height:1.15}
 .track img{position:absolute;top:60%;height:72%;transform:translate(-50%,-50%);transition:left 1.2s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .lane .ms{display:flex;gap:5px;font-size:max(13px,calc(var(--u)*15));font-family:'Kanit';flex-wrap:wrap}
-.lane .ms i{font-style:normal;border-radius:9px;padding:1px 8px;background:#eef0f3;color:#6a727c}
+.lane .ms i{white-space:nowrap;font-style:normal;border-radius:9px;padding:1px 8px;background:#eef0f3;color:#6a727c}
 .lane .ms i.d{background:#e7f7ec;color:#1d6b38;font-weight:600}
 .lane .last{font-family:'Nunito';font-weight:800;font-size:max(13.5px,calc(var(--u)*16.5));line-height:1.3;margin-top:calc(var(--u)*5);color:#223;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lane .last .zb{font-size:calc(var(--u)*13);vertical-align:2px}
@@ -236,6 +238,8 @@ function renderLive(){const r=$('#fRoom').value;const G=groups(ROWS);
     <div class="last">${g.last?`${zb(g.last.zone)} ${esc(g.last.sentence)}`:''}</div></div>`}).join('')}</div>
 `;bindFs();fitLive()}
 function fitLive(){const P=$('#p-live'),L=P.querySelector('.lanes');if(!L||!P.classList.contains('on'))return;
+  if(innerWidth<600&&!document.body.classList.contains('fs')){L.style.height='auto';L.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';L.style.gridTemplateRows='none';L.style.setProperty('--u','1px');L.classList.add('auto');return}
+  L.classList.remove('auto');
   const n=L.children.length,top=L.getBoundingClientRect().top,H=Math.max(300,innerHeight-top-30),Wd=L.clientWidth;
   let best=null;for(let c=1;c<=Math.min(n,6);c++){const r=Math.ceil(n/c),w=(Wd-(c-1)*10)/c,h=(H-(r-1)*10)/r;const u=Math.min(w/300,h/(w<330?205:172));if(!best||u>best.u)best={c,r,u}}
   L.style.gridTemplateColumns=`repeat(${best.c},minmax(0,1fr))`;L.style.gridTemplateRows=`repeat(${best.r},minmax(0,1fr))`;L.style.height=H+'px';L.style.setProperty('--u',Math.max(.85,Math.min(2.4,best.u)).toFixed(3)+'px')}
