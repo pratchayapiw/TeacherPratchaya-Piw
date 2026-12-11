@@ -2,7 +2,7 @@
 <title>ECO HERO PLANET RESCUE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Mali:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a game table — board wheel on the left, the round's step-by-step action panel on the right, team supplies along the bottom. */
 :root{
@@ -344,8 +344,8 @@ button{border-radius:12px;background:var(--surface);border-color:var(--line)}
 
 .board svg{max-width:560px}
 .zone-hit{fill:transparent;stroke:transparent;stroke-width:0;pointer-events:none}
-.zone-hit.on{fill:rgba(255,70,40,.22);stroke:#ff4b2b;stroke-width:4;stroke-linejoin:round;animation:zonepulse 1s ease-in-out infinite}
-@keyframes zonepulse{50%{fill:rgba(255,70,40,.42);stroke-width:6}}
+.zone-hit.on{fill:rgba(255,70,40,.22);stroke:#ff4b2b;stroke-width:8;stroke-linejoin:round;animation:zonepulse 1s ease-in-out infinite}
+@keyframes zonepulse{50%{fill:rgba(255,70,40,.42);stroke-width:12}}
 .crisis-now{animation:crisispulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes crisispulse{50%{transform:scale(1.15)}}
 .wtok{animation:tokdrop .5s cubic-bezier(.2,1.6,.4,1) both}
@@ -423,6 +423,75 @@ button{border-radius:999px}
 .board svg{max-width:500px;filter:drop-shadow(0 18px 24px rgba(29,47,107,.28))}
 .crisis-badge{filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 @media (max-width:760px){:root:not([data-theme="dark"]) body{background:url("bg-left.png") left top/auto 60vh no-repeat fixed,url("bg-right.png") right bottom/auto 60vh no-repeat fixed,#fffdf6!important}}
+
+/* ================= LAYOUT · one flowing page ================= */
+.wrap{max-width:1320px;gap:18px}
+.top{position:sticky;top:8px;z-index:15;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:2px solid #fff;border-radius:26px;padding:10px 16px;box-shadow:0 14px 30px -20px rgba(29,47,107,.55)}
+.top .brand p{margin-top:2px}
+.hud .chip{box-shadow:none;border:1px solid #eef0f4;background:#fff}
+.main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px}
+/* left: the wheel floats on the page (no box) and stays in view while the right side scrolls */
+.main>.card.board,.bmain .bleft{position:sticky;top:104px;align-self:start}
+.card.board{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.board svg{max-width:600px;width:100%;filter:drop-shadow(0 22px 26px rgba(29,47,107,.28))}
+.bleft{gap:14px}
+.bleft .disaster{margin-top:-6px}
+/* right: one panel, sections separated by space instead of boxes in boxes */
+.bmain>.stack:last-child>.card:first-child,.main>.card.panel{background:rgba(255,255,255,.92);border-radius:28px;padding:20px}
+.task{background:linear-gradient(90deg,#fff8d8,#eef8ff);border:0;border-radius:18px}
+.matbar h3{font-size:1.15rem}
+.hand .grp{gap:10px}
+.records{background:rgba(255,255,255,.85)!important}
+@media (max-width:900px){.main>.card.board,.bmain .bleft{position:static}.top{position:static}.board svg{max-width:440px}}
+
+.brand h1{width:min(230px,56vw)!important;aspect-ratio:564/252!important;background:url("logo.png") left center/contain no-repeat!important}
+.top .brand h1{width:min(190px,50vw)!important}
+
+.heroban{background:radial-gradient(420px 300px at 85% 50%,rgba(255,226,90,.25),transparent 70%),linear-gradient(135deg,rgba(233,246,251,.85),rgba(255,246,214,.85))!important}
+.heroban::after{content:"";position:absolute;right:26px;top:50%;width:min(300px,34%);aspect-ratio:1;transform:translateY(-50%);background:var(--ph) center/contain no-repeat;filter:drop-shadow(0 14px 18px rgba(29,47,107,.3));animation:float 6s ease-in-out infinite;pointer-events:none}
+.heroban .brand,.heroban .tiles{max-width:60%}
+@media (max-width:900px){.main,.bmain{grid-template-columns:1fr!important}.board svg{max-width:360px}}
+@media (max-width:760px){.heroban::after{display:none}.heroban .brand,.heroban .tiles{max-width:none}}
+
+/* ================= HANDMADE PAPER CARDS ================= */
+:root{--hand:"Mali","Kanit",system-ui,sans-serif;
+ --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+ --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .25' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+.wcard{font-family:var(--hand)!important;font-weight:700;text-shadow:none!important;
+ background:var(--fibre),var(--paper),var(--wc)!important;
+ border:0!important;border-radius:7px 12px 6px 11px/11px 6px 12px 7px!important;
+ padding:7px 7px 9px!important;gap:5px;
+ box-shadow:0 1px 1px rgba(0,0,0,.12),2px 7px 10px -6px rgba(40,30,10,.5)!important;
+ transform:rotate(var(--tilt,0deg))}
+.wcard small{font-family:var(--hand);font-weight:700;font-size:.72rem;color:#fff;opacity:1;letter-spacing:.05em;text-shadow:0 1px 0 rgba(0,0,0,.28)}
+.wcard .tx{display:block;width:100%;box-sizing:border-box;text-align:center;
+ background:var(--paper),#fffcf2;color:#1e2a3d;font-size:1.08em;line-height:1.2;
+ padding:7px 6px 8px;border-radius:3px 7px 4px 6px/6px 3px 7px 4px;
+ box-shadow:inset 0 0 0 1px rgba(60,40,10,.07),0 1px 0 rgba(0,0,0,.08);transform:rotate(-.5deg)}
+.wcard .fl{background:#fffcf2!important;color:#1e2a3d!important;font-family:var(--hand);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.25);top:-7px!important;right:-6px!important;border-radius:50%!important;width:28px;height:28px;padding:0!important;line-height:28px!important;z-index:2}
+.hand .wcard:nth-child(5n+1){--tilt:-1.6deg}.hand .wcard:nth-child(5n+2){--tilt:1.1deg}.hand .wcard:nth-child(5n+3){--tilt:-.5deg}.hand .wcard:nth-child(5n+4){--tilt:1.7deg}.hand .wcard:nth-child(5n){--tilt:-1deg}
+.hand .wcard:hover{transform:translateY(-4px) rotate(calc(var(--tilt,0deg)*-1))}
+.slot .wcard{--tilt:-.8deg;overflow:visible}
+.slot:nth-child(odd) .wcard{--tilt:.9deg}
+.slot .wcard::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;transform:translateX(-50%) rotate(-4deg);
+ background:rgba(255,244,190,.85);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:1;
+ clip-path:polygon(0 8%,6% 0,12% 10%,18% 0,24% 8%,30% 0,70% 0,76% 9%,82% 0,88% 10%,94% 0,100% 8%,100% 92%,94% 100%,88% 90%,82% 100%,76% 92%,70% 100%,30% 100%,24% 90%,18% 100%,12% 92%,6% 100%,0 90%)}
+.slot{overflow:visible}
+/* disaster / mission / role cards: same craft paper */
+.disaster,.mission,.hero,.role{background-image:var(--paper)!important;border-radius:9px 15px 8px 14px/14px 8px 15px 9px!important}
+.disaster{transform:rotate(-.6deg);position:relative;overflow:visible!important}
+.disaster .head{border-radius:9px 15px 0 0/14px 8px 0 0}
+.disaster .head h3,.mission .mh{font-family:var(--hand)!important}
+.disaster .body{background:var(--paper),#fffcf2!important;border-radius:0 0 15px 14px/0 0 9px 15px}
+.disaster::before,.disaster::after{content:"";position:absolute;top:-10px;width:70px;height:20px;background:rgba(255,244,190,.85);box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:3}
+.disaster::before{left:22px;transform:rotate(-6deg)}.disaster::after{right:22px;transform:rotate(5deg)}
+.missions .mission:nth-child(odd){transform:rotate(-.7deg)}.missions .mission:nth-child(even){transform:rotate(.6deg)}
+.missions .mission:hover{transform:translateY(-3px) rotate(0)}
+@media (prefers-reduced-motion:reduce){.wcard,.disaster,.mission{transform:none!important}}
+.bmain .bleft{position:static!important}
+.wcard .tx{background:#fffcf2}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l5.2 7.2h-3l4.3 5.5H5.5L9.8 10h-3z"/><path d="M12 15.5V21"/><path d="M8.5 21h7"/></symbol><symbol id="ic-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol><symbol id="ic-river" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.6 4.6 6 7.9 6 11.1a6 6 0 0 1-12 0c0-3.2 2.4-6.5 6-11.1z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol><symbol id="ic-polar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.6 4.3L12 6.6l2.4-2.3M9.6 19.7l2.4-2.3 2.4 2.3M4.4 10.6l3.2-.9-.8-3.2M19.6 13.4l-3.2.9.8 3.2M19.6 10.6l-3.2-.9.8-3.2M4.4 13.4l3.2.9-.8 3.2"/></symbol><symbol id="ic-wild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.3" cy="10.2" r="1.7"/><circle cx="9.8" cy="6.2" r="1.7"/><circle cx="14.2" cy="6.2" r="1.7"/><circle cx="17.7" cy="10.2" r="1.7"/><path d="M12 11.6c-3 0-5.4 3.2-5.4 5.5 0 1.7 1.3 2.4 2.8 2.4 1.2 0 1.6-.6 2.6-.6s1.4.6 2.6.6c1.5 0 2.8-.7 2.8-2.4 0-2.3-2.4-5.5-5.4-5.5z"/></symbol><symbol id="ic-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4h6v17"/><path d="M16 21v-9h3.5v9"/><path d="M12.4 8h1.2M12.4 11.5h1.2M12.4 15h1.2"/><path d="M19.5 7.5c0-2 1.3-3.4 3-3.5-.1 1.9-1.3 3.4-3 3.5z"/></symbol><symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 11 10 5 20 4c-.8 10-6.8 15.5-15 15.5z"/><path d="M5 19.5l8.5-8.5"/></symbol><symbol id="ic-water" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3 4 5 6.8 5 9.4a5 5 0 0 1-10 0c0-2.6 2-5.4 5-9.4z"/><path d="M3 20.5c2 0 2-1.2 4.5-1.2S9.5 20.5 12 20.5s2-1.2 4.5-1.2 2 1.2 4.5 1.2"/></symbol><symbol id="ic-energy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 14h6.2l-1.2 7.5L19 10h-6.3z"/></symbol><symbol id="ic-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 19.5H5a1.6 1.6 0 0 1-1.4-2.4l2.6-4.4"/><path d="M3.6 11.6l2.6 1.1 1-2.6"/><path d="M11 19.5h8a1.6 1.6 0 0 0 1.4-2.4l-2.6-4.4"/><path d="M13.6 21.8l-2.6-2.3 2.6-2.3"/><path d="M8.6 8.2l2-3.5a1.6 1.6 0 0 1 2.8 0l2.4 4.1"/><path d="M17.2 6.6l-1.4 2.2-2.6-1"/></symbol><symbol id="ic-soil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M5.5 20.5c1-2 3.2-3 6.5-3s5.5 1 6.5 3"/><path d="M12 17.5v-5.5"/><path d="M12 12c0-3-2.2-5.2-5.2-5.2 0 3 2.2 5.2 5.2 5.2zM12 10.8c0-3 2.2-5.2 5.2-5.2 0 3-2.2 5.2-5.2 5.2z"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l9.6 16.8H2.4z"/><path d="M12 9.8v4.6M12 17.2v.2"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5V3.5"/><path d="M5.5 4h12l-2.6 4.3L17.5 12.6h-12"/></symbol><symbol id="ic-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/><rect x="8" y="3" width="8" height="8" rx="1.8"/></symbol><symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 3v6.2c0 4.6-3.4 8-8 9.2-4.6-1.2-8-4.6-8-9.2V5.8z"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.8a3.2 3.2 0 0 0 3.4 4.2M16 5.5h3.2a3.2 3.2 0 0 1-3.4 4.2"/><path d="M12 13v3.5M9 21h6M10 16.5h4V21h-4z"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 10h17.6M3.2 14h17.6"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></symbol><symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.2" r="8"/><path d="M12 9v4.4l2.8 2.4M9 2.5h6"/></symbol><symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 20a2.5 2.5 0 0 0 2.5 2H20v-4.5"/><path d="M8.5 7.5h7M8.5 11h5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12.5" height="12.5" rx="2.2"/><path d="M15.5 8V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2H8"/></symbol><symbol id="ic-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4-5"/><path d="M6 17h1M17 17h1M12 8.5v1"/></symbol><symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.6M12 17v.2"/></symbol></defs></svg>
@@ -695,22 +764,23 @@ function hintSentence(s,type){
 /* ---------- render ---------- */
 function meterHTML(){let h='<div class="meter" aria-label="Crisis Meter">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""}"><i>${i}</i></span>`;return h+"</div>"}
 function boardSVG(){
-  /* the teacher's painted board (board.png, 385x545). Pie centre and sector edges measured on the picture. */
-  const cx=197,cy=305,R=172;
-  const EDGE={forest:[-145,-90],ocean:[-90,-29],river:[-29,34],polar:[34,90],wild:[90,148],city:[148,215]};
+  /* wheel.png: the teacher's painted wheel, re-drawn as a perfect circle with six equal 60° zones */
+  const cx=380,cy=380,R=376;
+  const EDGE={forest:[-150,-90],ocean:[-90,-30],river:[-30,30],polar:[30,90],wild:[90,150],city:[150,210]};
   const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-  let s=`<svg viewBox="${cx-R-8} ${cy-R-8} ${2*R+16} ${2*R+16}" role="img" aria-label="กระดานเกม 6 โซน · Crisis ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <clipPath id="wheelClip"><circle cx="${cx}" cy="${cy}" r="${R+5}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${R+7}" fill="#fff"/><image href="board.png" x="0" y="0" width="385" height="545" clip-path="url(#wheelClip)"/>`;
+  let s=`<svg viewBox="-14 -14 788 788" role="img" aria-label="กระดานเกม 6 โซน · Crisis ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.png" x="0" y="0" width="760" height="760"/>`;
   ZORDER.forEach(z=>{
-    const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);const large=(d1-d0)>180?1:0;
-    const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 ${large} 1 ${x1},${y1} Z`;
+    const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);
+    const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`;
     const hit=S.cur&&S.cur.hit===z&&(S.mode==="builder"?(S.b&&S.b.bstep<3):S.step<=2);
     s+=`<path class="zone-hit ${hit?"on":""}" d="${dP}"/>`;
     const n=S.tokens[z],am=(d0+d1)/2;
-    for(let k=0;k<n;k++){const [tx,ty]=P(R*.3+k*17,am);s+=`<g class="wtok" transform="translate(${tx},${ty})"><polygon points="0,-10 10,8 -10,8" fill="#ffd23f" stroke="#7a1b14" stroke-width="2.2"/><text y="6" text-anchor="middle" font-size="11" font-weight="800" fill="#7a1b14">!</text></g>`}
+    for(let k=0;k<n;k++){const [tx,ty]=P(R*.3+k*36,am);s+=`<g class="wtok" transform="translate(${tx},${ty}) scale(2)"><polygon points="0,-10 10,8 -10,8" fill="#ffd23f" stroke="#7a1b14" stroke-width="2.2"/><text y="6" text-anchor="middle" font-size="11" font-weight="800" fill="#7a1b14">!</text></g>`}
   });
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R+4}" fill="none" stroke="#fff" stroke-width="6"/>`;
   const CC=["#2e9b4f","#8bbd2f","#e9b520","#ea7a1d","#d6372f"][S.crisis-1];
-  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="31" fill="#fff" stroke="${CC}" stroke-width="5"/><text x="${cx}" y="${cy-3}" text-anchor="middle" font-size="20">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="9" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">CRISIS ${S.crisis}/5</text></g>`;
+  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="${CC}" stroke-width="10"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="44">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">CRISIS ${S.crisis}/5</text></g>`;
   return s+"</svg>";
 }
 function creditsHTML(){return ""}
@@ -774,7 +844,7 @@ function recordsHTML(){if(!S.records.length)return `<p class="muted" style="marg
 
 function setupHTML(){
   const ex=["ต้น","ฝน","บอส","มิว","นัท"];
-  return `<div class="setup"><div class="heroban" style="--ph:none"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
+  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.png')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
   <div class="tiles"><div>${ic("book")}<span>Level 1<br><small>Copy &amp; Change</small></span></div><div>${ic("build")}<span>Level 2<br><small>Build</small></span></div><div>${ic("trophy")}<span>Level 3<br><small>Challenge</small></span></div><div>${ic("globe")}<span>6 โซน<br><small>กู้โลก</small></span></div></div></div>
   <div class="card stack"><div><div class="label" style="margin-bottom:6px">เลือกระดับ</div><div class="levels">
   <label><span><input type="radio" name="lvl" value="1"> <b>Level 1 · Copy &amp; Change</b></span><span class="muted" style="font-size:.88rem">มีประโยคตัวอย่าง วางการ์ด If กับ Result ไว้ให้แล้ว ทีมเติมส่วนที่เหลือบนแผ่นต่อประโยค</span></label>
@@ -933,7 +1003,7 @@ function instrHTML(){
 function wcardHTML(id,inSlot,i){
   const b=S.b;const face=b.faces[id];const flippable=id[0]==="A"||id[0]==="R";
   const txt=cardText(id,face,inSlot&&i===1?b.conj:null);
-  return `<div class="wcard" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small>${esc(txt)}${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
+  return `<div class="wcard" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small><span class="tx">${esc(txt)}</span>${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
 }
 function matHTML(){
   const b=S.b;const T=b.mat;const res=b.res;
