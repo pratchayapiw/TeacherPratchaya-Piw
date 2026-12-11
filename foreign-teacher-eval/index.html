@@ -429,9 +429,11 @@ if(KEYP)loadAll().catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}ca
 drawRaters();
 api('rpc/fte_get_raters',{}).then(list=>{if(Array.isArray(list)&&list.length&&!ADMIN){EN_T=list;drawRaters();render()}}).catch(()=>{});
 api('rpc/fte_get_teachers',{}).then(list=>{if(list&&list.length&&!ADMIN){D.teachers=list;syncT();drawT();drawEd();render()}}).catch(()=>{});
-$('bPrint').onclick=()=>{$('prMeta').textContent=[(cur==='ทั้งหมด'?'ครูต่างชาติทุกคน':'ครู '+cur)+' · ผู้ประเมิน '+stats().rows.length+' คน','พิมพ์เมื่อ '+new Date().toLocaleDateString('th-TH',{dateStyle:'long'})].join(' · ');window.print()};
+$('bPrint').onclick=()=>{$('prMeta').textContent=[(cur==='ทั้งหมด'?'ครูต่างชาติทุกคน':'ครู '+cur)+' · ผู้ประเมิน '+stats().rows.length+' คน','พิมพ์เมื่อ '+new Date().toLocaleDateString('th-TH',{dateStyle:'long'})].join(' · ');(scrollTo(0,0),window.print())};
 branch();render();route();
 }
+
+let _py=0;window.addEventListener('beforeprint',()=>{_py=scrollY;scrollTo(0,0)});window.addEventListener('afterprint',()=>scrollTo(0,_py));
 </script>
 </body>
 </html>
