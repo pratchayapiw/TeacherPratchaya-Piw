@@ -359,6 +359,53 @@ button{border-radius:12px;background:var(--surface);border-color:var(--line)}
 .sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20vh;
   background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mossy_Forest_Floor_(60670374).jpeg?width=1600") center/cover;
   -webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent);opacity:.8}
+
+/* ================= WATERCOLOR · matches the painted board ================= */
+:root:not([data-theme="dark"]){--wc-navy:#1d2f6b;--wc-sky:#4fb3ea;--wc-leaf:#5cb84a;--wc-sun:#ffd23a;--wc-coral:#f37a4f;
+  --bg:#fffdf6;--surface:#ffffff;--surface-2:#fbfaf3;--ink:#1d2f4a;--muted:#5f6f7f;--line:#e8e4d6;--accent:#2e8b3e;
+  --glass:#ffffff;--glass-line:#ffffff;--shadow:0 14px 30px -18px rgba(29,47,107,.45),0 2px 0 rgba(29,47,107,.06)}
+@media not (prefers-color-scheme: dark){:root:not([data-theme="dark"]) body{background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+   radial-gradient(520px 380px at 96% 2%,rgba(255,214,70,.55),transparent 70%),
+   radial-gradient(700px 480px at 80% 18%,rgba(120,200,240,.35),transparent 70%),
+   radial-gradient(640px 520px at 2% 35%,rgba(140,205,110,.35),transparent 70%),
+   radial-gradient(760px 520px at 100% 85%,rgba(90,170,230,.30),transparent 70%),
+   radial-gradient(680px 520px at 8% 100%,rgba(120,195,90,.38),transparent 70%),
+   radial-gradient(520px 360px at 55% 104%,rgba(255,190,110,.25),transparent 70%),#fffdf6 !important;background-attachment:fixed !important}}
+.sky::after{display:none}
+.sky::before{content:"";position:absolute;top:-10vh;right:-6vw;width:34vw;height:34vw;max-width:420px;max-height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,90,.75) 0 28%,rgba(255,214,70,.35) 45%,transparent 70%);animation:sunglow 6s ease-in-out infinite}
+.sky .leaf{opacity:.8}
+/* title in the board's logo style */
+.brand h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;
+  color:#2f7fd6!important;font-weight:800;letter-spacing:.01em;
+  text-shadow:-2px -2px 0 var(--wc-navy),2px -2px 0 var(--wc-navy),-2px 2px 0 var(--wc-navy),2px 2px 0 var(--wc-navy),0 -2px 0 var(--wc-navy),0 2px 0 var(--wc-navy),-2px 0 0 var(--wc-navy),2px 0 0 var(--wc-navy),0 5px 0 rgba(29,47,107,.35)}
+.brand h1 .e{color:#ffe03a!important}.brand h1 .h{color:#a6e04a!important}
+.brand h1::before{background:#ffe03a!important;filter:drop-shadow(0 0 0 var(--wc-navy))}
+.brand p{color:var(--wc-navy);font-weight:600}
+/* panels: white paper cards with a soft painted edge */
+.card,.chip{background:#fff;border:2px solid #fff;box-shadow:0 0 0 1px rgba(29,47,107,.06),0 16px 30px -20px rgba(29,47,107,.55)}
+.card{border-radius:24px}
+.chip{border-radius:18px}
+.label{color:var(--wc-navy)}
+.btn-main{background:linear-gradient(180deg,#6cc84a,#2e8b3e);border:2px solid #fff;box-shadow:0 0 0 2px #2e8b3e,0 8px 16px -8px rgba(46,139,62,.8);border-radius:999px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+button{border-radius:999px}
+.typebar button,.steps div,.levels label,.mission,.hero,.res div,.slot,.wcard{border-radius:16px}
+.steps div.now{background:linear-gradient(180deg,#4fb3ea,#2f7fd6);color:#fff}
+.steps div.now .ic{color:#fff}
+.steps div.done{background:#e7f6dc;color:#2e8b3e}
+.instr{background:linear-gradient(90deg,#2f7fd6,#4fb3ea)!important;box-shadow:0 10px 20px -12px rgba(47,127,214,.9)}
+.instr .who{background:#ffe03a;color:var(--wc-navy)}
+.heroban{background:linear-gradient(90deg,#fffdf6 0%,rgba(255,253,246,.95) 45%,rgba(255,253,246,.2) 72%,rgba(255,253,246,0) 100%),var(--ph) right 10% top 8%/auto 150% no-repeat,#e9f6fb!important;border:2px solid #fff}
+.heroban .kicker{background:#fff4c2;color:var(--wc-navy)}
+.tiles div{border:2px solid #fff;box-shadow:0 8px 16px -12px rgba(29,47,107,.5)}
+.board svg{filter:drop-shadow(0 16px 22px rgba(29,47,107,.25))}
+.disaster{border:2px solid #fff}
+
+.heroban{background:linear-gradient(90deg,#fffdf6 0%,rgba(255,253,246,.96) 52%,rgba(255,253,246,0) 64%),var(--ph) right 22px center/auto 94% no-repeat,linear-gradient(135deg,#e9f6fb,#fff6d6)!important}
+.heroban .tiles{max-width:58%}
+.heroban .brand{max-width:58%}
+@media (max-width:760px){.heroban{background:linear-gradient(180deg,rgba(255,253,246,.94),rgba(255,253,246,.88)),var(--ph) center top/cover!important}.heroban .tiles,.heroban .brand{max-width:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l5.2 7.2h-3l4.3 5.5H5.5L9.8 10h-3z"/><path d="M12 15.5V21"/><path d="M8.5 21h7"/></symbol><symbol id="ic-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol><symbol id="ic-river" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.6 4.6 6 7.9 6 11.1a6 6 0 0 1-12 0c0-3.2 2.4-6.5 6-11.1z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol><symbol id="ic-polar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.6 4.3L12 6.6l2.4-2.3M9.6 19.7l2.4-2.3 2.4 2.3M4.4 10.6l3.2-.9-.8-3.2M19.6 13.4l-3.2.9.8 3.2M19.6 10.6l-3.2-.9.8-3.2M4.4 13.4l3.2.9-.8 3.2"/></symbol><symbol id="ic-wild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.3" cy="10.2" r="1.7"/><circle cx="9.8" cy="6.2" r="1.7"/><circle cx="14.2" cy="6.2" r="1.7"/><circle cx="17.7" cy="10.2" r="1.7"/><path d="M12 11.6c-3 0-5.4 3.2-5.4 5.5 0 1.7 1.3 2.4 2.8 2.4 1.2 0 1.6-.6 2.6-.6s1.4.6 2.6.6c1.5 0 2.8-.7 2.8-2.4 0-2.3-2.4-5.5-5.4-5.5z"/></symbol><symbol id="ic-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4h6v17"/><path d="M16 21v-9h3.5v9"/><path d="M12.4 8h1.2M12.4 11.5h1.2M12.4 15h1.2"/><path d="M19.5 7.5c0-2 1.3-3.4 3-3.5-.1 1.9-1.3 3.4-3 3.5z"/></symbol><symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 11 10 5 20 4c-.8 10-6.8 15.5-15 15.5z"/><path d="M5 19.5l8.5-8.5"/></symbol><symbol id="ic-water" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3 4 5 6.8 5 9.4a5 5 0 0 1-10 0c0-2.6 2-5.4 5-9.4z"/><path d="M3 20.5c2 0 2-1.2 4.5-1.2S9.5 20.5 12 20.5s2-1.2 4.5-1.2 2 1.2 4.5 1.2"/></symbol><symbol id="ic-energy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 14h6.2l-1.2 7.5L19 10h-6.3z"/></symbol><symbol id="ic-recycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 19.5H5a1.6 1.6 0 0 1-1.4-2.4l2.6-4.4"/><path d="M3.6 11.6l2.6 1.1 1-2.6"/><path d="M11 19.5h8a1.6 1.6 0 0 0 1.4-2.4l-2.6-4.4"/><path d="M13.6 21.8l-2.6-2.3 2.6-2.3"/><path d="M8.6 8.2l2-3.5a1.6 1.6 0 0 1 2.8 0l2.4 4.1"/><path d="M17.2 6.6l-1.4 2.2-2.6-1"/></symbol><symbol id="ic-soil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M5.5 20.5c1-2 3.2-3 6.5-3s5.5 1 6.5 3"/><path d="M12 17.5v-5.5"/><path d="M12 12c0-3-2.2-5.2-5.2-5.2 0 3 2.2 5.2 5.2 5.2zM12 10.8c0-3 2.2-5.2 5.2-5.2 0 3-2.2 5.2-5.2 5.2z"/></symbol><symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l9.6 16.8H2.4z"/><path d="M12 9.8v4.6M12 17.2v.2"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21.5V3.5"/><path d="M5.5 4h12l-2.6 4.3L17.5 12.6h-12"/></symbol><symbol id="ic-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/><rect x="8" y="3" width="8" height="8" rx="1.8"/></symbol><symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8 3v6.2c0 4.6-3.4 8-8 9.2-4.6-1.2-8-4.6-8-9.2V5.8z"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.8a3.2 3.2 0 0 0 3.4 4.2M16 5.5h3.2a3.2 3.2 0 0 1-3.4 4.2"/><path d="M12 13v3.5M9 21h6M10 16.5h4V21h-4z"/></symbol><symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 10h17.6M3.2 14h17.6"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></symbol><symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.2" r="8"/><path d="M12 9v4.4l2.8 2.4M9 2.5h6"/></symbol><symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v14.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 20a2.5 2.5 0 0 0 2.5 2H20v-4.5"/><path d="M8.5 7.5h7M8.5 11h5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12.5" height="12.5" rx="2.2"/><path d="M15.5 8V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2H8"/></symbol><symbol id="ic-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4-5"/><path d="M6 17h1M17 17h1M12 8.5v1"/></symbol><symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.8v.6M12 17v.2"/></symbol></defs></svg>
@@ -631,12 +678,12 @@ function hintSentence(s,type){
 /* ---------- render ---------- */
 function meterHTML(){let h='<div class="meter" aria-label="Crisis Meter">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""}"><i>${i}</i></span>`;return h+"</div>"}
 function boardSVG(){
-  /* the teacher's painted board (board.png, 395x558). Pie centre and sector edges measured on the picture. */
-  const cx=201,cy=311,R=172;
+  /* the teacher's painted board (board.png, 385x545). Pie centre and sector edges measured on the picture. */
+  const cx=197,cy=305,R=172;
   const EDGE={forest:[-145,-90],ocean:[-90,-29],river:[-29,34],polar:[34,90],wild:[90,148],city:[148,215]};
   const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-  let s=`<svg viewBox="0 0 395 558" role="img" aria-label="กระดานเกม 6 โซน · Crisis ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <image href="board.png" x="0" y="0" width="395" height="558"/>`;
+  let s=`<svg viewBox="0 0 385 545" role="img" aria-label="กระดานเกม 6 โซน · Crisis ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <image href="board.png" x="0" y="0" width="385" height="545"/>`;
   ZORDER.forEach(z=>{
     const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);const large=(d1-d0)>180?1:0;
     const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 ${large} 1 ${x1},${y1} Z`;
@@ -645,13 +692,13 @@ function boardSVG(){
     const n=S.tokens[z],am=(d0+d1)/2;
     for(let k=0;k<n;k++){const [tx,ty]=P(R*.3+k*17,am);s+=`<g class="wtok" transform="translate(${tx},${ty})"><polygon points="0,-10 10,8 -10,8" fill="#ffd23f" stroke="#7a1b14" stroke-width="2.2"/><text y="6" text-anchor="middle" font-size="11" font-weight="800" fill="#7a1b14">!</text></g>`}
   });
-  const MX=[117,155,196,236,272],my=507;
+  const MX=[113,151,192,232,268],my=501;
   for(let i=1;i<=5;i++)if(i>S.crisis)s+=`<circle cx="${MX[i-1]}" cy="${my}" r="17" fill="#fff" fill-opacity=".55"/>`;
   s+=`<circle class="crisis-now" cx="${MX[S.crisis-1]}" cy="${my}" r="19" fill="none" stroke="#fff" stroke-width="4" filter="url(#glowR)"/>`;
   s+=`<text x="${MX[S.crisis-1]}" y="${my-24}" text-anchor="middle" font-size="16">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text>`;
   return s+"</svg>";
 }
-function creditsHTML(){return `<details class="credits"><summary>เครดิตภาพพื้นหลัง (Wikimedia Commons)</summary><div>Sun shining on forest floor · Janus Clemmensen (Unsplash) · Mossy Forest Floor · Stefanie Leuker</div></details>`}
+function creditsHTML(){return ""}
 const STEP_IC=["alert","flag","build","check","trophy"];
 function stepsHTML(){return `<div class="steps">${STEP_NAMES.map((n,i)=>`<div class="${S.step===i+1?"now":S.step>i+1?"done":""}">${ic(STEP_IC[i])}<span>${n}</span></div>`).join("")}</div>`}
 function disasterCard(d,small){const z=ZONES[d.z];return `<div class="disaster"><div class="head" style="background:${z.color}"><div><div class="label" style="color:#fff;opacity:.85">DISASTER · ${z.icon} ${z.name}</div><h3>${d.n}</h3></div></div>
@@ -712,7 +759,7 @@ function recordsHTML(){if(!S.records.length)return `<p class="muted" style="marg
 
 function setupHTML(){
   const ex=["ต้น","ฝน","บอส","มิว","นัท"];
-  return `<div class="setup"><div class="heroban" style="--ph:url('${WM(PHOTO.forest.f)}')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
+  return `<div class="setup"><div class="heroban" style="--ph:url('board.png')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
   <div class="tiles"><div>${ic("book")}<span>Level 1<br><small>Copy &amp; Change</small></span></div><div>${ic("build")}<span>Level 2<br><small>Build</small></span></div><div>${ic("trophy")}<span>Level 3<br><small>Challenge</small></span></div><div>${ic("globe")}<span>6 โซน<br><small>กู้โลก</small></span></div></div></div>
   <div class="card stack"><div><div class="label" style="margin-bottom:6px">เลือกระดับ</div><div class="levels">
   <label><span><input type="radio" name="lvl" value="1"> <b>Level 1 · Copy &amp; Change</b></span><span class="muted" style="font-size:.88rem">มีประโยคตัวอย่าง วางการ์ด If กับ Result ไว้ให้แล้ว ทีมเติมส่วนที่เหลือบนแผ่นต่อประโยค</span></label>
