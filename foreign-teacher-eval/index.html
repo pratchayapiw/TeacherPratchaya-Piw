@@ -97,6 +97,26 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.it{grid-template-columns:2em minmax(0,1fr)}.it .rs{grid-column:2/3}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.ponly{display:none}
+@media print{
+@page{size:A4;margin:14mm 12mm}
+html,body{background:#fff!important;color:#000}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header.top,#vF,.miniBar,.toast,.noprint,#fT,#sample{display:none!important}
+#vS{display:block!important;padding:0!important}
+.ponly{display:block}
+.prhead{text-align:center;border-bottom:2px solid #a8802a;padding-bottom:8px;margin-bottom:10px}
+.prt{font-size:20px;font-weight:700}.pre{font-size:13px}.prm{font-size:13px;margin-top:4px}
+#sT{font-size:18px}
+.panel{break-inside:auto;box-shadow:none}
+.fig1,tr,.bar,h3{break-inside:avoid}
+h3{break-after:avoid}
+.two{display:block!important}.two>*{margin-top:12px}
+.figs{grid-template-columns:repeat(5,1fr)!important;gap:8px}
+.fig1 .v{font-size:28px}
+.prsig{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;text-align:center;font-size:13px;break-inside:avoid}
+.prsig p{margin:2px 0}
+}
 </style>
 </head>
 <body>
@@ -163,11 +183,13 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 </div></main>
 
 <section id="vS" class="band" hidden><div class="wrap">
+<div class="ponly prhead"><div class="prt">แบบประเมินนิเทศการสอนและความพึงพอใจต่อครูต่างชาติ</div><div class="pre">The Evaluation for teaching and learning management of foreign teachers · โรงเรียนวรราชาทินัดดามาตุวิทยา</div><div class="prm" id="prMeta"></div></div>
 <div class="row" style="margin-top:0;justify-content:space-between">
 <h2 style="margin:0" id="sT">สรุปผลการประเมิน</h2>
+<button type="button" class="btn noprint" id="bPrint">พิมพ์รายงานสรุป</button>
 <div class="opts" id="fT" style="margin:0"></div>
 </div>
-<p class="note" id="sample"></p><div class="row" id="reloadRow" hidden style="margin-top:6px"><button type="button" class="btn ghost" id="bReload">โหลดคำตอบล่าสุด</button></div>
+<p class="note" id="sample"></p><div class="row noprint" id="reloadRow" hidden style="margin-top:6px"><button type="button" class="btn ghost" id="bReload">โหลดคำตอบล่าสุด</button></div>
 <div class="figs">
 <div class="fig1"><div class="l">ค่าเฉลี่ยรวม (เต็ม 5)</div><div class="v" id="kM">–</div><span class="lvl" id="kL"></span></div>
 <div class="fig1"><div class="l">จำนวนผู้ประเมิน</div><div class="v" id="kN">0</div><div class="l" id="kNs"></div></div>
@@ -190,15 +212,16 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 <div class="panel"><h3>ความพึงพอใจรายข้อ แยกนักเรียนกับครู</h3><div class="scroll"><table><thead><tr><th>ข้อ</th><th>ประเด็น</th><th class="num">นักเรียน</th><th class="num">ครู</th><th class="num">ผู้บริหาร/บุคลากร</th><th class="num">รวม</th></tr></thead><tbody id="cmp"></tbody></table></div><p class="note">ครู = ครูภาษาอังกฤษและครูรายวิชาอื่น</p></div>
 <div class="panel"><h3>ครูภาษาอังกฤษ (กรรมการ) ที่ประเมินแล้ว</h3><div class="chips" id="com"></div><p class="note" id="comN"></p></div>
 <div class="panel"><h3>ความคิดเห็น ข้อเสนอแนะ</h3><ul id="cms"></ul></div>
-<div class="panel"><h3>จัดการรายชื่อผู้รับการประเมิน</h3>
+<div class="panel noprint"><h3>จัดการรายชื่อผู้รับการประเมิน</h3>
 <p style="margin:0" class="note">แก้ชื่อหรือรายละเอียดได้ทันที คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่ ถ้าจะใช้กับคำตอบจาก Google ฟอร์ม ชื่อที่นี่ต้องตรงกับตัวเลือกในฟอร์ม</p>
 <div id="tEd"></div>
 <div class="row"><button type="button" class="btn ghost" id="bAddT">+ เพิ่มผู้รับการประเมิน</button></div></div>
-<div class="panel"><h3>จัดการรายชื่อครูอังกฤษผู้ประเมิน</h3>
+<div class="panel noprint"><h3>จัดการรายชื่อครูอังกฤษผู้ประเมิน</h3>
 <p style="margin:0" class="note">รายชื่อนี้แสดงในข้อ "ชื่อครูอังกฤษผู้ประเมิน" ถ้าแก้ชื่อ คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่</p>
 <div id="rEd"></div>
 <div class="row"><button type="button" class="btn ghost" id="bAddR">+ เพิ่มครูผู้ประเมิน</button></div></div>
-<div class="panel" id="csvP"><h3>นำเข้าคำตอบจาก Google ฟอร์ม</h3>
+<div class="ponly prsig"><div><p>ลงชื่อ ......................................................</p><p>(นางสาวปรัชญา ทรงบรรพต)</p><p>หัวหน้ากลุ่มสาระการเรียนรู้</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางเหมือนฝัน เสนีวงศ์ ณ อยุธยา)</p><p>ผู้ช่วยผู้อำนวยการกลุ่มบริหารวิชาการ</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางสาวพรรณิดา อุทธา)</p><p>รองผู้อำนวยการกลุ่มบริหารวิชาการ</p></div></div>
+<div class="panel noprint" id="csvP"><h3>นำเข้าคำตอบจาก Google ฟอร์ม</h3>
 <p style="margin:0 0 8px">ใน Google ฟอร์ม แท็บ “คำตอบ” กด “ลิงก์ไปยังชีต” แล้วใน Google ชีตเลือก ไฟล์ › ดาวน์โหลด › CSV จากนั้นเลือกไฟล์ที่นี่ (นำเข้าใหม่จะแทนข้อมูลชุดเดิมจาก CSV)</p>
 <input type="file" id="csv" accept=".csv,text/csv">
 <div class="row"><button type="button" class="btn" id="bCopy">คัดลอกสรุปเป็นข้อความ</button><button type="button" class="btn ghost" id="bClr">ล้างข้อมูลทั้งหมด</button></div>
@@ -406,6 +429,7 @@ if(KEYP)loadAll().catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}ca
 drawRaters();
 api('rpc/fte_get_raters',{}).then(list=>{if(Array.isArray(list)&&list.length&&!ADMIN){EN_T=list;drawRaters();render()}}).catch(()=>{});
 api('rpc/fte_get_teachers',{}).then(list=>{if(list&&list.length&&!ADMIN){D.teachers=list;syncT();drawT();drawEd();render()}}).catch(()=>{});
+$('bPrint').onclick=()=>{$('prMeta').textContent=[(cur==='ทั้งหมด'?'ครูต่างชาติทุกคน':'ครู '+cur)+' · ผู้ประเมิน '+stats().rows.length+' คน','พิมพ์เมื่อ '+new Date().toLocaleDateString('th-TH',{dateStyle:'long'})].join(' · ');window.print()};
 branch();render();route();
 }
 </script>
