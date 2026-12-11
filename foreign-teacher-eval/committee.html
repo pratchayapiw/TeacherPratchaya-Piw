@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบประเมินครูชาวต่างชาติ ปีการศึกษา ๒๕๖๙</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal school paperwork with a ceremonial finish
+   IDEA a school certificate: plum band, gold rules, rose accents
+   PICTURE header illustration: open book, globe and speech bubbles in gold line; live summary below
+   COLOUR plum ground band, white paper, rose support, gold accent rules; level colours only for results
+   TYPE Sarabun, as on Thai official documents
+   LAYOUT tabs on a blue band; form in one column; summary as figures row then item bars beside rater breakdown */
+:root{color-scheme:light;--bg:#ffffff;--paper:#fbf6fa;--ink:#2a1433;--mut:#6b5573;--line:#e6d6e6;--blue:#6a2c82;--blue2:#f4e6f1;--plum:#4b1d5c;--rose:#c2477e;--gold:#a8802a;--good:#11734b;--fair:#a35a00;--bad:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,44px) max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.15;margin:0 0 4px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+.en{color:var(--mut);font-size:15px}
+.top{background:linear-gradient(135deg,var(--plum),#7a2a6e 60%,#a33a78);color:#fff;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center}
+.hd svg{width:100%;height:auto;display:block}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 0 14px;border:0}
+.panel{border-top:3px solid var(--gold)!important}
+h2,h3{color:var(--blue)}
+@media(max-width:700px){.hd{grid-template-columns:minmax(0,1fr)}.hd svg{max-width:240px;margin:0 auto}}
+.top .en{color:#f3d9ea}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tabs a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 16px "Sarabun",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.tabs a{color:#fff;border-color:#ffffff66}
+.tabs a.on{background:#fff;color:#4b1d5c;box-shadow:inset 0 -3px 0 #d8b25a}
+.btn{background:var(--blue);color:var(--bg);border:0}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.btn:focus-visible,.tabs a:focus-visible,select:focus-visible,textarea:focus-visible,label.r:focus-within,label.o:focus-within{outline:3px solid var(--fair);outline-offset:2px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.q{margin-top:18px}
+.q>b{display:block}
+.req{color:var(--bad)}
+.big label.o{min-height:64px;font-size:18px;font-weight:600;flex:1 1 240px;justify-content:center;border-width:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+label.o{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+label.o:has(input:checked){border-color:var(--blue);background:var(--blue2);font-weight:600}
+select,textarea{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+textarea{min-height:90px;resize:vertical}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.it{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:4px 12px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:center}
+.it .n{font-weight:700;color:var(--blue);text-align:right}
+.it .en{display:block}
+.rs{display:flex;gap:4px}
+label.r{position:relative;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700;background:var(--bg)}
+label.r input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+label.r:has(input:checked){background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.it.miss .n{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.err{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-top:16px}
+.fig1{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--rose);border-radius:10px;padding:14px 16px}
+.fig1 .v{color:var(--blue)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;align-items:center;margin-top:8px}
+.ed input{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+@media(max-width:600px){.ed{grid-template-columns:minmax(0,1fr) auto}.ed input:nth-child(2){grid-column:1/2}}
+.fig1 .v{font-size:clamp(32px,5vw,46px);font-weight:700;line-height:1.1;white-space:nowrap}
+.fig1 .l{font-size:14px;color:var(--mut)}
+.lvl{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;color:#fff;font-size:14px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border-radius:99px;background:var(--blue2);color:var(--blue);font-weight:600}
+.bad{color:#fff;background:var(--bad);border-radius:6px;padding:1px 6px;font-weight:700}
+.ok{color:var(--good);font-weight:700}
+.secH{margin:22px 0 2px;padding:8px 12px;background:var(--blue2);border-radius:6px}
+.secB{margin:12px 0 2px;font-weight:700;color:var(--blue)}
+.bar{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.bar .n{color:var(--blue);font-weight:700;text-align:right}
+.bar .t{font-size:15px;line-height:1.35}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.track{grid-column:2/3;height:9px;background:var(--blue2);border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--blue));border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+ul{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:14px}
+.chip.y{background:var(--blue2);border-color:var(--blue)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.it{grid-template-columns:2em minmax(0,1fr)}.it .rs{grid-column:2/3}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+.txt{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+.rub{margin-top:4px;font-size:14px}.rub summary{cursor:pointer;color:var(--rose);font-weight:600;min-height:28px}
+.rl{margin:4px 0 0;padding-left:0;list-style:none}.rl li{margin:3px 0}
+.it.miss .rs{outline:2px solid var(--bad);border-radius:8px}
+.t2 .ph td{background:var(--blue2);color:var(--blue)}
+.t2 .pt td{background:#fdf8ec}
+.ponly{display:none}
+.prtbl,.prtbl>tbody,.prtbl>tbody>tr,.prcell{display:block;width:auto;padding:0;border:0;font-size:inherit}
+@media print{
+@page{size:A4;margin:12mm 12mm 10mm}
+html,body{background:#fff!important;color:#000}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header.top,.toast,.noprint,#admBox,.row,.rub{display:none!important}
+.band{padding:0!important}
+.ponly{display:block}
+.prhead{text-align:center;border-bottom:2px solid #a8802a;padding-bottom:8px;margin-bottom:10px}
+.prt{font-size:20px;font-weight:700}.pre{font-size:13px}.prm{font-size:13px;margin-top:4px}
+.panel{break-inside:auto;box-shadow:none}
+tr,.it,h3{break-inside:avoid}h3{break-after:avoid}
+#vF .q:has(#bid),#vF .q:has(#raterOpts){display:none}
+#vF .it{padding:5px 2px}label.r{width:30px;height:30px}
+#vF .q:has(#note) textarea{min-height:50px}
+.figs{grid-template-columns:repeat(4,1fr)!important;gap:8px}.fig1 .v{font-size:26px}
+table{font-size:13px}th,td{padding:4px 6px}
+.prtbl{display:table!important;width:100%}.prtbl>tbody{display:table-row-group!important}.prtbl tfoot{display:table-footer-group!important}.prtbl>tbody>tr,.prtbl>tfoot>tr{display:table-row!important}.prcell{display:table-cell!important;padding:0!important;border:0!important}
+.prsp{height:36mm}
+.prsig{display:block!important;position:fixed;left:0;right:0;bottom:0;height:34mm;background:#fff}
+.prsigIn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:12px;margin-top:10px;border-top:1px solid #a8802a;text-align:center;font-size:12.5px}
+.prsigIn p{margin:1px 0}.prsigT{grid-column:1/-1;font-weight:700;font-size:13px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap hd"><div>
+<h1>แบบประเมินครูชาวต่างชาติ ปีการศึกษา ๒๕๖๙</h1>
+<div class="en">แบบประเมินการพิจารณาคัดเลือก เกณฑ์ด้านเทคนิค (100 คะแนน) · โรงเรียนวรราชาทินัดดามาตุวิทยา</div>
+<nav class="tabs"><a href="#form" id="tF">แบบประเมิน (กรรมการ)</a><a href="#summary" id="tS">สรุปผล (ตอนที่ 2)</a></nav>
+</div>
+<svg viewBox="0 0 300 200" role="img" aria-label="ภาพประกอบ หนังสือ ลูกโลก และบทสนทนาสองภาษา">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d88a"/><stop offset="1" stop-color="#b8892b"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f6e3ee"/></linearGradient></defs>
+<circle cx="150" cy="96" r="88" fill="#ffffff14" stroke="url(#gd)" stroke-width="1.5"/>
+<circle cx="150" cy="96" r="78" fill="none" stroke="#e9c873" stroke-opacity=".5" stroke-dasharray="2 6"/>
+<g transform="translate(150 70)"><circle r="34" fill="#c2477e" stroke="url(#gd)" stroke-width="3"/>
+<ellipse rx="14" ry="34" fill="none" stroke="#f3d88a" stroke-width="1.6"/><ellipse rx="30" ry="34" fill="none" stroke="#f3d88a" stroke-width="1.2" stroke-opacity=".7"/>
+<path d="M-34 0H34M-29-17H29M-29 17H29" stroke="#f3d88a" stroke-width="1.4"/><path d="M-22-28A40 40 0 0 1 22-28" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/></g>
+<path d="M60 170Q105 148 148 162V112Q105 98 60 120Z" fill="url(#pg)" stroke="url(#gd)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M240 170Q195 148 152 162V112Q195 98 240 120Z" fill="url(#pg)" stroke="url(#gd)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 128Q105 114 138 124M72 140Q105 126 138 136M72 152Q105 138 138 148M162 124Q195 114 228 128M162 136Q195 126 228 140M162 148Q195 138 228 152" stroke="#c9a3c4" stroke-width="2" fill="none"/>
+<path d="M56 176Q104 152 150 168Q196 152 244 176" fill="none" stroke="#4b1d5c" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(34 40)"><path d="M0 0h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H18l-10 10V36H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="url(#gd)" stroke-width="2"/><text x="28" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#6a2c82" font-family="Sarabun,sans-serif">ABC</text></g>
+<g transform="translate(212 34)"><path d="M8 0h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-8v10L38 36H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="url(#gd)" stroke-width="2"/><text x="32" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#c2477e" font-family="Sarabun,sans-serif">กขค</text></g>
+<g fill="#f3d88a"><path d="M262 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M30 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+</svg>
+</div></header>
+
+<table class="prtbl"><tbody><tr><td class="prcell">
+<main id="vF" class="band"><div class="wrap">
+<div class="ponly prhead"><div class="prt">แบบประเมินครูชาวต่างชาติ ปีการศึกษา ๒๕๖๙</div><div class="pre">ตอนที่ 1 แบบประเมินเกณฑ์การให้คะแนนด้านเทคนิค (100 คะแนน) · โรงเรียนวรราชาทินัดดามาตุวิทยา</div><div class="prm" id="pr1Meta"></div></div>
+<div class="panel" style="margin-top:0">
+<h2>ตอนที่ 1 แบบประเมินเกณฑ์การให้คะแนนด้านเทคนิค</h2>
+<p style="margin:0">ให้กรรมการพิจารณาเอกสารหลักฐาน และรับฟังการสาธิตการสอนของผู้ยื่นข้อเสนอ แล้วเลือกระดับคะแนนที่เห็นสมควรในแต่ละหัวข้อ ข้อละ 1 ช่อง ระบบคูณน้ำหนักและรวมคะแนนให้อัตโนมัติ กดดูเกณฑ์การให้คะแนนได้ใต้แต่ละข้อ</p>
+<div class="legend" style="margin-top:8px"><span><b>5</b> ดีมาก</span><span><b>4</b> ดี</span><span><b>3</b> ปานกลาง</span><span><b>2</b> พอใช้</span><span><b>1</b> ปรับปรุง</span></div>
+</div>
+<div class="q"><b>ผู้ยื่นข้อเสนอ / ครูต่างชาติที่ประเมิน <span class="req">*</span></b>
+<input id="bid" class="txt" list="bidList" maxlength="200" placeholder="พิมพ์ชื่อบริษัท หรือชื่อครู" autocomplete="off"><datalist id="bidList"></datalist></div>
+<div class="q"><b>กรรมการผู้ประเมิน <span class="req">*</span></b><div class="opts" id="raterOpts"></div></div>
+<div id="items"></div>
+<div class="panel sumBox" id="live"></div>
+<div class="q"><b>ข้อสังเกตเพิ่มเติม</b><textarea id="note" maxlength="2000"></textarea></div>
+<div class="row"><button type="button" class="btn" id="bSend">บันทึกผลการประเมิน</button><button type="button" class="btn ghost" id="bPrint1">พิมพ์แบบประเมินของฉัน</button><span class="err" id="fErr"></span></div>
+<p class="note noprint">กรรมการแต่ละท่านให้คะแนนแยกกันโดยอิสระ ถ้าส่งซ้ำสำหรับผู้ยื่นข้อเสนอรายเดิม ระบบจะใช้ผลที่ส่งล่าสุด</p>
+<p class="noprint"><a href="#summary" id="admLink">สำหรับประธานกรรมการ: ดูสรุปผล (ตอนที่ 2)</a> · <a href="./">กลับไปแบบประเมินความพึงพอใจ</a></p>
+</div></main>
+
+<section id="vS" class="band" hidden><div class="wrap">
+<div id="admBox" class="panel noprint" style="max-width:420px"><h3>ใส่รหัสผู้ดูแล</h3><input id="admPass" class="txt" type="password" autocomplete="current-password"><div class="row"><button type="button" class="btn" id="admGo">ดูสรุปผล</button><span class="err" id="admErr"></span></div></div>
+<div id="sumBody" hidden>
+<div class="ponly prhead"><div class="prt">แบบประเมินครูชาวต่างชาติ ปีการศึกษา ๒๕๖๙</div><div class="pre">ตอนที่ 2 สรุปผลแบบประเมินเกณฑ์การให้คะแนนด้านเทคนิค · โรงเรียนวรราชาทินัดดามาตุวิทยา</div><div class="prm" id="prMeta"></div></div>
+<div class="row noprint" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">สรุปผล ตอนที่ 2</h2><span><button type="button" class="btn ghost" id="bReload">โหลดข้อมูลล่าสุด</button> <button type="button" class="btn" id="bPrint">พิมพ์สรุปผล</button></span></div>
+<div class="panel noprint"><h3>ผู้ยื่นข้อเสนอทั้งหมด</h3><div class="scroll"><table><thead><tr><th>ผู้ยื่นข้อเสนอ</th><th class="num">กรรมการที่ประเมิน</th><th class="num">ส่วนที่ 1 (40)</th><th class="num">ส่วนที่ 2 (30)</th><th class="num">ส่วนที่ 3 (30)</th><th class="num">เฉลี่ยรวม (100)</th><th>ผลการประเมิน</th></tr></thead><tbody id="rank"></tbody></table></div>
+<p class="note" style="margin:8px 0 0">เลือกผู้ยื่นข้อเสนอด้านล่างเพื่อดูรายละเอียดและพิมพ์</p></div>
+<div class="q noprint"><b>ผู้ยื่นข้อเสนอที่จะแสดง</b><select id="selB"></select></div>
+<div id="detail"></div>
+</div>
+</div></section>
+</td></tr></tbody><tfoot class="ponly"><tr><td class="prcell"><div class="prsp"></div></td></tr></tfoot></table>
+<div class="ponly prsig"><div class="prsigIn"><div class="prsigT">ลงชื่อคณะกรรมการ</div><div><p>ลงชื่อ ..............................................</p><p>(นางสาววรารัตน์ สุราจร)</p><p>กรรมการ</p></div><div><p>ลงชื่อ ..............................................</p><p>(นางสาวสุธาทิพย์ สิถิลวัน)</p><p>กรรมการ</p></div><div><p>ลงชื่อ ..............................................</p><p>(นางสาวปรัชญา ทรงบรรพต)</p><p>ประธานกรรมการ</p></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PARTS=[
+ {t:'ส่วนที่ 1 คุณสมบัติผู้เสนอราคาและครูต่างชาติ',max:40,items:[
+  ['ประสบการณ์และผลงานบริษัท',1,['มีผลงานกับราชการมากกว่า 5 แห่ง และมีหนังสือรับรองผลงาน','มีผลงาน 3–4 แห่ง และมีหนังสือรับรอง','มีผลงาน 1–2 แห่ง และมีหนังสือรับรอง','มีผลงานแต่ไม่ใช่สถานศึกษา หรือเอกสารไม่ครบ','ไม่มีผลงานย้อนหลังมาแสดง']],
+  ['ความน่าเชื่อถือของบริษัท',1,['มีทะเบียน/ทุนครบถ้วน ผลงานตรงลักษณะงานมากกว่า 3 แห่ง มีระบบดูแลครู','มีทะเบียน/ทุนครบถ้วน ผลงาน 2–3 แห่ง มีระบบดูแลครูชัดเจน','มีทะเบียน/ทุนครบถ้วน ผลงาน 1 แห่งตรงตามเงื่อนไข','มีทะเบียนบริษัทแต่ผลงานไม่ตรงลักษณะงาน','เอกสารบริษัทไม่ครบถ้วน หรือไม่มีผลงานย้อนหลัง']],
+  ['สัญชาติและภาษาของครูต่างชาติ',1,['เป็นเจ้าของภาษาจาก 5 ประเทศที่กำหนด','จากประเทศภาษาที่สอง (กลุ่มยุโรปตามที่กำหนด)','จากประเทศภาษาที่สอง (สิงคโปร์)','จากประเทศภาษาที่สอง (ฟิลิปปินส์)','สัญชาตินอกเหนือจากที่กำหนด']],
+  ['วุฒิการศึกษาตรงสายงาน',1,['ปริญญาโทขึ้นไป เอกภาษาอังกฤษ/การสอนภาษา','ปริญญาตรี เอกภาษาอังกฤษ/การสอนภาษา','ปริญญาตรีทั่วไปและมีใบประกาศนียบัตรการสอน','ปริญญาตรีทั่วไป แต่ไม่มีใบประกาศการสอน','วุฒิการศึกษาต่ำกว่าปริญญาตรี']],
+  ['ใบประกาศเฉพาะทาง',2,['ใบอนุญาตประกอบวิชาชีพ หรือใบประกาศระดับสากล (CELTA)','มีใบประกาศนียบัตรการสอน TESOL/TEFL ครบ 120 ชม.','มีใบประกาศนียบัตรการสอน แต่ชั่วโมงไม่ครบหรือไม่ชัดเจน','มีใบประกาศการอบรมสั้น ๆ (ต่ำกว่า 120 ชม.)','ไม่มีใบประกาศนียบัตรการสอนภาษาอังกฤษ']],
+  ['ผลคะแนนภาษาอังกฤษ (CEFR)',1,['ผลคะแนนเทียบเท่า CEFR ไม่ต่ำกว่า C1','ผลคะแนนเทียบเท่า CEFR ไม่ต่ำกว่า B2','ผลคะแนนเทียบเท่า CEFR ไม่ต่ำกว่า B1','ผลคะแนนเทียบเท่า CEFR ต่ำกว่า B1','ไม่มีผลคะแนนมาแสดง หรือหมดอายุ']],
+  ['ประสบการณ์สอนในไทย',1,['สอนในโรงเรียนไทยมากกว่า 3 ปี เข้าใจหลักสูตรแกนกลางฯ ฉบับปัจจุบัน','มีประสบการณ์สอนในไทย 1–2 ปี','เคยสอนในไทยแต่ไม่ถึง 1 ปี','มีประสบการณ์สอนในต่างประเทศแต่ไม่เคยสอนในไทย','ไม่เคยมีประสบการณ์สอนมาก่อน']]]},
+ {t:'ส่วนที่ 2 การส่งเสริมสนับสนุนกิจกรรมอื่น ๆ',max:30,items:[
+  ['แผนทัศนศึกษาต่างประเทศ',2,['แผนครบถ้วน ละเอียด เป็นระบบ วัตถุประสงค์เชื่อมโยงการเรียนรู้ ระบุวัน เวลา สถานที่ครบ มีแผนความปลอดภัย ประกันภัย แผนสำรอง งบประมาณสมเหตุสมผลและตรวจสอบได้','แผนชัดเจนเกือบครบทุกองค์ประกอบ ระบุวัน เวลา สถานที่และกิจกรรมชัด มีมาตรการความปลอดภัยพื้นฐานครบ งบประมาณเหมาะสม','มีแผนงานพื้นฐานครบตามที่กำหนด รายละเอียดพอใช้แต่ยังไม่ชัดเจน ขาดวัตถุประสงค์ที่เชื่อมโยงการเรียนรู้','แผนขาดความชัดเจน กิจกรรมหรือกำหนดการไม่ครบ ขาดมาตรการความปลอดภัย','ไม่มีแผนทัศนศึกษาเสนอมา']],
+  ['แผนกิจกรรม Spelling Bee',2,['ผู้เสนอราคามีแผนกิจกรรมและเป็นผู้ดำเนินการจัดกิจกรรม','ผู้เสนอราคาจัดเตรียมชุดคำศัพท์และสื่อการแข่งขัน โดยโรงเรียนเป็นผู้ดำเนินการ','ผู้เสนอราคาจัดเตรียมชุดคำศัพท์ แต่ขาดสื่อในการแข่งขัน','โรงเรียนเป็นผู้ดำเนินการจัดกิจกรรมตามแผนของผู้เสนอราคา','ผู้เสนอราคาไม่มีแผนการดำเนินจัดกิจกรรม']],
+  ['การเตรียมสื่อและนวัตกรรมสนับสนุนครูต่างชาติ',2,['มี Application/แพลตฟอร์ม/สื่อดิจิทัล/เอกสารครบ คลังสื่อ ข้อสอบ แบบฝึก คู่มือครูครบทุกระดับ คุณภาพสูง ใช้ง่าย ตรงหลักสูตร มีระบบออนไลน์ ถูกลิขสิทธิ์ทั้งหมด','มีสื่อการสอนและคลังข้อสอบเพียงพอ ทั้งดิจิทัลและเอกสาร ใช้งานได้จริง ลิขสิทธิ์ถูกต้องเป็นส่วนใหญ่','มีสื่อพื้นฐานครบตามสัญญา เป็นสื่อทั่วไปยังไม่หลากหลาย ยังไม่มีระบบคลังสื่อ','สื่อมีจำนวนจำกัดหรือไม่ครบ คุณภาพไม่สม่ำเสมอ ขาดสื่อสำคัญ','ไม่มีการจัดเตรียมสื่อที่ชัดเจน หรือนำไปใช้จริงไม่ได้']]]},
+ {t:'ส่วนที่ 3 ด้านการสอน',max:30,items:[
+  ['แผนการสอน (Lesson Plan)',1,['แผนสมบูรณ์ ระบุวัตถุประสงค์และสื่อชัดเจน สอดคล้องกับเวลา','แผนมีองค์ประกอบครบถ้วนตามหลักวิชาการและถูกต้อง','แผนอ่านเข้าใจง่าย มีขั้นตอนการสอนเป็นลำดับ','แผนขาดองค์ประกอบสำคัญบางส่วน เช่น การวัดและประเมินผล','ไม่มีแผนการสอนให้คณะกรรมการพิจารณา']],
+  ['ภาษาและการสื่อสาร',2,['สำเนียงชัดเจนถูกต้อง สื่อสารมั่นใจตามหลักการออกเสียงของเจ้าของภาษา ภาษาเหมาะกับระดับที่สอน','สำเนียงชัดเจน สื่อสารเข้าใจง่าย คล่องแคล่ว ภาษาเหมาะกับระดับที่สอน','สื่อสารได้ตามมาตรฐานครูต่างชาติทั่วไป แต่ขาดความมั่นใจ','พูดเบาเกินไป ไม่มั่นใจ ภาษาไม่เหมาะกับระดับที่สอน','สื่อสารติดขัด หรือผิดหลักไวยากรณ์บ่อยครั้ง']],
+  ['การคุมชั้นเรียนและปฏิสัมพันธ์',1,['ผู้เรียนมีส่วนร่วม มีการเสริมแรงทางบวก แก้ปัญหาเฉพาะหน้าได้','ผู้เรียนมีส่วนร่วม ผู้สอนมีการเสริมแรงทางบวก','ผู้สอนเป็นศูนย์กลาง ผู้เรียนมีส่วนร่วมบ้าง ไม่มีการเสริมแรงทางบวก','ผู้เรียนเริ่มไม่สนใจ ผู้สอนแก้ปัญหาเฉพาะหน้าไม่ได้','ควบคุมชั้นเรียนไม่ได้ หรือขาดปฏิสัมพันธ์กับผู้เรียน']],
+  ['การใช้สื่อ นวัตกรรม',1,['ใช้สื่อหลากหลาย ผสมผสานเทคโนโลยีสมัยใหม่','ใช้สื่อได้ถูกต้องตามขั้นตอน และน่าสนใจ','มีสื่อประกอบทั่วไป เช่น บัตรคำศัพท์หรือสื่อนำเสนอ','สื่อเข้าใจยาก ไม่น่าสนใจ หรือไม่สัมพันธ์กับเนื้อหา','ไม่มีการเตรียมสื่อประกอบการสอน']],
+  ['บุคลิกภาพและทัศนคติ',1,['บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม กระตือรือร้น ใช้ภาษากายได้เป็นธรรมชาติ','บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม กระตือรือร้น','บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม','บุคลิกดี แต่งกายสุภาพ แต่ขาดความมั่นใจ','ขาดบุคลิกภาพที่เหมาะสมกับการเป็นบุคลากรทางการศึกษา']]]}];
+const IT=[];PARTS.forEach((p,pi)=>p.items.forEach((x,k)=>IT.push({p:pi,k:k+1,name:x[0],w:x[1],rub:x[2]})));
+const NIT=IT.length;
+const COM=[['นางสาววรารัตน์ สุราจร','กรรมการ'],['นางสาวสุธาทิพย์ สิถิลวัน','กรรมการ'],['นางสาวปรัชญา ทรงบรรพต','ประธานกรรมการ']];
+const LV=['','ปรับปรุง','พอใช้','ปานกลาง','ดี','ดีมาก'];
+const band=t=>t==null?'':t>=80?'ดีมาก':t>=60?'ดี':t>=40?'พอใช้':t>=20?'ควรปรับปรุง':'ไม่ผ่านเกณฑ์';
+const bandC=t=>t>=80?'var(--good)':t>=60?'#2f6f9f':t>=40?'var(--fair)':'var(--bad)';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)};
+const f1=x=>x==null?'–':(Math.round(x*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
+const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
+const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
+const DEMO=false,LKEY='fte-committee-demo';
+async function api(path,body){const r=await fetch(SB+'/rest/v1/'+path,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+ const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
+const demoRows=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){return null}};
+function seedDemo(){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];
+ [['บริษัท ตัวอย่าง เอ็ดดูเคชั่น จำกัด',4.4],['บริษัท สาธิต แลงเกวจ จำกัด',3.4]].forEach(([b,base])=>COM.forEach(c=>out.push({b,r:c[0],s:IT.map(()=>Math.max(1,Math.min(5,Math.round(base+(rnd()-.5)*1.8)))),n:'',at:new Date().toISOString()})));return out}
+let KEYP='';try{KEYP=sessionStorage.getItem('fte-key')||''}catch(e){}
+let ROWS=[],ADMIN=false,SEL='';
+const sc=Array(NIT).fill(0);
+
+// ---------- form ----------
+function buildForm(){
+ $('raterOpts').innerHTML=COM.map((c,i)=>`<label class="o"><input type="radio" name="rater" value="${esc(c[0])}"> ${esc(c[0])} <span class="note">(${c[1]})</span></label>`).join('');
+ let h='',i=0;
+ PARTS.forEach((p,pi)=>{h+=`<h3 class="secH">${esc(p.t)} <span class="note">(${p.max} คะแนน)</span></h3>`;
+  p.items.forEach(()=>{const x=IT[i];
+   h+=`<div class="it" id="it${i}"><span class="n">${x.k}.</span><div><b>${esc(x.name)}</b> <span class="tag">น้ำหนัก ×${x.w}</span><details class="rub"><summary>เกณฑ์การให้คะแนน</summary><ol class="rl">${x.rub.map((t,j)=>`<li><b>${5-j} ${LV[5-j]}:</b> ${esc(t)}</li>`).join('')}</ol></details></div>
+   <div class="rs" role="radiogroup" aria-label="${esc(x.name)}">${[5,4,3,2,1].map(v=>`<label class="r" title="${LV[v]}"><input type="radio" name="s${i}" value="${v}">${v}</label>`).join('')}</div></div>`;i++})});
+ $('items').innerHTML=h;
+ IT.forEach((_,i)=>document.querySelectorAll(`input[name=s${i}]`).forEach(el=>el.onchange=()=>{sc[i]=+el.value;$('it'+i).classList.remove('miss');live()}));
+ live();
+}
+function partSum(s,pi){let t=0,full=true;IT.forEach((x,i)=>{if(x.p===pi){if(s[i]>0)t+=s[i]*x.w;else full=false}});return{t,full}}
+function live(){const ps=PARTS.map((_,pi)=>partSum(sc,pi));const tot=ps.reduce((a,b)=>a+b.t,0);const done=sc.filter(v=>v>0).length;
+ $('live').innerHTML=`<div class="figs" style="margin-top:0">${PARTS.map((p,pi)=>`<div class="fig1"><div class="l">ส่วนที่ ${pi+1} (เต็ม ${p.max})</div><div class="v">${ps[pi].t}</div></div>`).join('')}
+ <div class="fig1"><div class="l">รวม (เต็ม 100)</div><div class="v">${tot}</div>${done===NIT?`<span class="lvl" style="background:${bandC(tot)}">${band(tot)}</span>`:`<div class="l">ให้คะแนนแล้ว ${done}/${NIT} ข้อ</div>`}</div></div>`}
+$('bSend').onclick=async()=>{const bid=norm($('bid').value),r=(document.querySelector('input[name=rater]:checked')||{}).value;
+ const miss=sc.map((v,i)=>v?null:i).filter(v=>v!==null);miss.forEach(i=>$('it'+i).classList.add('miss'));
+ if(!bid){$('fErr').textContent='กรุณาใส่ชื่อผู้ยื่นข้อเสนอ';$('bid').focus();return}
+ if(!r){$('fErr').textContent='กรุณาเลือกกรรมการผู้ประเมิน';return}
+ if(miss.length){$('fErr').textContent='ยังไม่ได้ให้คะแนน '+miss.length+' ข้อ';$('it'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('fErr').textContent='กำลังบันทึก…';$('bSend').disabled=true;
+ const row={bidder:bid,rater:r,scores:sc.slice(),note:norm($('note').value)||null};
+ try{if(DEMO){const d=demoRows()||seedDemo();d.push({b:bid,r,s:row.scores,n:row.note||'',at:new Date().toISOString()});localStorage.setItem(LKEY,JSON.stringify(d))}else await api('fte_committee',row);
+  $('fErr').textContent='';toast('บันทึกผลการประเมินแล้ว ขอบคุณค่ะ');rememberBid(bid);if(ADMIN)loadAll().catch(()=>{})}
+ catch(e){$('fErr').textContent='บันทึกไม่สำเร็จ: '+e.message}finally{$('bSend').disabled=false}};
+function rememberBid(b){let L=[];try{L=JSON.parse(localStorage.getItem('fte-bids')||'[]')}catch(e){}if(!L.includes(b))L.unshift(b);L=L.slice(0,20);try{localStorage.setItem('fte-bids',JSON.stringify(L))}catch(e){}fillBids(L)}
+function fillBids(L){$('bidList').innerHTML=L.map(b=>`<option value="${esc(b)}">`).join('')}
+try{fillBids(JSON.parse(localStorage.getItem('fte-bids')||'[]'))}catch(e){}
+$('bPrint1').onclick=()=>{document.body.classList.add('pr1');const r=(document.querySelector('input[name=rater]:checked')||{}).value||'';
+ $('pr1Meta').textContent='ผู้ยื่นข้อเสนอ: '+(norm($('bid').value)||'................................')+' · กรรมการผู้ประเมิน: '+(r||'................................');
+ setTimeout(()=>{(scrollTo(0,0),window.print());setTimeout(()=>document.body.classList.remove('pr1'),500)},50)};
+
+// ---------- summary ----------
+async function loadAll(){if(DEMO){ROWS=demoRows()||seedDemo();ADMIN=true;return}
+ const d=await api('rpc/fte_get_committee',{p:KEYP});ROWS=Array.isArray(d)?d:[];ADMIN=true}
+function latest(){const m=new Map();ROWS.forEach(x=>{if(!Array.isArray(x.s)||x.s.length!==NIT)return;const k=norm(x.b)+'|'+norm(x.r);m.set(k,{...x,b:norm(x.b),r:norm(x.r)})});return[...m.values()]}
+function bidderStats(L,b){const rs=L.filter(x=>x.b===b);const order=r=>{const i=COM.findIndex(c=>c[0]===r);return i<0?99:i};rs.sort((a,c)=>order(a.r)-order(c.r));
+ const per=rs.map(x=>({r:x.r,n:x.n,s:x.s,ps:PARTS.map((_,pi)=>partSum(x.s,pi).t)}));per.forEach(p=>p.tot=p.ps.reduce((a,c)=>a+c,0));
+ const avg=k=>per.length?per.reduce((a,p)=>a+k(p),0)/per.length:null;
+ return{rs:per,ps:PARTS.map((_,pi)=>avg(p=>p.ps[pi])),tot:avg(p=>p.tot)}}
+function renderSum(){const L=latest();const B=[...new Set(L.map(x=>x.b))];
+ const st=B.map(b=>({b,...bidderStats(L,b)})).sort((a,c)=>c.tot-a.tot);
+ $('rank').innerHTML=st.length?st.map(x=>`<tr><td>${esc(x.b)}</td><td class="num">${x.rs.length}</td>${x.ps.map(v=>`<td class="num">${f1(v)}</td>`).join('')}<td class="num"><b>${f1(x.tot)}</b></td><td><span class="lvl" style="background:${bandC(x.tot)}">${band(x.tot)}</span></td></tr>`).join(''):'<tr><td colspan="7" class="note">ยังไม่มีผลการประเมิน</td></tr>';
+ if(!B.includes(SEL))SEL=st[0]?st[0].b:'';
+ $('selB').innerHTML=st.map(x=>`<option${x.b===SEL?' selected':''}>${esc(x.b)}</option>`).join('');
+ renderDetail(L)}
+function renderDetail(L){if(!SEL){$('detail').innerHTML='';return}const x=bidderStats(L||latest(),SEL);const n=Math.max(3,x.rs.length);
+ const cols=Array.from({length:n},(_,j)=>x.rs[j]||null);
+ let h=`<div class="panel"><h3>ผู้ยื่นข้อเสนอ: ${esc(SEL)}</h3><div class="scroll"><table class="t2"><thead><tr><th>รายละเอียดการพิจารณา</th><th class="num">น้ำหนัก</th>${cols.map((c,j)=>`<th class="num">คนที่ ${j+1}${c?`<div class="note" style="font-weight:400">${esc(c.r.replace(/^นาง(สาว)?/,''))}</div>`:''}</th>`).join('')}<th class="num">เฉลี่ย</th></tr></thead><tbody>`;
+ PARTS.forEach((p,pi)=>{h+=`<tr class="ph"><td colspan="${n+3}"><b>${esc(p.t)} (${p.max} คะแนน)</b></td></tr>`;
+  IT.forEach((it,i)=>{if(it.p!==pi)return;const v=cols.map(c=>c?c.s[i]*it.w:null);const ok=v.filter(a=>a!=null);
+   h+=`<tr><td>${it.k}. ${esc(it.name)}</td><td class="num">×${it.w}</td>${v.map(a=>`<td class="num">${a==null?'':a}</td>`).join('')}<td class="num">${ok.length?f1(ok.reduce((a,b)=>a+b,0)/ok.length):''}</td></tr>`});
+  h+=`<tr class="pt"><td colspan="2"><b>รวมคะแนนส่วนที่ ${pi+1}</b></td>${cols.map(c=>`<td class="num"><b>${c?c.ps[pi]:''}</b></td>`).join('')}<td class="num"><b>${f1(x.ps[pi])}</b></td></tr>`});
+ h+=`<tr class="pt"><td colspan="2"><b>รวมคะแนนส่วนที่ 1 + 2 + 3 (100 คะแนน)</b></td>${cols.map(c=>`<td class="num"><b>${c?c.tot:''}</b></td>`).join('')}<td class="num"><b>${f1(x.tot)}</b></td></tr>
+ <tr class="pt"><td colspan="${n+2}"><b>รวมคะแนนเฉลี่ย</b></td><td class="num"><b>${f1(x.tot)}</b></td></tr>
+ <tr class="pt"><td colspan="${n+2}"><b>ผลการประเมิน</b></td><td class="num"><b>${band(x.tot)}</b></td></tr></tbody></table></div>
+ <p class="note" style="margin:8px 0 0">เทียบเกณฑ์คุณภาพ: 80–100 ดีมาก · 60–79 ดี · 40–59 พอใช้ · 20–39 ควรปรับปรุง · 0–19 ไม่ผ่านเกณฑ์</p></div>`;
+ const notes=x.rs.filter(r=>r.n);if(notes.length)h+=`<div class="panel"><h3>ข้อสังเกตของกรรมการ</h3><ul>${notes.map(r=>`<li>${esc(r.n)} <span class="note">(${esc(r.r)})</span></li>`).join('')}</ul></div>`;
+ $('detail').innerHTML=h}
+$('selB').onchange=()=>{SEL=$('selB').value;renderDetail()};
+$('bReload').onclick=()=>loadAll().then(()=>{renderSum();toast('โหลดข้อมูลล่าสุดแล้ว')}).catch(e=>toast(e.message));
+$('bPrint').onclick=()=>{$('prMeta').textContent='ผู้ยื่นข้อเสนอ: '+SEL+' · พิมพ์เมื่อ '+new Date().toLocaleDateString('th-TH',{dateStyle:'long'});(scrollTo(0,0),window.print())};
+$('admGo').onclick=()=>{KEYP=$('admPass').value.trim();$('admErr').textContent='กำลังตรวจสอบ…';loadAll().then(()=>{try{sessionStorage.setItem('fte-key',KEYP)}catch(e){}$('admErr').textContent='';route()}).catch(e=>{$('admErr').textContent=e.message||'รหัสไม่ถูกต้อง'})};
+$('admPass').onkeydown=e=>{if(e.key==='Enter')$('admGo').click()};
+
+// ---------- routing ----------
+function route(){const s=location.hash==='#summary';$('vF').hidden=s;$('vS').hidden=!s;$('tF').classList.toggle('on',!s);$('tS').classList.toggle('on',s);
+ if(s){$('admBox').hidden=ADMIN;$('sumBody').hidden=!ADMIN;if(ADMIN)renderSum()}}
+window.onhashchange=route;
+buildForm();route();
+if(DEMO||KEYP)loadAll().then(route).catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}catch(e){}});
+
+
+let _py=0;window.addEventListener('beforeprint',()=>{_py=scrollY;scrollTo(0,0)});window.addEventListener('afterprint',()=>scrollTo(0,_py));
+</script>
+</body>
+</html>
