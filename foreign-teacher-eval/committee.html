@@ -173,8 +173,8 @@ table{font-size:13px}th,td{padding:4px 6px}
 <p style="margin:0">ให้กรรมการพิจารณาเอกสารหลักฐาน และรับฟังการสาธิตการสอนของผู้ยื่นข้อเสนอ แล้วเลือกระดับคะแนนที่เห็นสมควรในแต่ละหัวข้อ ข้อละ 1 ช่อง ระบบคูณน้ำหนักและรวมคะแนนให้อัตโนมัติ กดดูเกณฑ์การให้คะแนนได้ใต้แต่ละข้อ</p>
 <div class="legend" style="margin-top:8px"><span><b>5</b> ดีมาก</span><span><b>4</b> ดี</span><span><b>3</b> ปานกลาง</span><span><b>2</b> พอใช้</span><span><b>1</b> ปรับปรุง</span></div>
 </div>
-<div class="q"><b>ผู้ยื่นข้อเสนอ / ครูต่างชาติที่ประเมิน <span class="req">*</span></b>
-<input id="bid" class="txt" list="bidList" maxlength="200" placeholder="พิมพ์ชื่อบริษัท หรือชื่อครู" autocomplete="off"><datalist id="bidList"></datalist></div>
+<div class="q"><b>ครูต่างชาติที่ประเมิน / ผู้ยื่นข้อเสนอ <span class="req">*</span></b>
+<input id="bid" class="txt" list="bidList" maxlength="200" placeholder="เลือกหรือพิมพ์ชื่อครู / บริษัท" autocomplete="off"><datalist id="bidList"></datalist></div>
 <div class="q"><b>กรรมการผู้ประเมิน (เลือกลำดับของท่าน) <span class="req">*</span></b><div class="opts" id="raterOpts"></div></div>
 <div id="items"></div>
 <div class="panel sumBox" id="live"></div>
@@ -273,8 +273,9 @@ $('bSend').onclick=async()=>{const bid=norm($('bid').value),r=(document.querySel
   $('fErr').textContent='';toast('บันทึกผลการประเมินแล้ว ขอบคุณค่ะ');rememberBid(bid);if(ADMIN)loadAll().catch(()=>{})}
  catch(e){$('fErr').textContent='บันทึกไม่สำเร็จ: '+e.message}finally{$('bSend').disabled=false}};
 function rememberBid(b){let L=[];try{L=JSON.parse(localStorage.getItem('fte-bids')||'[]')}catch(e){}if(!L.includes(b))L.unshift(b);L=L.slice(0,20);try{localStorage.setItem('fte-bids',JSON.stringify(L))}catch(e){}fillBids(L)}
-function fillBids(L){$('bidList').innerHTML=L.map(b=>`<option value="${esc(b)}">`).join('')}
-try{fillBids(JSON.parse(localStorage.getItem('fte-bids')||'[]'))}catch(e){}
+function fillBids(L){L=[...new Set([...DEF_B,...L])];$('bidList').innerHTML=L.map(b=>`<option value="${esc(b)}">`).join('')}
+const DEF_B=['Imee Acoba','Wilbert Gonzales','Larny Anza'];
+try{fillBids(JSON.parse(localStorage.getItem('fte-bids')||'[]'))}catch(e){fillBids([])}
 $('bPrint1').onclick=()=>{document.body.classList.add('pr1');const r=comName((document.querySelector('input[name=rater]:checked')||{}).value||'');
  $('pr1Meta').textContent='ผู้ยื่นข้อเสนอ: '+(norm($('bid').value)||'................................')+' · กรรมการผู้ประเมิน: '+(r||'................................');
  setTimeout(()=>{(scrollTo(0,0),window.print());setTimeout(()=>document.body.classList.remove('pr1'),500)},50)};
