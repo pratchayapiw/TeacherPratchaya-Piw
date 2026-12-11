@@ -1,0 +1,216 @@
+/* ============ NATURAL FRESH · GREEN HERO: SAVE OUR PLANET (shared theme) ============
+   Forest #286B35 · Fresh #8CCB50 · Cream #F8F8EC · Sky #8ED8F5 · Coral #F45B70
+   Light comes from the top-left: highlights on top edges, soft shadows fall down. */
+:root{
+  --gf:#286B35;--gf2:#1f5529;--gn:#8CCB50;--gn2:#6fb23a;--gc:#F8F8EC;--gs:#8ED8F5;--gp:#F45B70;--gp2:#d93d55;
+  --gink:#1e3b25;--gsub:#4f6b55;--gline:#dfe9cf;
+  --gsh:0 1px 0 rgba(255,255,255,.9) inset,0 10px 26px -8px rgba(31,85,41,.28),0 2px 6px rgba(31,85,41,.10);
+  --gsh-lift:0 1px 0 rgba(255,255,255,.9) inset,0 18px 34px -10px rgba(31,85,41,.36),0 4px 10px rgba(31,85,41,.12);
+  --g0:#2e9a52;--g1:#e0a400;--g2:#d8432f;--g3:#333;
+}
+html{background:#eef6e4}
+body.gh{background:transparent!important;color:var(--gink);font-family:'Anuphan','Sarabun',sans-serif}
+body.gh::before{display:none!important}
+body.gh h1,body.gh h2,body.gh h3,body.gh h4{font-family:'Kanit',sans-serif}
+
+/* ---------- scenery: photo background + cream wash + drifting leaves ---------- */
+.gh-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#eaf5df url(img/gh/bg.webp) center 30%/cover no-repeat}
+@media (max-width:700px){.gh-bg{background-image:url(img/gh/bg-s.webp);background-position:22% 30%}}
+.gh-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,248,236,.10) 0,rgba(248,248,236,.55) 46%,rgba(248,248,236,.86) 100%)}
+.gh-leaf{position:absolute;top:-40px;width:22px;height:13px;border-radius:0 100% 0 100%;background:linear-gradient(135deg,#b6e27a,#5fa834 60%,#3d8a2a);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5);opacity:.85;animation:ghFall linear infinite;z-index:1}
+@keyframes ghFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx,40px),55vh) rotate(200deg)}100%{transform:translate(calc(var(--dx,40px)*-.4),112vh) rotate(380deg)}}
+@media (prefers-reduced-motion:reduce){.gh-leaf{display:none}}
+body.live .gh-bg::after,body.fs .gh-bg::after{background:rgba(248,248,236,.9)}
+
+/* ---------- 3D icon helpers ---------- */
+.gi{display:inline-block;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(31,85,41,.25));vertical-align:middle}
+.gi.s{width:1.5em;height:1.5em}.gi.m{width:2.2em;height:2.2em}.gi.l{width:3em;height:3em}
+.svi{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.18em;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- surfaces ---------- */
+body.gh .card,body.gh .pane,body.gh .lane,body.gh .box,body.gh .path,body.gh .kp div,body.gh .lkp div{
+  background:linear-gradient(180deg,#fff 0,#fbfcf4 100%)!important;border:1px solid rgba(140,203,80,.35)!important;box-shadow:var(--gsh)!important;color:var(--gink)}
+body.gh .card{border-radius:26px!important;transition:transform .25s,box-shadow .25s}
+body.gh h2,body.gh h3{color:var(--gf)!important;text-shadow:none}
+body.gh .muted,body.gh .note,body.gh .empty{color:var(--gsub)!important}
+body.gh select,body.gh input[type=password],body.gh input[type=text]{background:#fff!important;color:var(--gink)!important;border:2px solid var(--gline)!important;border-radius:12px!important}
+body.gh select:focus,body.gh input:focus,body.gh textarea:focus{outline:0;border-color:var(--gn)!important;box-shadow:0 0 0 4px rgba(140,203,80,.25)!important}
+
+/* buttons: rounded 3D, soft drop */
+body.gh .btn{border:0;border-radius:14px!important;font-family:'Kanit';transition:transform .15s,box-shadow .15s}
+body.gh .btn:hover{transform:translateY(-2px)}
+body.gh .btn:not(.g):not(.k):not(.r){background:linear-gradient(180deg,#9fd862,#6fb23a)!important;color:#fff!important;box-shadow:0 4px 0 #4d8a26,0 8px 14px rgba(77,138,38,.3),inset 0 1px 0 rgba(255,255,255,.55)}
+body.gh .btn.g{background:#fff!important;color:var(--gf)!important;box-shadow:0 3px 0 #cfe0bc,0 6px 12px rgba(31,85,41,.12),inset 0 0 0 1.5px var(--gline)}
+body.gh .btn.k{background:linear-gradient(180deg,#3a8a48,#286B35)!important;color:#fff!important;box-shadow:0 4px 0 #1a4a23,0 8px 14px rgba(31,85,41,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+body.gh .btn.r{background:linear-gradient(180deg,#ff7b8d,#F45B70)!important;color:#fff!important;box-shadow:0 4px 0 #b8394d,0 8px 14px rgba(244,91,112,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+
+/* =============================== TEACHER =============================== */
+body.gh .top{color:var(--gink)!important;background:rgba(255,255,255,.82);border:1px solid rgba(140,203,80,.35);border-radius:26px;padding:8px 16px 8px 8px;box-shadow:var(--gsh);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:relative;overflow:visible}
+body.gh .top>img{width:64px!important}
+body.gh .top .ttl{color:var(--gf)!important;-webkit-text-stroke:0!important;text-shadow:none;letter-spacing:.2px}
+body.gh .top .ttl b{color:var(--gp)!important}
+body.gh .top small{color:var(--gsub)!important;opacity:1!important}
+body.gh .top .gglobe{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:118%;max-height:110px;filter:drop-shadow(0 8px 10px rgba(31,85,41,.25));animation:ghBob 5s ease-in-out infinite}
+@media (max-width:620px){body.gh .top .gglobe{display:none}}
+@keyframes ghBob{50%{transform:translateY(calc(-50% - 6px))}}
+body.gh .ctl{background:rgba(255,255,255,.85)!important;border:1px solid rgba(140,203,80,.35);box-shadow:var(--gsh);color:var(--gink)!important;border-radius:18px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.gh .tabs{gap:8px;padding-top:6px}
+body.gh .tabs button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.7)!important;color:var(--gf)!important;border:1px solid rgba(140,203,80,.35);border-bottom:0;font-weight:500;transition:transform .2s}
+body.gh .tabs button:hover{transform:translateY(-2px)}
+body.gh .tabs button.on{background:#fff!important;color:var(--gf)!important;font-weight:700;box-shadow:0 -4px 14px rgba(31,85,41,.10)}
+body.gh .tabs button.on::after{content:'';position:absolute}
+body.gh .tabs button .gi{width:30px;height:30px;margin:-6px 0 -6px -4px}
+body.gh .pane{border-radius:0 26px 26px 26px!important;background:rgba(255,255,255,.93)!important}
+body.gh .lt{color:var(--gp)!important}
+body.gh .lt small{color:var(--gf)!important}
+body.gh .dot{background:var(--gp);box-shadow:0 0 0 4px rgba(244,91,112,.2)}
+body.gh .lkp div{border-radius:12px!important;color:var(--gsub)}
+body.gh .lkp b,body.gh .kp b{color:var(--gf)!important}
+body.gh .kp div{border-radius:18px!important}
+body.gh .kp span{color:var(--gsub)!important}
+/* team lanes */
+body.gh .lane{border-radius:22px!important}
+body.gh .lane h4{color:var(--gink)}
+body.gh .lane h4 .gi{width:1.7em;height:1.7em;margin:-.15em 0}
+body.gh .lane h4 .n{color:var(--gsub)!important}
+body.gh .lane.won{border-color:var(--gn)!important;box-shadow:0 0 0 3px var(--gn),0 14px 30px -8px rgba(111,178,58,.55),var(--gsh)!important;background:linear-gradient(180deg,#f4fbe9,#e8f6d6)!important}
+body.gh .track{background:linear-gradient(90deg,#3aa65c 0 25%,#f0b429 25% 50%,#e4573f 50% 75%,#3b3b3b 75%)!important;border-radius:999px!important;
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.45),inset 0 -5px 8px rgba(0,0,0,.22),0 6px 12px -4px rgba(31,85,41,.35)}
+body.gh .track img{filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))!important}
+body.gh .lane .ms i{background:#f1f5ea!important;color:var(--gsub)!important}
+body.gh .lane .ms i.d{background:#e3f3cf!important;color:var(--gf)!important;box-shadow:inset 0 0 0 1.5px var(--gn)}
+body.gh .lane .last{color:var(--gink)!important}
+/* analysis */
+body.gh .box{border-radius:20px!important}
+body.gh .box.u{border:2px solid var(--gp)!important}
+body.gh .box.s{border:2px solid var(--gn2)!important}
+body.gh .box.w{border:2px solid #f0b429!important}
+body.gh .cpr .bb{background:#eef3e6!important}
+body.gh .lvl span{background:#fff!important;box-shadow:inset 0 0 0 2px var(--gline)!important;border-radius:999px!important}
+body.gh table.t th{background:#eef7e1!important;color:var(--gf)!important}
+body.gh table.t td,body.gh table.t th{border-bottom-color:#e6eedb!important}
+body.gh .zbar{border-radius:999px!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.4),0 4px 10px -4px rgba(31,85,41,.3)}
+body.gh .path h4{color:var(--gink)}
+body.gh .path h4 .gi{width:1.6em;height:1.6em}
+body.gh .step{border-top-color:#e6eedb!important}
+body.gh .step img{border-radius:10px}
+body.gh .arrow{color:var(--gn2)}
+/* report stays paper-white */
+body.gh .rep{color:#1d2b45;background:#fff!important}
+body.gh .rep h3{color:var(--gf)!important;border-bottom-color:var(--gf)!important}
+body.gh .rep h1{color:var(--gf)!important}
+body.gh .rep .kp div{background:#fff!important;box-shadow:inset 0 0 0 1.5px #d7dde6!important;border:0!important}
+body.gh .rep .kp b{color:var(--gf)!important}
+
+/* =============================== STUDENT =============================== */
+/* hero banner (gate) */
+.ghero{position:relative;margin:4px -14px 0;padding:6px 14px 0;min-height:300px;overflow:visible}
+.ghero .brand{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border-radius:999px;padding:4px 14px 4px 6px;box-shadow:var(--gsh);font-family:'Kanit';font-weight:600;color:var(--gf);font-size:14px;position:relative;z-index:3}
+.ghero .brand img{width:30px;height:30px}
+.ghero h1{position:relative;z-index:3;margin:12px 0 0;font-family:'Kanit';font-weight:800;line-height:.95;font-size:clamp(30px,8.6vw,52px);color:var(--gf);letter-spacing:-.5px;text-shadow:0 2px 0 #fff,0 4px 0 rgba(255,255,255,.6),0 10px 18px rgba(31,85,41,.25)}
+.ghero h1 b{display:block;color:var(--gp);font-style:italic}
+.ghero .tag{position:relative;z-index:3;display:inline-block;margin-top:10px;background:linear-gradient(90deg,var(--gf),#3c8a3f);color:#fff;font-family:'Kanit';font-weight:500;font-size:clamp(13px,3.6vw,16px);padding:5px 16px 6px 14px;border-radius:6px 22px 22px 6px;transform:rotate(-2deg);box-shadow:0 8px 16px -6px rgba(31,85,41,.5)}
+.ghero .slog{position:relative;z-index:3;margin-top:10px;font-family:'Kanit';font-weight:600;font-size:clamp(13px,3.5vw,16px);color:var(--gink)}
+.ghero .slog small{display:block;font-family:'Poppins','Kanit';font-weight:500;color:var(--gsub);font-size:12.5px}
+.ghero .heroes{position:absolute;right:-10px;bottom:-8px;width:min(62%,430px);z-index:2;filter:drop-shadow(0 14px 18px rgba(31,85,41,.25));pointer-events:none}
+.ghero .globe{position:absolute;right:30%;bottom:-22px;width:min(30%,190px);z-index:1;animation:ghBob2 6s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(31,85,41,.25))}
+@keyframes ghBob2{50%{transform:translateY(-8px)}}
+.ghero .turtle{position:absolute;left:8px;bottom:-4px;width:78px;z-index:3;animation:bob 2.6s ease-in-out infinite}
+@media (max-width:520px){.ghero{min-height:330px}.ghero .heroes{width:74%;right:-18px}.ghero .globe{display:none}.ghero .turtle{display:none}}
+@media (min-width:700px){.ghero .heroes{right:-80px}}
+body.gh .card h2{color:var(--gf)!important;gap:10px}
+body.gh .card h2 .gi{width:42px;height:42px;margin:-8px 0 -8px -2px}
+body.gh .pill{background:linear-gradient(180deg,#9fd862,#6fb23a)!important;font-weight:700;box-shadow:0 3px 0 #4d8a26}
+body.gh .rooms button,body.gh .teams button{background:#fff!important;border:2px solid var(--gline)!important;color:var(--gink)!important;box-shadow:0 4px 0 #e3ecd5,0 8px 14px -6px rgba(31,85,41,.18);transition:transform .18s,box-shadow .18s}
+body.gh .rooms button:hover,body.gh .teams button:hover{transform:translateY(-3px);box-shadow:0 6px 0 #e3ecd5,0 14px 20px -8px rgba(31,85,41,.28)}
+body.gh .rooms button{color:var(--gf)!important;font-family:'Poppins','Nunito';font-weight:700}
+body.gh .rooms button.on{background:linear-gradient(180deg,#3a8a48,#286B35)!important;color:#fff!important;border-color:var(--gf)!important;box-shadow:0 4px 0 #1a4a23,0 10px 16px -6px rgba(31,85,41,.45)!important}
+body.gh .teams button{padding:6px 8px!important}
+body.gh .teams button .gi{width:46px;height:46px}
+body.gh .teams button.on{background:linear-gradient(180deg,#f4fbe9,#e3f3cf)!important;border-color:var(--gn)!important;box-shadow:0 4px 0 #a9d77a,0 12px 20px -8px rgba(111,178,58,.55)!important}
+body.gh .go{background:linear-gradient(180deg,#ff7b8d,#F45B70)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 0 #b8394d,0 14px 22px -8px rgba(244,91,112,.6),inset 0 1px 0 rgba(255,255,255,.45)!important;border-radius:999px!important}
+body.gh .go:active{box-shadow:0 1px 0 #b8394d!important}
+body.gh .go:disabled{filter:saturate(.3);box-shadow:0 5px 0 #c9c9c9!important}
+body.gh .go.check{background:linear-gradient(180deg,#3a8a48,#286B35)!important;box-shadow:0 5px 0 #1a4a23,0 14px 22px -8px rgba(31,85,41,.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
+body.gh .tlink{color:var(--gf)!important;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.8);border-radius:999px;padding:8px 14px;width:max-content;margin:16px auto 0;box-shadow:var(--gsh);text-decoration:none}
+body.gh .prac{color:var(--gink)!important;background:rgba(255,255,255,.75);border-radius:999px;padding:6px 14px;width:max-content;max-width:100%;margin:12px auto 0}
+body.gh .prac input{accent-color:var(--gn2)}
+body.gh .bar{background:rgba(255,255,255,.9)!important;color:var(--gink)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(140,203,80,.35);box-shadow:0 6px 18px -8px rgba(31,85,41,.3)}
+body.gh .bar .tm{display:flex;align-items:center;gap:8px;color:var(--gf)}
+body.gh .bar .tm .gi{width:32px;height:32px}
+body.gh .bar button{background:#eef7e1!important;color:var(--gf)!important;box-shadow:inset 0 0 0 1.5px var(--gline)}
+body.gh .pbadge{background:var(--gs)!important;color:#0d4a63!important}
+body.gh .cam label{background:#fff!important;border:2px dashed var(--gn)!important;color:var(--gf)!important;border-radius:20px!important;transition:transform .18s}
+body.gh .cam label:hover{transform:translateY(-2px)}
+body.gh .cam label.main{background:linear-gradient(180deg,#3a8a48,#286B35)!important;border:0!important;color:#fff!important;box-shadow:0 5px 0 #1a4a23,0 12px 18px -8px rgba(31,85,41,.5)}
+body.gh textarea{border:2px solid var(--gline)!important;border-radius:20px!important;box-shadow:inset 0 2px 6px rgba(31,85,41,.08)!important;color:var(--gink)!important}
+body.gh .hint{color:#9a6a00!important}
+body.gh .ocr .pb span{color:var(--gsub)!important}
+body.gh .ocr .pb div{background:#eaf2de!important}
+body.gh .ocr .pb i{background:linear-gradient(90deg,var(--gn),var(--gf))!important}
+body.gh .aig{background:#fffbe9!important;border:2px dashed #f0b429!important}
+body.gh .aig button{background:linear-gradient(180deg,#3a8a48,#286B35)!important}
+body.gh .msn div{background:#fff!important;box-shadow:inset 0 0 0 2px var(--gline),0 6px 12px -6px rgba(31,85,41,.2)!important;border-radius:18px!important;padding-top:4px!important}
+body.gh .msn div .gi{display:block;width:64px;height:64px;margin:0 auto -2px;filter:grayscale(.85) opacity(.55) drop-shadow(0 4px 5px rgba(31,85,41,.2))}
+body.gh .msn div b{color:var(--gf)!important}
+body.gh .msn div.done{background:linear-gradient(180deg,#f4fbe9,#e3f3cf)!important;box-shadow:inset 0 0 0 2.5px var(--gn),0 10px 18px -8px rgba(111,178,58,.6)!important;color:var(--gf)!important}
+body.gh .msn div.done .gi{filter:drop-shadow(0 4px 5px rgba(31,85,41,.25));animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+body.gh .fix{color:#9a6a00!important}
+body.gh .pz{border-radius:24px!important;border:4px solid #fff;box-shadow:0 18px 40px -12px rgba(31,85,41,.45)!important}
+body.gh .zbtn{background:rgba(255,255,255,.92)!important;color:var(--gf)!important;box-shadow:var(--gsh)}
+body.gh .res{border-radius:24px!important;position:relative;overflow:hidden;box-shadow:0 16px 30px -10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)!important}
+body.gh .res::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(165deg,rgba(255,255,255,.25),transparent 40%)}
+body.gh .stat span{background:#f4f9ec!important;box-shadow:inset 0 0 0 1.5px var(--gline)!important;color:var(--gink);border-radius:999px!important}
+body.gh .hist li{border-bottom-color:#e6eedb!important}
+body.gh .fxo{background:rgba(31,85,41,.55)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.gh .fxo>div{background:linear-gradient(180deg,#fffdf2,#f3fadf)!important;border:3px solid var(--gn);box-shadow:0 24px 50px -10px rgba(31,85,41,.6)!important}
+body.gh .fxo .fxm img{width:120px;height:auto}
+body.gh .fxo b{color:var(--gf)!important}
+body.gh .fxo p{color:var(--gsub)!important}
+body.gh .fxo button{background:linear-gradient(180deg,#ff7b8d,#F45B70)!important;box-shadow:0 4px 0 #b8394d}
+body.gh .crop{background:#163a1e!important}
+body.gh .cok{background:linear-gradient(180deg,#9fd862,#6fb23a)!important;color:#fff!important;box-shadow:0 4px 0 #4d8a26!important}
+body.gh .cbox{border-color:#b6e27a!important}
+body.gh .cbox i::after{background:#b6e27a!important}
+@media (hover:hover){body.gh .card:hover{transform:translateY(-2px);box-shadow:var(--gsh-lift)!important}body.gh .pz:hover,body.gh #res:hover{transform:none}}
+
+/* ---------- calm mode (student page): less decoration, softer contrast ---------- */
+body.calm .gh-bg::after{background:linear-gradient(180deg,rgba(248,248,236,.35) 0,rgba(248,248,236,.82) 34%,rgba(248,248,236,.94) 100%)}
+body.calm .ghero{min-height:0;padding-bottom:6px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:6px}
+body.calm .ghero>*:not(.heroes){grid-column:1}
+body.calm .ghero .brand{justify-self:start;box-shadow:0 2px 8px rgba(31,85,41,.12);font-size:13px}
+body.calm .ghero h1{font-size:clamp(28px,7.6vw,44px);text-shadow:0 2px 0 #fff}
+body.calm .ghero .tag{transform:none;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:none;justify-self:start}
+body.calm .ghero .slog{font-weight:500;font-size:14px;color:var(--gsub);margin-top:6px}
+body.calm .ghero .heroes{position:static;grid-column:2;grid-row:1/span 4;width:min(48vw,290px);margin-right:-14px;filter:none;
+  -webkit-mask:linear-gradient(180deg,#000 75%,transparent);mask:linear-gradient(180deg,#000 75%,transparent)}
+body.calm .card{box-shadow:0 1px 0 #fff inset,0 6px 16px -8px rgba(31,85,41,.18)!important;border-color:rgba(140,203,80,.22)!important}
+body.calm .card:hover{transform:none!important}
+body.calm .rooms button,body.calm .teams button{box-shadow:0 2px 0 #e6eedb!important}
+body.calm .rooms button:hover,body.calm .teams button:hover{transform:none}
+body.calm .rooms button.on{box-shadow:0 3px 0 #1a4a23!important}
+body.calm .teams button.on{box-shadow:0 0 0 2px var(--gn)!important}
+body.calm .teams button .gi{width:40px;height:40px;filter:none}
+body.calm .card h2 .gi{width:36px;height:36px;filter:none}
+body.calm .msn div .gi{width:54px;height:54px}
+body.calm .go{box-shadow:0 4px 0 #b8394d!important}
+body.calm .go.check{box-shadow:0 4px 0 #1a4a23!important}
+body.calm .cam label.main{box-shadow:0 4px 0 #1a4a23}
+body.calm .tlink,body.calm .prac{box-shadow:none;background:rgba(255,255,255,.6)}
+body.calm .res{box-shadow:0 12px 24px -12px rgba(0,0,0,.3)!important}
+body.calm .res::after{display:none}
+
+/* ---------- Green Hero logo + pedestal icons (v2 assets) ---------- */
+.ghero .logo2{display:block;width:min(100%,300px);height:auto;position:relative;z-index:3;margin:2px 0 -4px -6px;filter:drop-shadow(0 4px 6px rgba(31,85,41,.18))}
+body.calm .ghero h1{font-size:clamp(22px,6vw,34px);margin-top:4px}
+body.calm .ghero h1 b{display:inline;font-style:normal}
+body.gh .top .glogo{width:auto!important;height:58px;margin-right:4px}
+body.gh .top .ttl{font-size:clamp(18px,3vw,26px)!important}
+@media (max-width:620px){body.gh .top .glogo{height:42px}}
+body.gh .teams button .gi,body.gh .bar .tm .gi{filter:drop-shadow(0 3px 3px rgba(31,85,41,.18))}
+body.gh .lkp .gi{width:1.6em;height:1.6em;margin:-.2em 0}
+
+/* sticker look (matches the Green Hero asset sheet): thin white rim + soft drop */
+body.gh img.gi[src*="ic-"],body.gh img.gi[src*="globe2"],body.gh img.gi[src*="ped-"]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 .5px #fff) drop-shadow(0 3px 4px rgba(31,85,41,.22))!important}
+body.gh .msn div:not(.done) img.gi{filter:grayscale(.85) opacity(.55)!important}
+body.gh .ghero .heroes{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}

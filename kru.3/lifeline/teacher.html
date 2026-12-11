@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04142b">
+<meta name="theme-color" content="#286B35">
 <title>ครู · ECO-CRISIS LIFELINE — Live Board · วิเคราะห์ · รายงาน PA</title>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&family=Anuphan:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--sea1:#1e78c8;--sea2:#0b4f95;--sea3:#083d78;--cream:#fbf3e3;--ink:#1d2b45;--line:#e2d3ad}
@@ -151,13 +151,13 @@ table.t th{font-family:'Kanit';font-weight:500;color:#173e8a;background:#fff6e0}
   @page{size:A4;margin:10mm}
 }
 </style>
-<link rel="stylesheet" href="lumi.css">
+<link rel="stylesheet" href="gh.css">
 </head>
-<body class="lumi">
-<div class="lg-bg" aria-hidden="true"><div class="lg-orb a"></div><div class="lg-orb b"></div><div class="lg-orb c"></div><div class="lg-rays"></div><div class="lg-caustic"></div><div class="lg-grain"></div></div>
-<script>(()=>{const b=document.querySelector('.lg-bg');const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:16;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='lg-bub';const s=4+Math.random()*14;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*80}px;opacity:${.35+Math.random()*.5}`;b.appendChild(e)}})()</script>
+<body class="gh">
+<div class="gh-bg" aria-hidden="true"></div>
+<script>(()=>{const b=document.querySelector('.gh-bg');const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:7;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='gh-leaf';const s=.7+Math.random()*.9;e.style.cssText=`left:${Math.random()*100}%;transform:scale(${s});animation-duration:${16+Math.random()*14}s;animation-delay:${-Math.random()*26}s;--dx:${(Math.random()-.3)*120}px;opacity:${.4+Math.random()*.4}`;b.appendChild(e)}})()</script>
 <div class="wrap">
-  <div class="top"><img src="img/turtle.png" alt=""><div><div class="ttl">ECO-CRISIS <b>LIFELINE</b> · หน้าครู</div><small>Live Board · วิเคราะห์ · เส้นทางทีม · รายงาน PA · จัดการข้อมูล — Eco-Heroes ม.4</small></div></div>
+  <div class="top"><img class="glogo" src="img/gh/logo.webp" alt="Green Hero"><img class="gglobe" src="img/gh/globe2.webp" alt=""><div><div class="ttl">ECO-CRISIS <b>LIFELINE</b> · หน้าครู</div><small>Live Board · วิเคราะห์ · เส้นทางทีม · รายงาน PA · จัดการข้อมูล — Eco-Heroes ม.4</small></div></div>
   <div class="ctl">
     <label><span class="lb">ห้อง </span><select id="fRoom"><option value="">ทุกห้อง</option></select></label>
     <label><span class="lb">ช่วงเวลา </span><select id="fSpan"><option value="today">วันนี้</option><option value="7">7 วัน</option><option value="30">30 วัน</option><option value="all">ทั้งหมด</option></select></label>
@@ -168,11 +168,11 @@ table.t th{font-family:'Kanit';font-weight:500;color:#173e8a;background:#fff6e0}
     <a class="btn g" href="./" style="text-decoration:none">📱 หน้านักเรียน</a>
   </div>
   <div class="tabs" id="tabs">
-    <button data-t="live" class="on">📺 Live Board</button>
-    <button data-t="ana">📊 วิเคราะห์</button>
-    <button data-t="path">🧭 เส้นทางทีม</button>
-    <button data-t="rep">📄 รายงาน PA</button>
-    <button data-t="mg">🧹 จัดการข้อมูล</button>
+    <button data-t="live" class="on"><img class="gi" src="img/gh/ped-video.webp" alt="">Live Board</button>
+    <button data-t="ana"><img class="gi" src="img/gh/ped-quiz.webp" alt="">วิเคราะห์</button>
+    <button data-t="path"><img class="gi" src="img/gh/ped-projects.webp" alt="">เส้นทางทีม</button>
+    <button data-t="rep"><img class="gi" src="img/gh/ped-resources.webp" alt="">รายงาน PA</button>
+    <button data-t="mg"><img class="gi" src="img/gh/ped-events.webp" alt="">จัดการข้อมูล</button>
   </div>
   <section class="pane on" id="p-live"></section>
   <section class="pane" id="p-ana"></section>
@@ -187,8 +187,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SUPA='https://rwvgunkkcrddijkxguej.supabase.co',PK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
 const SBX=(()=>{try{return window.supabase.createClient(SUPA,PK)}catch(e){return null}})();
 const LT='eh_lifeline_logs',BUCKET='eh-lifeline-photos';
-const TEAMS=[['🌊','Ocean Savers'],['🌳','Forest Guardians'],['💨','Air Defenders'],['♻️','Recycle Rangers'],['☀️','Solar Squad'],['🐢','Wildlife Watch'],['💧','Water Warriors'],['🌍','Earth Keepers']];
-const TE=Object.fromEntries(TEAMS.map(([e,n])=>[n,e]));
+const TEAMS=[['ocean','Ocean Savers'],['forest','Forest Guardians'],['wind','Air Defenders'],['recycle','Recycle Rangers'],['solar','Solar Squad'],['grow','Wildlife Watch'],['water','Water Warriors'],['earth','Earth Keepers']];
+const gimg=(k,c='gi s')=>`<img class="${c}" src="img/gh/${k}.webp" alt="">`;
+const ICF={ocean:'ic-ocean',forest:'ic-forest',wind:'ic-city',recycle:'ic-recycle',solar:'ic-energy',grow:'ic-plant',water:'ic-water',earth:'ic-life',energy:'ic-energy'};
+const TE=Object.fromEntries(TEAMS.map(([e,n])=>[n,gimg(ICF[e])]));
 const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222'];
 const SKILL={1:'การผันกริยาให้สอดคล้องกับประธาน (s/es)',2:'การใช้ V.inf หลัง will / would',3:'การสะกดกริยาช่อง 2',4:'การไม่ใช้ will / would หลัง If',5:'การเลือก V1 / V2 / were ให้ตรงกับ Type',6:'การวาง would ในส่วนผลลัพธ์ (ไม่สลับที่)',7:'การใช้ comma ตามตำแหน่ง If',8:'ตรรกะเหตุ–ผลและโครงสร้างประโยค'};
 const TIP={1:'ฝึกจับคู่ประธาน–กริยา (he/she/it + s, I/you/we/they ไม่เติม)',2:'ย้ำกฎ will/would + V1 ห้ามเติม s/ed/ing',3:'ทบทวนตารางกริยาช่อง 2 ที่พบบ่อย',4:'ย้ำกฎเหล็ก “Never use will/would after if” ด้วยการ์ด Grammar Detective',5:'แยกโลกจริง (V1+will) กับโลกฝัน (V2/were+would) ด้วย Real or Dream?',6:'ฝึกวางชิ้นส่วนบน Sentence Mat ให้ would อยู่ฝั่งผลลัพธ์',7:'ฝึกพลิกประโยค (Flip It!) If หน้า = ใส่ comma · If กลาง = ไม่ใส่',8:'ให้อธิบายเหตุ–ผลเป็นภาษาไทยก่อนเขียน'};
@@ -253,12 +255,12 @@ function renderLive(){const r=$('#fRoom').value;const G=groups(ROWS);
   const show=r?TEAMS.map(([e,t])=>G.find(g=>g.team===t&&g.room===r)||{team:t,room:r,n:0,rows:[],mis:[false,false,false],fixes:0}):G;
   const S=stats(ROWS);
   const tot=r?8:S.G.length;
-  const head=`<div class="live-top"><span class="lt"><i class="dot"></i>LIVE <small>${esc(scopeLabel())}</small></span><div class="lkp"><div title="ทีมที่ส่งแล้ว">📝 <b>${S.G.length}</b>${r?'/8':''}</div><div title="ทีมที่ถึง SAFE">🛡️ <b>${S.reached.length}</b></div><div title="Eco-Fixer">🏅 <b>${S.fixes}</b></div><div title="ครบ 3 ด่าน">🌍 <b>${S.allMis}</b></div></div><button class="btn k fsb" id="fsBtn" title="เต็มจอ">⛶<span> เต็มจอ</span></button></div>`;
+  const head=`<div class="live-top"><span class="lt"><i class="dot"></i>LIVE <small>${esc(scopeLabel())}</small></span><div class="lkp"><div title="ทีมที่ส่งแล้ว">${gimg('ped-quiz')} <b>${S.G.length}</b>${r?'/8':''}</div><div title="ทีมที่ถึง SAFE">${gimg('ic-forest')} <b>${S.reached.length}</b></div><div title="Eco-Fixer">${gimg('ped-challenge')} <b>${S.fixes}</b></div><div title="ครบ 3 ด่าน">${gimg('globe2')} <b>${S.allMis}</b></div></div><button class="btn k fsb" id="fsBtn" title="เต็มจอ">⛶<span> เต็มจอ</span></button></div>`;
   if(!show.length){$('#p-live').innerHTML=head+`<div class="empty">ยังไม่มีทีมส่งประโยค · เลือกห้องด้านบนเพื่อแสดงครบ 8 ทีม</div>`;bindFs();return}
   $('#p-live').innerHTML=head+`<div class="lanes">${show.map(g=>{const z=g.last?g.last.zone:-1;const won=g.mis&&g.mis.every(Boolean);
-    return `<div class="lane ${won?'won':''}"><h4>${TE[g.team]||'🌍'} <span class="tn">${esc(g.team)}${r?'':` · ม.4/${g.room}`}</span><span class="n">${g.fixes?`🏅×${g.fixes} · `:''}${g.n?`ส่ง ${g.n} · SAFE ${g.safe||0}`:'ยังไม่ส่ง'}</span></h4>
+    return `<div class="lane ${won?'won':''}"><h4>${TE[g.team]||gimg('ic-life')} <span class="tn">${esc(g.team)}${r?'':` · ม.4/${g.room}`}</span><span class="n">${g.fixes?`🏅×${g.fixes} · `:''}${g.n?`ส่ง ${g.n} · SAFE ${g.safe||0}`:'ยังไม่ส่ง'}</span></h4>
     <div class="track">${ZN.map((n,i)=>`<span style="left:${i*25}%">${['🛡️','⚠️','🚨','☠️'][i]}<em> ${n}</em></span>`).join('')}<img src="img/turtle.png" style="left:${z<0?12.5:PCTR[z]}%;${z<0?'opacity:.25;filter:grayscale(1)':''}" alt=""></div>
-    <div class="ms">${['T1','T2','Main'].map((t,i)=>`<i class="${g.mis[i]?'d':''}">${g.mis[i]?'✅':'⬜'} ${t}</i>`).join('')}${won?'<i class="d w">🌍 สำเร็จ</i>':''}</div>
+    <div class="ms">${['T1','T2','Main'].map((t,i)=>`<i class="${g.mis[i]?'d':''}">${g.mis[i]?'<svg class="svi" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg class="svi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>'} ${t}</i>`).join('')}${won?'<i class="d w">สำเร็จ</i>':''}</div>
     <div class="last">${g.last?`${zb(g.last.zone)} ${esc(g.last.sentence)}`:''}</div></div>`}).join('')}</div>
 `;bindFs();fitLive()}
 function fitLive(){const P=$('#p-live'),L=P.querySelector('.lanes');if(!L||!P.classList.contains('on'))return;
@@ -291,7 +293,7 @@ function renderAna(){const S=stats(ROWS),n=S.n;if(!n){$('#p-ana').innerHTML=`<h2
 
 function renderPath(){const G=groups(ROWS);if(!G.length){$('#p-path').innerHTML=`<h2>🧭 เส้นทางการแก้ของทีม</h2><div class="empty">ยังไม่มีข้อมูลในขอบเขตนี้</div>`;return}
   $('#p-path').innerHTML=`<h2>🧭 เส้นทางการแก้ของทีม — ${esc(scopeLabel())}</h2><p class="muted">ทุกเวอร์ชันของประโยคเรียงตามเวลา · 📷 แตะรูปเพื่อดูลายมือจริง · หลักฐานพัฒนาการรายทีม</p>`+
-  G.map(g=>`<div class="path"><h4>${TE[g.team]||'🌍'} ${esc(g.team)} <small>ม.4/${g.room} · ส่ง ${g.n} ครั้ง</small> ${g.rows.map(r=>zb(r.zone)).join('<span class="arrow">›</span>')} ${g.fixes?`<span class="zb" style="background:#b8860b">🏅 Eco-Fixer ×${g.fixes}</span>`:''}</h4>
+  G.map(g=>`<div class="path"><h4>${TE[g.team]||gimg('ic-life')} ${esc(g.team)} <small>ม.4/${g.room} · ส่ง ${g.n} ครั้ง</small> ${g.rows.map(r=>zb(r.zone)).join('<span class="arrow">›</span>')} ${g.fixes?`<span class="zb" style="background:#b8860b">🏅 Eco-Fixer ×${g.fixes}</span>`:''}</h4>
    ${g.rows.map((r,i)=>`<div class="step"><span class="tm">${tm(r.created_at)}</span><span>${zb(r.zone)}</span><span class="s">${esc(r.sentence)}${r.zone&&r.cps&&r.cps.length?`<small>จุดผิด: ${r.cps.map(c=>CPL[c]).join(', ')}${r.hint_level?` · คำใบ้ขั้น ${r.hint_level}`:''}</small>`:i>0&&g.rows[i-1].zone>0&&r.zone===0?'<small style="color:#2e9a52">✓ แก้สำเร็จ</small>':''}</span>${r.photo_path?`<img src="${photo(r.photo_path)}" data-full="${photo(r.photo_path)}" alt="ลายมือ" loading="lazy">`:'<span></span>'}</div>`).join('')}</div>`).join('');
   $$('#p-path .step img').forEach(im=>im.onclick=()=>{$('#imgovI').src=im.dataset.full;$('#imgov').classList.add('show')})}
 $('#imgov').onclick=()=>$('#imgov').classList.remove('show');

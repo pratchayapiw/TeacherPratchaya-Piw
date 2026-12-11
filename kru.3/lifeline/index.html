@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04142b">
+<meta name="theme-color" content="#286B35">
 <title>THE ECO-CRISIS LIFELINE · Eco-Heroes</title>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&family=Anuphan:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--sea1:#1e78c8;--sea2:#0b4f95;--sea3:#083d78;--cream:#fbf3e3;--ink:#1d2b45;--g:#2e9a52;--y:#e0a400;--r:#d8432f;--k:#222}
@@ -133,11 +133,11 @@ textarea{width:100%;margin-top:10px;border:3px solid #9fd2ff;border-radius:16px;
 #main{padding-bottom:70vh}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 </style>
-<link rel="stylesheet" href="lumi.css">
+<link rel="stylesheet" href="gh.css">
 </head>
-<body class="lumi">
-<div class="lg-bg" aria-hidden="true"><div class="lg-orb a"></div><div class="lg-orb b"></div><div class="lg-orb c"></div><div class="lg-rays"></div><div class="lg-caustic"></div><div class="lg-grain"></div></div>
-<script>(()=>{const b=document.querySelector('.lg-bg');const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:16;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='lg-bub';const s=4+Math.random()*14;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s;--dx:${(Math.random()-.5)*80}px;opacity:${.35+Math.random()*.5}`;b.appendChild(e)}})()</script>
+<body class="gh calm">
+<div class="gh-bg" aria-hidden="true"></div>
+<script>(()=>{const b=document.querySelector('.gh-bg');const n=0;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='gh-leaf';const s=.7+Math.random()*.9;e.style.cssText=`left:${Math.random()*100}%;transform:scale(${s});animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*26}s;--dx:${(Math.random()-.3)*120}px;opacity:${.45+Math.random()*.4}`;b.appendChild(e)}})()</script>
 <canvas id="cf"></canvas>
 <div class="crop" id="crop">
   <div class="cbar"><b>✂️ ครอบเฉพาะประโยคที่ต้องการ</b><small>ลากกรอบ/มุมให้พอดีประโยค · ใช้ 2 นิ้วไม่ได้ ให้ลากมุม</small></div>
@@ -149,7 +149,12 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 
 <!-- ===== GATE ===== -->
 <section id="gate">
-  <div class="logo"><img src="img/turtle.png" alt=""><div><div class="ttl">THE ECO-CRISIS <b>LIFELINE</b></div><div class="sub">มาตรวัดวิกฤติต่อลมหายใจฮีโร่ · Eco-Heroes ม.4</div></div></div>
+  <div class="ghero">
+    <img class="logo2" src="img/gh/logo.webp" alt="Green Hero · Save Our Planet">
+    <h1>Eco-Crisis <b>Lifeline</b></h1>
+    <div class="slog">มาตรวัดวิกฤติต่อลมหายใจฮีโร่</div>
+    <img class="heroes" src="img/gh/heroes2.webp" alt="">
+  </div>
   <div class="card">
     <h2><span class="pill">1</span> เลือกห้องเรียน ม.4/</h2>
     <div class="rooms" id="rooms"></div>
@@ -157,32 +162,32 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
   <div class="card">
     <h2><span class="pill">2</span> เลือกทีมของเรา</h2>
     <div class="teams" id="teams"></div>
-    <div class="note">🤝 ทีมคละ เก่ง · กลาง · อ่อน — ช่วยกันแต่งและแก้ประโยคจนเต่ากลับเข้า SAFE ZONE ทุกประโยคจะถูกบันทึกเป็นผลงานของทีม</div>
+    <div class="note">ทีมคละ เก่ง · กลาง · อ่อน — ช่วยกันแต่งและแก้ประโยคจนเต่ากลับเข้า SAFE ZONE ทุกประโยคจะถูกบันทึกเป็นผลงานของทีม</div>
   </div>
-  <label class="prac"><input type="checkbox" id="practice"> 🧪 โหมดซ้อม — ลองใช้ได้ แต่ไม่นับในผลวิเคราะห์</label>
-  <button class="go" id="enter" disabled>🚀 เข้าสู่ภารกิจ</button>
-  <a class="tlink" href="teacher.html">👩‍🏫 ครู: Live Board · วิเคราะห์ · รายงาน PA</a>
+  <label class="prac"><input type="checkbox" id="practice"> <svg class="svi" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg> โหมดซ้อม — ลองใช้ได้ แต่ไม่นับในผลวิเคราะห์</label>
+  <button class="go" id="enter" disabled>เข้าสู่ภารกิจ <svg class="svi" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <a class="tlink" href="teacher.html"><svg class="svi" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg> ครู: Live Board · วิเคราะห์ · รายงาน PA</a>
 </section>
 
 <!-- ===== MAIN ===== -->
 <section id="main" class="hidden">
-  <div class="bar"><span class="tm" id="who"></span><span class="pbadge hidden" id="pbadge">🧪 ซ้อม</span><button id="change">เปลี่ยนทีม</button></div>
+  <div class="bar"><span class="tm" id="who"></span><span class="pbadge hidden" id="pbadge"><svg class="svi" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg> ซ้อม</span><button id="change">เปลี่ยนทีม</button></div>
   <div class="card mis">
-    <h2>🗺️ ภารกิจช่วยโลก 3 ด่าน</h2>
+    <h2><img class="gi" src="img/gh/globe2.webp" alt="">ภารกิจช่วยโลก 3 ด่าน</h2>
     <div class="msn" id="msn"></div>
     <div class="fix" id="fix"></div>
   </div>
   <div class="card">
-    <h2>✍️ ส่งประโยคของทีม</h2>
+    <h2><img class="gi" src="img/gh/ped-quiz.webp" alt="">ส่งประโยคของทีม</h2>
     <div class="cam">
-      <label class="main">📷 ถ่ายรูปลายมือ<input type="file" id="snap" accept="image/*" capture="environment"></label>
-      <label>🖼️ เลือกรูป<input type="file" id="pick" accept="image/*"></label>
+      <label class="main"><svg class="svi" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> ถ่ายรูปลายมือ<input type="file" id="snap" accept="image/*" capture="environment"></label>
+      <label><svg class="svi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg> เลือกรูป<input type="file" id="pick" accept="image/*"></label>
     </div>
     <div class="ocr" id="ocr"><img id="thumb" alt=""><div class="pb"><div><i id="ocrBar"></i></div><span id="ocrTxt">กำลังอ่านประโยค…</span></div></div>
     <div class="aig" id="aiGate"><button id="aiOn">🔓 แตะเพื่อเปิด AI อ่านลายมือ (ฟรี)</button><small>ครั้งแรกในเครื่องนี้ ระบบจะเปิดหน้าต่าง Puter ให้กด Continue/สร้างบัญชีฟรี หลังจากนั้นใช้ได้เลย</small><a href="javascript:void 0" id="aiSkip">ข้าม ใช้เครื่องอ่านสำรอง</a></div>
     <textarea id="sent" placeholder="หรือพิมพ์ประโยค เช่น If it rains, we will stay home."></textarea>
     <div class="hint" id="hint"></div>
-    <button class="go check" id="check">🔎 ตรวจประโยค</button>
+    <button class="go check" id="check"><svg class="svi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg> ตรวจประโยค</button>
   </div>
 
   <div class="pz" id="pz">
@@ -193,14 +198,14 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
       <div class="lock" id="lock"></div>
       <div id="pins"></div>
     </div>
-    <button class="zbtn" id="zbtn">🔍 ดูทั้งกระดาน</button>
+    <button class="zbtn" id="zbtn"><svg class="svi" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> ดูทั้งกระดาน</button>
   </div>
 
   <div class="res" id="res"></div>
-  <div class="fxo" id="fxo"><div><div class="fxm">🏅</div><b>ECO-FIXER!</b><p id="fxt"></p><button id="fxok">เยี่ยม! ไปต่อ</button></div></div>
+  <div class="fxo" id="fxo"><div><div class="fxm"><img src="img/gh/globe2.webp" alt=""></div><b>ECO-FIXER!</b><p id="fxt"></p><button id="fxok">เยี่ยม! ไปต่อ</button></div></div>
 
   <div class="card">
-    <h2>📜 บันทึกภารกิจของทีม</h2>
+    <h2><img class="gi" src="img/gh/ped-resources.webp" alt="">บันทึกภารกิจของทีม</h2>
     <div class="stat" id="stat"></div>
     <ul class="hist" id="hist"><li>ยังไม่มีประโยค ลองส่งประโยคแรกเลย!</li></ul>
   </div>
@@ -299,7 +304,9 @@ const PZ_SEP=[20.3,48.5,79.0],PZ_CTR=[10.15,34.4,63.75,89.5];
 const PZ_GLOW=['rgba(110,230,120,.95)','rgba(255,205,60,.95)','rgba(255,95,70,.95)','rgba(255,255,255,.85)'];
 const PIN={1:[26.2,83.8],2:[26.2,86.3],3:[26.2,90.6],4:[50.5,83.2],5:[50.5,85.7],6:[50.5,90.6],7:[76.1,84.7],8:[76.1,91.2]};
 
-const TEAMS=[['🌊','Ocean Savers'],['🌳','Forest Guardians'],['💨','Air Defenders'],['♻️','Recycle Rangers'],['☀️','Solar Squad'],['🐢','Wildlife Watch'],['💧','Water Warriors'],['🌍','Earth Keepers']];
+const TEAMS=[['ocean','Ocean Savers'],['forest','Forest Guardians'],['wind','Air Defenders'],['recycle','Recycle Rangers'],['solar','Solar Squad'],['grow','Wildlife Watch'],['water','Water Warriors'],['earth','Earth Keepers']];
+const ICF={ocean:'ic-ocean',forest:'ic-forest',wind:'ic-city',recycle:'ic-recycle',solar:'ic-energy',grow:'ic-plant',water:'ic-water',earth:'ic-life',energy:'ic-energy'};
+const tic=(k,c='gi')=>`<img class="${c}" src="img/gh/${ICF[k]||'ic-life'}.webp" alt="">`;
 const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222'];
 const ZMSG=['เยี่ยมมาก ฮีโร่! ประโยคถูกต้อง เต่าปลอดภัยแล้ว 🐢✨','กริยาติดเชื้อ! อ่านคำใบ้ในโซนสีเหลือง แล้วช่วยกันแก้ประโยค','มิติเวลาบิดเบี้ยว! อ่านคำใบ้ในโซนสีแดง แล้วช่วยกันแก้ประโยค','สะพานขาด! อ่านคำใบ้ในโซนสีดำ แล้วช่วยกันแก้ประโยค'];
 const SBX=(()=>{try{return window.supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q')}catch(e){return null}})();
@@ -310,7 +317,7 @@ function confetti(){const cv=$('#cf'),cx=cv.getContext('2d');cv.width=innerWidth
 /* ---------- gate ---------- */
 function gate(){
   $('#rooms').innerHTML=Array.from({length:6},(_,i)=>`<button data-r="${i+1}" class="${String(i+1)===room?'on':''}">${i+1}</button>`).join('');
-  $('#teams').innerHTML=TEAMS.map(([e,n])=>`<button data-t="${n}" class="${n===team?'on':''}"><i>${e}</i>${n}</button>`).join('');
+  $('#teams').innerHTML=TEAMS.map(([e,n])=>`<button data-t="${n}" class="${n===team?'on':''}">${tic(e)}${n}</button>`).join('');
   $$('#rooms button').forEach(b=>b.onclick=()=>{room=b.dataset.r;$$('#rooms button').forEach(x=>x.classList.toggle('on',x===b));beep('pop');ok()});
   $$('#teams button').forEach(b=>b.onclick=()=>{team=b.dataset.t;$$('#teams button').forEach(x=>x.classList.toggle('on',x===b));beep('pop');ok()});
   ok();
@@ -319,7 +326,7 @@ function ok(){$('#enter').disabled=!(room&&team)}
 $('#practice').checked=store.get('practice',false);$('#practice').onchange=e=>store.set('practice',e.target.checked);
 $('#enter').onclick=()=>{store.set('room',room);store.set('team',team);enter()};
 $('#change').onclick=()=>{$('#main').classList.add('hidden');$('#gate').classList.remove('hidden');gate();scrollTo(0,0)};
-function enter(){$('#pbadge').classList.toggle('hidden',!PRACTICE());setTimeout(drawMissions,0);const t=TEAMS.find(x=>x[1]===team)||['🌍',team];$('#who').textContent=`${t[0]} ${team} · ม.4/${room}`;$('#gate').classList.add('hidden');$('#main').classList.remove('hidden');scrollTo(0,0);layout();zoomOut(true);hist();flush()}
+function enter(){$('#pbadge').classList.toggle('hidden',!PRACTICE());setTimeout(drawMissions,0);const t=TEAMS.find(x=>x[1]===team)||['earth',team];$('#who').innerHTML=`${tic(t[0])}<span>${esc0(team)} · ม.4/${room}</span>`;$('#gate').classList.add('hidden');$('#main').classList.remove('hidden');scrollTo(0,0);layout();zoomOut(true);hist();flush()}
 
 /* ---------- OCR ---------- */
 let tessP=null;
@@ -417,13 +424,14 @@ function paint(z,hits){
 
 /* ---------- check ---------- */
 let busy=false;
-const MIS=[['🌱','ด่าน 1','Type 1 (will)'],['🌈','ด่าน 2','Type 2 (would)'],['🔄','ด่าน 3','Main clause ขึ้นต้น']];
+const MIS=[['grow','ด่าน 1','Type 1 (will)'],['energy','ด่าน 2','Type 2 (would)'],['recycle','ด่าน 3','Main clause ขึ้นต้น']];
+const esc0=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PRACTICE=()=>store.get('practice',false);
 function skey(k){return k+'_'+room+'_'+team}
 function streak(){return store.get(skey('streak'),0)}function setStreak(v){store.set(skey('streak'),v)}
 function missions(){return store.get(skey('mis'),[false,false,false])}
 function fixes(){return store.get(skey('fixes'),0)}
-function drawMissions(){const m=missions();$('#msn').innerHTML=MIS.map((x,i)=>`<div class="${m[i]?'done':''}"><i>${m[i]?'✅':x[0]}</i><b>${x[1]}</b>${x[2]}</div>`).join('');
+function drawMissions(){const m=missions();$('#msn').innerHTML=MIS.map((x,i)=>`<div class="${m[i]?'done':''}">${tic(x[0])}<b>${x[1]}</b>${x[2]}</div>`).join('');
   const f=fixes();$('#fix').innerHTML=(m.every(Boolean)?'🌍 <b>ช่วยโลกสำเร็จ!</b> ครบทั้ง 3 ด่าน · ':'')+(f?`🏅 Eco-Fixer ${f} ครั้ง — แก้ประโยคผิดจนถูกได้เอง`:'💡 ส่งประโยค SAFE ให้ครบ 3 แบบ เพื่อช่วยโลก')}
 function norm(w){return w.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z']/g,'')}
 function markSentence(raw,h){const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -466,7 +474,7 @@ $('#check').onclick=async()=>{
 $('#fxok').onclick=()=>$('#fxo').classList.remove('show');
 const LVTXT=['','คำใบ้ขั้น 1: บอกโซน','คำใบ้ขั้น 2: ชี้ตำแหน่งในโซน','คำใบ้ขั้น 3: ขีดเส้นใต้คำที่ผิด','คำใบ้ขั้น 4: บอกกฎ'];
 const LVNEXT=['','ลองช่วยกันหาเองก่อน ถ้ายังผิด ครั้งหน้าจะมีหมุดชี้ตำแหน่งบนการ์ด','ดูหมุด 📍 บนการ์ดคำใบ้ แล้วช่วยกันหาคำที่ผิด','คำที่ขีดเส้นใต้คือจุดที่ต้องแก้ ลองแก้ให้ถูก','อ่านกฎด้านล่าง แล้วแก้ประโยคให้ถูก'];
-function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=`linear-gradient(140deg,${ZC[z]}e6,${ZC[z]}99)`;r.style.boxShadow=`0 0 34px ${ZC[z]}aa,0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)`;
+function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=`linear-gradient(160deg,${ZC[z]},${ZC[z]}e0)`;r.style.boxShadow=`0 12px 24px -10px ${ZC[z]}99`;
   let body='';
   if(!z)body=`<p>${ZMSG[0]}</p>`+(newMis.length?`<small>🎉 ผ่าน${newMis.map(i=>MIS[i][1]+' ('+MIS[i][2]+')').join(' และ ')}!</small>`:'<small>ลองแต่งอีกแบบให้ครบ 3 ด่าน (Type 1 / Type 2 / Main clause ขึ้นต้น)</small>');
   else{body=`<p>ประโยคอยู่ใน ${ZN[z]} ZONE — ${ZONES[z].big}</p><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div><small>${LVNEXT[lv]}</small>`;
