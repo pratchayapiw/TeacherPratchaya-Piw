@@ -98,6 +98,18 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
 .txt{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
+.it2{grid-template-columns:2em minmax(0,1fr)}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+label.c{position:relative;display:block;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--bg);cursor:pointer;font-size:13.5px;line-height:1.4}
+label.c input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+label.c b{display:block;font-size:15px;color:var(--blue)}
+label.c:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}label.c:has(input:checked) b{color:#fff}
+label.c:focus-within{outline:3px solid var(--fair);outline-offset:2px}
+.it.miss .lv{outline:2px solid var(--bad);outline-offset:3px;border-radius:8px}
+@media(max-width:760px){.lv{grid-template-columns:minmax(0,1fr)}}
+.ced{display:grid;grid-template-columns:5em minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.ced input{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+@media(max-width:600px){.ced{grid-template-columns:minmax(0,1fr) auto}.ced b{grid-column:1/-1}}
 .rub{margin-top:4px;font-size:14px}.rub summary{cursor:pointer;color:var(--rose);font-weight:600;min-height:28px}
 .rl{margin:4px 0 0;padding-left:0;list-style:none}.rl li{margin:3px 0}
 .it.miss .rs{outline:2px solid var(--bad);border-radius:8px}
@@ -117,14 +129,14 @@ header.top,.toast,.noprint,#admBox,.row,.rub{display:none!important}
 .panel{break-inside:auto;box-shadow:none}
 tr,.it,h3{break-inside:avoid}h3{break-after:avoid}
 #vF .q:has(#bid),#vF .q:has(#raterOpts){display:none}
-#vF .it{padding:5px 2px}label.r{width:30px;height:30px}
+#vF .it{padding:5px 2px}label.r{width:30px;height:30px}.lv{grid-template-columns:repeat(5,1fr)!important;gap:3px}label.c{font-size:9.5px;padding:3px 4px;line-height:1.3}label.c b{font-size:11px}
 #vF .q:has(#note) textarea{min-height:50px}
 .figs{grid-template-columns:repeat(4,1fr)!important;gap:8px}.fig1 .v{font-size:26px}
 table{font-size:13px}th,td{padding:4px 6px}
 .prtbl{display:table!important;width:100%}.prtbl>tbody{display:table-row-group!important}.prtbl tfoot{display:table-footer-group!important}.prtbl>tbody>tr,.prtbl>tfoot>tr{display:table-row!important}.prcell{display:table-cell!important;padding:0!important;border:0!important}
 .prsp{height:36mm}
 .prsig{display:block!important;position:fixed;left:0;right:0;bottom:0;height:34mm;background:#fff}
-.prsigIn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:12px;margin-top:10px;border-top:1px solid #a8802a;text-align:center;font-size:12.5px}
+.prsigIn{display:grid;grid-template-columns:repeat(var(--nc,3),1fr);gap:10px;padding-top:12px;margin-top:10px;border-top:1px solid #a8802a;text-align:center;font-size:12.5px}
 .prsigIn p{margin:1px 0}.prsigT{grid-column:1/-1;font-weight:700;font-size:13px;margin-bottom:4px}
 }
 </style>
@@ -163,12 +175,12 @@ table{font-size:13px}th,td{padding:4px 6px}
 </div>
 <div class="q"><b>ผู้ยื่นข้อเสนอ / ครูต่างชาติที่ประเมิน <span class="req">*</span></b>
 <input id="bid" class="txt" list="bidList" maxlength="200" placeholder="พิมพ์ชื่อบริษัท หรือชื่อครู" autocomplete="off"><datalist id="bidList"></datalist></div>
-<div class="q"><b>กรรมการผู้ประเมิน <span class="req">*</span></b><div class="opts" id="raterOpts"></div></div>
+<div class="q"><b>กรรมการผู้ประเมิน (เลือกลำดับของท่าน) <span class="req">*</span></b><div class="opts" id="raterOpts"></div></div>
 <div id="items"></div>
 <div class="panel sumBox" id="live"></div>
 <div class="q"><b>ข้อสังเกตเพิ่มเติม</b><textarea id="note" maxlength="2000"></textarea></div>
 <div class="row"><button type="button" class="btn" id="bSend">บันทึกผลการประเมิน</button><button type="button" class="btn ghost" id="bPrint1">พิมพ์แบบประเมินของฉัน</button><span class="err" id="fErr"></span></div>
-<p class="note noprint">กรรมการแต่ละท่านให้คะแนนแยกกันโดยอิสระ ถ้าส่งซ้ำสำหรับผู้ยื่นข้อเสนอรายเดิม ระบบจะใช้ผลที่ส่งล่าสุด</p>
+<p class="note noprint">ชื่อกรรมการ ประธานกรรมการใส่ภายหลังได้ในหน้าสรุปผล · กรรมการแต่ละท่านให้คะแนนแยกกันโดยอิสระ ถ้าส่งซ้ำสำหรับผู้ยื่นข้อเสนอรายเดิม ระบบจะใช้ผลที่ส่งล่าสุด</p>
 <p class="noprint"><a href="#summary" id="admLink">สำหรับประธานกรรมการ: ดูสรุปผล (ตอนที่ 2)</a> · <a href="./">กลับไปแบบประเมินความพึงพอใจ</a></p>
 </div></main>
 
@@ -181,10 +193,12 @@ table{font-size:13px}th,td{padding:4px 6px}
 <p class="note" style="margin:8px 0 0">เลือกผู้ยื่นข้อเสนอด้านล่างเพื่อดูรายละเอียดและพิมพ์</p></div>
 <div class="q noprint"><b>ผู้ยื่นข้อเสนอที่จะแสดง</b><select id="selB"></select></div>
 <div id="detail"></div>
+<div class="panel noprint"><h3>รายชื่อคณะกรรมการ</h3><p class="note" style="margin:0">ใส่หรือแก้ชื่อได้ภายหลัง ชื่อนี้ใช้ในตัวเลือกของแบบประเมิน หัวตารางสรุป และช่องลงชื่อท้ายกระดาษ ผลที่บันทึกแล้วผูกกับลำดับ (คนที่ 1, 2, 3) จึงไม่ต้องประเมินใหม่</p>
+<div id="cEd"></div><div class="row"><button type="button" class="btn ghost" id="bAddC">+ เพิ่มกรรมการ</button><button type="button" class="btn" id="bSaveC">บันทึกรายชื่อ</button></div></div>
 </div>
 </div></section>
 </td></tr></tbody><tfoot class="ponly"><tr><td class="prcell"><div class="prsp"></div></td></tr></tfoot></table>
-<div class="ponly prsig"><div class="prsigIn"><div class="prsigT">ลงชื่อคณะกรรมการ</div><div><p>ลงชื่อ ..............................................</p><p>(นางสาววรารัตน์ สุราจร)</p><p>กรรมการ</p></div><div><p>ลงชื่อ ..............................................</p><p>(นางสาวสุธาทิพย์ สิถิลวัน)</p><p>กรรมการ</p></div><div><p>ลงชื่อ ..............................................</p><p>(นางสาวปรัชญา ทรงบรรพต)</p><p>ประธานกรรมการ</p></div></div></div>
+<div class="ponly prsig"><div class="prsigIn" id="prsigIn"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -209,7 +223,10 @@ const PARTS=[
   ['บุคลิกภาพและทัศนคติ',1,['บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม กระตือรือร้น ใช้ภาษากายได้เป็นธรรมชาติ','บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม กระตือรือร้น','บุคลิกดี แต่งกายสุภาพ มั่นใจ ยิ้มแย้ม','บุคลิกดี แต่งกายสุภาพ แต่ขาดความมั่นใจ','ขาดบุคลิกภาพที่เหมาะสมกับการเป็นบุคลากรทางการศึกษา']]]}];
 const IT=[];PARTS.forEach((p,pi)=>p.items.forEach((x,k)=>IT.push({p:pi,k:k+1,name:x[0],w:x[1],rub:x[2]})));
 const NIT=IT.length;
-const COM=[['นางสาววรารัตน์ สุราจร','กรรมการ'],['นางสาวสุธาทิพย์ สิถิลวัน','กรรมการ'],['นางสาวปรัชญา ทรงบรรพต','ประธานกรรมการ']];
+let COM=[{n:'',r:'กรรมการ'},{n:'',r:'กรรมการ'},{n:'',r:'ประธานกรรมการ'}];
+const slot=i=>'คนที่ '+(i+1);
+const slotIdx=r=>{const m=/^คนที่ (\d+)$/.exec(r||'');return m?+m[1]-1:COM.findIndex(c=>c.n&&c.n===r)};
+const comName=r=>{const i=slotIdx(r);return i>=0&&COM[i]&&COM[i].n?COM[i].n:r};
 const LV=['','ปรับปรุง','พอใช้','ปานกลาง','ดี','ดีมาก'];
 const band=t=>t==null?'':t>=80?'ดีมาก':t>=60?'ดี':t>=40?'พอใช้':t>=20?'ควรปรับปรุง':'ไม่ผ่านเกณฑ์';
 const bandC=t=>t>=80?'var(--good)':t>=60?'#2f6f9f':t>=40?'var(--fair)':'var(--bad)';
@@ -219,24 +236,24 @@ const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');setTimeo
 const f1=x=>x==null?'–':(Math.round(x*100)/100).toLocaleString('th-TH',{maximumFractionDigits:2});
 const norm=s=>String(s||'').replace(/\s+/g,' ').trim();
 const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
-const DEMO=false,LKEY='fte-committee-demo';
+const DEMO=false,LKEY='fte-committee-demo',CKEY='fte-committee-members-demo';
 async function api(path,body){const r=await fetch(SB+'/rest/v1/'+path,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
  const t=await r.text();if(!r.ok){let m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
 const demoRows=()=>{try{return JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){return null}};
 function seedDemo(){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const out=[];
- [['บริษัท ตัวอย่าง เอ็ดดูเคชั่น จำกัด',4.4],['บริษัท สาธิต แลงเกวจ จำกัด',3.4]].forEach(([b,base])=>COM.forEach(c=>out.push({b,r:c[0],s:IT.map(()=>Math.max(1,Math.min(5,Math.round(base+(rnd()-.5)*1.8)))),n:'',at:new Date().toISOString()})));return out}
+ [['บริษัท ตัวอย่าง เอ็ดดูเคชั่น จำกัด',4.4],['บริษัท สาธิต แลงเกวจ จำกัด',3.4]].forEach(([b,base])=>COM.forEach((c,ci)=>out.push({b,r:slot(ci),s:IT.map(()=>Math.max(1,Math.min(5,Math.round(base+(rnd()-.5)*1.8)))),n:'',at:new Date().toISOString()})));return out}
 let KEYP='';try{KEYP=sessionStorage.getItem('fte-key')||''}catch(e){}
 let ROWS=[],ADMIN=false,SEL='';
 const sc=Array(NIT).fill(0);
 
 // ---------- form ----------
 function buildForm(){
- $('raterOpts').innerHTML=COM.map((c,i)=>`<label class="o"><input type="radio" name="rater" value="${esc(c[0])}"> ${esc(c[0])} <span class="note">(${c[1]})</span></label>`).join('');
+ renderRaterOpts();
  let h='',i=0;
  PARTS.forEach((p,pi)=>{h+=`<h3 class="secH">${esc(p.t)} <span class="note">(${p.max} คะแนน)</span></h3>`;
   p.items.forEach(()=>{const x=IT[i];
-   h+=`<div class="it" id="it${i}"><span class="n">${x.k}.</span><div><b>${esc(x.name)}</b> <span class="tag">น้ำหนัก ×${x.w}</span><details class="rub"><summary>เกณฑ์การให้คะแนน</summary><ol class="rl">${x.rub.map((t,j)=>`<li><b>${5-j} ${LV[5-j]}:</b> ${esc(t)}</li>`).join('')}</ol></details></div>
-   <div class="rs" role="radiogroup" aria-label="${esc(x.name)}">${[5,4,3,2,1].map(v=>`<label class="r" title="${LV[v]}"><input type="radio" name="s${i}" value="${v}">${v}</label>`).join('')}</div></div>`;i++})});
+   h+=`<div class="it it2" id="it${i}"><span class="n">${x.k}.</span><div><b>${esc(x.name)}</b> <span class="tag">น้ำหนัก ×${x.w}</span>
+   <div class="lv" role="radiogroup" aria-label="${esc(x.name)}">${x.rub.map((t,j)=>`<label class="c"><input type="radio" name="s${i}" value="${5-j}"><b>${5-j} ${LV[5-j]}</b>${esc(t)}</label>`).join('')}</div></div></div>`;i++})});
  $('items').innerHTML=h;
  IT.forEach((_,i)=>document.querySelectorAll(`input[name=s${i}]`).forEach(el=>el.onchange=()=>{sc[i]=+el.value;$('it'+i).classList.remove('miss');live()}));
  live();
@@ -258,7 +275,7 @@ $('bSend').onclick=async()=>{const bid=norm($('bid').value),r=(document.querySel
 function rememberBid(b){let L=[];try{L=JSON.parse(localStorage.getItem('fte-bids')||'[]')}catch(e){}if(!L.includes(b))L.unshift(b);L=L.slice(0,20);try{localStorage.setItem('fte-bids',JSON.stringify(L))}catch(e){}fillBids(L)}
 function fillBids(L){$('bidList').innerHTML=L.map(b=>`<option value="${esc(b)}">`).join('')}
 try{fillBids(JSON.parse(localStorage.getItem('fte-bids')||'[]'))}catch(e){}
-$('bPrint1').onclick=()=>{document.body.classList.add('pr1');const r=(document.querySelector('input[name=rater]:checked')||{}).value||'';
+$('bPrint1').onclick=()=>{document.body.classList.add('pr1');const r=comName((document.querySelector('input[name=rater]:checked')||{}).value||'');
  $('pr1Meta').textContent='ผู้ยื่นข้อเสนอ: '+(norm($('bid').value)||'................................')+' · กรรมการผู้ประเมิน: '+(r||'................................');
  setTimeout(()=>{(scrollTo(0,0),window.print());setTimeout(()=>document.body.classList.remove('pr1'),500)},50)};
 
@@ -266,7 +283,7 @@ $('bPrint1').onclick=()=>{document.body.classList.add('pr1');const r=(document.q
 async function loadAll(){if(DEMO){ROWS=demoRows()||seedDemo();ADMIN=true;return}
  const d=await api('rpc/fte_get_committee',{p:KEYP});ROWS=Array.isArray(d)?d:[];ADMIN=true}
 function latest(){const m=new Map();ROWS.forEach(x=>{if(!Array.isArray(x.s)||x.s.length!==NIT)return;const k=norm(x.b)+'|'+norm(x.r);m.set(k,{...x,b:norm(x.b),r:norm(x.r)})});return[...m.values()]}
-function bidderStats(L,b){const rs=L.filter(x=>x.b===b);const order=r=>{const i=COM.findIndex(c=>c[0]===r);return i<0?99:i};rs.sort((a,c)=>order(a.r)-order(c.r));
+function bidderStats(L,b){const rs=L.filter(x=>x.b===b);const order=r=>{const i=slotIdx(r);return i<0?99:i};rs.sort((a,c)=>order(a.r)-order(c.r));
  const per=rs.map(x=>({r:x.r,n:x.n,s:x.s,ps:PARTS.map((_,pi)=>partSum(x.s,pi).t)}));per.forEach(p=>p.tot=p.ps.reduce((a,c)=>a+c,0));
  const avg=k=>per.length?per.reduce((a,p)=>a+k(p),0)/per.length:null;
  return{rs:per,ps:PARTS.map((_,pi)=>avg(p=>p.ps[pi])),tot:avg(p=>p.tot)}}
@@ -278,7 +295,7 @@ function renderSum(){const L=latest();const B=[...new Set(L.map(x=>x.b))];
  renderDetail(L)}
 function renderDetail(L){if(!SEL){$('detail').innerHTML='';return}const x=bidderStats(L||latest(),SEL);const n=Math.max(3,x.rs.length);
  const cols=Array.from({length:n},(_,j)=>x.rs[j]||null);
- let h=`<div class="panel"><h3>ผู้ยื่นข้อเสนอ: ${esc(SEL)}</h3><div class="scroll"><table class="t2"><thead><tr><th>รายละเอียดการพิจารณา</th><th class="num">น้ำหนัก</th>${cols.map((c,j)=>`<th class="num">คนที่ ${j+1}${c?`<div class="note" style="font-weight:400">${esc(c.r.replace(/^นาง(สาว)?/,''))}</div>`:''}</th>`).join('')}<th class="num">เฉลี่ย</th></tr></thead><tbody>`;
+ let h=`<div class="panel"><h3>ผู้ยื่นข้อเสนอ: ${esc(SEL)}</h3><div class="scroll"><table class="t2"><thead><tr><th>รายละเอียดการพิจารณา</th><th class="num">น้ำหนัก</th>${cols.map((c,j)=>`<th class="num">คนที่ ${j+1}${c?`<div class="note" style="font-weight:400">${esc(comName(c.r).replace(/^คนที่ \d+$/,'').replace(/^นาง(สาว)?|^นาย/,''))}</div>`:''}</th>`).join('')}<th class="num">เฉลี่ย</th></tr></thead><tbody>`;
  PARTS.forEach((p,pi)=>{h+=`<tr class="ph"><td colspan="${n+3}"><b>${esc(p.t)} (${p.max} คะแนน)</b></td></tr>`;
   IT.forEach((it,i)=>{if(it.p!==pi)return;const v=cols.map(c=>c?c.s[i]*it.w:null);const ok=v.filter(a=>a!=null);
    h+=`<tr><td>${it.k}. ${esc(it.name)}</td><td class="num">×${it.w}</td>${v.map(a=>`<td class="num">${a==null?'':a}</td>`).join('')}<td class="num">${ok.length?f1(ok.reduce((a,b)=>a+b,0)/ok.length):''}</td></tr>`});
@@ -287,7 +304,7 @@ function renderDetail(L){if(!SEL){$('detail').innerHTML='';return}const x=bidder
  <tr class="pt"><td colspan="${n+2}"><b>รวมคะแนนเฉลี่ย</b></td><td class="num"><b>${f1(x.tot)}</b></td></tr>
  <tr class="pt"><td colspan="${n+2}"><b>ผลการประเมิน</b></td><td class="num"><b>${band(x.tot)}</b></td></tr></tbody></table></div>
  <p class="note" style="margin:8px 0 0">เทียบเกณฑ์คุณภาพ: 80–100 ดีมาก · 60–79 ดี · 40–59 พอใช้ · 20–39 ควรปรับปรุง · 0–19 ไม่ผ่านเกณฑ์</p></div>`;
- const notes=x.rs.filter(r=>r.n);if(notes.length)h+=`<div class="panel"><h3>ข้อสังเกตของกรรมการ</h3><ul>${notes.map(r=>`<li>${esc(r.n)} <span class="note">(${esc(r.r)})</span></li>`).join('')}</ul></div>`;
+ const notes=x.rs.filter(r=>r.n);if(notes.length)h+=`<div class="panel"><h3>ข้อสังเกตของกรรมการ</h3><ul>${notes.map(r=>`<li>${esc(r.n)} <span class="note">(${esc(comName(r.r))})</span></li>`).join('')}</ul></div>`;
  $('detail').innerHTML=h}
 $('selB').onchange=()=>{SEL=$('selB').value;renderDetail()};
 $('bReload').onclick=()=>loadAll().then(()=>{renderSum();toast('โหลดข้อมูลล่าสุดแล้ว')}).catch(e=>toast(e.message));
@@ -295,11 +312,25 @@ $('bPrint').onclick=()=>{$('prMeta').textContent='ผู้ยื่นข้อ
 $('admGo').onclick=()=>{KEYP=$('admPass').value.trim();$('admErr').textContent='กำลังตรวจสอบ…';loadAll().then(()=>{try{sessionStorage.setItem('fte-key',KEYP)}catch(e){}$('admErr').textContent='';route()}).catch(e=>{$('admErr').textContent=e.message||'รหัสไม่ถูกต้อง'})};
 $('admPass').onkeydown=e=>{if(e.key==='Enter')$('admGo').click()};
 
+// ---------- committee list ----------
+function renderRaterOpts(){const cur=(document.querySelector('input[name=rater]:checked')||{}).value;
+ $('raterOpts').innerHTML=COM.map((c,i)=>`<label class="o"><input type="radio" name="rater" value="${slot(i)}"${cur===slot(i)?' checked':''}> ${slot(i)} · ${esc(c.r)}${c.n?` <span class="note">(${esc(c.n)})</span>`:''}</label>`).join('')}
+function renderSig(){const el=$('prsigIn');el.style.setProperty('--nc',Math.min(COM.length,4));
+ el.innerHTML='<div class="prsigT">ลงชื่อคณะกรรมการ</div>'+COM.map(c=>`<div><p>ลงชื่อ ..............................................</p><p>(${c.n?esc(c.n):'..............................................'})</p><p>${esc(c.r)}</p></div>`).join('')}
+function renderCEd(){$('cEd').innerHTML=COM.map((c,i)=>`<div class="ced"><b>${slot(i)}</b><input data-k="n" data-i="${i}" value="${esc(c.n)}" placeholder="ชื่อ-สกุล (เว้นว่างได้)" maxlength="80"><input data-k="r" data-i="${i}" value="${esc(c.r)}" placeholder="ตำแหน่ง" maxlength="60"><button type="button" class="btn ghost" data-del="${i}" ${COM.length<=1?'disabled':''}>ลบ</button></div>`).join('');
+ $('cEd').querySelectorAll('input').forEach(el=>el.oninput=()=>{COM[+el.dataset.i][el.dataset.k]=el.value});
+ $('cEd').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{COM.splice(+b.dataset.del,1);renderCEd()})}
+function applyCOM(v){if(Array.isArray(v)&&v.length)COM=v.map(x=>({n:norm(x&&x.n),r:norm(x&&x.r)||'กรรมการ'}));renderRaterOpts();renderSig();if(ADMIN)renderCEd()}
+async function loadCOM(){try{if(DEMO){applyCOM(JSON.parse(localStorage.getItem(CKEY)||'null'))}else applyCOM(await api('rpc/fte_get_committee_members',{}))}catch(e){applyCOM(null)}}
+$('bAddC').onclick=()=>{if(COM.length>=9)return;COM.push({n:'',r:'กรรมการ'});renderCEd()};
+$('bSaveC').onclick=async()=>{const v=COM.map(c=>({n:norm(c.n),r:norm(c.r)||'กรรมการ'}));
+ try{if(DEMO)localStorage.setItem(CKEY,JSON.stringify(v));else await api('rpc/fte_save_committee_members',{p:KEYP,list:v});applyCOM(v);renderSum();toast('บันทึกรายชื่อกรรมการแล้ว')}catch(e){toast('บันทึกไม่สำเร็จ: '+e.message)}};
+
 // ---------- routing ----------
 function route(){const s=location.hash==='#summary';$('vF').hidden=s;$('vS').hidden=!s;$('tF').classList.toggle('on',!s);$('tS').classList.toggle('on',s);
- if(s){$('admBox').hidden=ADMIN;$('sumBody').hidden=!ADMIN;if(ADMIN)renderSum()}}
+ if(s){$('admBox').hidden=ADMIN;$('sumBody').hidden=!ADMIN;if(ADMIN){renderCEd();renderSum()}}}
 window.onhashchange=route;
-buildForm();route();
+buildForm();renderSig();route();loadCOM();
 if(DEMO||KEYP)loadAll().then(route).catch(()=>{KEYP='';try{sessionStorage.removeItem('fte-key')}catch(e){}});
 
 
