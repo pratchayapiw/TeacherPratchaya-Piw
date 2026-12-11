@@ -98,8 +98,9 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 @media(max-width:600px){.it{grid-template-columns:2em minmax(0,1fr)}.it .rs{grid-column:2/3}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .ponly{display:none}
+.prtbl,.prtbl>tbody,.prtbl>tbody>tr,.prcell{display:block;width:auto;padding:0;border:0;font-size:inherit}
 @media print{
-@page{size:A4;margin:14mm 12mm}
+@page{size:A4;margin:12mm 12mm 10mm}
 html,body{background:#fff!important;color:#000}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header.top,#vF,.miniBar,.toast,.noprint,#fT,#sample{display:none!important}
@@ -114,8 +115,12 @@ h3{break-after:avoid}
 .two{display:block!important}.two>*{margin-top:12px}
 .figs{grid-template-columns:repeat(5,1fr)!important;gap:8px}
 .fig1 .v{font-size:28px}
-.prsig{display:grid!important;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;text-align:center;font-size:13px;break-inside:avoid}
-.prsig p{margin:2px 0}
+.prtbl{display:table!important;width:100%;font-size:inherit}.prtbl>tbody{display:table-row-group!important}.prtbl tfoot{display:table-footer-group!important}.prtbl>tbody>tr,.prtbl>tfoot>tr{display:table-row!important}.prcell{display:table-cell!important;padding:0!important;border:0!important}
+.prsp{height:36mm}
+.prsig{display:block!important;position:fixed;left:0;right:0;bottom:0;height:34mm;background:#fff}
+.prsigIn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:12px;margin-top:10px;border-top:1px solid #a8802a;text-align:center;font-size:12.5px;break-inside:avoid}
+.prsigIn p{margin:1px 0}
+.prsigT{grid-column:1/-1;font-weight:700;font-size:13px;margin-bottom:4px}
 }
 </style>
 </head>
@@ -182,7 +187,7 @@ h3{break-after:avoid}
 </div>
 </div></main>
 
-<section id="vS" class="band" hidden><div class="wrap">
+<section id="vS" class="band" hidden><table class="prtbl"><tbody><tr><td class="prcell"><div class="wrap">
 <div class="ponly prhead"><div class="prt">แบบประเมินนิเทศการสอนและความพึงพอใจต่อครูต่างชาติ</div><div class="pre">The Evaluation for teaching and learning management of foreign teachers · โรงเรียนวรราชาทินัดดามาตุวิทยา</div><div class="prm" id="prMeta"></div></div>
 <div class="row" style="margin-top:0;justify-content:space-between">
 <h2 style="margin:0" id="sT">สรุปผลการประเมิน</h2>
@@ -220,13 +225,13 @@ h3{break-after:avoid}
 <p style="margin:0" class="note">รายชื่อนี้แสดงในข้อ "ชื่อครูอังกฤษผู้ประเมิน" ถ้าแก้ชื่อ คำตอบเดิมของครูคนนั้นจะย้ายตามชื่อใหม่</p>
 <div id="rEd"></div>
 <div class="row"><button type="button" class="btn ghost" id="bAddR">+ เพิ่มครูผู้ประเมิน</button></div></div>
-<div class="ponly prsig"><div><p>ลงชื่อ ......................................................</p><p>(นางสาวปรัชญา ทรงบรรพต)</p><p>หัวหน้ากลุ่มสาระการเรียนรู้</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางเหมือนฝัน เสนีวงศ์ ณ อยุธยา)</p><p>ผู้ช่วยผู้อำนวยการกลุ่มบริหารวิชาการ</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางสาวพรรณิดา อุทธา)</p><p>รองผู้อำนวยการกลุ่มบริหารวิชาการ</p></div></div>
 <div class="panel noprint" id="csvP"><h3>นำเข้าคำตอบจาก Google ฟอร์ม</h3>
 <p style="margin:0 0 8px">ใน Google ฟอร์ม แท็บ “คำตอบ” กด “ลิงก์ไปยังชีต” แล้วใน Google ชีตเลือก ไฟล์ › ดาวน์โหลด › CSV จากนั้นเลือกไฟล์ที่นี่ (นำเข้าใหม่จะแทนข้อมูลชุดเดิมจาก CSV)</p>
 <input type="file" id="csv" accept=".csv,text/csv">
 <div class="row"><button type="button" class="btn" id="bCopy">คัดลอกสรุปเป็นข้อความ</button><button type="button" class="btn ghost" id="bClr">ล้างข้อมูลทั้งหมด</button></div>
 </div>
-</div></section>
+</div></td></tr></tbody><tfoot class="ponly"><tr><td class="prcell"><div class="prsp"></div></td></tr></tfoot></table></section>
+<div class="ponly prsig"><div class="prsigIn"><div class="prsigT">ลงชื่อคณะกรรมการ</div><div><p>ลงชื่อ ......................................................</p><p>(นางสาวปรัชญา ทรงบรรพต)</p><p>หัวหน้ากลุ่มสาระการเรียนรู้</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางเหมือนฝัน เสนีวงศ์ ณ อยุธยา)</p><p>ผู้ช่วยผู้อำนวยการกลุ่มบริหารวิชาการ</p></div><div><p>ลงชื่อ ......................................................</p><p>(นางสาวพรรณิดา อุทธา)</p><p>รองผู้อำนวยการกลุ่มบริหารวิชาการ</p></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
