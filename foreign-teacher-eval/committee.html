@@ -98,7 +98,7 @@ input[type=file]{font:15px "Sarabun",sans-serif;max-width:100%}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 
 .txt{width:100%;font:16px "Sarabun",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px}
-.it2{grid-template-columns:2em minmax(0,1fr)}
+.pick{font-size:13.5px;color:var(--plum);margin-top:4px;line-height:1.4}.pick:empty{display:none}
 .lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
 label.c{position:relative;display:block;border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--bg);cursor:pointer;font-size:13.5px;line-height:1.4}
 label.c input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -252,10 +252,10 @@ function buildForm(){
  let h='',i=0;
  PARTS.forEach((p,pi)=>{h+=`<h3 class="secH">${esc(p.t)} <span class="note">(${p.max} คะแนน)</span></h3>`;
   p.items.forEach(()=>{const x=IT[i];
-   h+=`<div class="it it2" id="it${i}"><span class="n">${x.k}.</span><div><b>${esc(x.name)}</b> <span class="tag">น้ำหนัก ×${x.w}</span>
-   <div class="lv" role="radiogroup" aria-label="${esc(x.name)}">${x.rub.map((t,j)=>`<label class="c"><input type="radio" name="s${i}" value="${5-j}"><b>${5-j} ${LV[5-j]}</b>${esc(t)}</label>`).join('')}</div></div></div>`;i++})});
+   h+=`<div class="it" id="it${i}"><span class="n">${x.k}.</span><div><b>${esc(x.name)}</b> <span class="tag">น้ำหนัก ×${x.w}</span><details class="rub"><summary>เกณฑ์การให้คะแนน</summary><ol class="rl">${x.rub.map((t,j)=>`<li><b>${5-j} ${LV[5-j]}:</b> ${esc(t)}</li>`).join('')}</ol></details><div class="pick" id="pk${i}"></div></div>
+   <div class="rs" role="radiogroup" aria-label="${esc(x.name)}">${[5,4,3,2,1].map(v=>`<label class="r" title="${v} ${LV[v]}: ${esc(x.rub[5-v])}"><input type="radio" name="s${i}" value="${v}">${v}</label>`).join('')}</div></div>`;i++})});
  $('items').innerHTML=h;
- IT.forEach((_,i)=>document.querySelectorAll(`input[name=s${i}]`).forEach(el=>el.onchange=()=>{sc[i]=+el.value;$('it'+i).classList.remove('miss');live()}));
+ IT.forEach((_,i)=>document.querySelectorAll(`input[name=s${i}]`).forEach(el=>el.onchange=()=>{sc[i]=+el.value;$('it'+i).classList.remove('miss');$('pk'+i).innerHTML=`<b>${sc[i]} ${LV[sc[i]]}:</b> ${esc(IT[i].rub[5-sc[i]])}`;live()}));
  live();
 }
 function partSum(s,pi){let t=0,full=true;IT.forEach((x,i)=>{if(x.p===pi){if(s[i]>0)t+=s[i]*x.w;else full=false}});return{t,full}}
