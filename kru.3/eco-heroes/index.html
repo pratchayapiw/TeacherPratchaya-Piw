@@ -269,6 +269,15 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 .fl.fla{background:#e9f8ee;border-color:#2f7d4f;color:#1f5c37}
 .arw{font-size:2.6cqw;color:#2f7d4f;flex:0 0 auto;animation:float 1.6s ease-in-out infinite}
 .num{flex:0 0 auto;width:3cqw;height:3cqw;border-radius:50%;background:#2f7d4f;color:#fff;font-family:'Kanit';font-size:1.6cqw;display:flex;align-items:center;justify-content:center}
+.fsg{position:absolute;left:7%;right:7%;top:24%;height:26%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;animation:lin .7s .4s both}
+.fsg>div{background:#fff;border:.25cqw solid #d8cfb5;border-radius:1.4cqw;padding:1cqw;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.07);display:flex;flex-direction:column;gap:.6cqw}
+.fsg h4{margin:0;font-family:'Kanit';font-weight:600;font-size:1.9cqw;text-align:center;border-radius:.9cqw;padding:.3cqw 0;color:#fff}
+.fsg .k{font-family:'Nunito';font-weight:800;font-size:1.35cqw;color:#2b3b33;text-align:center}
+.steps{position:absolute;left:6%;right:6%;display:flex;gap:.8cqw;justify-content:center;align-items:stretch;animation:lin .7s .5s both}
+.steps>span{flex:1 1 0;background:#fff;border:.22cqw solid #d8cfb5;border-radius:1.2cqw;padding:.8cqw .6cqw;font-family:'Kanit';font-size:1.55cqw;color:#24473a;text-align:center;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.07)}
+.steps>span b{display:block;font-family:'Nunito';font-weight:900;font-size:2.1cqw;color:#2f7d4f}
+.chips{position:absolute;left:8%;right:8%;display:flex;gap:.8cqw;justify-content:center;flex-wrap:wrap;animation:lin .7s .3s both}
+.chips>span{font-family:'Kanit';font-size:1.6cqw;border-radius:2cqw;padding:.35cqw 1.2cqw;color:#fff}
 .tipbar{position:absolute;left:14%;right:14%;top:85%;text-align:center;background:#fff7d6;border:.22cqw solid #e9c55a;border-radius:3cqw;padding:.6cqw 1.4cqw;font-family:'Kanit';font-size:1.75cqw;color:#5a4500;animation:lrise .7s .9s both}
 .stk{position:absolute;padding:1.2cqw 1.3cqw;font-family:'Kanit';color:#1d2b45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 .9cqw 1.6cqw rgba(0,0,0,.22);transform:rotate(var(--r));animation:stkin .8s cubic-bezier(.2,1.3,.4,1) var(--fd) both,stkf 4.5s ease-in-out calc(var(--fd) + .8s) infinite}
 .stk::before{content:'';position:absolute;top:-1.1cqw;left:50%;width:38%;height:2.2cqw;margin-left:-19%;background:rgba(255,255,255,.55);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08);transform:rotate(-2deg)}
@@ -527,7 +536,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
       <!-- Puzzle -->
       <section class="tool" id="t-puzzle">
         <h2 class="tt">🧩 Build the Rule</h2>
-        <p class="sub">Step 5: แตะชิ้นจิ๊กซอว์ แล้วแตะช่องที่ต้องการวาง · ให้ตัวแทนกลุ่มออกมาวางบนจอ</p>
+        <p class="sub">Step 1: แตะชิ้นจิ๊กซอว์ แล้วแตะช่องที่ต้องการวาง · ให้ตัวแทนกลุ่มออกมาวางบนจอ</p>
         <div class="prow"><div class="lab">🌱 First<br>Conditional</div>If + <div class="slot" data-k="f1"></div>,<div class="slot" data-k="f2"></div>+ V1</div>
         <div class="prow" style="background:#efe6fa;border-color:#d3c0ec"><div class="lab" style="color:var(--elaborate)">✨ Second<br>Conditional</div>If + <div class="slot" data-k="s1"></div>,<div class="slot" data-k="s2"></div>+ V1</div>
         <div class="pieces" id="pieces"></div>
@@ -539,7 +548,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
       <section class="tool" id="t-check">
         <div class="lf">
           <div class="lfhead">
-            <div class="lftitle2">🐢 Commander Check — พิมพ์ประโยคของกลุ่ม ระบบอ่านและตรวจให้ทันที (ลากเต่าบนโปสเตอร์เพื่อปรับระดับได้)</div>
+            <div class="lftitle2">🐢 Lifeline Check — พิมพ์ประโยคของทีม ระบบอ่านและตรวจให้ทันที (ลากเต่าบนโปสเตอร์เพื่อปรับระดับได้)</div>
           </div>
           <div class="lfin">
             <div class="lfrow"><textarea id="cIn" class="cin" rows="2" autocomplete="off" spellcheck="false" placeholder="พิมพ์ประโยคของกลุ่ม เช่น If we plant more trees, the air will be cleaner."></textarea></div>
@@ -565,10 +574,10 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 
       <!-- Tree -->
       <section class="tool" id="t-tree">
-        <h2 class="tt">🌳 The Tree of Hope (Exit Ticket)</h2>
-        <p class="sub">3-2-1 Exit Ticket: ชมพู = 3 Things I learned today · เหลือง = 2 Things I remember well · เขียว = 1 Promise to help the world (ประโยค If) · ยิ่งโน้ตเยอะ ต้นไม้ยิ่งเขียว · แตะโน้ตเพื่อขยายอ่านหน้าชั้น</p>
+        <h2 class="tt">🌳 The Eco Hero Tree (3-2-1 Exit Ticket)</h2>
+        <p class="sub">3-2-1 Exit Ticket: ชมพู = 3 Things I learned today · เหลือง = 2 My sentences (First + Second / unless / If I were you) · เขียว = 1 Promise (ประโยคเงื่อนไข) + จุดสีประเมินตนเอง · ยิ่งโน้ตเยอะ ต้นไม้ยิ่งเขียว · แตะโน้ตเพื่อขยายอ่านหน้าชั้น</p>
         <div class="row" style="margin-bottom:10px">
-          <select id="trType"><option value="r">🩷 3 Things I learned today</option><option value="s">💛 2 Things I remember well</option><option value="g">💚 1 Promise to help the world</option></select>
+          <select id="trType"><option value="r">🩷 3 Things I learned today</option><option value="s">💛 2 My sentences</option><option value="g">💚 1 Promise + dot</option></select>
           <input type="text" id="trTxt" style="flex:1;min-width:240px" placeholder="เช่น Never use will after if / If I use a cloth bag, I will reduce plastic.">
           <button class="btn" id="trAdd">➕ แปะบนต้นไม้</button>
           <button class="btn alt" id="trClear">ล้างต้นไม้</button>
@@ -634,142 +643,171 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 const PH = {
   engage:{name:'Engage',th:'สร้างความสนใจ',min:5,c:'var(--engage)'},
   explore:{name:'Explore',th:'สำรวจค้นหา',min:7,c:'var(--explore)'},
-  explain:{name:'Explain',th:'อธิบาย/ค้นพบกฎ',min:20,c:'var(--explain)'},
-  elaborate:{name:'Elaborate',th:'ขยายความรู้',min:10,c:'var(--elaborate)'},
-  evaluate:{name:'Evaluate',th:'ประเมินผล',min:8,c:'var(--evaluate)'}
+  explain:{name:'Explain',th:'สรุปกฎ',min:8,c:'var(--explain)'},
+  elaborate:{name:'Elaborate',th:'ขยายความรู้',min:22,c:'var(--elaborate)'},
+  evaluate:{name:'Evaluate',th:'ประเมินผล',min:8,c:'var(--evaluate)'},
+  extra:{name:'Extra',th:'สอนซ่อม',min:0,c:'#8a8f98'}
 };
-const PH_ORDER=['engage','explore','explain','elaborate','evaluate'];
+const PH_ORDER=['engage','explore','explain','elaborate','evaluate','extra'];
 
 const S = [
  {img:'s01',ph:'engage',min:1,title:'ECO-HEROES: Save the World with Conditionals',
-  goal:'ทักทาย แจ้งภารกิจและจุดประสงค์การเรียนรู้',
-  say:['Good morning, Eco-Heroes! 🌍','Today you have a special mission: <i>save the world with Conditionals.</i>'],
-  do:['บอกจุดประสงค์: นักเรียนบอกความต่างและใช้ First / Second Conditional เขียนประโยคเรื่องสิ่งแวดล้อมได้','แบ่งกลุ่ม 4–5 คน (ใช้ Scoreboard บันทึกคะแนนกลุ่มทั้งคาบ)','ก่อนเริ่มคาบ: เปิด 📦 สื่อการสอน แล้วติ๊กเช็กของให้ครบ'],
+  goal:'(1.1) ทักทาย แจ้งภารกิจและจุดประสงค์ ทีมวงเป้าหมายดาว [ตัวชี้วัดที่ 1, 8]',
+  say:['Good morning, Eco-Heroes! 🌍','Today you have a special mission: <i>save the world with Conditionals.</i>','Each team, circle your star goal: one, two or three stars.'],
+  do:['บอกจุดประสงค์: นักเรียนบอกความต่างและใช้ First / Second Conditional เขียนประโยคเรื่องสิ่งแวดล้อมได้','นั่งตาม 7 ทีม ทีมละ 5 คน (ใช้ Scoreboard บันทึกคะแนนทีมทั้งคาบ)','ทีมวงเป้าหมายดาวใน Record Book หน้า 1: ★ = 5–6 · ★★ = 7–8 · ★★★ = 9–10 คะแนนใน Record Sheet (กล้องต้องเห็น)','ก่อนเริ่มคาบ: เปิด 📦 สื่อการสอน แล้วติ๊กเช็กของให้ครบ'],
   tools:['media','score']},
  {img:'s02',ph:'engage',min:2,title:'Look at our world. How do you feel?',
-  goal:'กระตุ้นอารมณ์ร่วมต่อปัญหาสิ่งแวดล้อม',
-  say:['Look at these pictures. What do you see?','How do you feel? Sad? Angry? Ready to change it?'],
-  do:['สุ่มนักเรียน 3–4 คนตอบด้วยคำเดียวหรือวลีสั้น ๆ'],
+  goal:'(1.2) กระตุ้นอารมณ์ร่วมต่อปัญหาสิ่งแวดล้อม แล้วโยงสู่ปัญหาของโรงเรียนจากใบสืบค้น [ตัวชี้วัดที่ 4]',
+  say:['Look at these pictures. What do you see?','How do you feel? Sad? Angry? Ready to change it?','What about our school? What did your team find?'],
+  do:['สุ่มนักเรียน 3–4 คนตอบด้วยคำเดียวหรือวลีสั้น ๆ','ถามต่อ 1 ทีม: ปัญหาของโรงเรียนจากใบสืบค้นก่อนเรียน (ขยะพลาสติก ไฟฟ้า น้ำในคลอง)'],
   ans:'trash / pollution / drought — sad, angry, worried, ready',
   tools:['picker']},
  {img:'s03',ph:'engage',min:2,title:'The Magic Wand',
-  goal:'ให้นักเรียนพูดประโยคสมมติโดยยังไม่สอนกฎ (เก็บไว้เชื่อมตอน Explain)',
+  goal:'(1.3) ดึงความรู้เดิมจาก ม.3: นักเรียนพูดประโยคสมมติ “I would …” โดยยังไม่สอนกฎ (เก็บไว้เชื่อมตอน CCQ) [ตัวชี้วัดที่ 2]',
   say:['If you had a magic wand right now, what would you change?','Start with: <i>“I would …”</i>'],
-  do:['รับทุกคำตอบ ไม่แก้ไวยากรณ์ตอนนี้','จดคำตอบดี ๆ 1–2 ประโยคไว้บนกระดาน แล้วย้อนกลับมาใช้ใน Step 3'],
+  do:['รับทุกคำตอบ ไม่แก้ไวยากรณ์ตอนนี้','จดคำตอบดี ๆ 1–2 ประโยคไว้บนกระดาน แล้วย้อนกลับมาใช้ใน Explain — Step 3 (CCQ)'],
   ans:'I would make all trash disappear. / I would change dirty smoke into fresh air.',
   tools:['picker']},
- {img:'s04',ph:'explore',min:2,title:'Welcome to the Parallel Worlds',
-  goal:'สร้างแนวคิด Real (เป็นไปได้จริง) vs Dream (สมมติ)',
+ {img:'s04',ph:'explore',min:1,title:'Welcome to the Parallel Worlds',
+  goal:'(2.1) สร้างแนวคิด Real (เป็นไปได้จริง) vs Dream (สมมติ) [ตัวชี้วัดที่ 2]',
   say:['There are two worlds.','REAL WORLD: things that can actually happen.','DREAM WORLD: things we can only imagine.'],
   do:['ถามเร็ว ๆ: <i>Can we stop using plastic bags?</i> (Real) · <i>Can we fly to the sun?</i> (Dream)'],
   tools:['world']},
- {img:'s05',ph:'explore',min:5,title:'World 1 vs World 2',
-  goal:'ให้นักเรียนสังเกตประโยคตัวอย่างของแต่ละโลก (สูตรและคำอธิบายซ่อนไว้ กดเฉลยทีละโลก)',
+ {img:'s05',ph:'explore',min:3,title:'World 1 vs World 2',
+  goal:'(2.2) Guided Discovery: เทียบ 2 ประโยคและตอบคำถามครู (สูตรและความหมายซ่อนไว้ กดเฉลยหลังนักเรียนตอบ) [ตัวชี้วัดที่ 3]',
   say:['Read both posts with me.','Which one can really happen? Which one is a dream?','Is this boy a billionaire now? — No! So it is a dream.','Look at the verbs. What is different?'],
-  do:['ให้คู่ (Pair) ชี้คำกริยาที่ต่างกัน: have / will ↔ were / would แล้วจึงกดเฉลยสูตร','เล่น Real or Dream? 3–4 ข้อ ให้ทั้งห้องโหวตด้วยมือ'],
+  do:['ให้คู่ (Pair) ชี้คำกริยาที่ต่างกัน: have / will ↔ were / would แล้วจึงกดเฉลยสูตร','Think–Vote–Explain: เล่น Real or Dream? 2 ข้อ (ต้องทำ) ให้ทั้งห้องโหวตด้วยมือ แล้วสุ่ม 1–2 คนอธิบายเหตุผล'],
   ans:'World 1 = possible future (have, will) · World 2 = imaginary (were, would)',
   tools:['world','score']},
- {img:'s08',ph:'explain',min:1,title:'Green Hero Discovery',
-  goal:'เริ่มภารกิจค้นพบกฎไวยากรณ์ด้วยตนเอง (Guided Discovery)',
-  say:['Before you become a real Green Hero, you must discover the grammar secret by yourselves!'],
-  do:['อ่านข้อความภารกิจภาษาไทยบนสไลด์ร่วมกัน','ครูไม่บอกกฎ ใช้คำถามนำเท่านั้น'],
-  tools:[]},
- {img:'s09',ph:'explain',min:2,title:'Step 1: Look & Notice',
-  goal:'สังเกตส่วนประกอบของประโยค',
-  say:['What word starts both sentences?','How many parts are there in each?','Which part is the condition? Which is the result?'],
-  ans:'“If” · 2 parts + comma · กล่องฟ้า = condition (if-clause) · กล่องส้ม = result (main clause)',
-  tools:['picker']},
- {img:'s10',ph:'explain',min:2,title:'Step 2: Compare the Verb Forms',
-  goal:'เปรียบเทียบรูปกริยาในสองประโยค',
-  say:['What verb comes after <i>if</i>? Are they the same?','What helping verb is used in the result?','What is the core difference?'],
-  ans:'recycle (Present) ↔ were (Past) · will ↔ would · ซ้าย = จริง / ขวา = สมมติ',
-  tools:['picker']},
- {img:'s11',ph:'explain',min:2,title:'Step 3: Discover the Meaning',
-  goal:'เชื่อมรูปประโยคกับความหมาย',
-  say:['Can it really happen? Show me: 1 finger = YES, 2 fingers = NO.','Which sentence is a real future possibility? Which is an imaginary dream?'],
-  do:['ย้อนกลับไปที่ประโยค Magic Wand ของนักเรียน: “Your sentences were Dream World sentences!”'],
+ {img:'s05f',ph:'explore',min:3,title:'Function Sort — School Eco Report',
+  goal:'(2.3) ทีมหาประโยค if / unless ใน School Eco Report จัดลงตาราง 4 หน้าที่ และเขียนกริยาทั้งสองส่วน [ตัวชี้วัดที่ 3, 6]',
+  say:['Readers, take the School Eco Report. Find every sentence with <i>if</i> or <i>unless</i>.','Put each sentence in the right box: Predict, Imagine, Advise or Warn. Then write the verbs.','Three minutes. Go!'],
+  do:['แจก School Eco Report + Function Sort Sheet ทีมละ 1 ชุด จับเวลา 3 นาที','ทีมที่มีกลุ่มอ่อน: แจกใบงานที่เติมตัวอย่างไว้ 1 แถว + วาง Sentence Mat บนโต๊ะ','เดินดูทุกทีม ถามนำ ห้ามบอกกฎ: “Real plan or dream?” “Why does the writer use <i>had</i>?” “What does <i>unless</i> mean?”','กดเฉลยหลังหมดเวลาเพื่อให้ทีมตรวจเอง แล้วเข้าสู่ Explain'],
+  ans:'Predict: bring → will reduce · make → will follow · Warn: Unless … sort → will be · Imagine: turned → would save · had → would become · Advise/Imagine: were → would start',
+  tools:['timer','picker']},
+ {img:'s13',ph:'explain',min:2,title:'Step 1: Build the Rule',
+  goal:'(3.1–3.2) ตัวแทนทีมนำข้อค้นพบจาก Function Sort มาวางจิ๊กซอว์สร้างกฎเอง แล้วเทียบกับภาษาไทย [ตัวชี้วัดที่ 3]',
+  say:['Which piece fits where? Which one uses <i>will</i>? Which uses <i>would</i>?'],
+  do:['เรียกตัวแทนทีมออกมาวางจิ๊กซอว์บนจอ ครูไม่บอกกฎ ใช้คำถามนำ','เทียบภาษาไทย: “ถ้าฉันเป็นเธอ ฉันจะ…” กริยาไทยไม่เปลี่ยนรูป แต่ภาษาอังกฤษเปลี่ยนรูปตามความหมาย (ต 2.2)','ย้ำกฎเหล็ก: Never use will / would after if'],
+  ans:'First = If + Present Simple, will + V1 · Second = If + Past Simple, would + V1',
+  tools:['puzzle']},
+ {img:'s16u',ph:'explain',min:2,title:'Step 2: Unless & If I were you',
+  goal:'(3.1) เติมกฎ unless (Warn) และ If I were you (Advise) ให้ครบ 4 หน้าที่ของการ์ด 4 สี [ตัวชี้วัดที่ 1, 3]',
+  say:['Look at sentence D from our vote. Unless means <i>if … not</i>.','Unless we sort our rubbish, the canal will stay dirty. = If we <b>don’t</b> sort our rubbish, …','So — do we put <i>not</i> after unless? — No! That is the Crisis zone.','When we give advice, we say: <i>If I were you, I would …</i>'],
+  do:['กดเฉลยทีละขั้น: ① unless = if … not และห้ามใส่ not ซ้ำ ② If I were you ③ สูตรและ 4 หน้าที่','ให้นักเรียนชูการ์ดสีตามหน้าที่: Predict · Imagine · Advise · Unless (Warn)','กลุ่มอ่อน: ชี้แถว Advise บน Sentence Mat'],
+  ans:'Unless + Present Simple, will + V1 (= If … not) · ❌ Unless we don’t … · If I were you, I would / wouldn’t + V1',
+  tools:['check','picker']},
+ {img:'s11',ph:'explain',min:1,title:'Step 3: Discover the Meaning',
+  goal:'(3.3) CCQ ตรวจความเข้าใจความหมายด้วยการ์ด Yes / No ไม่ใช่การท่องสูตร [ตัวชี้วัดที่ 1]',
+  say:['Can it really happen? Show me your YES / NO card.','Which sentence is a real future possibility? Which is an imaginary dream?'],
+  do:['ถาม CCQ ต่ออีก 2 ข้อ: “Unless we sort our rubbish… — Are we sorting now?” (No) · “If I were you… — Am I you?” (No)','ย้อนกลับไปที่ประโยค Magic Wand ของนักเรียน: “Your sentences were Dream World sentences!”'],
   ans:'ซ้าย YES (Real future) · ขวา NO (Imaginary dream)',
   tools:[]},
  {img:'s12',ph:'explain',min:2,title:'Step 4: Grammar Detective',
-  goal:'วิเคราะห์ข้อผิดพลาดที่พบบ่อย',
+  goal:'(3.4) Error Hunt: หาจุดผิด อธิบายเหตุผล ระบุโซนบน Eco-Crisis Lifeline แล้วแก้จนเต่ากลับ SAFE [ตัวชี้วัดที่ 6]',
   say:['What is wrong? Why doesn’t it work? Can you fix it?'],
-  do:['ให้กลุ่มคุยกัน 1 นาที แล้วสุ่มกลุ่มตอบ · ให้คะแนนกลุ่มที่แก้ถูก'],
-  ans:'If we <b>recycle</b>… · If I <b>were</b> a hero… · If everyone <b>recycles</b>…',
-  tools:['detect','timer','score']},
- {img:'s13',ph:'explain',min:2,title:'Step 5: Build the Rule',
-  goal:'นักเรียนสร้างโครงสร้างไวยากรณ์ด้วยตนเอง',
-  say:['Which piece fits where? Which one uses <i>will</i>? Which uses <i>would</i>?'],
-  do:['เรียกตัวแทนกลุ่มออกมาวางจิ๊กซอว์บนจอ'],
-  ans:'First = If + Present Simple, will + V1 · Second = If + Past Simple, would + V1',
-  tools:['puzzle']},
- {img:'s14',ph:'explain',min:1,title:'Step 5: First Conditional',
-  goal:'ยืนยันกฎ Type 1 — เหตุการณ์ที่มีโอกาสเกิดขึ้นจริงในอนาคต',
-  say:['If we plant trees, the air will be clean.','Now you: give me one more First Conditional sentence!'],
-  ans:'If + S + V.1 (Present Simple), S + will + V.1',
-  tools:['picker']},
- {img:'s15',ph:'explain',min:1,title:'Step 5: Second Conditional',
-  goal:'ยืนยันกฎ Type 2 — สมมติ/จินตนาการ',
-  say:['If I had magic, I would clean the ocean.','Tip: we use <b>were</b> with every subject — If I were…, If she were…'],
-  ans:'If + S + V.2 (Past Simple), S + would + V.1',
-  tools:['picker']},
- {img:'s16',ph:'explain',min:1,title:'Green Hero Grammar Guide',
-  goal:'สรุปกฎและข้อห้าม',
-  say:['Say it with me: <b>Never use will after if! Never use would after if!</b>'],
-  tools:[]},
+  do:['ให้ทีมคุยกัน 1 นาที แล้วสุ่มทีมตอบ · ครูเลื่อนตัวเลื่อนเต่าตามโซนข้อผิด โดยไม่เฉลย','เพิ่มข้อ 4 (พูด/เขียนกระดาน): “Unless we don’t save water, we will have a drought.” → โซน Crisis','ให้คะแนนทีมที่แก้ถูก'],
+  ans:'If we <b>recycle</b>… (Critical) · If I <b>were</b> a hero… (Critical) · If everyone <b>recycles</b>… (Warning) · Unless we <b>save</b> water… (Crisis)',
+  tools:['detect','check','timer','score']},
  {img:'s17',ph:'explain',min:1,title:'Hero’s Memory Map',
-  goal:'สรุปเปรียบเทียบ Meaning · If-clause · Result',
-  say:['Copy the Memory Map into your notebook.'],
+  goal:'สรุปเปรียบเทียบ Meaning · If-clause · Result แล้วฉายค้างไว้เป็นตัวช่วยในขั้น Elaborate',
+  say:['Keep this Memory Map in mind. It stays on the screen for your mission!'],
   do:['เช็กความเข้าใจเร็ว ๆ: ครูพูดประโยค ให้นักเรียนชู 1 นิ้ว (Type 1) หรือ 2 นิ้ว (Type 2)'],
   tools:['world']},
- {img:'s20a',ph:'explain',min:1,title:'Step 6A: Flip the Sentence! — First Conditional',
-  goal:'สอนการเอา Main Clause ขึ้นต้นประโยค (First Conditional) และกฎเรื่อง comma',
-  say:['Look! We can flip the sentence. The meaning is the same.','If we recycle, we will reduce waste. → We will reduce waste if we recycle.','When the main clause comes first, do we need a comma? — No!'],
-  do:['กดเฉลยขั้น 1: ประโยคสลับฝั่ง · ขั้น 2: คอมม่าหาย + if ตัวเล็ก · ขั้น 3: สูตร','ให้นักเรียนอ่านออกเสียงทั้ง 2 แบบ แล้วถามว่าความหมายต่างกันไหม (ไม่ต่าง)'],
-  ans:'S + will + V1 + if + S + V1 (Present Simple) · Main Clause ขึ้นก่อน = ไม่มี comma',
-  tools:['check']},
- {img:'s20b',ph:'explain',min:1,title:'Step 6B: Flip the Sentence! — Second Conditional',
-  goal:'สอนการเอา Main Clause ขึ้นต้นประโยค (Second Conditional)',
-  say:['Now the Dream World. If I were a hero, I would protect forests.','Flip it! → I would protect forests if I were a hero.','Comma? — No comma! And we still use “were”.'],
-  do:['กดเฉลยทีละขั้นเหมือน 6A','ถามย้ำ: ส่วน if ยังใช้ Past Simple / were เหมือนเดิมไหม? (ใช่)'],
-  ans:'S + would + V1 + if + S + V2 / were · ไม่มี comma',
-  tools:['check']},
- {img:'s20c',ph:'explain',min:2,title:'Flip It! Your Turn',
-  goal:'ฝึกพลิกประโยคให้ Main Clause ขึ้นก่อน ทั้ง Type 1 และ Type 2',
-  say:['Your turn! Flip these sentences. Main clause first.','Work in pairs for 1 minute.','Remember: no comma, small “if”.'],
-  do:['จับเวลา 1 นาที ให้คู่เขียนลงสมุด','สุ่มคู่ตอบทีละข้อ แล้วกดเฉลยทีละข้อ · ตรวจประโยคนักเรียนด้วย Lifeline ได้ (รองรับ Main Clause ขึ้นก่อน)'],
-  ans:'1) There will be less plastic if people use cloth bags. · 2) I would clean the river if I had a boat. · 3) We will save energy if we turn off the lights.',
-  tools:['timer','picker','check']},
- {img:'s19',ph:'explain',min:1,title:'Mission Complete — Discovery',
-  goal:'ชื่นชมและทบทวนกระบวนการ Observe → Compare → Discover → Analyze → Build',
-  say:['Congratulations! You discovered the secret grammar by yourselves.','You are now ready for the Green Hero Cases!'],
-  tools:['score']},
- {img:'s18',ph:'elaborate',min:5,title:'Green Hero Challenge (Think–Pair–Share)',
+ {img:'s18g',ph:'elaborate',min:12,title:'Eco Hero Planet Rescue — Mission Time',
+  goal:'(4.1–4.3) Sentence Mat + เกมกระดานตามบทบาท 2 มิชชัน ตรวจด้วย Check Card 5 ข้อ บันทึก Record Sheet แล้วตรวจไขว้ [ตัวชี้วัดที่ 3, 5, 7]',
+  say:['Mission time! Each team has two missions.','Read the data, ask for cards in English, build a First and a Second sentence.','Checkers, use the Check Card: Match, Comma, Type, Sense, Function.','Swap your Record Sheet with the next team and check it.'],
+  do:['สาธิตมิชชันตัวอย่าง 1 ประโยค ไม่เกิน 1 นาที','จับเวลา 12 นาที: Sentence Mat 2 รอบ → มิชชัน 1 → มิชชัน 2 → ตรวจไขว้ (30:00)','เดินสังเกต ถามนำทีมที่ Disaster Meter สูง ชมแบบเจาะจง: “Great! Your if-part is correct.”','ถ้ามิชชัน 1 เกิน 26:00 ตัดมิชชัน 2 แล้วเพิ่มประโยค unless ใน Proposal แทน'],
+  ans:'If we turn off the fans at lunch, we will save energy. · If our school had more trees, the canteen would be cooler.',
+  tools:['timer','score','check','media']},
+ {img:'s07b',ph:'elaborate',min:10,title:'Green Proposal + The Eco-Crisis Lifeline',
+  goal:'(4.4–4.5) ทีมเขียน Green Proposal ถึงผู้อำนวยการจากประโยคในเกม + ข้อมูลที่สืบค้น ตรวจด้วย Lifeline จนได้ตรา Approved [ตัวชี้วัดที่ 3, 6]',
+  say:['Now write your Green Proposal to our director. Use your sentences from the game and your team’s data.','Problem and data → solution (First) → warning (Unless) → dream school (Second) → advice (If I were you).','Checkers, check first. Then I will check it with the Lifeline. Fix it until the turtle is in the SAFE ZONE!'],
+  do:['แจก Proposal Frame (Record Book หน้า 3) ทีมเก่งลดตัวช่วย เขียน 6 นาที','Checker ตรวจด้วย Check Card ก่อนส่ง ครูตรวจด้วย 🐢 Lifeline แล้วเลื่อนเต่าล็อกโซน นักเรียนดูคำใบ้แล้วแก้เอง (ครูไม่บอกคำตอบ) 4 นาที','ทีมที่เต่าอยู่ SAFE ทุกประโยค → ปั๊มตรา Proposal Approved! · ส่งภาพ Proposal ขึ้น Padlet','สรุปข้อผิดที่พบบ่อยของห้องด้วย 📈 วิเคราะห์ Lifeline'],
+  tools:['check','lfa','score','timer','media']},
+ {img:'s23p',ph:'evaluate',min:2,title:'Present & 2 Stars and 1 Wish',
+  goal:'(5.1) ตัวแทนทีมนำเสนอข้อเสนอ เพื่อนให้ข้อมูลย้อนกลับ 2 Stars & 1 Wish และโหวตข้อเสนอที่จะส่งผู้อำนวยการผ่าน Padlet [ตัวชี้วัดที่ 6]',
+  say:['Two teams, please read your proposal.','Friends, give two stars and one wish: “I like … / I like … / I wish …”','Vote on Padlet: which proposal should go to our director?'],
+  do:['สุ่ม 2 ทีมนำเสนอ ทีมละ 30 วินาที ทีมอื่นดูบน Padlet','เพื่อนให้ 2 Stars & 1 Wish ด้วยกรอบประโยคบนจอ','โหวตบน Padlet แล้วเข้าสู่ 3-2-1 Exit Ticket ทันที (ห้ามตัด 3-2-1)'],
+  ans:'⭐ I like your data. ⭐ I like your unless sentence. 🙏 I wish you used “were” in the dream sentence.',
+  tools:['picker','timer','media']},
+ {img:'s23n',ph:'evaluate',min:5,title:'The Eco Hero Tree — 3-2-1 Exit Ticket',
+  goal:'ประเมินรายบุคคลด้วย 3-2-1 Exit Ticket: 3 สิ่งที่เรียนรู้ · 2 ประโยคของฉัน (P1) · 1 คำสัญญา + จุดสีประเมินตนเอง (ตัวชี้วัดที่ 8)',
+  say:['Time for our 3-2-1 Exit Ticket!','Pink note: write 3 things you learned today.','Yellow note: write 2 sentences of your own — one real plan (First) and one dream (Second), or use unless / If I were you.','Green note: write 1 promise to help the planet with a conditional. Then colour one dot: green — I can do it alone, yellow — I still need the Mat, red — not yet.','No cards, no Mat. Five minutes. Then stick your notes on the Eco Hero Tree!'],
+  do:['แจกโพสต์อิท 3 สี/คน (ชมพู · เหลือง · เขียว) จับเวลา 5 นาที (ห้ามตัด)','โน้ตสีเหลือง 2 ประโยค + สีเขียว 1 ประโยค = หลักฐาน P1 (ประโยคละ 2 คะแนน เต็ม 6 ผ่าน ≥ 4)','จุดสีบนโน้ตสีเขียว = การประเมินตนเอง ใช้จัดกลุ่มสอนซ่อม (แดง) และงานต่อยอด (เขียว)','อ่านโน้ต 2–3 ใบหน้าชั้น ตรวจด้วย Lifeline ได้'],
+  ans:'3 → If + V1 คู่กับ will · If + V2/were คู่กับ would · unless = if … not · 2 → If we sort our rubbish, the school will be cleaner. / If our school had solar panels, we would save energy. · 1 → Unless we bring our own bottles, the canal will stay dirty. ● yellow',
+  tools:['tree','timer','check']},
+ {img:'s24',ph:'evaluate',min:1,title:'You are the heroes of our world',
+  goal:'ปิดบทเรียน สะท้อนคิด',
+  say:['Look at our Eco Hero Tree — it is full of hope now!','Remember: small actions today, a better world tomorrow.','You are the heroes of our world!'],
+  do:['อ่านโน้ต 2–3 ใบ ชื่นชมกลุ่มคะแนนสูงสุด','มอบหมาย/แจ้งบทเรียนต่อไป'],
+  tools:['tree','score','media']},
+ {img:'s18',ph:'extra',min:5,title:'Green Hero Challenge (Think–Pair–Share)',
   goal:'นำกฎไปแต่งประโยคของตนเอง',
   say:['Think alone for 1 minute.','Pair up and compare for 2 minutes.','Share with the class!'],
   do:['จับเวลา Think 1′ → Pair 2′ → Share 2′','สุ่มคู่ออกมาแชร์ แล้วตรวจด้วย Sentence Checker ให้ทั้งห้องดู'],
   ans:'If we plant more trees, the air will be cleaner. · If I were a Green Hero, I would stop plastic waste.',
   tools:['timer','picker','check']},
- {img:'s07b',ph:'elaborate',min:5,title:'The Eco-Crisis Lifeline',
-  goal:'ฝึกเขียนประโยคเป็นกลุ่ม + ตรวจแก้ (Commander checks)',
-  say:['Your Commander will check your sentences!','Look at the clue for your zone. Fix the errors to bring the Turtle back to the SAFE ZONE!'],
-  do:['แต่ละกลุ่มเขียนประโยค Type 1 + Type 2 เรื่องสิ่งแวดล้อม อย่างน้อย 2 ประโยค','ครูตรวจประโยคด้วย 🐢 Eco-Crisis Lifeline แล้วเลื่อนเต่าล็อกระดับ SAFE / WARNING / CRITICAL / CRISIS — นักเรียนดูคำใบ้และพิกัดการตรวจ 7 จุด แล้วแก้เอง (ครูไม่บอกคำตอบ)','กลุ่มที่เต่าเข้า SAFE ZONE ได้รับคะแนน','ถ้าเวลาพอ/คาบต่อเนื่อง: เล่น Eco Hero Sentence Race หรือบอร์ดเกม Eco Hero Planet Rescue (ดู 📦 สื่อการสอน)'],
-  tools:['check','lfa','score','timer','media']},
- {img:'s23n',ph:'evaluate',min:6,title:'The Tree of Hope — 3-2-1 Exit Ticket',
-  goal:'ประเมินรายบุคคลด้วย 3-2-1 Exit Ticket: 3 สิ่งที่เพิ่งรู้ · 2 สิ่งที่จำแม่น · 1 คำสัญญาช่วยโลก (ประโยค Conditional)',
-  say:['Time for our 3-2-1 Exit Ticket!','On the pink note, write 3 things you learned today.','On the yellow note, write 2 things you remember well.','On the green note, write 1 promise to help the world — use a First or Second Conditional sentence.','Then stick your notes on the Tree of Hope!'],
-  do:['แจกโพสต์อิท 3 สี/คน (ชมพู · เหลือง · เขียว) จับเวลา 5 นาที','โน้ตสีเขียวคือหลักฐานการเขียนประโยค Conditional รายบุคคล ตรวจด้วย Lifeline ได้','พิมพ์ตัวอย่างบางใบลงต้นไม้ดิจิทัลเพื่ออ่านหน้าชั้น'],
-  ans:'3 → เช่น If + V1 คู่กับ will · If + V2/were คู่กับ would · ไม่ใช้ will/would หลัง if · 2 → เช่น comma เมื่อ If ขึ้นก่อน / were ใช้ได้ทุกประธาน · 1 → เช่น If I use a cloth bag, I will reduce plastic. / If I were a Green Hero, I would plant more trees.',
-  tools:['tree','timer','check']},
- {img:'s24',ph:'evaluate',min:2,title:'You are the heroes of our world',
-  goal:'ปิดบทเรียน สะท้อนคิด',
-  say:['Look at our Tree of Hope — it is full of hope now!','Remember: small actions today, a better world tomorrow.','You are the heroes of our world!'],
-  do:['อ่านโน้ต 2–3 ใบ ชื่นชมกลุ่มคะแนนสูงสุด','มอบหมาย/แจ้งบทเรียนต่อไป'],
-  tools:['tree','score','media']}
+ {img:'s08',ph:'extra',min:1,title:'Green Hero Discovery',
+  goal:'เริ่มภารกิจค้นพบกฎไวยากรณ์ด้วยตนเอง (Guided Discovery)',
+  say:['Before you become a real Green Hero, you must discover the grammar secret by yourselves!'],
+  do:['อ่านข้อความภารกิจภาษาไทยบนสไลด์ร่วมกัน','ครูไม่บอกกฎ ใช้คำถามนำเท่านั้น'],
+  tools:[]},
+ {img:'s09',ph:'extra',min:2,title:'Step 1: Look & Notice',
+  goal:'สังเกตส่วนประกอบของประโยค',
+  say:['What word starts both sentences?','How many parts are there in each?','Which part is the condition? Which is the result?'],
+  ans:'“If” · 2 parts + comma · กล่องฟ้า = condition (if-clause) · กล่องส้ม = result (main clause)',
+  tools:['picker']},
+ {img:'s10',ph:'extra',min:2,title:'Step 2: Compare the Verb Forms',
+  goal:'เปรียบเทียบรูปกริยาในสองประโยค',
+  say:['What verb comes after <i>if</i>? Are they the same?','What helping verb is used in the result?','What is the core difference?'],
+  ans:'recycle (Present) ↔ were (Past) · will ↔ would · ซ้าย = จริง / ขวา = สมมติ',
+  tools:['picker']},
+ {img:'s14',ph:'extra',min:1,title:'Step 5: First Conditional',
+  goal:'ยืนยันกฎ Type 1 — เหตุการณ์ที่มีโอกาสเกิดขึ้นจริงในอนาคต',
+  say:['If we plant trees, the air will be clean.','Now you: give me one more First Conditional sentence!'],
+  ans:'If + S + V.1 (Present Simple), S + will + V.1',
+  tools:['picker']},
+ {img:'s15',ph:'extra',min:1,title:'Step 5: Second Conditional',
+  goal:'ยืนยันกฎ Type 2 — สมมติ/จินตนาการ',
+  say:['If I had magic, I would clean the ocean.','Tip: we use <b>were</b> with every subject — If I were…, If she were…'],
+  ans:'If + S + V.2 (Past Simple), S + would + V.1',
+  tools:['picker']},
+ {img:'s16',ph:'extra',min:1,title:'Green Hero Grammar Guide',
+  goal:'สรุปกฎและข้อห้าม',
+  say:['Say it with me: <b>Never use will after if! Never use would after if!</b>'],
+  tools:[]},
+ {img:'s20a',ph:'extra',min:1,title:'Step 6A: Flip the Sentence! — First Conditional',
+  goal:'สอนการเอา Main Clause ขึ้นต้นประโยค (First Conditional) และกฎเรื่อง comma',
+  say:['Look! We can flip the sentence. The meaning is the same.','If we recycle, we will reduce waste. → We will reduce waste if we recycle.','When the main clause comes first, do we need a comma? — No!'],
+  do:['กดเฉลยขั้น 1: ประโยคสลับฝั่ง · ขั้น 2: คอมม่าหาย + if ตัวเล็ก · ขั้น 3: สูตร','ให้นักเรียนอ่านออกเสียงทั้ง 2 แบบ แล้วถามว่าความหมายต่างกันไหม (ไม่ต่าง)'],
+  ans:'S + will + V1 + if + S + V1 (Present Simple) · Main Clause ขึ้นก่อน = ไม่มี comma',
+  tools:['check']},
+ {img:'s20b',ph:'extra',min:1,title:'Step 6B: Flip the Sentence! — Second Conditional',
+  goal:'สอนการเอา Main Clause ขึ้นต้นประโยค (Second Conditional)',
+  say:['Now the Dream World. If I were a hero, I would protect forests.','Flip it! → I would protect forests if I were a hero.','Comma? — No comma! And we still use “were”.'],
+  do:['กดเฉลยทีละขั้นเหมือน 6A','ถามย้ำ: ส่วน if ยังใช้ Past Simple / were เหมือนเดิมไหม? (ใช่)'],
+  ans:'S + would + V1 + if + S + V2 / were · ไม่มี comma',
+  tools:['check']},
+ {img:'s20c',ph:'extra',min:2,title:'Flip It! Your Turn',
+  goal:'ฝึกพลิกประโยคให้ Main Clause ขึ้นก่อน ทั้ง Type 1 และ Type 2',
+  say:['Your turn! Flip these sentences. Main clause first.','Work in pairs for 1 minute.','Remember: no comma, small “if”.'],
+  do:['จับเวลา 1 นาที ให้คู่เขียนลงสมุด','สุ่มคู่ตอบทีละข้อ แล้วกดเฉลยทีละข้อ · ตรวจประโยคนักเรียนด้วย Lifeline ได้ (รองรับ Main Clause ขึ้นก่อน)'],
+  ans:'1) There will be less plastic if people use cloth bags. · 2) I would clean the river if I had a boat. · 3) We will save energy if we turn off the lights.',
+  tools:['timer','picker','check']},
+ {img:'s19',ph:'extra',min:1,title:'Mission Complete — Discovery',
+  goal:'ชื่นชมและทบทวนกระบวนการ Observe → Compare → Discover → Analyze → Build',
+  say:['Congratulations! You discovered the secret grammar by yourselves.','You are now ready for the Green Hero Cases!'],
+  tools:['score']}
 ];
 
 const R=(x1,y1,x2,y2)=>({l:x1/11.7,t:(y1-86)/6.55,w:(x2-x1)/11.7,h:(y2-y1)/6.55});
 const G='#2f7d4f',B='#2f6fb3',P='#7b4bb5',O='#e07a2e',RD='#d64545';
 const BUILDS={
+ s05f:[[{c:'h',r:{l:7,t:52,w:86,h:20},t:'<span class="note2" style="font-size:1.45cqw;line-height:1.5;display:block;text-align:left">🔮 bring → will reduce · make → will follow &nbsp;|&nbsp; ✨ turned → would save · had → would become<br>💬 / ✨ were → would start (If I were the student council president…) &nbsp;|&nbsp; ⚠️ Unless … sort → will be</span>'}]],
+ s16u:[[{c:'h',r:{l:8,t:24,w:84,h:14},t:'<span class="rl">⚠️ Warn</span><span class="ck bl"><small>Unless Clause</small>Unless we sort our rubbish</span><span class="cm">,</span><span class="ck or"><small>Main Clause</small>the canal will stay dirty.</span>'},{c:'h',r:{l:8,t:39,w:84,h:7},t:'<span class="note2">= If we <b>don’t</b> sort our rubbish, … &nbsp;·&nbsp; 🚫 Unless we <s>don’t</s> … (Crisis)</span>'}],
+      [{c:'h',r:{l:8,t:49,w:84,h:14},t:'<span class="rl p">💬 Advise</span><span class="ck bl"><small>If Clause</small>If I were you</span><span class="cm">,</span><span class="ck or"><small>Main Clause</small>I would bring my own bottle.</span>'}],
+      [{c:'h',r:{l:6,t:66,w:88,h:16},t:'<span class="fbox"><span class="ii">Unless</span> + <span class="ss">S</span> + <span class="vv">V1</span>, <span class="ss">S</span> + <span class="mm">will</span> + <span class="vv">V1</span> &nbsp;|&nbsp; <span class="ii">If I were you</span>, <span class="ss">I</span> + <span class="mm">would</span> + <span class="vv">V1</span><small>Predict (will) · Imagine (would) · Advise (If I were you) · Warn (Unless)</small></span>'}]],
  s20a:[[{c:'h',r:{l:8,t:43,w:84,h:15},t:'<span class="rl">② Main ขึ้นก่อน</span><span class="ck or flo"><small>Main Clause</small>We will reduce waste</span><span class="nc">🚫,</span><span class="ck bl flb"><small>If Clause</small>if we recycle.</span>'}],
       [{c:'h',r:{l:8,t:60,w:84,h:8},t:'<span class="note2 pp">✂️ Main Clause ขึ้นก่อน = ไม่ต้องมี comma ( , ) · <b>if</b> ตัวเล็ก</span>'}],
       [{c:'h',r:{l:10,t:71,w:80,h:14},t:'<span class="fbox pp"><span class="ss">S</span> + <span class="mm">will</span> + <span class="vv">V1</span> &nbsp;+&nbsp; <span class="ii">if</span> &nbsp;+&nbsp; <span class="ss">S</span> + <span class="vv">V1</span><small>Main Clause &nbsp;+&nbsp; if &nbsp;+&nbsp; If Clause (Present Simple)</small></span>'}]],
@@ -873,6 +911,22 @@ function buildLiving(s){
     X.appendChild(e)});
 }
 const STATIC={
+ s05f:`<div class="sl-title">🗂️ Function Sort — School Eco Report</div>
+  <div class="sl-sub">หาประโยค if / unless แล้วจัดลงช่องตามหน้าที่ · เขียนกริยาทั้งสองส่วน · 3 นาที</div>
+  <div class="fsg"><div><h4 style="background:#d9a400">🔮 Predict</h4><span class="k">real future</span></div><div><h4 style="background:#2f6fb3">✨ Imagine</h4><span class="k">not true now</span></div><div><h4 style="background:#d0558a">💬 Advise</h4><span class="k">tell someone what to do</span></div><div><h4 style="background:#2f7d4f">⚠️ Warn</h4><span class="k">unless = if … not</span></div></div>
+  <div class="tipbar">💡 Real plan or dream? · ทำไมใช้ <b>had</b> ทั้งที่พูดถึงตอนนี้? · ทีมกลุ่มอ่อน: ใบงานมีตัวอย่าง 1 แถว + Sentence Mat</div>`,
+ s18g:`<div class="sl-title">🎲 Eco Hero Planet Rescue — Mission Time</div>
+  <div class="sl-sub">2 มิชชัน · 12 นาที · ตรวจด้วย Check Card ก่อนส่งครู</div>
+  <div class="chips" style="top:22%"><span style="background:#2f6fb3">📖 Reader</span><span style="background:#e07a2e">🧩 Builder</span><span style="background:#2f7d4f">✅ Checker</span><span style="background:#7b4bb5">✍️ Writer</span><span style="background:#b0892b">🪙 Banker</span></div>
+  <div class="steps" style="top:35%;height:18%"><span><b>1</b>อ่านข้อมูล<br>การ์ดมิชชัน</span><span><b>2</b>ขอการ์ด<br>เป็นภาษาอังกฤษ</span><span><b>3</b>ประกอบประโยค<br>First + Second</span><span><b>4</b>Check Card<br>Match · Comma · Type · Sense · Function</span><span><b>5</b>บันทึก<br>Record Sheet</span></div>
+  <div class="tipbar" style="top:62%">🔄 เสร็จแล้วแลก Record Sheet ตรวจไขว้กับทีมข้างเคียง · เทียบกับดาวเป้าหมาย</div>
+  <div class="tipbar" style="top:75%;background:#eef7ef;border-color:#8fc19d;color:#1f5c37">ทีมกลุ่มอ่อน: Sentence Mat + Memory Map บนโต๊ะตลอดเกม</div>`,
+ s23p:`<div class="sl-title">🎤 Present &amp; 2 Stars and 1 Wish</div>
+  <div class="sl-sub">2 ทีมนำเสนอ Green Proposal · เพื่อนให้ข้อมูลย้อนกลับ · โหวตบน Padlet</div>
+  <div class="steps" style="top:30%;height:16%"><span><b>⭐</b>I like your …</span><span><b>⭐</b>I like your …</span><span><b>🙏</b>I wish you …</span></div>
+  <div class="tipbar" style="top:56%">🗳️ โหวตข้อเสนอที่จะส่งถึงผู้อำนวยการ แล้วเข้าสู่ 3-2-1 Exit Ticket</div>`,
+ s16u:`<div class="sl-title">🔑 Step 2: Unless &amp; If I were you</div>
+  <div class="sl-sub">เติมกฎให้ครบ 4 หน้าที่ · กด → เพื่อเฉลยทีละขั้น</div>`,
  s23n:`<div class="stk pk" style="left:58.2%;top:23.5%;width:19.9%;height:30.7%;--r:-3deg;--fd:0s"><b class="sn">3</b><span class="st">Things I learned today</span></div>
   <div class="stk yl" style="left:78.5%;top:26.5%;width:19.1%;height:30%;--r:3.5deg;--fd:.4s"><b class="sn">2</b><span class="st">Things I remember well</span></div>
   <div class="stk gr" style="left:61.7%;top:57.3%;width:28.1%;height:34.9%;--r:-1.5deg;--fd:.8s"><b class="sn">1 <span style="font-size:.6em">🌍</span></b><span class="st">Promise to help the world</span><span class="sd">Write it as a First or Second Conditional sentence.</span><span class="sl2">If I ________, I will / would ________.</span></div>`,
@@ -895,7 +949,7 @@ const DREAM=new Set(['s03','s04','s15','s24']);
 const TOOLS = {
   timer:{label:'⏲️ จับเวลา'}, picker:{label:'🎯 สุ่มชื่อ'}, world:{label:'🌏 Real or Dream?'},
   detect:{label:'🚨 Grammar Detective'}, puzzle:{label:'🧩 Build the Rule'},
-  check:{label:'🐢 Eco-Crisis Lifeline'}, tree:{label:'🌳 Tree of Hope'}, score:{label:'🏆 คะแนนกลุ่ม'},
+  check:{label:'🐢 Eco-Crisis Lifeline'}, tree:{label:'🌳 Eco Hero Tree'}, score:{label:'🏆 คะแนนกลุ่ม'},
   lfa:{label:'📈 วิเคราะห์ Lifeline'},
   media:{label:'📦 สื่อการสอน'}
 };
@@ -906,7 +960,7 @@ const MEDIA_HAND=[
  ['role','การ์ดบทบาท + บัตรคำแยกตามบทบาท',['elaborate'],'Condition Keeper 5 ใบ · Action Keeper 6 ใบ · Eco Keeper 6 ใบ · Result Keeper (will 4 + would 4) · Guardian &amp; Writer — แยกใส่ถุงตามบทบาทก่อนคาบ'],
  ['book','Mission Record Book',['elaborate','evaluate'],'บันทึกทีม + Writing Journey · Record Sheet · Green Reel Storyboard (ใช้เป็นหลักฐานการประเมิน)'],
  ['life','Eco-Crisis Lifeline (ฉบับกระดาษ)',['elaborate'],'มาตรวัด Critical / Warning / Safe Zone สำหรับกลุ่มที่ไม่ได้ใช้อุปกรณ์'],
- ['post','โพสต์อิท 3 สี (ชมพู · เหลือง · เขียว) และโปสเตอร์ Tree of Hope',['evaluate'],'3-2-1 Exit Ticket: ชมพู = 3 Things I learned · เหลือง = 2 Things I remember well · เขียว = 1 Promise (ประโยค If) · 1 ชุดต่อนักเรียน 1 คน'],
+ ['post','โพสต์อิท 3 สี (ชมพู · เหลือง · เขียว) และโปสเตอร์ Eco Hero Tree',['evaluate'],'3-2-1 Exit Ticket: ชมพู = 3 Things I learned · เหลือง = 2 My sentences · เขียว = 1 Promise + จุดสี · 1 ชุดต่อนักเรียน 1 คน'],
  ['prize','รางวัลประจำรอบ / สติกเกอร์ Green Hero',['elaborate'],'สำหรับกลุ่มที่ตอบถูกและเร็วที่สุดในแต่ละรอบ']
 ];
 const MEDIA_ON=[
@@ -1263,7 +1317,7 @@ function cReset(){evCommit();pending=null;evStatus();lfHits=new Map();lfManual=n
 $('#posterOv').onclick=()=>$('#posterOv').classList.remove('show');
 $('#turtle').classList.add('bob');$('#turtle').style.left=PZ_CTR[0]+'%';lfRenderZones();
 
-/* --- Tree of Hope --- */
+/* --- Eco Hero Tree --- */
 let notes=store.get('tree',[]);
 function rng(seed){return()=>{seed=(seed*9301+49297)%233280;return seed/233280}}
 function drawTree(){

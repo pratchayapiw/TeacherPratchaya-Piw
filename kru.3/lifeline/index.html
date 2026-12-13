@@ -243,8 +243,10 @@ const isPast=v=>PAST.has(v)||(/[a-z]{2,}ed$/.test(v)&&!BADV2[v]);
 function analyze(raw){
   const hits=new Map();hits.marks=[];const add=(n,msg,w)=>{if(!hits.has(n))hits.set(n,[]);hits.get(n).push(msg);if(w)hits.marks.push({n,w})};
   const s=raw.trim();if(!s)return null;
-  const low=s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ,.!?]/g,' ').replace(/\s+/g,' ').trim();
-  if(!/\bif\b/.test(low)){add(8,'ไม่พบคำว่า If — ยังไม่ใช่ประโยคเงื่อนไข','*ALL');return hits}
+  let low=s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ,.!?]/g,' ').replace(/\s+/g,' ').trim();
+  const isUnless=!/\bif\b/.test(low)&&/\bunless\b/.test(low);hits.unless=isUnless;
+  if(isUnless)low=low.replace(/\bunless\b/,'if');
+  if(!/\bif\b/.test(low)){add(8,'ไม่พบคำว่า If หรือ Unless — ยังไม่ใช่ประโยคเงื่อนไข','*ALL');return hits}
   hits.ifFirst=/^if\b/.test(low);
   let ifc,mainc;const ifFirst=/^if\b/.test(low);
   if(ifFirst){const k=low.indexOf(',');
@@ -256,6 +258,7 @@ function analyze(raw){
     if(/,\s*$/.test(mainc.trim())||/,\s*if\b/.test(low))add(7,'If อยู่กลางประโยค แต่ใส่คอมม่าหน้า If',',');}
   ifc=ifc.replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();mainc=(mainc||'').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
   const iw=ifc.split(' ').slice(1),mw=mainc?mainc.split(' '):[];
+  if(isUnless){const ng=iw.find(w=>/^(not|never|no)$/.test(w)||/n't$/.test(w));if(ng)add(8,'Unless = if … not อยู่แล้ว ห้ามใส่ '+ng+' ซ้ำ ความหมายจะกลับ','if:'+ng)}
   const isWill=w=>/^(will|won't)$/.test(w)||/'ll$/.test(w), isWould=w=>/^(would|wouldn't)$/.test(w)||/'d$/.test(w);
   const ifWill=iw.some(isWill),ifWould=iw.some(isWould),mWill=mw.some(isWill),mWould=mw.some(isWould);
   if(ifWould&&!mWould&&!mWill)add(6,'would อยู่ในส่วน If แต่ส่วนผลไม่มี would — สลับที่กัน','if:'+iw.find(isWould));
