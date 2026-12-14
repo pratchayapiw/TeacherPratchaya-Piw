@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ระบบสอนแทน ควบห้อง และแลกคาบ โรงเรียนวรราชาทินัดดามาตุวิทยา ภาคเรียนที่ 2/2569">
+<title>ระบบสอนแทนและแลกคาบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: masthead + three task tabs (สอนแทน / แลกคาบ / ใครว่าง). Each tab: a control strip, then period cards with ranked candidate lists. Terracotta blush + sage, matching the timetable finder. */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#24303e; --muted:#566173; --line:#e6e9f0;
+  --brand:#e0655a; --brand-soft:#fdebe8; --sage:#2f9a6b; --sage-soft:#e2f4eb; --sage-ink:#1f7650;
+  --warn:#a86b12; --warn-soft:#fdf2d9; --bad:#d04848; --eng-soft:#efeafd; --eng-ink:#6a4fc8;
+  --sub:#1f7650; --sub-soft:#e2f4eb; --comb:#1d7ea6; --comb-soft:#e0f1f8; --swap:#c8621c; --swap-soft:#fdecdc;
+  --f-display:"Mitr","IBM Plex Sans Thai Looped",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai Looped","IBM Plex Sans Thai","Sarabun","Leelawadee UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --shadow:0 1px 2px rgba(36,48,62,.05),0 4px 14px rgba(36,48,62,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181f; --surface:#1d232c; --ink:#e8ecf2; --muted:#adb6c4; --line:#2d3540;
+  --brand:#f08b80; --brand-soft:#3a2523; --sage:#5cc795; --sage-soft:#173328; --sage-ink:#7fd8ad;
+  --warn:#f0c264; --warn-soft:#3a2f17; --bad:#f08080; --eng-soft:#2a2442; --eng-ink:#b9a6f5;
+  --sub:#7fd8ad; --sub-soft:#173328; --comb:#7cc7e8; --comb-soft:#15303d; --swap:#f3a76a; --swap-soft:#3b2717;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181f; --surface:#1d232c; --ink:#e8ecf2; --muted:#adb6c4; --line:#2d3540;
+  --brand:#f08b80; --brand-soft:#3a2523; --sage:#5cc795; --sage-soft:#173328; --sage-ink:#7fd8ad;
+  --warn:#f0c264; --warn-soft:#3a2f17; --bad:#f08080; --eng-soft:#2a2442; --eng-ink:#b9a6f5;
+  --sub:#7fd8ad; --sub-soft:#173328; --comb:#7cc7e8; --comb-soft:#15303d; --swap:#f3a76a; --swap-soft:#3b2717;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:22px 56px;display:grid;gap:18px}
+.mast{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.eyebrow{font-size:14px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(25px,4.2vw,34px);line-height:1.15;margin:2px 0 0;color:var(--brand);text-wrap:balance}
+.term{font-family:var(--f-display);font-weight:600}
+.tabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.tabs button{font:inherit;font-size:16px;border:0;background:transparent;color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer;font-family:var(--f-display);font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--surface)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;min-width:0}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:end}
+.field{display:grid;gap:5px;min-width:0}
+.field label{font-size:14px;color:var(--muted);font-weight:500}
+.field input,.field select{width:100%;font:inherit;font-size:16.5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.combo{position:relative}
+.combo-list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;box-shadow:0 10px 28px rgba(60,30,20,.16);padding:4px}
+.combo-list button{display:flex;gap:8px;width:100%;text-align:left;font:inherit;border:0;background:none;color:var(--ink);padding:7px 9px;border-radius:7px;cursor:pointer}
+.combo-list button:hover,.combo-list button.hi{background:var(--brand-soft)}
+.combo-list .cid{font-family:var(--f-mono);font-size:13.5px;color:var(--muted);padding-top:2px}
+.combo-list .dp{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.daypill{font-size:14.5px;color:var(--muted);padding-top:4px}
+.daypill b{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+.summary{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+.summary h2{font-family:var(--f-display);font-size:clamp(19px,2.8vw,23px);margin:0;line-height:1.25}
+.summary .meta{font-size:15.5px;color:var(--muted)}
+.summary .meta b{color:var(--ink)}
+.progress{margin-left:auto;font-size:15px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.progress.done{background:var(--sage-soft);color:var(--sage-ink)}
+
+.periods{display:grid;gap:12px}
+.pcard{border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:150px minmax(0,1fr);overflow:hidden;background:var(--surface)}
+.pcard.assigned{border-color:var(--sage)}
+.pinfo{background:var(--bg);padding:12px 14px;display:grid;gap:2px;align-content:start;border-right:1px solid var(--line)}
+.pinfo .pn{font-family:var(--f-display);font-weight:700;font-size:18px}
+.pinfo .tm{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pinfo .cls{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--brand);margin-top:6px}
+.pinfo .sub{font-size:14px;color:var(--muted)}
+.pinfo .code{font-family:var(--f-mono);font-size:13.5px}
+.pbody{padding:12px 14px;display:grid;gap:10px;min-width:0}
+.chosen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--sage-soft);color:var(--sage-ink);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.chosen b{font-family:var(--f-display);font-size:16.5px}
+.chosen button{margin-left:auto;font:inherit;font-size:14.5px;border:0;background:none;color:var(--sage-ink);text-decoration:underline;cursor:pointer}
+.cands{display:grid;gap:6px}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.cand:hover{border-color:var(--brand)}
+.cand .nm{font-weight:600;min-width:0}
+.cand .nm small{font-family:var(--f-mono);font-weight:500;color:var(--muted);margin-right:6px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.tag.good{background:var(--sage-soft);color:var(--sage-ink)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.brand{background:var(--brand-soft);color:var(--brand)}
+.pick{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--brand);background:transparent;color:var(--brand);padding:6px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.pick:hover{background:var(--brand);color:var(--surface)}
+.more{font:inherit;font-size:14.5px;border:0;background:none;color:var(--brand);cursor:pointer;justify-self:start;padding:2px 0}
+.none{font-size:15.5px;color:var(--bad)}
+.grp{display:grid;gap:6px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:14.5px;color:var(--muted)}
+.grp-h b{font-family:var(--f-display);font-size:15.5px;color:var(--ink)}
+.cand.comb{border-style:dashed}
+.cand .where{font-size:14px;color:var(--muted);font-weight:400;margin-top:1px}
+.pick.alt{border-color:var(--sage-ink);color:var(--sage-ink)}
+.pick.alt:hover{background:var(--sage-ink);color:var(--surface)}
+.chosen .mode{font-size:13.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--surface);color:var(--sage-ink)}
+.hint{font-size:14.5px;color:var(--muted);margin:0}
+.alert{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:15.5px;display:grid;gap:2px}
+.alert b{font-family:var(--f-display)}
+.chosen.over{background:var(--warn-soft);color:var(--warn)}
+.chosen.over .mode,.chosen.over button{color:var(--warn)}
+.load{display:inline-flex;align-items:baseline;gap:4px;font-size:13px;padding:1px 9px;border-radius:999px;background:var(--bg);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.load b{font-family:var(--f-display);font-size:15px}
+.load span{color:var(--muted);margin-left:3px}
+.load.lo{background:var(--sage-soft);color:var(--sage-ink)}
+.load.hi{background:var(--warn-soft);color:var(--warn)}
+
+.record{display:grid;gap:10px}
+.record-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.record-h h3{font-family:var(--f-display);margin:0;font-size:18px}
+.btn{font:inherit;font-size:15.5px;font-weight:600;border:0;background:var(--brand);color:var(--surface);padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+textarea{width:100%;min-height:220px;font-family:var(--f-body);font-size:15.5px;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.toast{font-size:14.5px;color:var(--sage-ink)}
+
+/* swap */
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.swap .side{display:grid;gap:1px;min-width:0}
+.swap .who{font-weight:600}
+.swap .when{font-size:14.5px;color:var(--muted)}
+.swap .arrow{text-align:center;color:var(--brand);font-size:20px}
+.swap-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px}
+.explain{background:var(--sage-soft);color:var(--sage-ink);border-radius:12px;padding:12px 14px;font-size:15.5px;display:grid;gap:4px}
+.explain b{font-family:var(--f-display)}
+
+/* free grid */
+.fgrid-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.fgrid{border-collapse:collapse;width:100%;min-width:620px;table-layout:fixed}
+.fgrid th,.fgrid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;padding:6px 4px}
+.fgrid tr>*:last-child{border-right:0}.fgrid tbody tr:last-child>*{border-bottom:0}
+.fgrid thead th{background:var(--bg);font-weight:500;font-size:13.5px;color:var(--muted)}
+.fgrid thead th b{display:block;font-family:var(--f-display);font-size:16.5px;color:var(--ink)}
+.fgrid th.d{text-align:left;padding-left:12px;font-family:var(--f-display);background:var(--bg);width:84px}
+.fgrid td button{font:inherit;width:100%;border:0;border-radius:8px;padding:8px 0;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:600;font-size:16.5px;background:color-mix(in srgb,var(--sage) calc(var(--v)*60%),transparent);color:var(--ink)}
+.fgrid td button[aria-pressed="true"]{outline:2px solid var(--brand);outline-offset:-2px}
+.freelist{display:grid;gap:12px}
+.dgroup h4{margin:0 0 6px;font-family:var(--f-display);font-size:16px;display:flex;align-items:center;gap:7px}
+.dgroup h4 i{width:9px;height:9px;border-radius:50%;background:hsl(var(--h) 38% 56%)}
+.dgroup h4 span{color:var(--muted);font-weight:500;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:15px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.chip small{font-family:var(--f-mono);color:var(--muted);margin-right:5px;font-size:13px}
+.chip.light{border-color:var(--sage)}
+
+.note{font-size:14px;color:var(--muted);margin:0}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--f-display);color:var(--ink);font-size:18px;margin-bottom:4px}
+
+@media (max-width:760px){
+  .controls{grid-template-columns:1fr}
+  .pcard{grid-template-columns:1fr}
+  .pinfo{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:auto auto 1fr;align-items:baseline;gap:4px 10px}
+  .pinfo .cls{margin-top:0}
+  .tabs button{padding:8px 11px}
+  .swap{grid-template-columns:1fr;}
+  .swap .arrow{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- timetable (PDF layout) ---------- */
+.tt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.tt-title{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.35}
+.tt-title small{font-family:var(--f-mono);font-size:14px;color:var(--muted);font-weight:500;margin:0 6px}
+.weeknav{display:inline-flex;align-items:center;gap:4px;font-size:15px}
+.weeknav button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.weeknav span{padding:0 6px;color:var(--muted);font-variant-numeric:tabular-nums}
+.segm{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.segm button{font:inherit;font-size:14.5px;border:0;background:var(--bg);color:var(--muted);padding:6px 12px;cursor:pointer}
+.segm button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tt-wrap{overflow-x:auto;border:1.5px solid var(--ink);border-radius:4px;background:var(--surface)}
+.tt{border-collapse:collapse;width:100%;min-width:1000px;table-layout:fixed;font-size:14.5px}
+.tt th,.tt td{border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:4px 3px;text-align:center;vertical-align:top}
+.tt thead th{font-weight:500;background:var(--surface)}
+.tt thead tr:first-child th{font-family:var(--f-display);font-weight:600}
+.tt thead tr.time th{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+.tt th.day{width:78px;font-family:var(--f-display);font-weight:700;font-size:16.5px;vertical-align:middle}
+.tt th.day small{display:block;font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted)}
+.tt th.hr,.tt td.hr{width:62px}
+.tt th.plc,.tt td.plc{width:56px}
+.tt td{height:74px;line-height:1.45}
+.tt td.hr{color:var(--muted);font-size:14px}
+.tt td.plc{color:var(--muted);font-family:var(--f-mono);font-size:13.5px;vertical-align:middle}
+.tt tr.today th.day{color:var(--brand)}
+.ent{display:grid;gap:0;letter-spacing:.02em}
+.ent .c{font-family:var(--f-mono);font-size:13.5px}
+.ent .k{font-weight:600}
+.ent .r{font-size:13.5px;color:var(--muted)}
+.ent .w{font-size:13px;color:var(--muted)}
+.ent.act{font-weight:500;font-size:14px}
+.ent + .ent{border-top:1px dashed var(--line);margin-top:3px;padding-top:3px}
+.ent.ghost{opacity:.55;text-decoration:line-through;text-decoration-color:var(--bad)}
+.mark{display:block;margin-top:3px;font-size:13px;font-weight:600;border-radius:6px;padding:1px 4px;line-height:1.35;text-decoration:none}
+.mark.m-sub{background:var(--sage-soft);color:var(--sage-ink)}
+.mark.m-comb{background:color-mix(in srgb,var(--sage) 28%,var(--surface));color:var(--sage-ink)}
+.mark.m-swap{background:var(--brand-soft);color:var(--brand)}
+.mark.m-todo{background:var(--warn-soft);color:var(--warn)}
+td.chg{background:color-mix(in srgb,var(--brand-soft) 45%,transparent)}
+td.cover{background:color-mix(in srgb,var(--sage-soft) 70%,transparent)}
+.scanbox{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.scanbox img{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* finder */
+.fmodes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pickrow{display:grid;gap:10px}
+.depts{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dchip{font:inherit;font-size:14.5px;flex:none;border:0;border-radius:8px;padding:5px 10px;cursor:pointer;background:transparent;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.dchip i{width:9px;height:9px;border-radius:50%;background:hsl(var(--h) 38% 56%)}
+.dchip[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto}
+.tchip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer}
+.tchip small{font-family:var(--f-mono);color:var(--muted);margin-right:5px;font-size:13px}
+.tchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+.tchip[aria-pressed="true"] small{color:inherit}
+.tgroups{display:grid;gap:10px;max-height:360px;overflow:auto;padding-right:4px}
+.tgroup h4{margin:0 0 5px;font-family:var(--f-display);font-size:15.5px;display:flex;align-items:center;gap:7px}
+.tgroup h4 i{width:9px;height:9px;border-radius:50%;background:hsl(var(--h) 38% 56%)}
+.tgroup h4 span{color:var(--muted);font-weight:500;font-size:14px}
+.tgroup .tchips{max-height:none}
+.dchip .n{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:400;font-size:13.5px}
+.cover-line{margin:0;font-size:14.5px;color:var(--muted)}
+.cover-line b{color:var(--ink)}
+.fsearch{width:100%;font:inherit;font-size:16.5px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+
+/* report */
+.rfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.stats3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:0}
+.stat b{font-family:var(--f-display);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.s-sub b{color:var(--sage-ink)}.stat.s-comb b{color:var(--sage)}.stat.s-swap b{color:var(--brand)}
+.rday{display:grid;gap:6px}
+.rday h3{margin:6px 0 0;font-family:var(--f-display);font-size:17px;display:flex;gap:8px;align-items:baseline}
+.rday h3 span{font-size:14.5px;color:var(--muted);font-weight:500}
+.rtable-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.rtable{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+.rtable th,.rtable td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rtable thead th{background:var(--bg);font-weight:500;font-size:14px;color:var(--muted)}
+.rtable tr:last-child td{border-bottom:0}
+.rtable td.p{font-family:var(--f-display);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rtable td.p small{display:block;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted)}
+.kind{font-size:13.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.kind.k-sub{background:var(--sage-soft);color:var(--sage-ink)}
+.kind.k-comb{background:color-mix(in srgb,var(--sage) 28%,var(--surface));color:var(--sage-ink)}
+.kind.k-swap{background:var(--brand-soft);color:var(--brand)}
+.del{font:inherit;font-size:14px;border:0;background:none;color:var(--bad);cursor:pointer;text-decoration:underline}
+.who-load{display:flex;flex-wrap:wrap;gap:6px}
+.who-load span{font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg)}
+.who-load b{font-variant-numeric:tabular-nums}
+details.backup{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+details.backup summary{cursor:pointer;font-size:15px;color:var(--muted)}
+details.backup textarea{min-height:110px;margin-top:8px;font-family:var(--f-mono);font-size:13.5px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.saved{font-size:14px;color:var(--sage-ink);font-weight:600}
+@media (max-width:760px){.stats3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mark.m-eng{background:var(--eng-soft);color:var(--eng-ink)}
+.chosen.eng{background:var(--eng-soft);color:var(--eng-ink)}
+.chosen.eng .mode,.chosen.eng button{color:var(--eng-ink)}
+.pcard.engc{border-color:color-mix(in srgb,var(--eng-ink) 45%,transparent)}
+.engnote{background:var(--eng-soft);color:var(--eng-ink);border-radius:10px;padding:8px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.engnote .more{color:var(--eng-ink);text-decoration:underline}
+.kind.k-eng{background:var(--eng-soft);color:var(--eng-ink)}
+.tt td.pickable{cursor:pointer}
+.tt td.pickable:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--brand) 55%,transparent)}
+.tt td.pickable:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.tt td.sel{box-shadow:inset 0 0 0 3px var(--brand);background:color-mix(in srgb,var(--brand-soft) 60%,transparent)}
+.selpanel .summary .more{margin-left:auto}
+.chosen.auto{background:var(--eng-soft);color:var(--eng-ink)}
+.chosen.auto .mode{color:var(--eng-ink)}
+.chosen.auto button:not(.pick){color:var(--eng-ink)}
+.engnote .btn{margin-left:auto}
+.chosen.auto .pick{text-decoration:none;border:1px solid var(--brand);color:var(--brand);padding:6px 14px;border-radius:8px;margin:0;background:var(--surface)}
+.chosen.auto .pick:hover{background:var(--brand);color:var(--surface)}
+.info-h{margin:4px 0 0;font-family:var(--f-display);font-size:18px}
+.stats8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat.s-eng b{color:var(--eng-ink)}
+.rtable.num td,.rtable.num th{text-align:center;font-variant-numeric:tabular-nums}
+.rtable.num td:first-child,.rtable.num th:first-child,.rtable.num td:nth-child(2),.rtable.num th:nth-child(2){text-align:left}
+.rtable tr.tot td{font-weight:700;background:var(--bg)}
+.term-edit label{font-size:14.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.term-edit input{font:inherit;font-size:15px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+details.days{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+details.days summary{cursor:pointer;font-family:var(--f-display);font-weight:600}
+
+/* ===== friendly minimal theme ===== */
+body{font-size:16.5px;line-height:1.6;letter-spacing:.005em}
+h1{font-weight:500;color:var(--ink);letter-spacing:0}
+h1::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--brand);margin-right:.35em;vertical-align:.08em}
+.summary h2,.tt-title,.record-h h3,.info-h,.rday h3,.grp-h b,.pinfo .pn,.pinfo .cls,.empty b,.dgroup h4,.tgroup h4,.stat b,.tt th.day{font-weight:500}
+.card{border:0;box-shadow:var(--shadow);border-radius:18px;padding:20px}
+.tabs{border:0;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:4px}
+.tabs button{border-radius:999px;font-weight:500;padding:8px 16px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+.field input,.field select,.fsearch{border-color:transparent;background:var(--bg);border-radius:12px}
+.field input:focus,.field select:focus,.fsearch:focus{border-color:var(--brand);background:var(--surface);outline:none}
+.segm{border:0;background:var(--bg);border-radius:999px;padding:3px;gap:2px}
+.segm button{border-radius:999px;background:transparent}
+.segm button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.weeknav button{border:0;background:var(--bg);border-radius:999px;padding:5px 12px}
+.pcard{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.pinfo{background:transparent;border-right:1px solid var(--line)}
+.pinfo .cls{color:var(--ink)}
+.pcard.assigned{border-color:var(--sub);border-width:1.5px}
+.cand{border-color:var(--line);border-radius:12px;background:var(--surface)}
+.cand:hover{border-color:var(--sub)}
+.cand.comb{border-style:solid;border-left:4px solid var(--comb)}
+.cand.comb:hover{border-color:var(--comb)}
+.pick{border-radius:999px;border-color:var(--sub);color:var(--sub);padding:6px 16px}
+.pick:hover{background:var(--sub);color:var(--surface)}
+.pick.alt{border-color:var(--comb);color:var(--comb)}
+.pick.alt:hover{background:var(--comb);color:var(--surface)}
+.swap .pick{border-color:var(--swap);color:var(--swap)}
+.swap .pick:hover{background:var(--swap);color:var(--surface)}
+.swap .pick.alt{border-color:var(--line);color:var(--muted)}
+.swap .pick.alt:hover{background:var(--bg);color:var(--ink)}
+.swap{border-left:4px solid var(--swap);border-radius:12px}
+.swap .arrow{color:var(--swap)}
+.chosen{border-radius:12px;background:var(--sub-soft);color:var(--sub)}
+.chosen .mode{background:var(--sub);color:var(--surface)}
+.chosen button{color:inherit}
+.tag{border-radius:999px;background:var(--bg)}
+.tag.brand{background:var(--eng-soft);color:var(--eng-ink)}
+.tag.good{background:var(--sub-soft);color:var(--sub)}
+.btn{border-radius:999px;background:var(--ink);padding:9px 18px}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.more{color:var(--brand)}
+.progress{background:var(--warn-soft);color:var(--warn)}
+.progress.done{background:var(--sub-soft);color:var(--sub)}
+.explain{background:var(--swap-soft);color:var(--swap)}
+.alert{border-radius:12px}
+.load{border-radius:999px}
+.load.lo{background:var(--sub-soft);color:var(--sub)}
+.daypill b{color:var(--brand)}
+/* the 4 change types: one color each */
+.mark{border-radius:999px;padding:1px 8px;margin:4px auto 0;width:fit-content;max-width:100%}
+.mark.m-sub{background:var(--sub-soft);color:var(--sub)}
+.mark.m-comb{background:var(--comb-soft);color:var(--comb)}
+.mark.m-swap{background:var(--swap-soft);color:var(--swap)}
+.mark.m-eng{background:var(--eng-soft);color:var(--eng-ink)}
+.kind{border-radius:999px}
+.kind.k-sub{background:var(--sub-soft);color:var(--sub)}
+.kind.k-comb{background:var(--comb-soft);color:var(--comb)}
+.kind.k-swap{background:var(--swap-soft);color:var(--swap)}
+.stat{border:0;background:var(--bg);border-radius:14px;padding:12px 14px}
+.stat.s-sub{background:var(--sub-soft)}.stat.s-sub b{color:var(--sub)}
+.stat.s-comb{background:var(--comb-soft)}.stat.s-comb b{color:var(--comb)}
+.stat.s-swap{background:var(--swap-soft)}.stat.s-swap b{color:var(--swap)}
+.stat.s-eng{background:var(--eng-soft)}
+.chosen.eng,.chosen.auto,.engnote{border-radius:12px}
+.chosen.eng .mode,.chosen.auto .mode{background:var(--eng-ink);color:var(--surface)}
+.chosen.auto .pick{border-color:var(--eng-ink);color:var(--eng-ink);border-radius:999px}
+.chosen.auto .pick:hover{background:var(--eng-ink);color:var(--surface)}
+.engnote .btn{background:var(--eng-ink)}
+/* timetable: light grid, colored cells */
+.tt-wrap{border:1px solid var(--line);border-radius:14px}
+.tt th,.tt td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tt tr>*:last-child{border-right:0}.tt tbody tr:last-child>*{border-bottom:0}
+.tt thead th{background:var(--bg)}
+.tt th.day{background:var(--bg)}
+.tt tr.today th.day{color:var(--brand)}
+td.chg{background:var(--swap-soft)}
+td.cover{background:var(--sub-soft)}
+.tt td.sel{box-shadow:inset 0 0 0 2px var(--ink);background:var(--brand-soft)}
+.tt td.pickable:hover{box-shadow:inset 0 0 0 2px var(--line);background:var(--bg)}
+.ent .c{color:var(--muted)}
+.ent.ghost{text-decoration-color:var(--bad);opacity:.5}
+.legend i{border-radius:50%}
+.rtable-wrap,.fgrid-wrap{border-color:var(--line);border-radius:14px}
+.rtable thead th,.fgrid thead th,.fgrid th.d{background:var(--bg)}
+.fgrid td button{border-radius:10px;background:color-mix(in srgb,var(--sub) calc(var(--v)*55%),transparent)}
+.chip,.tchip{border-color:transparent;background:var(--bg)}
+.tchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.chip.light{border-color:var(--sub)}
+.dchip[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow)}
+details.backup,details.days{border-style:solid;border-color:var(--line);border-radius:14px}
+.note{max-width:90ch}
+.mast-r{display:grid;gap:8px;justify-items:end}
+.cloudbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end;font-size:14.5px;color:var(--muted)}
+.sync{display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.sync.ok i{background:var(--sub)}.sync.saving i{background:var(--warn)}.sync.err{color:var(--bad)}.sync.err i{background:var(--bad)}.sync.local i{background:var(--warn)}
+.linkbtn{font:inherit;font-size:14.5px;border:0;background:none;color:var(--brand);cursor:pointer;text-decoration:underline;min-height:0;padding:4px 2px}
+.linkbtn.strong{font-weight:600}
+dialog#logindlg{border:0;border-radius:20px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--surface);color:var(--ink);width:min(420px,calc(100vw - 32px))}
+dialog#logindlg::backdrop{background:rgba(20,24,31,.45)}
+#loginform{display:grid;gap:14px;padding:24px}
+#loginform h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:22px}
+#loginform label{display:grid;gap:5px;font-size:14.5px;color:var(--muted)}
+#loginform input{font:inherit;font-size:16.5px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#lg-err{color:var(--bad);font-size:14.5px;min-height:1em;margin:0}
+#loginform .row-actions{justify-content:flex-end}
+@media (max-width:760px){.mast-r{justify-items:start;width:100%}.cloudbar{justify-content:flex-start}}
+
+.imgbox{background:var(--bg);border-radius:16px;padding:12px;display:flex;justify-content:center}
+.imgbox img{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;box-shadow:var(--shadow)}
+.chosen.c-comb{background:var(--comb-soft);color:var(--comb)}.chosen.c-comb .mode{background:var(--comb)}
+.chosen.c-swap{background:var(--swap-soft);color:var(--swap)}.chosen.c-swap .mode{background:var(--swap)}
+.pcard.a-comb{border-color:var(--comb)}.pcard.a-swap{border-color:var(--swap)}
+td.chg{background:var(--bg)}
+td.cover.c-sub{background:var(--sub-soft)}td.cover.c-comb{background:var(--comb-soft)}td.cover.c-swap{background:var(--swap-soft)}
+.chosen.over{background:var(--warn-soft);color:var(--warn)}.chosen.over .mode{background:var(--warn)}
+
+
+/* readability on every device */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:16.5px;line-height:1.65}
+.field input,.field select,.fsearch,textarea{font-size:16.5px}
+.tt td{height:84px}
+.tt th.day{width:86px}
+.tt th.hr,.tt td.hr{width:70px}
+.tt th.plc,.tt td.plc{width:60px}
+.pcard{grid-template-columns:170px minmax(0,1fr)}
+button,select,input{min-height:40px}
+.tags .tag,.load,.kind,.mark{line-height:1.5}
+.tt td .mark{min-height:0}
+@media (max-width:760px){
+  body{font-size:17px}
+  .wrap{gap:16px}
+  .card{padding:16px}
+  .tabs{display:flex;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .tabs button{flex:none;font-size:16px;padding:9px 14px}
+  .summary h2{font-size:21px}
+  .pinfo .cls{font-size:21px}
+  .cand{grid-template-columns:1fr}
+  .cand .pick{justify-self:start}
+  .pick,.btn{font-size:16px;padding:9px 18px}
+  .rtable{font-size:15.5px}
+  .pcard{grid-template-columns:1fr}
+  .pinfo{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .pinfo .cls{margin-top:0;order:-1;flex-basis:100%}
+  .chosen{flex-direction:column;align-items:flex-start}
+  .chosen button{margin-left:0}
+  .summary .progress{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <div class="eyebrow">โรงเรียนวรราชาทินัดดามาตุวิทยา · ภาคเรียนที่ 2/2569</div>
+      <h1>ระบบสอนแทนและแลกคาบ</h1>
+    </div>
+    <div class="mast-r">
+    <div class="cloudbar" id="cloudbar" aria-live="polite"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="sub" aria-selected="true">สอนแทน</button>
+      <button role="tab" data-tab="swap" aria-selected="false">แลกคาบ</button>
+      <button role="tab" data-tab="free" aria-selected="false">ใครว่าง</button>
+      <button role="tab" data-tab="tt" aria-selected="false">ตารางสอน/เรียน/ห้อง</button>
+      <button role="tab" data-tab="img" aria-selected="false">ภาพสรุป</button>
+      <button role="tab" data-tab="report" aria-selected="false">รายงาน</button>
+    </div>
+    </div>
+  </header>
+
+  <section class="card" id="ctl">
+    <div class="controls">
+      <div class="field combo">
+        <label for="tq">ครูที่ไม่อยู่ / ต้องการแลกคาบ</label>
+        <input id="tq" type="text" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัสครู">
+        <div class="combo-list" id="tlist" hidden></div>
+      </div>
+      <div class="field">
+        <label for="dt">วันที่</label>
+        <input id="dt" type="date">
+      </div>
+      <div class="field">
+        <label for="why">เหตุผล</label>
+        <select id="why">
+          <option>ลากิจ</option><option>ลาป่วย</option><option>ไปราชการ</option><option>อบรม/สัมมนา</option><option>พาเด็กไปแข่งขัน</option><option>อื่น ๆ</option>
+        </select>
+      </div>
+    </div>
+    <div class="daypill" id="daypill"></div>
+  </section>
+
+  <section id="view"></section>
+
+  <p class="note">"ว่าง" หมายถึงไม่มีคาบสอน ประชุม หรือกิจกรรมในตารางสอนคาบนั้น และรวมการสอนแทน/แลกคาบที่บันทึกแล้ว · คาบพัก: ครูที่มีภาระคาบ 3 และ 5 จะไม่ถูกจัดในคาบ 4 และครูที่มีภาระคาบ 4 และ 6 จะไม่ถูกจัดในคาบ 5 · คาบค้นคว้าอิสระนับเป็นคาบสอน ต้องจัดสอนแทนเหมือนคาบสอน · ภาระรายวันนับคาบ 1–8 ทั้งคาบสอนและคาบกิจกรรม/ประชุมที่ไม่มีรหัสวิชา ไม่นับโฮมรูมและ PLC · รายชื่อและตารางเรียงกลุ่มสาระภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด · ควบห้องได้ไม่จำกัดคาบต่อวัน ระบบเตือนเมื่อครูคนเดียวควบเกิน 2 คาบ · เมื่อเข้าสู่ระบบ การสอนแทนและแลกคาบจะบันทึกในข้อมูลกลาง (Supabase) ทุกเครื่องเห็นตรงกันทันที ถ้ายังไม่เข้าสู่ระบบจะบันทึกเฉพาะเครื่องนี้ และส่งขึ้นข้อมูลกลางให้เมื่อเข้าสู่ระบบ · เมื่อ ENG1/ENG2 ลา ระบบเสนอครูไทยที่สอนคาบ ชั้น และห้องเดียวกันเป็นผู้สอนแทนอัตโนมัติ แก้ไขได้ · ข้อมูลจากตารางสอนรายกลุ่มสาระ 10 ไฟล์ ครู 84 คน และ ENG1/ENG2</p>
+</div>
+
+
+<dialog id="logindlg" aria-labelledby="lg-title">
+  <form id="loginform">
+    <h2 id="lg-title">เข้าสู่ระบบเพื่อบันทึกข้อมูลกลาง</h2>
+    <p class="hint">ใช้บัญชีเดียวกับ Teacher Dashboard ของครูปรัชญา</p>
+    <label>อีเมล<input name="email" id="lg-email" type="email" autocomplete="username" required></label>
+    <label>รหัสผ่าน<input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="lg-err" role="alert"></p>
+    <div class="row-actions"><button type="button" class="btn ghost" data-lgclose>ยกเลิก</button><button type="submit" class="btn">เข้าสู่ระบบ</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const DATA=[{"id":"0501","name":"นายสุทธินันท์ จันดี","dept":"สังคมศึกษาฯ","e":[[1,1,"ส31102","4/3Com","333"],[1,4,"ส31102","4/5Chi","132"],[1,7,"ส31102","4/6Phy","122"],[1,8,"ส31102","4/1Sci","331"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,3,"ส31102","4/5Chi","132"],[2,8,"~ชุมนุม","",""],[3,1,"ส31102","4/6Phy","122"],[3,3,"ส31102","4/4Eng","133"],[3,4,"ส31208","4/6Soc","122"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,3,"ส31102","4/2Sci","332"],[4,4,"ส31208","4/6Soc","122"],[4,6,"ส31102","4/1Sci","331"],[5,1,"ส31102","4/2Sci","332"],[5,2,"ส31102","4/3Com","333"],[5,6,"ส31102","4/4Eng","133"],[5,7,"ส31202","4/5Chi","132"],[5,8,"ส31202","4/5Chi","132"]]},{"id":"0502","name":"ว่าที่ ร.ต.หญิงสายสมร บุญยม","dept":"สังคมศึกษาฯ","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,4,"ส33102","6/6Math","236"],[1,6,"ส33102","6/3Chi","136"],[2,1,"ส33102","6/1Sci","344"],[2,7,"ส33102","6/5Eng","137"],[2,8,"~ชุมนุม","",""],[3,1,"ส33102","6/4Com","138"],[3,6,"ส33102","6/2Sci","343"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,3,"ส33102","6/4Com","138"],[4,4,"ส33102","6/6Math","236"],[4,6,"ส33102","6/5Eng","137"],[4,7,"ส33102","6/1Sci","344"],[5,6,"ส33102","6/2Sci","343"],[5,7,"ส33102","6/3Chi","136"]]},{"id":"0504","name":"นางสาวสุพิชฌาย์ ศรีทา","dept":"สังคมศึกษาฯ","e":[[1,2,"ส23102","3/5","444"],[1,3,"ส23102","3/3","345"],[1,6,"ส22104","2/3","433"],[1,7,"ส23102","3/1","336"],[2,2,"ส23102","3/7","446"],[2,3,"ส23102","3/1","336"],[2,8,"~ชุมนุม","",""],[3,3,"ส23102","3/3","345"],[3,4,"ส30234","5/4Com","342"],[3,7,"ส23102","3/7","446"],[4,2,"ส30234","5/3Chi","134"],[4,3,"ส23102","3/3","345"],[4,6,"ส23102","3/5","444"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ส23102","3/5","444"],[5,3,"ส23102","3/1","336"],[5,7,"ส23102","3/7","446"],[5,8,"~ซ่อมเสริม ม.1/1 (ห้อง 421)","1/1","421"]]},{"id":"0505","name":"นางสาวสุทธารัตน์ เลื่อมใส","dept":"สังคมศึกษาฯ","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,5,"ส21102","1/3","423"],[1,6,"ส21102","1/5","425"],[1,7,"ส22104","2/4","434"],[2,1,"ส21102","1/7","427"],[2,6,"ส32104","5/6Math","117"],[2,7,"~ซ่อมเสริม ม.2/4 (ห้อง 434)","2/4","434"],[2,8,"~ชุมนุม","",""],[3,2,"ส22104","2/8","442"],[3,3,"ส21102","1/1","421"],[3,5,"ส21102","1/7","427"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[4,2,"ส22104","2/1","441"],[4,3,"ส21102","1/1","421"],[4,8,"~ลูกเสือ","",""],[5,5,"ส21102","1/3","423"],[5,6,"ส21102","1/5","425"],[5,7,"ส22104","2/6","436"],[5,8,"~ซ่อมเสริม ม.2/4 (ห้อง 434)","2/4","434"]]},{"id":"0506","name":"นางสาวสิยาพัฐ นานาพร","dept":"สังคมศึกษาฯ","e":[[1,1,"ส32102","5/2Sci","335"],[1,6,"ส32102","5/5Eng","135"],[1,8,"ส32102","5/4Com","342"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,4,"ส31214","4/4Eng","133"],[2,7,"ส31104","4/1Sci","331"],[2,8,"~ชุมนุม","",""],[3,1,"ส32102","5/4Com","342"],[3,2,"ส32102","5/2Sci","335"],[3,6,"ส32102","5/3Chi","134"],[3,7,"ส32102","5/1Sci","334"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,1,"ส32102","5/6Math","117"],[4,2,"ส32102","5/5Eng","135"],[4,6,"ส31104","4/2Sci","332"],[4,7,"ส32102","5/1Sci","334"],[4,8,"~ค้นคว้าอิสระ ม.4/4","4/4",""],[5,1,"ส32102","5/6Math","117"],[5,7,"ส32102","5/3Chi","134"],[5,8,"~ค้นคว้าอิสระ ม.4/4","4/4",""]]},{"id":"0507","name":"นายเดชา แก้วมล","dept":"สังคมศึกษาฯ","e":[[1,3,"ส21104","1/8","432"],[1,5,"ส21104","1/4","424"],[1,6,"ส23102","3/2","346"],[1,8,"~ซ่อมเสริม ม.2/1 (ห้อง 441)","2/1","441"],[2,3,"ส21104","1/2","422"],[2,5,"ส21104","1/7","427"],[2,6,"ส21104","1/6","426"],[2,8,"~ชุมนุม","",""],[3,1,"ส21104","1/2","422"],[3,3,"ส23102","3/2","346"],[3,5,"ส21104","1/8","432"],[3,6,"ส21104","1/6","426"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/1 (ห้อง 441)","2/1","441"],[4,8,"~ลูกเสือ","",""],[5,2,"ส23102","3/2","346"],[5,3,"ส21104","1/4","424"],[5,6,"ส21104","1/7","427"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0508","name":"นายบัญญัติ บิลละเต่ะ","dept":"สังคมศึกษาฯ","e":[[1,1,"ส32104","5/4Com","342"],[1,2,"ส30234","5/4Com","342"],[1,5,"ส22102","2/3","433"],[1,7,"ส22104","2/2","448"],[1,8,"~ซ่อมเสริม ม.2/6 (ห้อง 436)","2/6","436"],[2,1,"ส22104","2/7","437"],[2,5,"ส22102","2/7","437"],[2,6,"ส22102","2/1","441"],[2,7,"~ซ่อมเสริม ม.2/6 (ห้อง 436)","2/6","436"],[2,8,"~ชุมนุม","",""],[3,2,"ส22102","2/7","437"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"ส30234","5/3Chi","134"],[4,2,"ส22102","2/7","437"],[4,3,"ส22102","2/3","433"],[4,7,"ส22102","2/1","441"],[4,8,"~ลูกเสือ","",""],[5,3,"ส22102","2/1","441"],[5,6,"ส22102","2/3","433"],[5,7,"ส22104","2/5","435"],[5,8,"ส32104","5/2Sci","335"]]},{"id":"0509","name":"นายธีระพงศ์ สมบัติมั่นคง","dept":"สังคมศึกษาฯ","e":[[1,2,"ส31210","4/6Soc","122"],[1,3,"ส31104","4/5Chi","132"],[1,5,"ส23102","3/6","445"],[1,6,"ส23102","3/4","443"],[1,8,"~ซ่อมเสริม ม.2/2 (ห้อง 448)","2/2","448"],[2,2,"ส23102","3/8","447"],[2,3,"ส23102","3/6","445"],[2,6,"ส31104","4/3Com","333"],[2,8,"~ชุมนุม","",""],[3,2,"ส23102","3/8","447"],[3,3,"ส31210","4/6Soc","122"],[3,7,"ส23102","3/4","443"],[4,3,"ส31104","4/6Phy","122"],[4,6,"ส23102","3/4","443"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,2,"ส31104","4/4Eng","133"],[5,3,"ส23102","3/6","445"],[5,5,"ส23102","3/8","447"],[5,8,"~ซ่อมเสริม ม.2/2 (ห้อง 448)","2/2","448"]]},{"id":"0510","name":"นางสาวพรพิมล เทียนน้อย","dept":"สังคมศึกษาฯ","e":[[1,3,"ส22102","2/2","448"],[1,5,"ส22102","2/6","436"],[1,6,"ส31212","4/6Soc","122"],[1,8,"ส32104","5/5Eng","135"],[2,1,"ส22102","2/8","442"],[2,5,"ส22102","2/2","448"],[2,6,"ส22102","2/6","436"],[2,7,"~ซ่อมเสริม ม.2/2 (ห้อง 448)","2/2","448"],[2,8,"~ชุมนุม","",""],[3,3,"ส22102","2/8","442"],[3,5,"ส22102","2/4","434"],[3,6,"ส22102","2/2","448"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/2 (ห้อง 448)","2/2","448"],[4,5,"ส22102","2/4","434"],[4,6,"ส22102","2/6","436"],[4,8,"~ลูกเสือ","",""],[5,5,"ส22102","2/4","434"],[5,7,"ส22102","2/8","442"],[5,8,"ส32104","5/1Sci","334"]]},{"id":"0511","name":"นางสาวฐิติมา ไชยเลิศ","dept":"สังคมศึกษาฯ","e":[[1,1,"ส21104","1/3","423"],[1,2,"ส21102","1/6","426"],[1,5,"ส21102","1/2","422"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"ส21104","1/3","423"],[2,2,"ส21104","1/5","425"],[2,6,"ส21104","1/1","421"],[2,7,"ส21202","1/6","426"],[2,8,"~ชุมนุม","",""],[3,6,"ส21104","1/1","421"],[3,8,"~ซ่อมเสริม ม.1/6 (ห้อง 426)","1/6","426"],[4,5,"ส21102","1/4","424"],[4,6,"ส21104","1/5","425"],[4,7,"ส21102","1/8","432"],[4,8,"~ลูกเสือ","",""],[5,1,"ส21102","1/2","422"],[5,2,"ส32104","5/3Chi","134"],[5,5,"ส21102","1/4","424"],[5,6,"ส21102","1/6","426"],[5,7,"ส21102","1/8","432"]]},{"id":"0512","name":"นายไทสมุทร โคตรอ่อน","dept":"สังคมศึกษาฯ","e":[[1,1,"ส22102","2/5","435"],[1,2,"ส23104","3/2","346"],[1,5,"ส23104","3/8","447"],[2,1,"ส23104","3/5","444"],[2,6,"ส23104","3/4","443"],[2,7,"~ซ่อมเสริม ม.2/1 (ห้อง 441)","2/1","441"],[2,8,"~ชุมนุม","",""],[3,1,"ส23104","3/6","445"],[3,7,"ส23104","3/3","345"],[4,1,"ส23104","3/7","446"],[4,2,"ส30234","5/6Math","117"],[4,5,"ส22102","2/5","435"],[4,6,"ส30234","5/5Eng","135"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,3,"ส30234","5/5Eng","135"],[5,5,"ส22102","2/5","435"],[5,6,"ส23104","3/1","336"],[5,7,"ส30234","5/6Math","117"]]},{"id":"0513","name":"นายครูสังคมใหม่","dept":"สังคมศึกษาฯ","e":[[1,2,"ส21203","1/8","432"],[1,3,"ส21203","1/3","423"],[1,6,"ส22202","2/2","448"],[1,8,"ส21203","1/4","424"],[2,2,"ส22202","2/3","433"],[2,3,"ส21203","1/5","425"],[2,5,"ส21203","1/2","422"],[2,6,"ส21203","1/7","427"],[2,8,"~ชุมนุม","",""],[3,3,"ส22202","2/6","436"],[4,3,"ส22202","2/8","442"],[4,6,"ส22202","2/5","435"],[4,7,"ส21203","1/6","426"],[5,2,"ส22202","2/1","441"],[5,3,"ส21203","1/1","421"],[5,6,"ส22202","2/4","434"],[5,7,"ส22202","2/7","437"]]},{"id":"0701","name":"นายภูมิภพ อนันตรักษ์","dept":"ศิลปะ","e":[[1,1,"ศ23102","3/6","445"],[1,6,"ศ33102","6/4Com","138"],[1,7,"ศ23102","3/2","346"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,3,"ศ33102","6/5Eng","137"],[2,7,"ศ33102","6/3Chi","136"],[2,8,"~ชุมนุม","",""],[3,5,"ศ23102","3/4","443"],[3,6,"ศ23102","3/8","447"],[4,1,"ศ33102","6/1Sci","344"],[4,2,"ศ33102","6/6Math","236"],[4,3,"ศ23102","3/8","447"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,5,"ศ23102","3/6","445"],[5,6,"ศ23102","3/4","443"],[5,7,"ศ23102","3/2","346"],[5,8,"ศ33102","6/2Sci","343"]]},{"id":"0702","name":"นางสาวปะการัง แก่นสาร","dept":"ศิลปะ","e":[[1,1,"ศ23102","3/3","345"],[1,2,"ศ23102","3/7","446"],[1,3,"ศ21202","1/7","427"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"ศ21202","1/3","423"],[2,3,"ศ23102","3/5","444"],[2,5,"ศ21202","1/5","425"],[2,7,"ส21202","1/5","425"],[2,8,"~ชุมนุม","",""],[3,2,"ศ23102","3/7","446"],[3,3,"ศ21202","1/7","427"],[3,5,"ศ21202","1/1","421"],[3,6,"ศ23102","3/1","336"],[3,8,"~ซ่อมเสริม ม.1/5 (ห้อง 425)","1/5","425"],[4,2,"ศ23102","3/5","444"],[4,5,"ศ21202","1/5","425"],[4,8,"~ลูกเสือ","",""],[5,1,"ศ23102","3/3","345"],[5,5,"ศ21202","1/1","421"],[5,6,"ศ21202","1/3","423"],[5,7,"ศ23102","3/1","336"]]},{"id":"0703","name":"นายคณัฐนันท์ พูลประดิษฐ์","dept":"ศิลปะ","e":[[1,1,"ศ21102","1/6","426"],[1,5,"ศ21102","1/8","432"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"ศ31102","4/3Com","333"],[2,6,"ศ21102","1/2","422"],[2,7,"ส21202","1/4","424"],[2,8,"~ชุมนุม","",""],[3,1,"ศ22202","2/3","433"],[3,3,"ศ21102","1/8","432"],[3,7,"ศ21102","1/4","424"],[3,8,"~ซ่อมเสริม ม.1/4 (ห้อง 424)","1/4","424"],[4,1,"ศ22202","2/7","437"],[4,3,"ศ21102","1/6","426"],[4,5,"ศ21102","1/2","422"],[4,7,"ศ31102","4/1Sci","331"],[4,8,"~ลูกเสือ","",""],[5,2,"ศ31102","4/5Chi","132"],[5,5,"ศ22202","2/1","441"],[5,6,"ศ22202","2/5","435"],[5,7,"ศ21102","1/4","424"]]},{"id":"0704","name":"นายสิทธิพงศ์ พุทธรักษา","dept":"ศิลปะ","e":[[1,5,"ศ22102","2/5","435"],[1,6,"ศ22102","2/1","441"],[1,7,"ศ22102","2/7","437"],[1,8,"ศ32102","5/3Chi","134"],[2,5,"ศ21202","1/8","432"],[2,7,"~ซ่อมเสริม ม.2/5 (ห้อง 435)","2/5","435"],[2,8,"~ชุมนุม","",""],[3,1,"ศ22102","2/7","437"],[3,5,"ศ21202","1/4","424"],[3,6,"ศ22102","2/1","441"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/5 (ห้อง 435)","2/5","435"],[4,4,"ศ32102","5/5Eng","135"],[4,5,"ศ21202","1/8","432"],[4,6,"ศ22102","2/3","433"],[4,8,"~ลูกเสือ","",""],[5,1,"ศ21202","1/4","424"],[5,3,"ศ22102","2/5","435"],[5,4,"ศ32102","5/1Sci","334"],[5,5,"ศ22102","2/3","433"]]},{"id":"0705","name":"นางสาววิชุดา ผจงกิจการ","dept":"ศิลปะ","e":[[1,3,"ศ22102","2/4","434"],[1,5,"ศ22102","2/8","442"],[1,7,"ศ22102","2/6","436"],[2,1,"ศ21202","1/6","426"],[2,3,"ศ22102","2/8","442"],[2,5,"ศ22102","2/6","436"],[2,6,"ศ22102","2/2","448"],[2,8,"~ชุมนุม","",""],[3,1,"ศ32102","5/2Sci","335"],[3,2,"ศ32102","5/6Math","117"],[3,5,"ศ21202","1/2","422"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/8 (ห้อง 442)","2/8","442"],[4,6,"ศ22102","2/2","448"],[4,7,"ศ22102","2/4","434"],[4,8,"~ลูกเสือ","",""],[5,5,"ศ21202","1/2","422"],[5,6,"ศ32102","5/4Com","342"],[5,7,"ศ21202","1/6","426"],[5,8,"~ซ่อมเสริม ม.2/8 (ห้อง 442)","2/8","442"]]},{"id":"0706","name":"นายศรัณย์รัชญ์ วีสกุล","dept":"ศิลปะ","e":[[1,3,"ศ21102","1/5","425"],[1,6,"ศ22202","2/4","434"],[1,8,"~ซ่อมเสริม ม.2/7 (ห้อง 437)","2/7","437"],[2,2,"ศ31102","4/4Eng","133"],[2,3,"ศ22202","2/6","436"],[2,5,"ศ21102","1/1","421"],[2,7,"ศ31102","4/6Phy","122"],[2,8,"~ชุมนุม","",""],[3,1,"ศ21102","1/7","427"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/7 (ห้อง 437)","2/7","437"],[4,1,"ศ21102","1/3","423"],[4,3,"ศ21102","1/7","427"],[4,5,"ศ21102","1/1","421"],[4,7,"ศ22202","2/8","442"],[4,8,"~ลูกเสือ","",""],[5,3,"ศ21102","1/3","423"],[5,5,"ศ21102","1/5","425"],[5,6,"ศ22202","2/2","448"],[5,7,"ศ31102","4/2Sci","332"]]},{"id":"0101","name":"นางสาวกมลทิพย์ ณรงค์กิจ","dept":"แนะแนว","e":[[1,3,"ก23204","3/5","444"],[1,4,"ก32202","5/2Sci","335"],[1,6,"ก23204","3/7","446"],[1,7,"ก23204","3/6","445"],[2,1,"ก23204","3/3","345"],[2,7,"ก32202","5/1Sci","334"],[2,8,"~ชุมนุม","",""],[3,3,"ก32202","5/5Eng","135"],[3,4,"ก32202","5/3Chi","134"],[3,7,"ก23204","3/8","447"],[4,2,"ก32202","5/4Com","342"],[4,3,"ก32202","5/6Math","117"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,5,"ก23204","3/1","336"],[5,6,"ก23204","3/2","346"],[5,7,"ก23204","3/4","443"]]},{"id":"0102","name":"นางสาวศิรินญา นวลจริง","dept":"แนะแนว","e":[[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"ก21204","1/1","421"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,6,"ก21204","1/8","432"],[2,7,"ส21202","1/3","423"],[2,8,"~ชุมนุม","",""],[3,6,"ก21204","1/4","424"],[3,7,"ก21204","1/3","423"],[3,8,"ก21204","1/2","422"],[4,1,"ก21204","1/6","426"],[4,5,"ก21204","1/7","427"],[4,7,"ก21204","1/5","425"],[4,8,"~ลูกเสือ","",""],[5,1,"ก33202","6/1Sci","344"],[5,2,"ก33202","6/2Sci","343"],[5,3,"ก33202","6/3Chi","136"],[5,4,"ก33202","6/5Eng","137"],[5,6,"ก33202","6/4Com","138"],[5,7,"ก33202","6/6Math","236"]]},{"id":"0103","name":"นายเจษฎากร ขำใจ","dept":"แนะแนว","e":[[1,1,"ก31202","4/5Chi","132"],[1,8,"ก31202","4/2Sci","332"],[2,2,"ก31202","4/6Phy","122"],[2,4,"~ค้นคว้าอิสระ ม.4/3","4/3",""],[2,7,"ก31202","4/3Com","333"],[2,8,"~ชุมนุม","",""],[3,5,"ก22204","2/8","442"],[3,6,"ก22204","2/4","434"],[3,8,"ก31202","4/1Sci","331"],[4,3,"ก22204","2/7","437"],[4,5,"ก22204","2/3","433"],[4,7,"ก22204","2/5","435"],[5,1,"ก31202","4/4Eng","133"],[5,3,"ก22204","2/6","436"],[5,5,"ก22204","2/2","448"],[5,6,"ก22204","2/1","441"]]},{"id":"0801","name":"นายวิชัย ตั้งคุณานันทพงศ์","dept":"การงานอาชีพ","e":[[1,1,"ง21202","1/1","421"],[1,2,"ง21202","1/1","421"],[1,5,"ง22204","2/4","434"],[1,6,"ง21102","1/6","426"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"~ซ่อมเสริม ม.1/2 (ห้อง 422)","1/2","422"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,8,"~ชุมนุม","",""],[3,2,"ง21202","1/3","423"],[3,3,"ง21202","1/3","423"],[3,6,"ง22204","2/3","433"],[3,7,"ง21102","1/7","427"],[4,1,"ง21202","1/5","425"],[4,2,"ง21202","1/5","425"],[4,6,"ง21102","1/1","421"],[4,7,"ง21102","1/2","422"],[4,8,"~ลูกเสือ","",""],[5,2,"ง21102","1/8","432"],[5,3,"ง21102","1/5","425"],[5,6,"ง21102","1/4","424"],[5,7,"ง21102","1/3","423"],[5,8,"~ซ่อมเสริม ม.1/2 (ห้อง 422)","1/2","422"]]},{"id":"0802","name":"นางสาวนิธิชา รุจิเรข","dept":"การงานอาชีพ","e":[[1,3,"ง22204","2/5","435"],[1,6,"ง22102","2/8","442"],[1,7,"ง22102","2/8","442"],[1,8,"~ซ่อมเสริม ม.2/5 (ห้อง 435)","2/5","435"],[2,1,"ง22102","2/5","435"],[2,2,"ง22102","2/5","435"],[2,5,"ง22102","2/4","434"],[2,6,"ง22102","2/4","434"],[2,8,"~ชุมนุม","",""],[3,2,"ง22102","2/1","441"],[3,3,"ง22102","2/1","441"],[3,5,"ง22102","2/7","437"],[3,6,"ง22102","2/7","437"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[4,2,"ง22102","2/2","448"],[4,3,"ง22102","2/2","448"],[4,5,"ง22204","2/6","436"],[4,8,"~ลูกเสือ","",""],[5,2,"ง22102","2/3","433"],[5,3,"ง22102","2/3","433"],[5,5,"ง22102","2/6","436"],[5,6,"ง22102","2/6","436"],[5,8,"~ซ่อมเสริม ม.2/5 (ห้อง 435)","2/5","435"]]},{"id":"0804","name":"นางสาวศุภรัตน์ ธรรมนูญรัก","dept":"การงานอาชีพ","e":[[1,2,"ง21202","1/4","424"],[1,3,"ง21202","1/4","424"],[1,6,"ง33102","6/5Eng","137"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"~ซ่อมเสริม ม.1/7 (ห้อง 427)","1/7","427"],[2,3,"ง22204","2/1","441"],[2,4,"ง33102","6/4Com","138"],[2,6,"ง33102","6/1Sci","344"],[2,7,"ง33102","6/2Sci","343"],[2,8,"~ชุมนุม","",""],[3,1,"ง21202","1/8","432"],[3,2,"ง21202","1/8","432"],[3,3,"ง22204","2/2","448"],[3,4,"ง33102","6/3Chi","136"],[4,1,"ง33102","6/6Math","236"],[4,2,"ง21202","1/2","422"],[4,3,"ง21202","1/2","422"],[4,6,"ง21202","1/7","427"],[4,7,"ง21202","1/7","427"],[4,8,"~ลูกเสือ","",""],[5,1,"ง21202","1/6","426"],[5,2,"ง21202","1/6","426"]]},{"id":"0805","name":"นางสาวเบญจวรรณ พ่วงสอน","dept":"การงานอาชีพ","e":[[1,1,"ง31216","4/2Math","332"],[1,4,"ง32102","5/3Chi","134"],[1,6,"ง31102","4/4Eng","133"],[1,7,"ง31216","4/4Eng","133"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"ง32102","5/6Math","117"],[2,8,"~ชุมนุม","",""],[3,1,"ง31102","4/3Com","333"],[3,2,"ง31216","4/3Com","333"],[3,6,"ง32102","5/4Com","342"],[3,7,"ง31102","4/1Sci","331"],[3,8,"~ซ่อมเสริม ม.2/3 (ห้อง 433)","2/3","433"],[4,1,"ง32102","5/5Eng","135"],[4,2,"ง32102","5/2Sci","335"],[4,6,"ง31102","4/5Chi","132"],[4,7,"ง31216","4/5Chi","132"],[4,8,"ง32102","5/1Sci","334"],[5,3,"ง31102","4/6Phy","122"],[5,4,"ง31216","4/6Phy","122"],[5,8,"ง31102","4/2Sci","332"]]},{"id":"0806","name":"นายอภิวัฒน์ สุชล","dept":"การงานอาชีพ","e":[[1,1,"ง22204","2/7","437"],[1,2,"ง22204","2/8","442"],[1,6,"ง23102","3/8","447"],[1,7,"ง23102","3/8","447"],[2,5,"ง23102","3/1","336"],[2,6,"ง23102","3/1","336"],[2,8,"~ชุมนุม","",""],[3,2,"ง23102","3/5","444"],[3,3,"ง23102","3/5","444"],[3,6,"ง23102","3/6","445"],[3,7,"ง23102","3/6","445"],[4,1,"ง23102","3/4","443"],[4,2,"ง23102","3/4","443"],[4,5,"ง23102","3/2","346"],[4,6,"ง23102","3/2","346"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,2,"ง23102","3/7","446"],[5,3,"ง23102","3/7","446"],[5,5,"ง23102","3/3","345"],[5,6,"ง23102","3/3","345"],[5,8,"~ซ่อมเสริม ม.2/3 (ห้อง 433)","2/3","433"]]},{"id":"0201","name":"นางสาวอาภรณ์ ประเสริฐไทย","dept":"ภาษาไทย","e":[[1,3,"ท31102","4/3Com","333"],[1,4,"ท31102","4/2Sci","332"],[1,8,"~ติว ONET ม.3","",""],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,3,"ท21102","1/7","427"],[2,4,"ท31102","4/2Sci","332"],[2,6,"ท31102","4/1Sci","331"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ท21102","1/5","425"],[3,2,"ท31102","4/6Phy","122"],[3,4,"ท31102","4/4Eng","133"],[3,7,"ท31102","4/5Chi","132"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,1,"ส31214","4/6Phy","122"],[4,2,"ท31102","4/6Phy","122"],[4,3,"ท31102","4/5Chi","132"],[4,4,"ท31102","4/1Sci","331"],[5,3,"ท31102","4/3Com","333"],[5,4,"ท31102","4/4Eng","133"],[5,7,"~ค้นคว้าอิสระ ม.4/6","4/6",""]]},{"id":"0202","name":"นางณิชารัตน์ สังข์เพ็ชร","dept":"ภาษาไทย","e":[[1,1,"ท33102","6/5Eng","137"],[1,6,"ท23102","3/6","445"],[1,8,"~ติว ONET ม.3","",""],[2,2,"ท33102","6/4Com","138"],[2,3,"ท33102","6/2Sci","343"],[2,6,"ท23102","3/6","445"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ท33102","6/1Sci","344"],[3,2,"ท33102","6/6Math","236"],[3,4,"ท33102","6/2Sci","343"],[3,6,"ท33102","6/3Chi","136"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ท33102","6/3Chi","136"],[4,2,"ท33102","6/1Sci","344"],[4,6,"ท33102","6/4Com","138"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"ท33102","6/5Eng","137"],[5,1,"ท23102","3/6","445"],[5,2,"ท21102","1/1","421"],[5,6,"ท33102","6/6Math","236"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0203","name":"นางแสงระวี จำนงค์เนียร","dept":"ภาษาไทย","e":[[1,2,"ท32102","5/1Sci","334"],[1,3,"ท32102","5/2Sci","335"],[1,4,"ท32102","5/4Com","342"],[1,7,"ท23102","3/7","446"],[1,8,"~ติว ONET ม.3","",""],[2,2,"ท21102","1/3","423"],[2,3,"ท23102","3/7","446"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ท32102","5/6Math","117"],[3,3,"ท23102","3/7","446"],[3,6,"ท21102","1/7","427"],[3,7,"ท32102","5/3Chi","134"],[3,8,"ท32102","5/5Eng","135"],[4,1,"ท32102","5/2Sci","335"],[4,4,"ท32102","5/6Math","117"],[4,7,"ท32102","5/3Chi","134"],[4,8,"ท32102","5/4Com","342"],[5,1,"ท32102","5/1Sci","334"],[5,4,"ท32102","5/5Eng","135"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0204","name":"นางสาวพัชราภรณ์ จันทร์เพ็ญ","dept":"ภาษาไทย","e":[[1,1,"ท22102","2/3","433"],[1,2,"ท22102","2/5","435"],[1,3,"ท22102","2/7","437"],[1,5,"ท23102","3/3","345"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ท21102","1/5","425"],[2,2,"ท22102","2/7","437"],[2,3,"ท22102","2/5","435"],[2,5,"ท22102","2/1","441"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,2,"ท23102","3/3","345"],[3,3,"ท22102","2/7","437"],[3,5,"ท22102","2/1","441"],[3,7,"ท21102","1/1","421"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ท22102","2/3","433"],[4,2,"ท22102","2/5","435"],[4,5,"ท22102","2/1","441"],[4,8,"~ลูกเสือ","",""],[5,1,"ท22102","2/3","433"],[5,3,"ท23102","3/3","345"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0205","name":"นางสาวนัฐมล แท่นศิลา","dept":"ภาษาไทย","e":[[1,1,"ท21102","1/8","432"],[1,5,"ท21102","1/6","426"],[1,6,"ท21102","1/2","422"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"~ติว ONET ม.3","",""],[2,1,"ท21102","1/8","432"],[2,2,"ท21102","1/6","426"],[2,3,"ท21102","1/4","424"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,2,"ท21102","1/2","422"],[3,3,"ท21102","1/4","424"],[3,6,"ท31206","4/6Soc","122"],[3,7,"ท31206","4/6Soc","122"],[3,8,"~ติว ONET ม.3","",""],[4,2,"ท21102","1/1","421"],[4,3,"ท21102","1/3","423"],[4,7,"ท21102","1/4","424"],[4,8,"~ลูกเสือ","",""],[5,1,"ท21102","1/8","432"],[5,2,"ท21102","1/2","422"],[5,3,"ท21102","1/6","426"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0207","name":"นางสาวศศิลักษณ์ ไชยโชค","dept":"ภาษาไทย","e":[[1,1,"ท22102","2/4","434"],[1,2,"ท21102","1/3","423"],[1,5,"ท22102","2/2","448"],[1,6,"ท23102","3/5","444"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ท22102","2/6","436"],[2,2,"ท22102","2/8","442"],[2,3,"ท22102","2/2","448"],[2,6,"ท23102","3/5","444"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ท23102","3/5","444"],[3,5,"ท22102","2/6","436"],[3,6,"ท22102","2/8","442"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ติว ONET ม.3","",""],[4,3,"ท22102","2/4","434"],[4,5,"ท22102","2/8","442"],[4,8,"~ลูกเสือ","",""],[5,1,"ท22102","2/6","436"],[5,2,"ท22102","2/4","434"],[5,3,"ท22102","2/2","448"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0208","name":"นางสาวณัฐธิดา ประดิษฐ","dept":"ภาษาไทย","e":[[1,1,"ท21102","1/5","425"],[1,3,"ท23102","3/8","447"],[1,5,"ท23102","3/2","346"],[1,8,"~ติว ONET ม.3","",""],[2,2,"ท23102","3/1","336"],[2,3,"ท23102","3/2","346"],[2,5,"ท23102","3/4","443"],[2,6,"ท23102","3/8","447"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,2,"ท23102","3/1","336"],[3,3,"ท23102","3/4","443"],[3,5,"ท23102","3/8","447"],[4,2,"ท23102","3/2","346"],[4,3,"ท23102","3/1","336"],[4,5,"ท23102","3/4","443"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ท31206","4/6Soc","122"],[5,2,"ท31206","4/6Soc","122"],[5,3,"ท21102","1/7","427"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0301","name":"นายวรัญญู แจงป้อม","dept":"วิทยาศาสตร์","e":[[1,6,"ว31202","4/2Sci","326"],[1,7,"ว31202","4/2Sci","326"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,3,"ว31202","4/1Sci","326"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,3,"ว31202","4/1Sci","326"],[3,4,"ว31202","4/1Sci","326"],[3,6,"ว31202","4/2Sci","326"],[4,1,"ว32202","5/1Sci","326"],[4,2,"ว32202","5/1Sci","326"],[4,6,"ว32202","5/2Sci","326"],[4,7,"ว32202","5/2Sci","326"],[4,8,"~ค้นคว้าอิสระ ม.6/1","6/1",""],[5,1,"ว32202","5/2Sci","326"],[5,2,"ว32202","5/2Sci","326"],[5,6,"ว32202","5/1Sci","326"],[5,7,"ว32202","5/1Sci","326"]]},{"id":"0302","name":"นางสาวอัญชลี อาจอำนวย","dept":"วิทยาศาสตร์","e":[[1,1,"ว22102","2/6","436"],[1,2,"ว22102","2/6","436"],[1,3,"ว22102","2/8","442"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ว22102","2/4","434"],[2,2,"ว22102","2/4","434"],[2,3,"ว32102","5/5Eng","135"],[2,4,"ว32102","5/5Eng","135"],[2,8,"~ชุมนุม","",""],[3,1,"ว22102","2/2","448"],[3,2,"ว22102","2/2","448"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/6 (ห้อง 436)","2/6","436"],[4,1,"ว22102","2/8","442"],[4,2,"ว22102","2/8","442"],[4,6,"ว22102","2/4","434"],[4,7,"ว22102","2/6","436"],[4,8,"~ลูกเสือ","",""],[5,2,"ว22102","2/2","448"]]},{"id":"0303","name":"นางจิตตรัตน์ เย็นสุข","dept":"วิทยาศาสตร์","e":[[1,1,"ว23102","3/1","336"],[1,2,"ว23102","3/1","336"],[1,6,"ว23102","3/3","345"],[1,7,"ว23102","3/3","345"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,8,"~ชุมนุม","",""],[3,1,"ว23102","3/1","336"],[3,3,"ว32102","5/6Math","117"],[3,4,"ว32102","5/6Math","117"],[4,1,"ว23102","3/5","444"],[4,2,"ว23102","3/7","446"],[4,3,"ว23102","3/7","446"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ว23102","3/7","446"],[5,2,"ว23102","3/5","444"],[5,3,"ว23102","3/5","444"],[5,7,"ว23102","3/3","345"]]},{"id":"0304","name":"นายชมธวัฒ เอี่ยมละออ","dept":"วิทยาศาสตร์","e":[[1,1,"ว21102","1/2","422"],[1,2,"ว21102","1/2","422"],[1,3,"ว21102","1/6","426"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"ว21102","1/4","424"],[2,2,"ว21102","1/4","424"],[2,3,"ว21102","1/8","432"],[2,8,"~ชุมนุม","",""],[3,1,"ว21102","1/6","426"],[3,2,"ว21102","1/6","426"],[3,3,"ว21102","1/2","422"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ว21102","1/8","432"],[4,2,"ว21102","1/8","432"],[4,3,"ว21102","1/4","424"],[4,8,"~ลูกเสือ","",""],[5,1,"ว32102","5/4Com","342"],[5,2,"ว32102","5/4Com","342"],[5,8,"~ซ่อมเสริม ม.1/6 (ห้อง 426)","1/6","426"]]},{"id":"0305","name":"นางสาวพิมพ์ประภา พัฒนใหญ่ยิ่ง","dept":"วิทยาศาสตร์","e":[[1,6,"ว32204","5/2Sci","324"],[1,7,"ว32204","5/2Sci","324"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,2,"ว32204","5/1Sci","324"],[2,3,"ว32204","5/1Sci","324"],[2,4,"ว32204","5/2Sci","324"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,3,"ว33204","6/1Sci","324"],[3,4,"ว33204","6/1Sci","324"],[4,1,"ว33210","6/2Sci","343"],[4,2,"ว33210","6/2Sci","343"],[4,3,"ว33204","6/2Sci","324"],[4,4,"ว33204","6/2Sci","324"],[4,6,"ว32204","5/1Sci","324"],[4,8,"~ค้นคว้าอิสระ ม.6/2","6/2",""],[5,6,"ว33204","6/1Sci","324"],[5,7,"ว33204","6/2Sci","324"]]},{"id":"0306","name":"นางสาวลิตาพัชร์ โชตินิธิศพนธ์","dept":"วิทยาศาสตร์","e":[[1,1,"ว23102","3/8","447"],[1,2,"ว23102","3/6","445"],[1,3,"ว23102","3/4","443"],[2,1,"ว32102","5/3Chi","134"],[2,2,"ว32102","5/3Chi","134"],[2,5,"ว23102","3/2","346"],[2,6,"ว23102","3/2","346"],[2,8,"~ชุมนุม","",""],[3,5,"ว23102","3/2","346"],[4,1,"ว23102","3/8","447"],[4,2,"ว23102","3/8","447"],[4,5,"ว23102","3/6","445"],[4,6,"ว23102","3/6","445"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,2,"ว23102","3/4","443"],[5,3,"ว23102","3/4","443"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0307","name":"ว่าที่ ร.ต.กรปภาวิน ตันสุข","dept":"วิทยาศาสตร์","e":[[1,1,"ว33202","6/2Sci","326"],[1,2,"ว33202","6/2Sci","326"],[1,3,"ว33202","6/1Sci","326"],[1,4,"ว33202","6/1Sci","326"],[1,6,"ว32216","5/1Sci","334"],[1,7,"ว32216","5/1Sci","334"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ว31216","4/2Sci","332"],[2,2,"ว31216","4/2Sci","332"],[2,4,"ว32216","5/1Sci","334"],[2,8,"~ชุมนุม","",""],[3,1,"ว33202","6/2Sci","326"],[3,2,"ว33202","6/2Sci","326"],[3,6,"ว32216","5/2Sci","335"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,3,"ว33202","6/1Sci","326"],[4,4,"ว33202","6/1Sci","326"],[5,3,"ส31214","4/2Math","332"],[5,6,"ว32216","5/2Sci","335"],[5,7,"ว32216","5/2Sci","335"]]},{"id":"0308","name":"นายณัฐพงษ์ ใจวงศ์","dept":"วิทยาศาสตร์","e":[[1,2,"ว22102","2/3","433"],[1,3,"ว22102","2/3","433"],[1,5,"ว22102","2/7","437"],[1,6,"ว22102","2/7","437"],[2,1,"ว22102","2/1","441"],[2,2,"ว22102","2/1","441"],[2,5,"ว22102","2/5","435"],[2,6,"ว22102","2/5","435"],[2,8,"~ชุมนุม","",""],[3,2,"ว22102","2/5","435"],[3,3,"ว22102","2/3","433"],[3,6,"ว32216","5/2Sci","335"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ว22102","2/1","441"],[5,2,"ว22102","2/7","437"],[5,6,"ว32216","5/2Sci","335"],[5,7,"ว32216","5/2Sci","335"],[5,8,"~ซ่อมเสริม ม.2/7 (ห้อง 437)","2/7","437"]]},{"id":"0309","name":"นายพงศธร แสงพูนทรัพย์","dept":"วิทยาศาสตร์","e":[[1,1,"ว31204","4/1Sci","324"],[1,2,"ว31204","4/2Sci","324"],[1,8,"~ซ่อมเสริม ม.1/6","1/6",""],[2,3,"ว33102","6/6Math","236"],[2,4,"ว33102","6/6Math","236"],[2,7,"~ซ่อมเสริม ม.2/7 (ห้อง 437)","2/7","437"],[2,8,"~ชุมนุม","",""],[3,1,"ว31217","4/1Sci","331"],[3,2,"ว31217","4/1Sci","331"],[3,6,"ว33102","6/5Eng","137"],[3,7,"ว33102","6/5Eng","137"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,1,"ว31217","4/2Sci","332"],[4,2,"ว31217","4/2Sci","332"],[5,1,"ว31204","4/1Sci","324"],[5,2,"ว31204","4/1Sci","324"],[5,3,"ว31204","4/2Sci","324"],[5,4,"ว31204","4/2Sci","324"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0310","name":"นายบัญชา กันทะคำ","dept":"วิทยาศาสตร์","e":[[1,1,"ว33102","6/3Chi","136"],[1,2,"ว33102","6/3Chi","136"],[1,3,"ว33102","6/4Com","138"],[1,4,"ว33102","6/4Com","138"],[1,8,"ว32206","5/2Sci","322"],[2,1,"ว32206","5/2Sci","322"],[2,2,"ว32206","5/2Sci","322"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,3,"ว32206","5/1Sci","322"],[3,4,"ว32206","5/1Sci","322"],[4,3,"ว32206","5/1Sci","322"],[5,3,"ว33210","6/1Sci","344"],[5,4,"ว33210","6/1Sci","344"],[5,6,"ว31218","4/1Sci","331"],[5,7,"ว31218","4/1Sci","331"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0311","name":"นางสาวจินตหรา มะโนรัตน์","dept":"วิทยาศาสตร์","e":[[1,1,"ว21102","1/7","427"],[1,2,"ว21102","1/7","427"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"ว21102","1/1","421"],[2,2,"ว21102","1/1","421"],[2,7,"ส21202","1/1","421"],[2,8,"~ชุมนุม","",""],[3,2,"ว21102","1/5","425"],[3,3,"ว21102","1/5","425"],[3,5,"ว21102","1/3","423"],[3,6,"ว21102","1/3","423"],[3,8,"~ซ่อมเสริม ม.1/1 (ห้อง 421)","1/1","421"],[4,1,"ว33210","6/2Sci","343"],[4,2,"ว33210","6/2Sci","343"],[4,6,"ว21102","1/3","423"],[4,8,"~ลูกเสือ","",""],[5,1,"ว21102","1/1","421"],[5,7,"ว21102","1/7","427"],[5,8,"ว21102","1/5","425"]]},{"id":"0312","name":"นางสาวทิพย์สุรางค์ พึ่งนิ่ม","dept":"วิทยาศาสตร์","e":[[1,1,"ว31206","4/2Sci","322"],[1,2,"ว31206","4/1Sci","322"],[2,3,"ว33206","6/1Sci","322"],[2,4,"ว33206","6/1Sci","322"],[2,6,"ว33206","6/2Sci","322"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,1,"ว31206","4/2Sci","322"],[3,2,"ว31206","4/2Sci","322"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ว31206","4/1Sci","322"],[4,2,"ว31206","4/1Sci","322"],[4,6,"ว33206","6/2Sci","322"],[4,7,"ว33206","6/2Sci","322"],[5,2,"ว33206","6/1Sci","322"],[5,3,"ว33210","6/1Sci","344"],[5,4,"ว33210","6/1Sci","344"],[5,8,"~ซ่อมเสริม ม.2/6 (ห้อง 436)","2/6","436"]]},{"id":"0401","name":"นางเหมือนฝัน เสนีย์วงศ์ ณ อยุธยา","dept":"คณิตศาสตร์","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,6,"ค33102","6/6Math","236"],[1,7,"ค33102","6/3Chi","136"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,6,"ค33102","6/6Math","236"],[2,7,"ค33102","6/1Sci","344"],[2,8,"~ชุมนุม","",""],[3,1,"ค33102","6/5Eng","137"],[3,2,"ค33102","6/4Com","138"],[3,6,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[3,7,"ค33102","6/2Sci","343"],[3,8,"ค33102","6/1Sci","344"],[4,1,"ค31204","4/2Math","413"],[4,2,"ค31204","4/2Math","413"],[4,6,"ค33102","6/3Chi","136"],[5,1,"ค33102","6/2Sci","343"],[5,2,"ค33102","6/4Com","138"],[5,3,"ค33102","6/5Eng","137"]]},{"id":"0402","name":"นายณัฐวีร์ จ้อยรุ่ง","dept":"คณิตศาสตร์","e":[[1,2,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[1,3,"ค32208","5/6Math","413"],[1,5,"ค23102","3/4","443"],[1,6,"ค32208","5/6Math","413"],[2,1,"ค23201","3/7","446"],[2,2,"ค23102","3/6","445"],[2,3,"ค23102","3/4","443"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ค23102","3/4","443"],[3,2,"ค23102","3/6","445"],[3,3,"ค23102","3/8","447"],[3,6,"ค23102","3/2","346"],[4,1,"ค23102","3/2","346"],[4,6,"ค23102","3/8","447"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ค23102","3/2","346"],[5,2,"ค23102","3/6","445"],[5,3,"ค23102","3/8","447"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0403","name":"นางสาวกิติยา นวลอินทร์","dept":"คณิตศาสตร์","e":[[1,3,"ค21102","1/1","421"],[1,6,"ค21102","1/4","424"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,5,"ค21102","1/4","424"],[2,6,"ค21102","1/5","425"],[2,7,"ส21202","1/8","432"],[2,8,"~ชุมนุม","",""],[3,1,"ค21102","1/1","421"],[3,5,"ค21102","1/6","426"],[3,6,"ค21102","1/8","432"],[3,8,"~ซ่อมเสริม ม.1/8 (ห้อง 432)","1/8","432"],[4,1,"ค21102","1/4","424"],[4,2,"ค21102","1/6","426"],[4,3,"ค21102","1/5","425"],[4,6,"ค21102","1/8","432"],[4,7,"ค21102","1/1","421"],[4,8,"~ลูกเสือ","",""],[5,2,"ค21102","1/5","425"],[5,3,"ค21102","1/8","432"],[5,5,"ค21102","1/6","426"]]},{"id":"0404","name":"นางสาวจุฑามาศ ปักเคทัง","dept":"คณิตศาสตร์","e":[[1,1,"ค23102","3/5","444"],[1,3,"ค23102","3/7","446"],[1,6,"ค33210","6/2Sci","343"],[1,7,"ค33210","6/2Sci","343"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,5,"ค23102","3/7","446"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,5,"ค23102","3/1","336"],[3,6,"ค23102","3/3","345"],[4,1,"ค23102","3/1","336"],[4,2,"ค23102","3/3","345"],[4,5,"ค23102","3/5","444"],[5,1,"ค23102","3/1","336"],[5,2,"ค23102","3/3","345"],[5,3,"ค33210","6/2Sci","343"],[5,5,"ค23102","3/7","446"],[5,6,"ค23102","3/5","444"],[5,8,"~ค้นคว้าอิสระ ม.5/6","5/6",""]]},{"id":"0405","name":"นายยศวรรธน์ รัตนวรากร","dept":"คณิตศาสตร์","e":[[1,1,"ค22102","2/2","448"],[1,2,"ค22102","2/4","434"],[1,3,"ค22102","2/6","436"],[1,7,"ค23201","3/4","443"],[1,8,"~ซ่อมเสริม ม.2/8 (ห้อง 442)","2/8","442"],[2,1,"ค23201","3/6","445"],[2,2,"ค23201","3/5","444"],[2,3,"ค23201","3/8","447"],[2,6,"ค22102","2/8","442"],[2,7,"~ซ่อมเสริม ม.2/8 (ห้อง 442)","2/8","442"],[2,8,"~ชุมนุม","",""],[3,1,"ค22102","2/8","442"],[3,5,"ค22102","2/2","448"],[3,6,"ค22102","2/6","436"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[4,1,"ค22102","2/2","448"],[4,2,"ค22102","2/4","434"],[4,3,"ค22102","2/6","436"],[4,8,"~ลูกเสือ","",""],[5,6,"ค22102","2/8","442"],[5,7,"ค22102","2/4","434"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0406","name":"นายชาคริต คงมี","dept":"คณิตศาสตร์","e":[[1,1,"ค32102","5/1Sci","334"],[1,2,"ค32102","5/2Sci","335"],[1,3,"ค32102","5/3Chi","134"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"ค32102","5/1Sci","334"],[2,2,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[2,8,"~ชุมนุม","",""],[3,1,"ค31208","4/2Math","413"],[3,2,"ค31208","4/2Math","413"],[3,3,"ค32102","5/4Com","342"],[3,7,"ค32102","5/5Eng","135"],[3,8,"ค32102","5/6Math","117"],[4,1,"ค32102","5/4Com","342"],[4,4,"ค32102","5/2Sci","335"],[4,8,"ค32102","5/6Math","117"],[5,1,"ค32102","5/3Chi","134"],[5,2,"ค32102","5/5Eng","135"],[5,3,"ค33208","6/6Math","236"],[5,4,"ค33208","6/6Math","236"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0407","name":"นางสาวรังสินี เลากลาง","dept":"คณิตศาสตร์","e":[[1,1,"ค31102","4/6Phy","122"],[1,3,"ค31102","4/2Sci","332"],[1,4,"ค31102","4/3Com","333"],[1,6,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[1,7,"ค31102","4/1Sci","331"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ค23201","3/1","336"],[2,2,"ค23201","3/2","346"],[2,3,"ค23201","3/3","345"],[2,6,"ค31102","4/5Chi","132"],[2,8,"~ชุมนุม","",""],[3,1,"ค31102","4/4Eng","133"],[3,2,"ค31102","4/5Chi","132"],[4,1,"ค31102","4/4Eng","133"],[5,1,"ค31102","4/3Com","333"],[5,2,"ค31102","4/2Sci","332"],[5,3,"ค31102","4/1Sci","331"],[5,6,"ค31102","4/6Phy","122"]]},{"id":"0408","name":"นางสาวศุภสุตา แสงกงพลี","dept":"คณิตศาสตร์","e":[[1,3,"ค21102","1/2","422"],[1,6,"ค21102","1/7","427"],[1,7,"ค31210","4/2Math","332"],[2,1,"ค31202","4/1Sci","331"],[2,2,"ค31202","4/1Sci","331"],[2,6,"ค31202","4/2Sci","332"],[2,7,"ค31202","4/2Sci","332"],[2,8,"~ชุมนุม","",""],[3,1,"ค21102","1/3","423"],[3,2,"ค21102","1/7","427"],[3,6,"ค31202","4/1Sci","331"],[3,7,"ค21102","1/2","422"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ค21102","1/2","422"],[4,2,"ค21102","1/7","427"],[4,5,"ค21102","1/3","423"],[5,1,"ค21102","1/3","423"],[5,4,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[5,6,"ค31202","4/2Sci","332"],[5,8,"~ค้นคว้าอิสระ ม.6/6","6/6",""]]},{"id":"0409","name":"นางสาวบุณยอร กรุดเงิน","dept":"คณิตศาสตร์","e":[[1,1,"ค33206","6/6Math","236"],[1,2,"ค33206","6/6Math","236"],[1,5,"ค22102","2/1","441"],[1,8,"~ติว ONET ม.3","",""],[2,1,"~ค้นคว้าอิสระ ม.4/2","4/2",""],[2,2,"ค32210","5/6Math","413"],[2,3,"ค22102","2/3","433"],[2,6,"ค22102","2/7","437"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,1,"ค22102","2/1","441"],[3,2,"ค22102","2/3","433"],[3,3,"ค22102","2/5","435"],[3,6,"ค32210","5/6Math","413"],[4,1,"ค22102","2/1","441"],[4,2,"ค22102","2/3","433"],[4,3,"ค22102","2/5","435"],[4,7,"ค22102","2/7","437"],[5,1,"ค22102","2/5","435"],[5,3,"~ค้นคว้าอิสระ ม.5/6","5/6",""],[5,5,"ค22102","2/7","437"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0410","name":"นายเอกรินทร์ โชคสัมฤทธิ์","dept":"คณิตศาสตร์","e":[[1,2,"ค32202","5/6Math","413"],[1,6,"ค33210","6/1Sci","344"],[1,7,"ค33210","6/1Sci","344"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"ค33202","6/6Math","236"],[2,2,"ค33202","6/6Math","236"],[2,6,"ค32202","5/2Sci","335"],[2,7,"ค32202","5/2Sci","335"],[2,8,"~ชุมนุม","",""],[3,1,"ค32202","5/1Sci","334"],[3,2,"ค32202","5/1Sci","334"],[3,3,"~ค้นคว้าอิสระ ม.6/6","6/6",""],[3,6,"ค33202","6/6Math","236"],[3,7,"ค33210","6/1Sci","344"],[3,8,"~ติว ONET ม.3","",""],[4,3,"~ค้นคว้าอิสระ ม.6/6","6/6",""],[4,6,"ค32202","5/6Math","413"],[4,7,"ค32202","5/6Math","413"],[5,2,"ค32202","5/1Sci","334"],[5,3,"ค32202","5/2Sci","335"]]},{"id":"0601","name":"นายธนาวัฒน์ ศรีวสุธากุล","dept":"สุขศึกษาและพลศึกษา","e":[[1,2,"พ23104","3/3","โดม1"],[1,3,"พ23104","3/2","โดม1"],[1,4,"พ32102","5/6Math","117"],[1,8,"~ค้นคว้าอิสระ ม.4/6","4/6",""],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,6,"พ32102","5/1Sci","334"],[2,8,"~ชุมนุม","",""],[3,2,"พ23104","3/4","โดม1"],[3,3,"พ23104","3/6","โดม1"],[3,6,"พ23104","3/7","โดม1"],[3,7,"พ23104","3/1","โดม1"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,6,"พ32102","5/3Chi","134"],[4,7,"พ32102","5/4Com","342"],[4,8,"พ32102","5/2Sci","335"],[5,1,"พ32102","5/5Eng","135"],[5,6,"พ23104","3/8","โดม1"],[5,7,"พ23104","3/5","โดม1"],[5,8,"~ค้นคว้าอิสระ ม.4/6","4/6",""]]},{"id":"0602","name":"นายพิชญุตม์ ขำอิ่ม","dept":"สุขศึกษาและพลศึกษา","e":[[1,5,"พ21104","1/5","สน.หญ้า1"],[1,6,"พ31208","4/6Phy","อเนก1"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,2,"พ32204","5/6Phy","สนามเปตอ"],[2,3,"พ21104","1/3","สน.หญ้า1"],[2,5,"พ21104","1/6","สน.หญ้า1"],[2,8,"~ชุมนุม","",""],[3,3,"พ31208","4/6Phy","อเนก1"],[3,4,"พ31208","4/6Phy","อเนก1"],[3,7,"พ21104","1/8","สน.หญ้า1"],[3,8,"พ21104","1/7","สน.หญ้า1"],[4,6,"พ32204","5/6Phy","สนามเปตอ"],[4,7,"พ32204","5/6Phy","สนามเปตอ"],[4,8,"~ลูกเสือ","",""],[5,2,"พ21104","1/4","สน.หญ้า1"],[5,6,"พ21104","1/2","สน.หญ้า1"],[5,7,"พ21104","1/1","สน.หญ้า1"],[5,8,"~ซ่อมเสริม ม.1/8 (ห้อง 432)","1/8","432"]]},{"id":"0603","name":"นายปฐมพงศ์ พุทธคุณ","dept":"สุขศึกษาและพลศึกษา","e":[[1,3,"พ33202","6/6Math","โรงยิม1"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"พ21102","1/8","432"],[2,1,"พ33202","6/4Com","โรงยิม1"],[2,2,"พ33202","6/2Sci","โรงยิม1"],[2,6,"พ33202","6/3Chi","โรงยิม1"],[2,7,"ส21202","1/7","427"],[2,8,"~ชุมนุม","",""],[3,2,"พ33202","6/1Sci","โรงยิม1"],[3,3,"พ21102","1/6","426"],[4,1,"พ21102","1/7","427"],[4,2,"พ33202","6/5Eng","โรงยิม1"],[4,6,"พ21102","1/4","424"],[4,7,"พ21102","1/3","423"],[4,8,"~ลูกเสือ","",""],[5,3,"พ21102","1/2","422"],[5,6,"พ21102","1/1","421"],[5,7,"พ21102","1/5","425"],[5,8,"~ซ่อมเสริม ม.1/7 (ห้อง 427)","1/7","427"]]},{"id":"0604","name":"นายรังสิมันตุ์ ไปปอ","dept":"สุขศึกษาและพลศึกษา","e":[[1,1,"พ22104","2/8","สน.หญ้า1"],[1,2,"พ32208","5/6Phy","โดม2"],[1,3,"พ32208","5/6Phy","โดม2"],[1,6,"พ22104","2/6","สน.หญ้า1"],[1,7,"พ22104","2/1","สน.หญ้า1"],[2,3,"พ31102","4/2Sci","332"],[2,4,"พ31102","4/5Chi","132"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,5,"พ22104","2/3","สน.หญ้า1"],[3,6,"พ32208","5/6Phy","โดม2"],[4,1,"พ31102","4/3Com","333"],[4,6,"พ31102","4/4Eng","133"],[4,8,"พ31102","4/6Phy","122"],[5,1,"พ22104","2/7","สน.หญ้า1"],[5,2,"พ22104","2/5","สน.หญ้า2"],[5,3,"พ22104","2/4","สน.หญ้า1"],[5,4,"~ค้นคว้าอิสระ ม.5/6","5/6",""],[5,7,"พ22104","2/2","สน.หญ้า2"],[5,8,"พ31102","4/1Sci","331"]]},{"id":"0605","name":"ว่าที่ ร.ต.วัฒนพงศ์ สิมมาทอง","dept":"สุขศึกษาและพลศึกษา","e":[[1,4,"พ31202","4/6Phy","โรงยิม1"],[1,7,"พ22102","2/5","435"],[1,8,"~ซ่อมเสริม ม.2/3 (ห้อง 433)","2/3","433"],[2,3,"พ31202","4/3Com","โรงยิม1"],[2,4,"พ31202","4/1Sci","โรงยิม1"],[2,7,"~ซ่อมเสริม ม.2/3 (ห้อง 433)","2/3","433"],[2,8,"~ชุมนุม","",""],[3,1,"พ22102","2/6","436"],[3,6,"พ31202","4/4Eng","โรงยิม1"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[4,4,"พ31202","4/5Chi","โรงยิม1"],[4,6,"พ22102","2/1","441"],[4,7,"พ22102","2/2","448"],[4,8,"พ31202","4/2Sci","โรงยิม1"],[5,1,"พ22102","2/4","434"],[5,5,"พ22102","2/8","442"],[5,6,"พ22102","2/7","437"],[5,7,"พ22102","2/3","433"]]},{"id":"0607","name":"นายจักรกฤษณ์ กล่องแก้ว","dept":"สุขศึกษาและพลศึกษา","e":[[1,1,"พ32212","5/6Math","โดม1"],[1,2,"พ31204","4/6Phy","อเนก1"],[1,6,"พ32206","5/6Phy","โรงยิม1"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"~ซ่อมเสริม ม.1/5 (ห้อง 425)","1/5","425"],[2,6,"พ32212","5/5Eng","โดม1"],[2,8,"~ชุมนุม","",""],[3,6,"พ31206","4/6Phy","สน.ตะกร้อ"],[3,7,"พ31206","4/6Phy","สน.ตะกร้อ"],[3,8,"พ32212","5/1Sci","โดม1"],[4,3,"พ32212","5/2Sci","โดม2"],[4,4,"พ31206","4/6Phy","สน.ตะกร้อ"],[4,6,"พ32212","5/4Com","โดม1"],[4,8,"~ลูกเสือ","",""],[5,1,"พ31204","4/6Phy","อเนก1"],[5,2,"พ31204","4/6Phy","อเนก1"],[5,3,"พ32206","5/6Phy","โรงยิม1"],[5,4,"พ32206","5/6Phy","โรงยิม1"],[5,6,"พ32212","5/3Chi","โดม2"]]},{"id":"0608","name":"นางสาวสรัญญา สมรื่น","dept":"สุขศึกษาและพลศึกษา","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,5,"พ23102","3/5","444"],[2,1,"พ23102","3/8","447"],[2,3,"พ33102","6/3Chi","136"],[2,4,"พ33102","6/5Eng","137"],[2,7,"พ33102","6/4Com","138"],[2,8,"~ชุมนุม","",""],[3,1,"พ23102","3/7","446"],[3,6,"พ23102","3/4","443"],[3,8,"พ33102","6/2Sci","343"],[4,1,"พ23102","3/3","345"],[4,3,"พ23102","3/6","445"],[4,6,"พ33102","6/6Math","236"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,2,"พ23102","3/1","336"],[5,5,"พ23102","3/2","346"],[5,8,"พ33102","6/1Sci","344"]]},{"id":"0321","name":"นางสาววาสนา ล่าลับ","dept":"คอมพิวเตอร์","e":[[1,1,"ว22202","2/1","438"],[1,2,"ว22202","2/1","438"],[1,8,"~ซ่อมเสริม ม.2/4 (ห้อง 434)","2/4","434"],[2,1,"ว22202","2/2","438"],[2,2,"ว22202","2/2","438"],[2,5,"ว22202","2/3","438"],[2,6,"ว22202","2/3","438"],[2,8,"~ชุมนุม","",""],[3,1,"ว22202","2/4","438"],[3,2,"ว22202","2/4","438"],[3,5,"ว22202","2/5","438"],[3,6,"ว22202","2/5","438"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ซ่อมเสริม ม.2/4 (ห้อง 434)","2/4","434"],[4,1,"ว22202","2/6","438"],[4,2,"ว22202","2/6","438"],[4,5,"ว22202","2/7","438"],[4,6,"ว22202","2/7","438"],[4,8,"~ลูกเสือ","",""],[5,1,"ว22202","2/8","438"],[5,2,"ว22202","2/8","438"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0322","name":"นายอุดม ทองผาย","dept":"คอมพิวเตอร์","e":[[1,1,"ว32208","5/5Eng","431"],[1,2,"ว32208","5/5Eng","431"],[1,3,"ว32208","5/1Sci","431"],[1,4,"ว32208","5/1Sci","431"],[1,7,"ว32212","5/4Com","341"],[1,8,"~ติว ONET ม.3","",""],[2,3,"ว32208","5/6Math","431"],[2,4,"ว32208","5/6Math","431"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,3,"ว31208","4/3Com","431"],[3,4,"ว31208","4/3Com","431"],[3,7,"ว33214","6/4Com","131"],[3,8,"ว33214","6/4Com","131"],[4,3,"ว32208","5/3Chi","431"],[4,4,"ว32208","5/3Chi","431"],[4,7,"ว31208","4/3Com","431"],[4,8,"ว31208","4/3Com","431"],[5,3,"ว33214","6/4Com","131"],[5,4,"ว33214","6/4Com","131"],[5,7,"ว32212","5/4Com","131"],[5,8,"ว32212","5/4Com","131"]]},{"id":"0323","name":"นายฉลอง คุณประทุม","dept":"คอมพิวเตอร์","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,5,"ว23202","3/1","431"],[1,6,"ว23202","3/1","431"],[1,8,"~ติว ONET ม.3","",""],[2,1,"ว23202","3/4","431"],[2,2,"ว23202","3/4","431"],[2,5,"ว23202","3/3","431"],[2,6,"ว23202","3/3","431"],[2,8,"~ชุมนุม","",""],[3,1,"ว23202","3/2","431"],[3,2,"ว23202","3/2","431"],[3,5,"ว23202","3/5","431"],[3,6,"ว23202","3/5","431"],[3,8,"~ติว ONET ม.3","",""],[4,1,"ว23202","3/6","431"],[4,2,"ว23202","3/6","431"],[4,5,"ว23202","3/7","431"],[4,6,"ว23202","3/7","431"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"ว23202","3/8","431"],[5,2,"ว23202","3/8","431"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0324","name":"นางสาวพันตรี เหล่าภูทอง","dept":"คอมพิวเตอร์","e":[[1,1,"ว33212","6/1Sci","341"],[1,2,"ว33212","6/1Sci","341"],[1,3,"ว33212","6/2Sci","341"],[1,4,"ว33212","6/2Sci","341"],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,6,"ว33216","6/4Com","131"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,1,"ว33212","6/3Jap","131"],[3,2,"ว33212","6/3Jap","131"],[3,3,"ว33216","6/4Com","131"],[3,4,"ว33216","6/4Com","131"],[3,8,"~ค้นคว้าอิสระ ม.5/4","5/4",""],[4,1,"ว33212","6/4Com","131"],[4,2,"ว33212","6/4Com","131"],[4,3,"ว33212","6/5Eng","131"],[4,4,"ว33212","6/5Eng","131"],[5,1,"ว33212","6/6Math","131"],[5,2,"ว33212","6/6Math","131"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0325","name":"นายภาณุพงศ์ รอดเคลือ","dept":"คอมพิวเตอร์","e":[[1,3,"ว31215","4/1Sci","438"],[1,4,"ว31215","4/1Sci","438"],[1,6,"ว31102","4/3Com","438"],[1,7,"ว31102","4/3Com","438"],[1,8,"ว31210","4/3Com","438"],[2,3,"ว31102","4/6Phy","438"],[2,4,"ว31102","4/6Phy","438"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,3,"ว31215","4/2Sci","438"],[3,4,"ว31215","4/2Sci","438"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,3,"ว31102","4/4Eng","438"],[4,4,"ว31102","4/4Eng","438"],[4,6,"~ค้นคว้าอิสระ ม.4/3","4/3",""],[5,3,"ว31102","4/5Chi","438"],[5,4,"ว31102","4/5Chi","438"],[5,6,"ว31210","4/3Com","438"],[5,7,"ว31210","4/3Com","438"],[5,8,"ส31214","4/3Com","438"]]},{"id":"0326","name":"นายกฤษณ์ สอนดี","dept":"คอมพิวเตอร์","e":[[1,1,"~ประชุมบริหาร","",""],[1,2,"~ประชุมบริหาร","",""],[1,5,"ว21202","1/1","341"],[1,6,"ว21202","1/1","341"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[2,1,"ว21202","1/2","341"],[2,2,"ว21202","1/2","341"],[2,5,"ว21202","1/3","341"],[2,6,"ว21202","1/3","341"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"ว21202","1/4","341"],[3,2,"ว21202","1/4","341"],[3,5,"ว21202","1/5","341"],[3,6,"ว21202","1/5","341"],[3,8,"~ซ่อมเสริม ม.1/3 (ห้อง 423)","1/3","423"],[4,5,"ว21202","1/6","341"],[4,6,"ว21202","1/6","341"],[4,8,"~ลูกเสือ","",""],[5,1,"ว21202","1/7","341"],[5,2,"ว21202","1/7","341"],[5,5,"ว21202","1/8","341"],[5,6,"ว21202","1/8","341"],[5,8,"~ซ่อมเสริม ม.1/3 (ห้อง 423)","1/3","423"]]},{"id":"0327","name":"นายชัยรินทร์ ยศธนากิตติภาคย์","dept":"คอมพิวเตอร์","e":[[1,1,"ว33218","6/4Com","131"],[1,2,"ว33218","6/4Com","131"],[1,3,"ว32214","5/4Com","131"],[1,6,"ว32210","5/4Com","131"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"ว32214","5/4Com","131"],[2,2,"ว32214","5/4Com","131"],[2,3,"ว32210","5/4Com","131"],[2,4,"ว32210","5/4Com","131"],[2,8,"~ชุมนุม","",""],[3,3,"ว32208","5/2Sci","341"],[3,4,"ว32208","5/2Sci","341"],[3,6,"~ค้นคว้าอิสระ ม.6/4","6/4",""],[3,7,"ว31212","4/3Com","431"],[3,8,"~ติว ONET ม.3","",""],[4,3,"ว31212","4/3Com","341"],[4,4,"ว31212","4/3Com","341"],[4,7,"~ค้นคว้าอิสระ ม.6/4","6/4",""],[4,8,"~ค้นคว้าอิสระ ม.6/4","6/4",""],[5,3,"ว32208","5/4Com","431"],[5,4,"ว32208","5/4Com","431"],[5,8,"~ค้นคว้าอิสระ ม.6/4","6/4",""]]},{"id":"0901","name":"นายภูริภัทร พรหมพินิจ","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ21102","1/5","425"],[1,5,"อ21102","1/7","427"],[1,6,"อ21102","1/3","423"],[2,1,"อ32208","5/5Eng","135"],[2,2,"อ21102","1/7","427"],[2,3,"อ21102","1/1","421"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,1,"อ32208","5/5Eng","135"],[3,2,"อ21102","1/1","421"],[3,7,"อ21102","1/5","425"],[3,8,"~ค้นคว้าอิสระ ม.6/5","6/5",""],[4,1,"อ21102","1/1","421"],[4,2,"อ21102","1/3","423"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"อ21102","1/5","425"],[5,2,"อ21102","1/3","423"],[5,5,"อ21102","1/7","427"]]},{"id":"0902","name":"นางสาวกรกนก วงศ์อินทร์อยู่","dept":"ภาษาต่างประเทศ","e":[[1,1,"อ21102","1/4","424"],[1,6,"อ21102","1/8","432"],[1,7,"~กิจกรรมสาธารณะ ม.1","",""],[1,8,"อ21102","1/6","426"],[2,2,"อ21102","1/8","432"],[2,3,"อ21102","1/6","426"],[2,6,"อ21102","1/4","424"],[2,7,"ส21202","1/2","422"],[2,8,"~ชุมนุม","",""],[3,1,"~ค้นคว้าอิสระ ม.6/6","6/6",""],[3,3,"อ33204","6/5Eng","137"],[3,6,"อ21102","1/2","422"],[3,7,"อ21102","1/6","426"],[4,2,"อ21102","1/4","424"],[4,3,"อ21102","1/8","432"],[4,6,"อ21102","1/2","422"],[4,8,"~ลูกเสือ","",""],[5,6,"อ33204","6/5Eng","137"],[5,7,"อ21102","1/2","422"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0903","name":"นางสาวจริยา บุญธรรม","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ22102","2/7","437"],[1,3,"อ22102","2/1","441"],[1,6,"อ22102","2/5","435"],[1,7,"อ22102","2/3","433"],[1,8,"อ32202","5/1Sci","334"],[2,1,"อ22102","2/3","433"],[2,3,"อ22102","2/7","437"],[2,8,"~ชุมนุม","",""],[3,1,"อ22102","2/5","435"],[3,6,"อ32202","5/1Sci","334"],[3,7,"~กิจกรรมสาธารณะ ม.2","",""],[3,8,"~ติว ONET ม.3","",""],[4,1,"อ22102","2/5","435"],[4,3,"อ22102","2/1","441"],[4,7,"อ22102","2/3","433"],[4,8,"~ลูกเสือ","",""],[5,3,"อ22102","2/7","437"],[5,7,"อ22102","2/1","441"],[5,8,"~ซ่อมเสริม ม.2/1 (ห้อง 441)","2/1","441"]]},{"id":"0904","name":"นางสาวอิสริยา ศรีหะราช","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ22102","2/2","448"],[1,3,"อ32210","5/5Eng","135"],[1,4,"อ32210","5/5Eng","135"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,2,"อ22102","2/6","436"],[2,3,"อ22102","2/4","434"],[2,5,"อ22102","2/8","442"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,2,"อ22102","2/6","436"],[3,3,"อ22102","2/4","434"],[3,6,"อ32210","5/5Eng","135"],[3,7,"อ31210","4/4Eng","133"],[4,1,"อ22102","2/4","434"],[4,2,"อ31210","4/4Eng","133"],[4,5,"อ22102","2/2","448"],[4,6,"อ22102","2/8","442"],[5,1,"อ22102","2/2","448"],[5,2,"อ22102","2/6","436"],[5,3,"อ22102","2/8","442"],[5,8,"~ค้นคว้าอิสระ ม.6/5","6/5",""]]},{"id":"0905","name":"นางสาวปรัชญา ทรงบรรพต","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ23102","3/4","443"],[1,6,"อ32202","5/3Chi","134"],[1,7,"อ32202","5/5Eng","135"],[1,8,"~ติว ONET ม.3","",""],[2,1,"~ประชุมวิชาการ","",""],[2,2,"~ประชุมวิชาการ","",""],[2,5,"อ23102","3/8","447"],[2,6,"อ31208","4/4Eng","133"],[2,7,"อ31208","4/4Eng","133"],[2,8,"~ชุมนุม","",""],[3,1,"อ23102","3/8","447"],[3,2,"อ32202","5/5Eng","135"],[3,3,"อ32202","5/3Chi","134"],[3,7,"อ32202","5/6Math","117"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,3,"อ23102","3/4","443"],[4,5,"อ23102","3/8","447"],[4,7,"~ค้นคว้าอิสระ ม.4/4","4/4",""],[5,1,"อ23102","3/4","443"],[5,2,"อ32202","5/6Math","117"],[5,7,"~ค้นคว้าอิสระ ม.4/4","4/4",""]]},{"id":"0906","name":"นายศรุติวงศ์ ลาภวงศ์","dept":"ภาษาต่างประเทศ","e":[[1,1,"อ23102","3/7","446"],[1,3,"อ23102","3/1","336"],[1,7,"อ23102","3/5","444"],[2,1,"อ33206","6/5Eng","137"],[2,2,"อ23102","3/3","345"],[2,6,"อ23102","3/7","446"],[2,8,"~ชุมนุม","",""],[3,1,"อ23102","3/3","345"],[3,3,"อ23102","3/1","336"],[3,7,"อ23102","3/5","444"],[3,8,"~ติว ONET ม.3","",""],[4,2,"อ23102","3/1","336"],[4,3,"อ23102","3/5","444"],[4,6,"อ23102","3/3","345"],[4,7,"~กิจกรรมสาธารณะ ม.3","",""],[4,8,"~ลูกเสือ","",""],[5,1,"อ33206","6/5Eng","137"],[5,3,"~ค้นคว้าอิสระ ม.4/4","4/4",""],[5,6,"อ23102","3/7","446"]]},{"id":"0907","name":"นางสาวอุมาพร ช้อยสำนาค","dept":"ภาษาต่างประเทศ","e":[[1,1,"อ23102","3/2","346"],[1,2,"อ31202","4/3Com","333"],[1,6,"อ31202","4/2Math","332"],[1,8,"~ติว ONET ม.3","",""],[2,1,"อ31202","4/5Chi","132"],[2,2,"อ33210","6/5Eng","137"],[2,5,"อ23102","3/6","445"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,5,"อ23102","3/6","445"],[3,6,"อ31202","4/3Com","333"],[3,7,"อ31204","4/2Sci","332"],[4,1,"อ33210","6/5Eng","137"],[4,3,"อ23102","3/2","346"],[4,7,"อ31204","4/2Sci","332"],[4,8,"อ31204","4/1Sci","331"],[5,1,"อ31202","4/5Chi","132"],[5,3,"อ23102","3/2","346"],[5,4,"อ31204","4/1Sci","331"],[5,7,"อ23102","3/6","445"],[5,8,"~ค้นคว้าอิสระ ม.5/5","5/5",""]]},{"id":"0908","name":"นายภัทรดิฐ ลิ่มหลัก","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ31102","4/4Eng","133"],[1,3,"อ33208","6/5Eng","137"],[1,4,"อ33208","6/5Eng","137"],[1,6,"อ31102","4/1Sci","331"],[1,7,"~ค้นคว้าอิสระ ม.5/3","5/3",""],[1,8,"~ติว ONET ม.3","",""],[2,1,"อ31102","4/6Phy","122"],[2,2,"อ31102","4/3Com","333"],[2,6,"อ33208","6/5Eng","137"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,1,"อ31102","4/5Chi","132"],[3,2,"อ31102","4/4Eng","133"],[3,8,"อ31102","4/2Sci","332"],[4,2,"อ31102","4/3Com","333"],[4,3,"อ31102","4/1Sci","331"],[4,4,"อ31102","4/2Sci","332"],[4,7,"อ31102","4/6Phy","122"],[4,8,"อ31102","4/5Chi","132"]]},{"id":"0909","name":"นางสาววรารัตน์ สุราจร","dept":"ภาษาต่างประเทศ","e":[[1,2,"อ32102","5/3Chi","134"],[1,7,"อ33202","6/6Math","236"],[2,2,"อ32102","5/5Eng","135"],[2,3,"อ33202","6/4Com","138"],[2,4,"อ33202","6/2Sci","343"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,2,"อ32202","5/4Com","342"],[3,3,"อ33202","6/2Sci","343"],[3,4,"อ33202","6/6Math","236"],[3,7,"อ32202","5/2Sci","335"],[3,8,"~ติว ONET ม.3","",""],[4,1,"อ32102","5/3Chi","134"],[4,3,"อ32202","5/4Com","342"],[4,4,"อ32102","5/1Sci","334"],[4,8,"~ค้นคว้าอิสระ ม.5/5","5/5",""],[5,3,"อ32102","5/1Sci","334"],[5,4,"อ32202","5/2Sci","335"],[5,6,"อ32102","5/5Eng","135"],[5,7,"อ33202","6/4Com","138"],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0910","name":"นางสาวสุธาทิพย์ สิถิลวัน","dept":"ภาษาต่างประเทศ","e":[[1,1,"อ31202","4/4Eng","133"],[1,2,"อ33202","6/5Eng","137"],[1,3,"อ31202","4/6Phy","122"],[1,7,"อ32102","5/6Math","117"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"อ31202","4/4Eng","133"],[2,2,"อ33202","6/1Sci","344"],[2,3,"อ32102","5/2Sci","335"],[2,7,"~ติว ONET ม.3","",""],[2,8,"~ชุมนุม","",""],[3,3,"อ33202","6/3Chi","136"],[3,4,"อ33202","6/5Eng","137"],[3,7,"อ32102","5/4Com","342"],[3,8,"อ32102","5/2Sci","335"],[4,4,"อ32102","5/4Com","342"],[4,6,"อ31202","4/6Phy","122"],[4,7,"~ค้นคว้าอิสระ ม.6/6","6/6",""],[4,8,"~ค้นคว้าอิสระ ม.6/6","6/6",""],[5,4,"อ33202","6/3Chi","136"],[5,6,"อ32102","5/6Math","117"],[5,7,"อ33202","6/1Sci","344"]]},{"id":"0911","name":"นางสาวดารณี ปราบชะนะ","dept":"ภาษาต่างประเทศ","e":[[1,3,"อ31206","4/4Eng","133"],[1,4,"อ31206","4/4Eng","133"],[1,7,"อ33102","6/4Com","138"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"อ33102","6/2Sci","343"],[2,3,"อ31206","4/4Eng","133"],[2,4,"อ33102","6/3Chi","136"],[2,7,"อ33102","6/6Math","236"],[2,8,"~ชุมนุม","",""],[3,2,"อ33102","6/5Eng","137"],[3,4,"อ32206","5/5Eng","135"],[3,6,"อ33102","6/1Sci","344"],[3,7,"อ33102","6/6Math","236"],[4,2,"อ33102","6/3Chi","136"],[4,3,"อ33206","5/5Eng","135"],[4,4,"อ33102","6/4Com","138"],[4,6,"อ33102","6/1Sci","344"],[5,2,"อ33102","6/5Eng","137"],[5,4,"อ33102","6/2Sci","343"],[5,7,"~ค้นคว้าอิสระ ม.6/5","6/5",""],[5,8,"~ติว ONET ม.3","",""]]},{"id":"0912","name":"นางสาวธนัชมนว์ เอี่ยมละออ","dept":"ภาษาต่างประเทศ","e":[[1,1,"จ23202","3/4","443"],[1,2,"จ23202","3/8","447"],[1,3,"จ23202","3/6","445"],[1,6,"จ31202","4/5Chi","114"],[1,7,"จ31202","4/5Chi","114"],[1,8,"~ค้นคว้าอิสระ ม.4/5","4/5",""],[2,2,"ส31214","4/5Chi","132"],[2,3,"จ32202","5/3Chi","114"],[2,4,"จ32202","5/3Chi","114"],[2,8,"~ชุมนุม","",""],[3,1,"จ32202","5/3Chi","114"],[3,2,"จ32202","5/3Chi","114"],[3,3,"จ31202","4/5Chi","114"],[3,4,"จ31202","4/5Chi","114"],[3,7,"จ23202","3/2","346"],[3,8,"~บำเพ็ญประโยชน์ ม.4","",""],[4,1,"จ31202","4/5Chi","114"],[4,2,"จ31202","4/5Chi","114"],[5,3,"จ32202","5/3Chi","114"],[5,4,"จ32202","5/3Chi","114"],[5,6,"~ค้นคว้าอิสระ ม.4/5","4/5",""]]},{"id":"0913","name":"นางสาวสุภวรรณ บุดดีคำ","dept":"ภาษาต่างประเทศ","e":[[1,1,"จ32204","5/3Chi","114"],[1,2,"จ31204","4/5Chi","114"],[1,3,"จ33202","6/3Chi","114"],[1,4,"จ33202","6/3Chi","114"],[1,5,"จ23202","3/7","446"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"จ33202","6/3Chi","114"],[2,2,"จ33202","6/3Chi","114"],[2,5,"จ23202","3/5","444"],[2,6,"จ32204","5/3Chi","114"],[2,8,"~ชุมนุม","",""],[3,5,"จ23202","3/3","345"],[3,6,"จ31204","4/5Chi","114"],[4,3,"จ33204","6/3Chi","114"],[4,4,"จ33204","6/3Chi","114"],[4,5,"จ23202","3/1","336"],[4,8,"~ค้นคว้าอิสระ ม.6/3","6/3",""],[5,1,"จ33202","6/3Chi","114"],[5,2,"จ33202","6/3Chi","114"],[5,7,"~ประชุมหัวหน้าระดับ","",""],[5,8,"~ประชุมหัวหน้าระดับ","",""]]},{"id":"0914","name":"นางสาวญาณิศา เกียรติสังวร","dept":"ภาษาต่างประเทศ","e":[[1,3,"ญ33202","6/3Jap","115"],[1,4,"ญ33202","6/3Jap","115"],[1,8,"~บำเพ็ญประโยชน์ ม.6","",""],[2,1,"ญ33202","6/3Jap","115"],[2,2,"ญ33202","6/3Jap","115"],[2,3,"ญ32202","5/3Jap","115"],[2,4,"ญ32202","5/3Jap","115"],[2,8,"~ชุมนุม","",""],[3,1,"ญ32202","5/3Jap","115"],[3,2,"ญ32202","5/3Jap","115"],[3,5,"ญ23202","3/7","446"],[3,8,"~ค้นคว้าอิสระ ม.6/3","6/3",""],[4,5,"ญ23202","3/3","345"],[4,6,"ญ23202","3/1","336"],[5,1,"ญ33202","6/3Jap","115"],[5,2,"ญ33202","6/3Jap","115"],[5,3,"ญ32202","5/3Jap","115"],[5,4,"ญ32202","5/3Jap","115"],[5,5,"ญ23202","3/5","444"],[5,8,"~ค้นคว้าอิสระ ม.6/3","6/3",""]]},{"id":"0915","name":"นายภูรินทร์ มะลิหอม","dept":"ภาษาต่างประเทศ","e":[[1,1,"ญ32204","5/3Jap","115"],[1,2,"ญ31204","4/5Jap","115"],[1,6,"ญ31202","4/5Jap","115"],[1,7,"ญ31202","4/5Jap","115"],[2,1,"ญ23202","3/2","346"],[2,6,"ญ32204","5/3Jap","115"],[2,7,"~บำเพ็ญประโยชน์ ม.5","",""],[2,8,"~ชุมนุม","",""],[3,3,"ญ31202","4/5Jap","115"],[3,4,"ญ31202","4/5Jap","115"],[3,6,"ญ31204","4/5Jap","115"],[3,7,"~ค้นคว้าอิสระ ม.6/3","6/3",""],[4,1,"ญ31202","4/5Jap","115"],[4,2,"ญ31202","4/5Jap","115"],[4,3,"ญ33204","6/3Jap","115"],[4,4,"ญ33204","6/3Jap","115"],[4,7,"~ค้นคว้าอิสระ ม.6/3","6/3",""],[5,5,"ญ23202","3/4","443"],[5,6,"ญ23202","3/6","445"],[5,7,"ญ23202","3/8","447"],[5,8,"~ค้นคว้าอิสระ ม.5/3","5/3",""]]},{"id":"0921","name":"ENG1","dept":"ภาษาต่างประเทศ","e":[[1,1,"ENG1","1/4","424"],[1,2,"ENG1","1/5","425"],[1,7,"ENG1","3/5","444"],[1,8,"ENG1","5/6Math","117"],[2,2,"ENG1","1/7","427"],[2,3,"ENG1","1/6","426"],[2,5,"ENG1","3/6","445"],[2,6,"ENG1","5/4Com","342"],[3,1,"ENG1","3/8","447"],[3,3,"ENG1","3/1","336"],[3,6,"ENG1","5/1Sci","334"],[3,7,"ENG1","5/2Sci","335"],[4,1,"ENG1","1/1","421"],[4,3,"ENG1","1/8","432"],[4,6,"ENG1","3/3","345"],[4,7,"ENG1","5/5Eng","135"],[4,8,"ENG1","5/3Chi","134"],[5,1,"ENG1","3/4","443"],[5,2,"ENG1","1/3","423"],[5,3,"ENG1","3/2","346"],[5,6,"ENG1","3/7","446"],[5,7,"ENG1","1/2","422"]]},{"id":"0922","name":"ENG2","dept":"ภาษาต่างประเทศ","e":[[1,2,"ENG2","2/2","448"],[1,6,"ENG2","2/5","435"],[1,7,"Ind.Study","6/5Eng","137"],[1,8,"ENG2","4/4Eng","133"],[2,1,"ENG2","2/3","433"],[2,2,"ENG2","6/1Sci","344"],[2,5,"ENG2","2/8","442"],[2,6,"ENG2","4/6Phy","122"],[2,7,"ENG2","4/5Chi","132"],[3,2,"ENG2","2/6","436"],[3,3,"ENG2","6/2Sci","343"],[3,7,"ENG2","4/2Sci","332"],[3,8,"ENG2","6/6Math","236"],[4,1,"ENG2","2/4","434"],[4,3,"ENG2","2/1","441"],[4,7,"ENG2","6/5Eng","137"],[4,8,"ENG2","4/1Sci","331"],[5,1,"ENG2","6/4Com","138"],[5,3,"ENG2","2/7","437"],[5,4,"ENG2","4/3Com","333"],[5,6,"ENG2","6/3Chi","136"],[5,7,"Ind.Study","5/5Eng","135"]]}];
+const HUE={'ภาษาไทย':10,'คณิตศาสตร์':205,'วิทยาศาสตร์':135,'คอมพิวเตอร์':178,'สังคมศึกษาฯ':30,'สุขศึกษาและพลศึกษา':85,'ศิลปะ':345,'การงานอาชีพ':48,'ภาษาต่างประเทศ':225,'แนะแนว':290};
+const PRIORITY_DEPT='ภาษาต่างประเทศ';
+const ENG_DEPT='ครูต่างชาติ (ENG)';
+const prio=t=>t.dept===PRIORITY_DEPT?0:1;
+HUE[ENG_DEPT]=255;
+const DEPT_ORDER=[ENG_DEPT,PRIORITY_DEPT,...Object.keys(HUE).filter(k=>k!==PRIORITY_DEPT&&k!==ENG_DEPT)];
+const COMB_LIMIT=2;
+const DAYS=['','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'];
+const DAYS_S=['','จ.','อ.','พ.','พฤ.','ศ.'];
+const TIMES=[null,['08.50','09.40'],['09.40','10.30'],['10.30','11.20'],['11.20','12.10'],['12.10','13.00'],['13.00','13.50'],['13.50','14.40'],['14.40','15.30'],['15.30','16.20']];
+const TH_MONTHS=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_MON_S=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=n=>n.replace(/^(นางสาว|นาง|นาย|ว่าที่ ร\.ต\.หญิง|ว่าที่ ร\.ต\.)/,'');
+const baseCls=c=>(c.match(/^\d\/\d+/)||[c])[0];
+const clsDisp=c=>{const m=(c||'').match(/^(\d\/\d+)(.*)$/);return m?'ม.'+m[1]+(m[2]?' '+m[2]:''):c};
+const roomDisp=r=>!r?'':/^\d+$/.test(r)?'ห้อง '+r:r;
+
+/* ---------- model ---------- */
+const T=DATA.filter(t=>!/^ENG\d/.test(t.name)).map(t=>{
+  const slots={};
+  for(const [d,p,code,cls,room] of t.e){
+    const isIS=code.startsWith('~ค้นคว้าอิสระ');
+    // คาบค้นคว้าอิสระสำคัญเท่าคาบสอน: นับเป็นคาบสอน ต้องจัดสอนแทน แลกคาบได้
+    const e=isIS?{d,p,code:'ค้นคว้าอิสระ',cls,room,kind:'class',is:true}:code[0]==='~'?{d,p,label:code.slice(1),cls,room,kind:'act'}:{d,p,code,cls,room,kind:'class'};
+    (slots[d+'-'+p]=slots[d+'-'+p]||[]).push(e);
+  }
+  const classes=new Set(t.e.filter(x=>(x[2][0]!=='~'||x[2].startsWith('~ค้นคว้าอิสระ'))&&x[3]).map(x=>baseCls(x[3])));
+  return {id:t.id,name:t.name,short:strip(t.name),dept:t.dept,slots,classes};
+}).sort((a,b)=>prio(a)-prio(b)||a.id.localeCompare(b.id));
+const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+// ENG1/ENG2: native-speaker sessions; when one sits in the same period, class and room as a Thai teacher, that period needs no substitute by default
+const ENG=DATA.filter(t=>/^ENG\d/.test(t.name)).map(t=>({id:t.id,name:t.name,entries:t.e.map(([d,p,code,cls,room])=>({d,p,code,cls,room}))}));
+// ENG1/ENG2 as selectable (absent) teachers — kept out of T so they never appear as substitutes
+const ENGT=ENG.map(g=>{const slots={};for(const x of g.entries)(slots[x.d+'-'+x.p]=slots[x.d+'-'+x.p]||[]).push({...x,kind:'class'});
+  return {id:g.id,name:g.name+' (ครูต่างชาติ)',short:g.name,dept:ENG_DEPT,slots,classes:new Set(g.entries.map(x=>baseCls(x.cls))),eng:true}});
+for(const t of ENGT)byId[t.id]=t;
+const ALLT=[...ENGT,...T];
+function engFor(d,p,cls,room,date){const away=date?absentOn(date):null;for(const g of ENG){if(away&&away.has(g.id))continue;for(const x of g.entries)if(x.d===d&&x.p===p&&baseCls(x.cls)===baseCls(cls)&&x.room===room)return {who:g.name,id:g.id,code:x.code}}return null}
+// the Thai teacher who shares period, class and room with an ENG session
+function engPartner(d,p,cls,room){for(const t of T)for(const e of (t.slots[d+'-'+p]||[]))if(e.kind==='class'&&baseCls(e.cls)===baseCls(cls)&&e.room===room)return {t,e};return null}
+const busy=(t,d,p)=>!!t.slots[d+'-'+p];
+const teachingOf=(t,d)=>{const o=[];for(let p=1;p<=8;p++)for(const e of (t.slots[d+'-'+p]||[]))if(e.kind==='class')o.push(e);return o};
+const sortCls=(x,y)=>{const [a1,a2]=x.split('/').map(Number),[b1,b2]=y.split('/').map(Number);return a1-b1||a2-b2};
+const CLASSES=[...new Set(T.flatMap(t=>Object.values(t.slots).flat().filter(e=>e.kind==='class').map(e=>baseCls(e.cls))))].sort(sortCls);
+const ROOMS=[...new Set(T.flatMap(t=>Object.values(t.slots).flat().filter(e=>e.kind==='class'&&e.room).map(e=>e.room)))].sort((a,b)=>{const na=/^\d+$/.test(a),nb=/^\d+$/.test(b);return na&&nb?a-b:na?-1:nb?1:a.localeCompare(b,'th')});
+
+/* ---------- dates ---------- */
+const iso=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const parse=s=>new Date(s+'T12:00:00');
+function todayISO(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date())}
+function nextSchoolDay(s){const d=parse(s);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return iso(d)}
+const weekday=s=>{const g=parse(s).getDay();return g>=1&&g<=5?g:0};
+function mondayOf(s){const d=parse(s);const g=d.getDay();d.setDate(d.getDate()-((g+6)%7));return iso(d)}
+function addDays(s,n){const d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+const dateOfWeekday=(s,wd)=>addDays(mondayOf(s),wd-1);
+function thaiDate(s){const d=parse(s);return `${d.getDate()} ${TH_MONTHS[d.getMonth()]} ${d.getFullYear()+543}`}
+function shortDate(s){const d=parse(s);return `${d.getDate()} ${TH_MON_S[d.getMonth()]}`}
+
+/* ---------- storage ---------- */
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RKEY='wnm-sub-records-v1';
+let REC=store.get(RKEY)||[];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- effective schedule for a date ---------- */
+// base entries of a weekday, then records of that date applied on top
+const effCache={};
+function invalidate(){for(const k in effCache)delete effCache[k]}
+function recsFor(date){return REC.filter(r=>r.date===date||(r.kind==='swap'&&r.date2===date))}
+function absentOn(date){const s=new Set();for(const r of REC)if(r.date===date&&r.kind!=='swap')s.add(r.absent);return s}
+function eff(date){
+  if(effCache[date])return effCache[date];
+  const d=weekday(date);const out=[];
+  if(d){
+    for(const t of ALLT)for(let p=1;p<=9;p++)for(const e of (t.slots[d+'-'+p]||[]))out.push({...e,tid:t.id,orig:t.id});
+    for(const r of recsFor(date)){
+      if(r.kind==='swap'){
+        const legs=[];
+        if(r.date===date)legs.push([r.p,r.absent,r.by,r.code2,r.room]);
+        if(r.date2===date)legs.push([r.p2,r.by,r.absent,r.code,r.room2]);
+        for(const [p,from,to,code,room] of legs){
+          const e=out.find(x=>x.p===p&&x.tid===from&&x.kind==='class'&&!x.moved&&!x.via);
+          if(e){e.moved=true;out.push({d,p,code,cls:e.cls,room,kind:'class',tid:to,orig:from,via:'swap',rec:r})}
+        }
+      }else{
+        const e=out.find(x=>x.p===r.p&&x.tid===r.absent&&x.kind==='class'&&!x.moved);
+        if(e){e.moved=true;out.push({...e,tid:r.by,orig:r.absent,via:r.kind,rec:r,moved:false})}
+      }
+    }
+  }
+  return effCache[date]=out;
+}
+// slots a teacher is occupied on a date (after records), p 1..8
+function effBusy(t,date,p){return eff(date).some(e=>e.tid===t.id&&e.p===p&&!e.moved)}
+function combOn(date,id){return REC.filter(r=>r.date===date&&r.kind==='comb'&&r.by===id).length}
+function loadOn(t,date){let c=0,a=0,s=0;const seen=new Set();
+  for(const e of eff(date)){if(e.tid!==t.id||e.moved||e.p>8)continue;
+    if(e.via==='sub'||e.via==='swap'){if(!seen.has(e.p)){s++;seen.add(e.p)}continue}
+    if(e.via==='comb')continue;
+    if(seen.has(e.p))continue;seen.add(e.p);
+    if(e.kind==='class')c++;else a++}
+  const cb=combOn(date,t.id);
+  return {c,a,s,cb,total:c+a+s+cb}}
+function isBreak(t,date,p){const b=q=>effBusy(t,date,q);return (p===4&&b(3)&&b(5))||(p===5&&b(4)&&b(6))}
+
+/* ---------- rooms ---------- */
+const isRoomNo=r=>/^\d{3}$/.test(r||'');
+const building=r=>isRoomNo(r)?r[0]:null;
+const floorOf=r=>isRoomNo(r)?r[1]:null;
+
+/* ---------- candidates ---------- */
+function candidatesFor(abs,date,p,cls){
+  const out=[];out.breaks=0;const away=absentOn(date);
+  for(const t of T){
+    if(t.id===abs.id||away.has(t.id)||effBusy(t,date,p))continue;
+    if(isBreak(t,date,p)){out.breaks++;continue}
+    const L=loadOn(t,date);
+    const knowsClass=t.classes.has(baseCls(cls)), sameDept=t.dept===abs.dept;
+    const adjacent=effBusy(t,date,p-1)&&effBusy(t,date,p+1);
+    out.push({t,L,load:L.total,knowsClass,sameDept,adjacent,score:(knowsClass?30:0)+(sameDept?20:0)});
+  }
+  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.load-b.load||b.score-a.score||a.t.id.localeCompare(b.t.id));
+}
+function combineFor(abs,date,p,e){
+  const b=building(e.room);if(!b)return [];
+  const out=[];const away=absentOn(date);
+  for(const t of T){
+    if(t.id===abs.id||away.has(t.id))continue;
+    const here=eff(date).filter(x=>x.tid===t.id&&x.p===p&&!x.moved);
+    if(here.length!==1||here[0].kind!=='class')continue;
+    const own=here[0];
+    if(building(own.room)!==b||own.room===e.room)continue;
+    const sameFloor=floorOf(own.room)===floorOf(e.room);
+    const dist=sameFloor?Math.abs(+own.room-+e.room):99;
+    const L=loadOn(t,date);
+    out.push({t,own,L,load:L.total,sameFloor,dist,sameGrade:baseCls(own.cls)[0]===baseCls(e.cls)[0],knowsClass:t.classes.has(baseCls(e.cls)),sameDept:t.dept===abs.dept,cc:combOn(date,t.id)});
+  }
+  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.load-b.load||(b.sameFloor-a.sameFloor)||a.dist-b.dist||a.t.id.localeCompare(b.t.id));
+}
+function swapsFor(a,date,e){
+  const d=weekday(date),c=baseCls(e.cls),res=[];
+  for(const b of T){
+    if(b.id===a.id||effBusy(b,date,e.p)||isBreak(b,date,e.p))continue;
+    for(const k in b.slots){
+      const [d2,p2]=k.split('-').map(Number);if(p2>8)continue;
+      for(const f of b.slots[k]){
+        if(f.kind!=='class'||baseCls(f.cls)!==c)continue;
+        if(d2===d&&p2===e.p)continue;
+        const date2=dateOfWeekday(date,d2);
+        if(effBusy(a,date2,p2)||isBreak(a,date2,p2))continue;
+        if(!eff(date2).some(x=>x.tid===b.id&&x.p===p2&&!x.moved))continue;
+        const sameDay=d2===d;
+        res.push({b,f,d2,p2,date2,sameDay,score:(sameDay?20:0)-Math.abs(d2-d)*2+(b.dept===a.dept?6:0)});
+      }
+    }
+  }
+  return res.sort((x,y)=>prio(x.b)-prio(y.b)||y.score-x.score||x.d2-y.d2||x.p2-y.p2);
+}
+
+/* ---------- state ---------- */
+const saved=store.get('sub-v2')||{};
+let S={tab:'sub',teacher:saved.teacher&&byId[saved.teacher]?saved.teacher:'0905',date:nextSchoolDay(todayISO()),reason:saved.reason||'ลากิจ',expand:{},
+  freeD:0,freeP:0,ttMode:saved.ttMode||'t',ttTeacher:saved.ttTeacher||'0905',ttCls:saved.ttCls||'3/4',ttRoom:saved.ttRoom||'443',ttDept:saved.ttDept2??'',ttQ:'',
+  view:'grid',rRange:saved.rRange||'month',week:null,subView:saved.subView||'list',sel:null,engOpen:{},engAlt:{},imgRange:'day',imgDept:saved.imgDept??PRIORITY_DEPT};
+const TABS=['sub','swap','free','tt','img','report'];
+const hashTab=(location.hash||'').slice(1);if(TABS.includes(hashTab))S.tab=hashTab;
+function persist(){store.set('sub-v2',{imgDept:S.imgDept,rRange:S.rRange,subView:S.subView,teacher:S.teacher,reason:S.reason,ttMode:S.ttMode,ttTeacher:S.ttTeacher,ttCls:S.ttCls,ttRoom:S.ttRoom,ttDept2:S.ttDept})}
+// migrate assignments from the earlier version once
+(function migrate(){const old=store.get('sub-v1');if(!old||!old.assign||store.get('sub-v1-migrated'))return;
+  const [tid,date]=(old.assignKey||'').split('|');if(!byId[tid]||!date)return;const d=weekday(date);
+  for(const p in old.assign){const v=old.assign[p];const comb=v.startsWith('c:');const by=comb?v.slice(2):v;
+    const e=teachingOf(byId[tid],d).find(x=>x.p==p);if(!e||!byId[by])continue;
+    if(!REC.some(r=>r.date===date&&r.absent===tid&&r.p==p))REC.push({id:uid(),kind:comb?'comb':'sub',date,p:+p,absent:tid,by,cls:e.cls,code:e.code,room:e.room,reason:'',ts:Date.now()})}
+  saveRec();store.set('sub-v1-migrated',true)})();
+
+/* ---------- PDF-style weekly grid ---------- */
+// mode: {type:'t'|'c'|'r', key}
+function gridEntries(mode,date){
+  const all=eff(date);
+  if(mode.type==='t')return all.filter(e=>e.tid===mode.key||(e.orig===mode.key&&e.moved));
+  if(mode.type==='c')return all.filter(e=>e.cls&&baseCls(e.cls)===mode.key&&e.kind==='class');
+  return all.filter(e=>e.kind==='class'&&e.room===mode.key);
+}
+function entHTML(e,mode){
+  if(e.kind==='act')return `<div class="ent act">${esc(e.label)}</div>`;
+  const ghost=e.moved;
+  let who='';
+  if(mode.type!=='t')who=`<span class="w">${esc(byId[e.tid]?.short||'')}</span>`;
+  const top=mode.type==='c'?'':`<span class="k">${esc(e.cls)}</span>`;
+  let mark='';
+  if(mode.type==='t'){
+    if(ghost){const r=findMove(e);mark=r?markFor(r,e,mode):''}
+    else if(e.via){mark=markIn(e)}
+    else if(!byId[e.tid]?.eng){const g=engFor(e.d,e.p,e.cls,e.room,S._gridDate);if(g)mark=`<span class="mark m-eng">${esc(g.who)} สอนร่วม</span>`}
+  }else if(e.via&&!ghost){mark=markIn(e,true)}
+  if(mode.type!=='t'&&ghost)return '';
+  return `<div class="ent${ghost?' ghost':''}"><span class="c">${esc(e.code)}</span>${top}<span class="r">${esc(mode.type==='r'?'':e.room)}</span>${who}</div>${mark}`;
+}
+function findMove(e){const date=S._gridDate;return eff(date).find(x=>x.via&&x.orig===e.tid&&x.p===e.p&&x.cls===e.cls)}
+function markFor(x){ // the absent/requesting teacher's own cell
+  const r=x.rec,to=byId[x.tid]?.short||'';
+  if(r.kind==='sub')return `<span class="mark m-sub">ลา · ${esc(to)} สอนแทน</span>`;
+  if(r.kind==='comb')return `<span class="mark m-comb">ลา · ${esc(to)} ควบห้อง</span>`;
+  return `<span class="mark m-swap">แลกให้ ${esc(to)}</span>`;
+}
+function markIn(e,other){
+  const r=e.rec,from=byId[e.orig]?.short||'';
+  if(e.via==='sub')return `<span class="mark m-sub">${other?'':'สอนแทน '}${other?esc(byId[e.tid].short)+' แทน '+esc(from):esc(from)}</span>`;
+  if(e.via==='comb')return `<span class="mark m-comb">${other?esc(byId[e.tid].short)+' ควบ':'ควบห้อง แทน '+esc(from)}</span>`;
+  return `<span class="mark m-swap">${other?'แลกคาบ ':'แลกมาจาก '}${esc(other?byId[e.tid].short:from)}</span>`;
+}
+function weekGridHTML(mode,week,opt={}){
+  const today=todayISO();
+  let h=`<div class="tt-wrap"><table class="tt"><thead><tr><th class="day">ชั่วโมงที่</th><th class="hr">โฮมรูม</th>`;
+  for(let p=1;p<=9;p++)h+=`<th class="${p===9?'plc':''}">${p}</th>`;
+  h+=`</tr><tr class="time"><th class="day" style="font-size:14px">เวลา</th><th class="hr">08.20-08.50</th>`;
+  for(let p=1;p<=9;p++)h+=`<th class="${p===9?'plc':''}">${TIMES[p][0]}-${TIMES[p][1]}</th>`;
+  h+='</tr></thead><tbody>';
+  for(let d=1;d<=5;d++){
+    const date=addDays(week,d-1);S._gridDate=date;
+    const ents=gridEntries(mode,date);
+    h+=`<tr class="${date===today?'today':''}"><th class="day">${DAYS[d]==='พฤหัสบดี'?'พฤหัสฯ':DAYS[d]}<small>${shortDate(date)}</small></th><td class="hr">${mode.type==='t'?'โฮมรูม':''}</td>`;
+    for(let p=1;p<=8;p++){
+      const here=ents.filter(e=>e.p===p);
+      const changed=here.some(e=>e.moved||e.via);
+      const coverE=mode.type==='t'&&here.find(e=>e.via&&!e.moved&&e.tid===mode.key);const cover=coverE?'cover c-'+coverE.via:'';
+      const own=opt.pick&&here.find(e=>e.kind==='class'&&e.orig===mode.key&&!e.via);
+      const sel=opt.sel&&opt.sel.date===date&&opt.sel.p===p;
+      const cls=[cover||(changed?'chg':''),own?'pickable':'',sel?'sel':''].join(' ').trim();
+      h+=`<td class="${cls}"${own?` data-cell="${date}|${p}|${mode.key}" tabindex="0" role="button" aria-label="วัน${DAYS[d]} คาบ ${p} ${esc(own.cls)} จัดสอนแทนหรือแลกคาบ"`:''}>${here.map(e=>entHTML(e,mode)).join('')}</td>`;
+    }
+    h+=`<td class="plc">${mode.type==='t'?'PLC':''}</td></tr>`;
+  }
+  return h+'</tbody></table></div>';
+}
+function legendHTML(){return `<div class="legend"><span><i style="background:var(--sub)"></i>สอนแทน</span><span><i style="background:var(--comb)"></i>ควบห้อง</span><span><i style="background:var(--swap)"></i>แลกคาบ</span><span><i style="background:var(--eng-ink)"></i>ENG1/ENG2</span><span><i style="background:var(--surface);border:1px solid var(--line)"></i>ตัวขีดฆ่า = คาบที่ส่งต่อให้ครูคนอื่น</span></div>`}
+function weekNavHTML(week){const fri=addDays(week,4);
+  return `<div class="weeknav"><button data-wk="-7" aria-label="สัปดาห์ก่อน">‹</button><span>${shortDate(week)} – ${shortDate(fri)} ${parse(fri).getFullYear()+543}</span><button data-wk="7" aria-label="สัปดาห์ถัดไป">›</button><button data-wk="0">สัปดาห์นี้</button></div>`}
+function teacherSheetHTML(t,week,withView,opt={}){
+  const v=withView?S.view:'grid';
+  let h=`<div class="card"><div class="tt-head"><div class="tt-title">ตารางสอน<small>${t.id}</small>${esc(t.name)} · ภาคเรียนที่ 2/2569</div>
+    <div class="row-actions">${weekNavHTML(week)}<div class="segm" role="group" aria-label="รูปแบบ"><button data-view="grid" aria-pressed="${v==='grid'}">ตาราง + การเปลี่ยนแปลง</button><button data-view="scan" aria-pressed="${v==='scan'}">ภาพต้นฉบับ PDF</button></div></div></div>`;
+  if(v==='scan')h+=`<a class="scanbox" href="scans/${t.id}.webp" target="_blank" rel="noopener"><img src="scans/${t.id}.webp" alt="ภาพตารางสอนต้นฉบับของ ${esc(t.name)}" loading="lazy"></a><p class="hint">ภาพจากไฟล์ PDF ต้นฉบับ ไม่แสดงการเปลี่ยนแปลง สลับเป็น "ตาราง + การเปลี่ยนแปลง" เพื่อดูการสอนแทนและการแลกคาบ</p>`;
+  else h+=weekGridHTML({type:'t',key:t.id},week,opt)+legendHTML()+(opt.pick?'<p class="hint">กดช่องคาบสอนในตาราง เพื่อจัดสอนแทน ควบห้อง หรือแลกคาบของคาบนั้น</p>':'');
+  return h+'</div>';
+}
+
+function engKey(t,date,p){return t.id+'|'+date+'|'+p}
+function periodState(t,date,e){const r=recOf(t.id,date,e.p);
+  if(t.eng){const pt=engPartner(e.d,e.p,e.cls,e.room);const ok=pt&&!absentOn(date).has(pt.t.id);return {r,g:null,engSkip:false,partner:ok?pt:null,auto:!r&&ok&&!S.engAlt[engKey(t,date,e.p)]}}
+  const g=engFor(e.d,e.p,e.cls,e.room,date);return {r,g,engSkip:!r&&g&&!S.engOpen[engKey(t,date,e.p)]}}
+function periodBody(t,date,e,opt={}){
+  let h='';const st=periodState(t,date,e),{r,g,engSkip}=st;const d=weekday(date);
+  if(st.auto){const pt=st.partner.t;const L=loadOn(pt,date);
+    return `<div class="chosen auto"><span class="mode">สอนแทนอัตโนมัติ</span><b>${esc(pt.name)}</b><span>สอน ${esc(st.partner.e.code)} ${esc(clsDisp(e.cls))} ${esc(roomDisp(e.room))} คาบนี้อยู่แล้ว · ภาระวันนี้ ${L.total} คาบ · ยังไม่บันทึก</span><span class="row-actions" style="margin-left:auto"><button class="pick" data-assign="${e.p}" data-id="${pt.id}" data-k="sub">บันทึก</button><button data-engalt="${engKey(t,date,e.p)}">เลือกครูอื่น</button></span></div>`}
+  if(t.eng&&!r&&st.partner)h+=`<div class="engnote">ครูประจำคาบนี้คือ ${esc(st.partner.t.short)} <button class="more" data-engalt="${engKey(t,date,e.p)}">กลับไปใช้ ${esc(st.partner.t.short)} สอนแทน</button></div>`;
+  if(engSkip){return `<div class="chosen eng"><span class="mode">${esc(g.who)} สอนอยู่</span><span>ครูต่างชาติ ${esc(g.who)} สอน ${esc(clsDisp(e.cls))} ${esc(roomDisp(e.room))} ในคาบนี้ จึงไม่ต้องจัดสอนแทน</span><button data-engopen="${engKey(t,date,e.p)}">จัดสอนแทนเพิ่ม</button></div>`}
+  if(!r&&g)h+=`<div class="engnote">${esc(g.who)} สอนคาบนี้อยู่แล้ว เลือกครูไทยสอนแทนเพิ่มได้ด้านล่าง <button class="more" data-engopen="${engKey(t,date,e.p)}">ไม่ต้องจัด ให้ ${esc(g.who)} ดูแล</button></div>`;
+      if(r){
+    const s=byId[r.by];
+    if(r.kind==='swap')h+=`<div class="chosen c-swap"><span class="mode">แลกคาบ</span><b>${esc(s.name)}</b><span>${esc(s.short)} เข้าสอนคาบนี้ · ${esc(t.short)} ไปสอนคืนวัน${DAYS[r.d2]} คาบ ${r.p2}</span><button data-delrec="${r.id}">ยกเลิก</button></div>`;
+    else{const cn=r.kind==='comb'?combOn(date,s.id):0;const L=loadOn(s,date);
+      h+=`<div class="chosen c-${r.kind}${cn>COMB_LIMIT?' over':''}"><span class="mode">${r.kind==='comb'?'ควบห้อง'+(cn>1?' ('+cn+' คาบวันนี้)':''):'สอนแทน'}</span><b>${esc(s.name)}</b><span>${esc(s.dept)} · ภาระวันนี้ ${L.total} คาบ</span><button data-delrec="${r.id}">เปลี่ยน</button></div>`}
+  }else{
+    const list=candidatesFor(t,date,e.p,e.cls), comb=combineFor(t,date,e.p,e);
+    const n=S.expand[e.p]?list.length:Math.min(4,list.length);
+    const nc=S.expand['c'+e.p]?comb.length:Math.min(list.length?2:4,comb.length);
+    if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด${list.breaks?` · ไม่รวม ${list.breaks} คนที่คาบนี้เป็นคาบพัก`:''}</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
+      ${list.length>4?`<button class="more" data-expand="${e.p}">${S.expand[e.p]?'แสดงเฉพาะ 4 อันดับแรก':'ดูครูว่างทั้งหมด '+list.length+' คน'}</button>`:''}</div>`;
+    else h+=`<p class="none">ไม่มีครูว่างในคาบนี้ ใช้การควบห้องด้านล่าง หรือแท็บ "แลกคาบ"</p>`;
+    if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>ครูที่สอนคาบนี้ในอาคารเดียวกัน ${comb.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
+      ${comb.length>nc||S.expand['c'+e.p]?`<button class="more" data-expand="c${e.p}">${S.expand['c'+e.p]?'แสดงน้อยลง':'ดูทั้งหมด '+comb.length+' คน'}</button>`:''}</div>`;
+    else if(!isRoomNo(e.room))h+=`<p class="hint">${e.room?'คาบนี้เรียนที่'+esc(e.room):'คาบนี้ไม่ได้ระบุห้องในตารางสอน'} จึงควบห้องไม่ได้</p>`;
+  }
+
+  if(!r&&opt.swap&&!t.eng){
+    const list=swapsFor(t,date,e);
+    const n=S.expand['s'+e.p]?list.length:Math.min(3,list.length);
+    h+=`<div class="grp"><div class="grp-h"><b>แลกคาบ (ชั้นเดียวกัน)</b><span>${list.length?list.length+' ทางเลือก':'ไม่มีคาบที่แลกได้ในสัปดาห์นี้'}</span></div><div class="cands">${list.slice(0,n).map(sw=>swapHTML(t,e,d,sw)).join('')}</div>
+      ${list.length>3?`<button class="more" data-expand="s${e.p}">${S.expand['s'+e.p]?'แสดงน้อยลง':'ดูทางเลือกทั้งหมด '+list.length+' แบบ'}</button>`:''}</div>`;
+  }
+  return h;
+}
+function swapHTML(a,e,d,s){return `<div class="swap">
+  <div class="side"><span class="who">${esc(s.b.short)} เข้าสอนคาบนี้</span><span class="when">วัน${DAYS[d]} คาบ ${e.p} · สอนวิชาตนเอง ${esc(s.f.code)} · ${esc(roomDisp(e.room))}</span></div>
+  <div class="arrow" aria-hidden="true">⇄</div>
+  <div class="side"><span class="who">${esc(a.short)} ไปสอนคืน</span><span class="when">วัน${DAYS[s.d2]} ${shortDate(s.date2)} คาบ ${s.p2} · สอน ${esc(e.code)} · ${esc(roomDisp(s.f.room))}</span></div>
+  <div class="swap-foot"><div class="tags">${s.sameDay?'<span class="tag good">แลกได้ในวันเดียวกัน</span>':'<span class="tag">แลกต่างวัน</span>'}${prioTag(s.b)}</div>
+  <div class="row-actions"><button class="pick alt" data-swapcopy="${e.p}|${s.b.id}|${s.d2}|${s.p2}">คัดลอกข้อตกลง</button><button class="pick" data-swapsave="${e.p}|${s.b.id}|${s.d2}|${s.p2}">บันทึกการแลก</button></div></div></div>`}
+
+/* ---------- views ---------- */
+const view=document.getElementById('view');
+function loadTag(L){
+  const det=[`สอน ${L.c}`];if(L.a)det.push(`กิจกรรม ${L.a}`);if(L.s)det.push(`แทน/แลก ${L.s}`);if(L.cb)det.push(`ควบ ${L.cb}`);
+  return `<span class="load${L.total>=6?' hi':L.total<=3?' lo':''}" title="นับคาบ 1–8 ไม่รวมโฮมรูมและ PLC"><b>${L.total}</b> คาบ<span>${det.join(' · ')}</span></span>`;
+}
+const prioTag=t=>t.dept===PRIORITY_DEPT?'<span class="tag brand">ภาษาต่างประเทศ</span>':`<span class="tag">${esc(t.dept)}</span>`;
+function candHTML(c,p){
+  const tags=[loadTag(c.L),prioTag(c.t)];
+  if(c.knowsClass)tags.push('<span class="tag good">สอนชั้นนี้อยู่แล้ว</span>');
+  if(c.adjacent)tags.push('<span class="tag warn">ติดคาบก่อน–หลัง</span>');
+  return `<div class="cand"><div class="nm"><small>${c.t.id}</small>${esc(c.t.short)}<div class="tags">${tags.join('')}</div></div>
+    <button class="pick" data-assign="${p}" data-id="${c.t.id}" data-k="sub">เลือก</button></div>`;
+}
+function combHTML(c,p){
+  const tags=[loadTag(c.L),prioTag(c.t)];
+  if(c.cc>=COMB_LIMIT)tags.push(`<span class="tag warn">ควบแล้ว ${c.cc} คาบ · เลือกอีกจะเกิน ${COMB_LIMIT}</span>`);
+  tags.push(c.sameFloor?`<span class="tag good">${c.dist<=2?'ห้องติดกัน':'ชั้นเดียวกัน'}</span>`:'<span class="tag warn">ต่างชั้น</span>');
+  if(c.knowsClass)tags.push('<span class="tag good">สอนชั้นนี้อยู่แล้ว</span>');
+  return `<div class="cand comb"><div class="nm"><small>${c.t.id}</small>${esc(c.t.short)}<div class="where">กำลังสอน ${esc(clsDisp(c.own.cls))} ${esc(roomDisp(c.own.room))}</div><div class="tags">${tags.join('')}</div></div>
+    <button class="pick alt" data-assign="${p}" data-id="${c.t.id}" data-k="comb">ควบห้อง</button></div>`;
+}
+function pinfoHTML(e){return `<div class="pinfo"><span class="pn">คาบ ${e.p}</span><span class="tm">${TIMES[e.p][0]}–${TIMES[e.p][1]} น.</span>
+  <span class="cls">${esc(clsDisp(e.cls))}</span><span class="sub"><span class="code">${esc(e.code)}</span> · ${esc(roomDisp(e.room))}</span></div>`}
+function recOf(tid,date,p){return REC.find(r=>r.date===date&&r.absent===tid&&r.p===p)}
+
+function subToggleHTML(){return `<div class="segm" role="group" aria-label="รูปแบบการจัด"><button data-subview="list" aria-pressed="${S.subView==='list'}">แบบรายการ</button><button data-subview="table" aria-pressed="${S.subView==='table'}">แบบตาราง (กดเลือกคาบ)</button></div>`}
+function renderSub(){
+  const t=byId[S.teacher], d=weekday(S.date), date=S.date;
+  if(S.subView==='table')return renderSubTable(t);
+  if(!d){view.innerHTML=`<div class="card empty"><b>วันที่เลือกเป็นวันหยุด</b>เลือกวันจันทร์ถึงศุกร์เพื่อดูคาบที่ต้องจัดสอนแทน<div style="margin-top:10px">${subToggleHTML()}</div></div>`;return}
+  const periods=teachingOf(t,d);
+  const acts=[];for(let p=1;p<=8;p++)for(const e of (t.slots[d+'-'+p]||[]))if(e.kind==='act')acts.push(e);
+  let h='';
+  if(!periods.length)h+=`<div class="card empty"><b>${esc(t.short)} ไม่มีคาบสอนวัน${DAYS[d]}</b>${acts.length?'มีเฉพาะกิจกรรม/ประชุม: '+acts.map(a=>'คาบ '+a.p+' '+esc(a.label)).join(', '):'ไม่ต้องจัดครูสอนแทน'}<div style="margin-top:10px">${subToggleHTML()}</div></div>`;
+  else{
+    const sts=periods.map(e=>periodState(t,date,e));
+    const done=sts.filter(x=>x.r||x.engSkip).length, eng=sts.filter(x=>x.engSkip).length;
+    h+=`<div class="card"><div class="summary"><h2>${esc(t.name)}</h2>
+      <span class="meta">วัน${DAYS[d]}ที่ ${thaiDate(date)} · สอน <b>${periods.length}</b> คาบ · ${esc(S.reason)}</span>
+      <span class="progress ${done===periods.length?'done':''}">จัดแล้ว ${done}/${periods.length} คาบ${eng?` (ENG ดูแล ${eng})`:''}</span></div>
+      <div>${subToggleHTML()}</div>${overAlert(date)}${engBanner(t,date,periods)}
+      ${acts.length?`<p class="hint">กิจกรรม/ประชุมวันนี้ที่ไม่ต้องหาคนแทน: ${acts.map(a=>'คาบ '+a.p+' '+esc(a.label)).join(' · ')}</p>`:''}
+      <div class="periods">`;
+    periods.forEach((e,k)=>{const st=sts[k];
+      h+=`<article class="pcard${st.r?' assigned a-'+st.r.kind:st.engSkip?' engc':''}">${pinfoHTML(e)}<div class="pbody">${periodBody(t,date,e)}</div></article>`});
+    h+=`</div></div>`;
+  }
+  h+=`<div style="margin-top:16px">${teacherSheetHTML(t,mondayOf(date),true,{pick:true})}</div>`;
+  view.innerHTML=h;
+}
+function engBanner(t,date,periods){
+  if(!t.eng)return '';const autos=periods.filter(e=>periodState(t,date,e).auto).length;
+  return autos?`<div class="engnote"><span>${esc(t.short)} ลา: ระบบจัดครูไทยที่สอนคาบ ชั้น และห้องเดียวกันเข้าสอนแทนให้ ${autos} คาบ แก้ไขรายคาบได้</span><button class="btn" data-autoall>บันทึกทั้งหมด ${autos} คาบ</button><span class="toast" id="toast"></span></div>`:'';
+}
+function overAlert(date){
+  const over=[...new Set(REC.filter(r=>r.date===date&&r.kind==='comb').map(r=>r.by))].map(id=>[id,combOn(date,id)]).filter(([,n])=>n>COMB_LIMIT);
+  return over.length?`<div class="alert" role="alert"><b>ควบห้องเกิน ${COMB_LIMIT} คาบ</b><span>${over.map(([id,n])=>`${esc(byId[id].short)} ควบ ${n} คาบในวันนี้`).join(' · ')} มอบหมายได้ตามปกติ แต่ถ้ามีครูคนอื่นควรกระจายงาน</span></div>`:'';
+}
+function renderSubTable(t){
+  const week=mondayOf(S.date);
+  // week summary
+  let total=0,done=0;
+  for(let d=1;d<=5;d++){const date=addDays(week,d-1);for(const e of teachingOf(t,d)){const st=periodState(t,date,e);if(st.r||st.engSkip)done++;total++}}
+  const wkRecs=REC.filter(r=>r.absent===t.id&&r.date>=week&&r.date<=addDays(week,4)).length;
+  let h=`<div class="card"><div class="summary"><h2>${esc(t.name)}</h2><span class="meta">${esc(t.dept)} · สัปดาห์ ${shortDate(week)} – ${thaiDate(addDays(week,4))} · สอน <b>${total}</b> คาบ · จัดแทน/แลกแล้ว <b>${wkRecs}</b> คาบ · ${esc(S.reason)}</span></div>
+    <div>${subToggleHTML()}</div>${S.sel?overAlert(S.sel.date):''}${t.eng&&weekday(S.date)?engBanner(t,S.date,teachingOf(t,weekday(S.date))):''}</div>`;
+  h+=`<div style="margin-top:16px">${teacherSheetHTML(t,week,true,{pick:true,sel:S.sel})}</div>`;
+  const sel=S.sel&&S.sel.date>=week&&S.sel.date<=addDays(week,4)?S.sel:null;
+  if(sel){
+    const d=weekday(sel.date),e=teachingOf(t,d).find(x=>x.p===sel.p);
+    if(e){const st=periodState(t,sel.date,e);
+      h+=`<div class="card selpanel" id="selpanel" style="margin-top:16px"><div class="summary"><h2>วัน${DAYS[d]}ที่ ${thaiDate(sel.date)} · คาบ ${e.p}</h2><span class="meta">${esc(t.short)} ${esc(clsDisp(e.cls))} ${esc(e.code)} ${esc(roomDisp(e.room))}</span><span class="toast" id="toast"></span><button class="more" data-cellclose>ปิด</button></div>
+        <article class="pcard${st.r?' assigned a-'+st.r.kind:st.engSkip?' engc':''}">${pinfoHTML(e)}<div class="pbody">${periodBody(t,sel.date,e,{swap:true})}</div></article></div>`}
+  }else h+=`<div class="card empty" style="margin-top:16px"><b>เลือกคาบจากตาราง</b>กดช่องคาบสอนของ${esc(t.short)}ในตารางด้านบน เพื่อจัดสอนแทน ควบห้อง หรือแลกคาบ</div>`;
+  view.innerHTML=h;
+}
+
+function renderSwap(){
+  const a=byId[S.teacher], d=weekday(S.date), date=S.date;
+  if(!d){view.innerHTML=`<div class="card empty"><b>วันที่เลือกเป็นวันหยุด</b>เลือกวันจันทร์ถึงศุกร์</div>`;return}
+  const periods=teachingOf(a,d);
+  let h=`<div class="explain"><b>แลกคาบภายในชั้นเรียนเดียวกัน</b>
+    <span>ระบบเสนอเฉพาะครูที่สอนชั้นเดียวกันในสัปดาห์เดียวกัน ทั้งสองคนสลับเวลาเข้าสอนกัน และแต่ละคนสอนวิชาของตนเอง นักเรียนจึงเรียนครบทุกวิชา ระบบตรวจแล้วว่าครูทั้งสองว่างและไม่ตรงคาบพักในเวลาที่ต้องไปสอน กด "บันทึกการแลก" เพื่อให้ขึ้นในตารางและรายงาน</span></div>`;
+  if(!periods.length){view.innerHTML=h+`<div class="card empty" style="margin-top:14px"><b>${esc(a.short)} ไม่มีคาบสอนวัน${DAYS[d]}</b>เลือกวันอื่นเพื่อหาคาบแลก</div><div style="margin-top:16px">${teacherSheetHTML(a,mondayOf(date),true)}</div>`;return}
+  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>${esc(a.name)}</h2><span class="meta">วัน${DAYS[d]}ที่ ${thaiDate(date)} · สอน <b>${periods.length}</b> คาบ</span><span class="toast" id="toast"></span></div><div class="periods">`;
+  for(const e of periods){
+    const r=recOf(a.id,date,e.p);
+    h+=`<article class="pcard${r?' assigned':''}">${pinfoHTML(e)}<div class="pbody">`;
+    if(r){const s=byId[r.by];
+      h+=r.kind==='swap'?`<div class="chosen c-swap"><span class="mode">แลกคาบแล้ว</span><b>${esc(s.short)}</b><span>เข้าสอนคาบนี้ · ${esc(a.short)} ไปสอนคืนวัน${DAYS[r.d2]} ${shortDate(r.date2)} คาบ ${r.p2} ${esc(roomDisp(r.room2))}</span><button data-delrec="${r.id}">ยกเลิก</button></div>`
+        :`<div class="chosen"><span class="mode">${r.kind==='comb'?'ควบห้อง':'สอนแทน'}</span><b>${esc(s.short)}</b><span>จัดไว้ในแท็บสอนแทนแล้ว</span><button data-delrec="${r.id}">ยกเลิก</button></div>`;
+    }else{
+      const list=swapsFor(a,date,e);
+      const n=S.expand['s'+e.p]?list.length:Math.min(4,list.length);
+      if(!list.length)h+=`<p class="none">ไม่มีคาบที่แลกได้ในชั้น ${esc(clsDisp(baseCls(e.cls)))} ใช้แท็บ "สอนแทน" แทน</p>`;
+      else h+=`<div class="cands">${list.slice(0,n).map(s=>`<div class="swap">
+        <div class="side"><span class="who">${esc(s.b.short)} เข้าสอนคาบนี้</span><span class="when">วัน${DAYS[d]} คาบ ${e.p} · สอนวิชาตนเอง ${esc(s.f.code)} · ${esc(roomDisp(e.room))}</span></div>
+        <div class="arrow" aria-hidden="true">⇄</div>
+        <div class="side"><span class="who">${esc(a.short)} ไปสอนคืน</span><span class="when">วัน${DAYS[s.d2]} ${shortDate(s.date2)} คาบ ${s.p2} · สอน ${esc(e.code)} · ${esc(roomDisp(s.f.room))}</span></div>
+        <div class="swap-foot"><div class="tags">${s.sameDay?'<span class="tag good">แลกได้ในวันเดียวกัน</span>':'<span class="tag">แลกต่างวัน</span>'}${prioTag(s.b)}</div>
+        <div class="row-actions"><button class="pick alt" data-swapcopy="${e.p}|${s.b.id}|${s.d2}|${s.p2}">คัดลอกข้อตกลง</button><button class="pick" data-swapsave="${e.p}|${s.b.id}|${s.d2}|${s.p2}">บันทึกการแลก</button></div></div></div>`).join('')}</div>
+        ${list.length>4?`<button class="more" data-expand="s${e.p}">${S.expand['s'+e.p]?'แสดงน้อยลง':'ดูทางเลือกทั้งหมด '+list.length+' แบบ'}</button>`:''}`;
+    }
+    h+=`</div></article>`;
+  }
+  h+=`</div></div><div style="margin-top:16px">${teacherSheetHTML(a,mondayOf(date),true,{pick:true})}</div>`;
+  view.innerHTML=h;
+}
+
+function renderFree(){
+  const week=mondayOf(S.date);
+  if(!S.freeD){S.freeD=weekday(S.date)||1;S.freeP=S.freeP||1}
+  let h=`<div class="card"><div class="summary"><h2>จำนวนครูที่ว่างแต่ละคาบ</h2><span class="meta">สัปดาห์ ${shortDate(week)} – ${shortDate(addDays(week,4))} · รวมการสอนแทน/แลกคาบที่บันทึกแล้ว · ไม่รวมครูที่ลาและคาบพัก · กดตัวเลขเพื่อดูรายชื่อ</span></div>
+    <div class="fgrid-wrap"><table class="fgrid"><thead><tr><th class="d">วัน</th>`;
+  for(let p=1;p<=8;p++)h+=`<th><b>${p}</b>${TIMES[p][0]}</th>`;
+  h+='</tr></thead><tbody>';
+  const freeList=(date,p)=>{const away=absentOn(date);return T.filter(t=>!away.has(t.id)&&!effBusy(t,date,p)&&!isBreak(t,date,p))};
+  for(let d=1;d<=5;d++){const date=addDays(week,d-1);
+    h+=`<tr><th class="d">${DAYS[d]}<br><small style="font-weight:400;color:var(--muted)">${shortDate(date)}</small></th>`;
+    for(let p=1;p<=8;p++){const n=freeList(date,p).length;h+=`<td><button style="--v:${(n/T.length).toFixed(2)}" data-free="${d}-${p}" aria-pressed="${S.freeD===d&&S.freeP===p}" aria-label="วัน${DAYS[d]} คาบ ${p} ว่าง ${n} คน">${n}</button></td>`}
+    h+='</tr>';}
+  h+='</tbody></table></div></div>';
+  const d=S.freeD,p=S.freeP,date=addDays(week,d-1);
+  const free=freeList(date,p).sort((a,b)=>loadOn(a,date).total-loadOn(b,date).total);
+  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>ว่างวัน${DAYS[d]} ${shortDate(date)} คาบ ${p}</h2><span class="meta">${TIMES[p][0]}–${TIMES[p][1]} น. · <b>${free.length}</b> คน · ขอบเขียว = ภาระวันนี้ไม่เกิน 3 คาบ · ตัวเลขท้ายชื่อคือภาระวันนี้</span></div><div class="freelist">`;
+  for(const dep of DEPT_ORDER){const g=free.filter(t=>t.dept===dep);if(!g.length)continue;
+    h+=`<div class="dgroup"><h4 style="--h:${HUE[dep]}"><i></i>${esc(dep)} <span>${g.length} คน</span></h4><div class="chips">${g.map(t=>{const l=loadOn(t,date).total;return `<span class="chip${l<=3?' light':''}"><small>${t.id}</small>${esc(t.short)} <small>${l}</small></span>`}).join('')}</div></div>`}
+  view.innerHTML=h+'</div></div>';
+}
+
+/* ---------- timetable finder ---------- */
+function renderTT(){
+  if(!S.week)S.week=mondayOf(S.date);
+  const q=S.ttQ.trim().toLowerCase();
+  let pick='';
+  if(S.ttMode==='t'){
+    const list=ALLT.filter(t=>(!S.ttDept||t.dept===S.ttDept)&&(!q||t.name.toLowerCase().includes(q)||t.id.includes(q)));
+    const cnt=dp=>ALLT.filter(t=>t.dept===dp).length;
+    const chip=t=>`<button class="tchip" data-tt="${t.id}" aria-pressed="${t.id===S.ttTeacher}"><small>${t.id}</small>${esc(t.short)}</button>`;
+    const body=!list.length?'<span class="hint">ไม่พบชื่อครู</span>':S.ttDept?`<div class="tchips">${list.map(chip).join('')}</div>`
+      :`<div class="tgroups">${DEPT_ORDER.map(dp=>{const g=list.filter(t=>t.dept===dp);return g.length?`<div class="tgroup"><h4 style="--h:${HUE[dp]}"><i></i>${esc(dp)} <span>${g.length} คน</span></h4><div class="tchips">${g.map(chip).join('')}</div></div>`:''}).join('')}</div>`;
+    pick=`<div class="depts" role="group" aria-label="กลุ่มสาระ"><button class="dchip" data-dept="" aria-pressed="${!S.ttDept}">ทุกกลุ่มสาระ <span class="n">${ALLT.length}</span></button>${DEPT_ORDER.map(dp=>`<button class="dchip" data-dept="${esc(dp)}" aria-pressed="${S.ttDept===dp}" style="--h:${HUE[dp]}"><i></i>${esc(dp)} <span class="n">${cnt(dp)}</span></button>`).join('')}</div>${body}`;
+  }else if(S.ttMode==='c'){
+    const qq=q.replace(/^ม\.?\s*/,'');const list=CLASSES.filter(c=>!qq||c.startsWith(qq));
+    pick=`<div class="tchips">${list.map(c=>`<button class="tchip" data-ttc="${c}" aria-pressed="${c===S.ttCls}">ม.${c}</button>`).join('')||'<span class="hint">ไม่พบชั้นเรียน</span>'}</div>`;
+  }else{
+    const list=ROOMS.filter(r=>!q||r.toLowerCase().includes(q));
+    pick=`<div class="tchips">${list.map(r=>`<button class="tchip" data-ttr="${esc(r)}" aria-pressed="${r===S.ttRoom}">${esc(r)}</button>`).join('')||'<span class="hint">ไม่พบห้อง</span>'}</div>`;
+  }
+  let h=`<div class="card"><div class="fmodes"><div class="segm" role="group" aria-label="ค้นหาตาม"><button data-ttmode="t" aria-pressed="${S.ttMode==='t'}">ตารางสอนครู</button><button data-ttmode="c" aria-pressed="${S.ttMode==='c'}">ตารางเรียนชั้น</button><button data-ttmode="r" aria-pressed="${S.ttMode==='r'}">ตารางการใช้ห้อง</button></div>
+    <input class="fsearch" id="ttq" style="max-width:340px" type="search" autocomplete="off" placeholder="${S.ttMode==='t'?'ค้นหาชื่อหรือรหัสครู':S.ttMode==='c'?'เช่น 3/4':'เช่น 443, โดม'}" value="${esc(S.ttQ)}"></div>
+    <p class="cover-line">ข้อมูลทั้งโรงเรียน ภาคเรียนที่ 2/2569: ครู <b>${T.length}</b> คน + ครูต่างชาติ ENG1/ENG2 · <b>${DEPT_ORDER.length}</b> กลุ่มสาระ · ชั้นเรียน <b>${CLASSES.length}</b> ห้อง (ม.1–ม.6) · ห้องเรียน/สถานที่ <b>${ROOMS.length}</b> แห่ง</p>
+    <div class="pickrow">${pick}</div></div>`;
+  if(S.ttMode==='t'){
+    const t=byId[S.ttTeacher]||T[0];
+    h+=`<div style="margin-top:14px">${teacherSheetHTML(t,S.week,true,{pick:true})}</div>`;
+  }else{
+    const key=S.ttMode==='c'?S.ttCls:S.ttRoom;
+    const title=S.ttMode==='c'?`ตารางเรียน ชั้น ม.${esc(key)}`:`ตารางการใช้ห้อง ${esc(roomDisp(key))}`;
+    let used=0;if(S.ttMode==='r'){const d0=S.week;for(let d=1;d<=5;d++){const ents=gridEntries({type:'r',key},addDays(d0,d-1));used+=new Set(ents.filter(e=>!e.moved).map(e=>e.p)).size}}
+    h+=`<div class="card" style="margin-top:14px"><div class="tt-head"><div class="tt-title">${title} · ภาคเรียนที่ 2/2569${S.ttMode==='r'?`<small>ใช้ ${used} / ว่าง ${40-used} คาบ</small>`:''}</div>${weekNavHTML(S.week)}</div>
+      ${weekGridHTML({type:S.ttMode,key},S.week)}${legendHTML()}</div>`;
+  }
+  view.innerHTML=h;
+  const qi=document.getElementById('ttq');
+  qi.addEventListener('input',e=>{S.ttQ=e.target.value;const pos=e.target.selectionStart;renderTT();const n=document.getElementById('ttq');n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}});
+}
+
+/* ---------- report ---------- */
+const TERM_DEFAULT={a:'2026-11-02',b:'2027-03-31'};
+function termRange(){const t=store.get('term-v1');return t&&t.a&&t.b?t:TERM_DEFAULT}
+const ym=s=>s.slice(0,7);
+function monthLabel(m){const [y,mm]=m.split('-').map(Number);return `${TH_MONTHS[mm-1]} ${y+543}`}
+function monthsBetween(a,b){const out=[];let [y,m]=a.slice(0,7).split('-').map(Number);const [yb,mb]=b.slice(0,7).split('-').map(Number);while(y<yb||(y===yb&&m<=mb)){out.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m>12){m=1;y++}}return out}
+function rangeOf(){
+  const w=mondayOf(S.date);
+  if(S.rRange==='day')return [S.date,S.date,'วัน'+DAYS[weekday(S.date)]+'ที่ '+thaiDate(S.date)];
+  if(S.rRange==='week')return [w,addDays(w,4),`สัปดาห์ ${shortDate(w)} – ${thaiDate(addDays(w,4))}`];
+  if(S.rRange==='month'){const m=S.rMonth||ym(S.date);const [y,mm]=m.split('-').map(Number);return [iso(new Date(y,mm-1,1)),iso(new Date(y,mm,0)),`เดือน${monthLabel(m)}`]}
+  if(S.rRange==='term'){const t=termRange();return [t.a,t.b,`ภาคเรียนที่ 2/2569 (${thaiDate(t.a)} – ${thaiDate(t.b)})`]}
+  return ['0000','9999','ทั้งหมด'];
+}
+function nextSchool(s){let d=addDays(s,1);while(!weekday(d))d=addDays(d,1);return d}
+// สารสนเทศ: leave per teacher (ครั้ง = วันลาที่ต่อเนื่องกันนับเป็น 1 ครั้ง) and cover per teacher (ครั้ง = ครูที่ลา 1 คน 1 วัน)
+function infoStats(a,b){
+  const leave={},cover={},days=new Map();
+  for(const r of REC){if(r.kind==='swap'||r.date<a||r.date>b)continue;const k=r.absent+'|'+r.date;if(!days.has(k))days.set(k,r.reason||'')}
+  for(const [k,reason] of days){const [tid,date]=k.split('|');const L=leave[tid]=leave[tid]||{dates:[],periods:0,reasons:{}};
+    L.dates.push(date);L.periods+=teachingOf(byId[tid],weekday(date)).length;const rs=reason||'ไม่ระบุ';L.reasons[rs]=(L.reasons[rs]||0)+1}
+  for(const id in leave){const L=leave[id];L.dates.sort();let n=0,prev=null;for(const d of L.dates){if(!prev||nextSchool(prev)!==d)n++;prev=d}L.times=n;L.days=L.dates.length}
+  const C=id=>cover[id]=cover[id]||{sub:0,subOcc:new Set(),comb:0,combOcc:new Set(),swap:0};
+  for(const r of REC){
+    if(r.kind==='swap'){if(r.date>=a&&r.date<=b){C(r.by).swap++;C(r.absent).swap++}continue}
+    if(r.date<a||r.date>b)continue;const c=C(r.by);
+    if(r.kind==='sub'){c.sub++;c.subOcc.add(r.absent+'|'+r.date)}else{c.comb++;c.combOcc.add(r.absent+'|'+r.date)}}
+  const eng=rowsIn(a,b).filter(x=>x.r.kind==='eng').length;
+  const tot={teachers:Object.keys(leave).length,times:0,days:0,periods:0,sub:0,comb:0,swap:REC.filter(r=>r.kind==='swap'&&r.date>=a&&r.date<=b).length,eng};
+  for(const id in leave){tot.times+=leave[id].times;tot.days+=leave[id].days;tot.periods+=leave[id].periods}
+  for(const id in cover){tot.sub+=cover[id].sub;tot.comb+=cover[id].comb}
+  return {leave,cover,tot};
+}
+function monthlyRows(a,b){
+  const ms=a==='0000'?[...new Set(REC.flatMap(r=>[ym(r.date)].concat(r.date2?[ym(r.date2)]:[])))].sort():monthsBetween(a,b);
+  return ms.map(m=>{const [y,mm]=m.split('-').map(Number);const ma=iso(new Date(y,mm-1,1)),mb=iso(new Date(y,mm,0));
+    const st=infoStats(ma<a?a:ma,mb>b?b:mb).tot;return {m,...st}});
+}
+function rowsIn(a,b){
+  const rows=[];
+  for(const r of REC){
+    if(r.date>=a&&r.date<=b)rows.push({r,date:r.date,p:r.p,leg:1});
+    if(r.kind==='swap'&&r.date2>=a&&r.date2<=b)rows.push({r,date:r.date2,p:r.p2,leg:2});
+  }
+  // periods of an absent teacher that ENG1/ENG2 covered (no substitute assigned)
+  const seen=new Set();
+  for(const r of REC){if(r.kind==='swap'||r.date<a||r.date>b)continue;const k=r.absent+'|'+r.date;if(seen.has(k))continue;seen.add(k);
+    const t=byId[r.absent],d=weekday(r.date);if(t.eng)continue;
+    for(const e of teachingOf(t,d)){if(recOf(t.id,r.date,e.p))continue;const g=engFor(d,e.p,e.cls,e.room,r.date);if(!g)continue;
+      rows.push({r:{kind:'eng',absent:t.id,by:g.who,cls:e.cls,code:e.code,room:e.room},date:r.date,p:e.p,leg:1,virtual:true})}}
+  return rows.sort((x,y)=>x.date.localeCompare(y.date)||x.p-y.p);
+}
+const KIND={sub:'สอนแทน',comb:'ควบห้อง',swap:'แลกคาบ',eng:'ENG ดูแล'};
+function rowParts(x){
+  const r=x.r,A=byId[r.absent],B=byId[r.by];
+  if(r.kind==='eng')return {kind:'eng',cls:clsDisp(r.cls),code:r.code,room:roomDisp(r.room),owner:A.short,by:r.by,note:'ครูต่างชาติสอนอยู่แล้ว ไม่ต้องจัดสอนแทน'};
+  if(r.kind!=='swap')return {kind:r.kind,cls:clsDisp(r.cls),code:r.code,room:roomDisp(r.room),owner:A.short,by:B.short,note:r.kind==='comb'?'ควบกับ '+(r.ownCls?clsDisp(r.ownCls)+' '+roomDisp(r.ownRoom):'ห้องของตน'):(r.reason||'')};
+  if(x.leg===1)return {kind:'swap',cls:clsDisp(r.cls),code:r.code2,room:roomDisp(r.room),owner:A.short,by:B.short,note:`${A.short} ไปสอนคืนวัน${DAYS[r.d2]} ${shortDate(r.date2)} คาบ ${r.p2}`};
+  return {kind:'swap',cls:clsDisp(r.cls),code:r.code,room:roomDisp(r.room2),owner:B.short,by:A.short,note:`คาบคืนจากการแลกวัน${DAYS[weekday(r.date)]} ${shortDate(r.date)} คาบ ${r.p}`};
+}
+function reportText(a,b,label,I,long){
+  I=I||infoStats(a,b);const t=I.tot;
+  const L=[`รายงานการลา การสอนแทน ควบห้อง และแลกคาบ`,`${label}`,``,
+    `สรุป: ครูลา ${t.teachers} คน · ${t.times} ครั้ง · ${t.days} วัน · ${t.periods} คาบ`,
+    `สอนแทน ${t.sub} คาบ · ควบห้อง ${t.comb} คาบ · แลกคาบ ${t.swap} ครั้ง · ENG ดูแล ${t.eng} คาบ`,''];
+  if(long&&(S.rRange==='term'||S.rRange==='all')){const mr=monthlyRows(a,b);if(mr.length){L.push('■ รายเดือน');for(const x of mr)L.push(`  ${monthLabel(x.m)}: ลา ${x.teachers} คน ${x.times} ครั้ง ${x.days} วัน · สอนแทน ${x.sub} คาบ · ควบ ${x.comb} คาบ · แลก ${x.swap} ครั้ง`);L.push('')}}
+  const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days);
+  if(lv.length){L.push('■ ครูลา (ครั้ง/วัน)');for(const [id,v] of lv)L.push(`  ${byId[id].short}: ${v.times} ครั้ง ${v.days} วัน (${v.periods} คาบ) ${Object.entries(v.reasons).map(([k,n])=>k+' '+n).join(', ')}`);L.push('')}
+  const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb));
+  if(cv.length){L.push('■ ครูสอนแทน/ควบห้อง (ครั้ง/คาบ)');for(const [id,c] of cv)L.push(`  ${byId[id].short}: สอนแทน ${c.subOcc.size} ครั้ง ${c.sub} คาบ · ควบห้อง ${c.combOcc.size} ครั้ง ${c.comb} คาบ${c.swap?' · แลก '+c.swap+' ครั้ง':''}`);L.push('')}
+  if(!long){const rows=rowsIn(a,b);let cur='';
+    for(const x of rows){if(x.date!==cur){cur=x.date;L.push(`■ วัน${DAYS[weekday(cur)]}ที่ ${thaiDate(cur)}`)}
+      const k=rowParts(x);L.push(`  คาบ ${x.p} (${TIMES[x.p][0]}–${TIMES[x.p][1]}) ${k.cls} ${k.code} ${k.room} | ${KIND[k.kind]}: ${k.by} แทน ${k.owner}${k.note?' | '+k.note:''}`)}
+    if(!rows.length)L.push('ไม่มีรายการ')}
+  return L.join('\n');
+}
+function renderReport(){
+  const [a,b,label]=rangeOf();const rows=rowsIn(a,b);const I=infoStats(a,b),tt=I.tot;
+  const term=termRange();
+  let monthSel='';
+  if(S.rRange==='month'){const cur=S.rMonth||ym(S.date);const ms=[...new Set([...monthsBetween(term.a,term.b),cur,...REC.map(r=>ym(r.date))])].sort();
+    monthSel=`<select id="rmonth" class="fsearch" style="max-width:220px" aria-label="เลือกเดือน">${ms.map(m=>`<option value="${m}"${m===cur?' selected':''}>${monthLabel(m)}</option>`).join('')}</select>`}
+  const termEdit=S.rRange==='term'?`<span class="row-actions term-edit"><label>เริ่ม <input type="date" id="term-a" value="${term.a}"></label><label>สิ้นสุด <input type="date" id="term-b" value="${term.b}"></label></span>`:'';
+  let h=`<div class="card"><div class="rfilters"><div class="segm" role="group" aria-label="ช่วงเวลา">${[['day','วัน'],['week','สัปดาห์'],['month','เดือน'],['term','ภาคเรียน'],['all','ทั้งหมด']].map(([k,l])=>`<button data-range="${k}" aria-pressed="${S.rRange===k}">${l}</button>`).join('')}</div>
+    ${monthSel}${termEdit}<span class="meta" style="font-size:15.5px;color:var(--muted)">${label}</span></div>
+    <h3 class="info-h">สารสนเทศการลาและการสอนแทน</h3>
+    <div class="stats3 stats8">
+      <div class="stat"><b>${tt.teachers}</b><span>ครูที่ลา (คน)</span></div>
+      <div class="stat"><b>${tt.times}</b><span>การลา (ครั้ง)</span></div>
+      <div class="stat"><b>${tt.days}</b><span>วันลารวม (วัน)</span></div>
+      <div class="stat"><b>${tt.periods}</b><span>คาบสอนที่ครูลา</span></div>
+      <div class="stat s-sub"><b>${tt.sub}</b><span>สอนแทน (คาบ)</span></div>
+      <div class="stat s-comb"><b>${tt.comb}</b><span>ควบห้อง (คาบ)</span></div>
+      <div class="stat s-swap"><b>${tt.swap}</b><span>แลกคาบ (ครั้ง)</span></div>
+      <div class="stat s-eng"><b>${tt.eng}</b><span>ENG ดูแล (คาบ)</span></div></div>`;
+  // monthly table
+  if((S.rRange==='term'||S.rRange==='all')){const mr=monthlyRows(a,b);if(mr.length){
+    h+=`<div class="grp"><div class="grp-h"><b>สรุปรายเดือน</b></div><div class="rtable-wrap"><table class="rtable num"><thead><tr><th>เดือน</th><th>ครูที่ลา (คน)</th><th>การลา (ครั้ง)</th><th>วันลา</th><th>คาบที่ลา</th><th>สอนแทน (คาบ)</th><th>ควบห้อง (คาบ)</th><th>แลกคาบ (ครั้ง)</th><th>ENG ดูแล</th></tr></thead><tbody>
+      ${mr.map(x=>`<tr><td><b>${monthLabel(x.m)}</b></td><td>${x.teachers}</td><td>${x.times}</td><td>${x.days}</td><td>${x.periods}</td><td>${x.sub}</td><td>${x.comb}</td><td>${x.swap}</td><td>${x.eng}</td></tr>`).join('')}
+      <tr class="tot"><td>รวม</td><td>${tt.teachers}</td><td>${tt.times}</td><td>${tt.days}</td><td>${tt.periods}</td><td>${tt.sub}</td><td>${tt.comb}</td><td>${tt.swap}</td><td>${tt.eng}</td></tr></tbody></table></div></div>`}}
+  // leave per teacher
+  const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days||x[0].localeCompare(y[0]));
+  h+=`<div class="grp"><div class="grp-h"><b>ครูลา: ครั้ง / วัน</b><span>วันลาที่ต่อเนื่องกันนับเป็น 1 ครั้ง · ภาษาต่างประเทศก่อน</span></div>`+(lv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>กลุ่มสาระ</th><th>ครั้ง</th><th>วัน</th><th>คาบที่ลา</th><th>เหตุผล</th></tr></thead><tbody>
+    ${lv.map(([id,L])=>`<tr><td><b>${esc(byId[id].short)}</b> <span class="hint">${id}</span></td><td class="hint">${esc(byId[id].dept)}</td><td>${L.times}</td><td>${L.days}</td><td>${L.periods}</td><td class="hint">${Object.entries(L.reasons).map(([k,v])=>`${esc(k)} ${v}`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการลาในช่วงนี้</p>')+`</div>`;
+  // cover per teacher
+  const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb)||x[0].localeCompare(y[0]));
+  h+=`<div class="grp"><div class="grp-h"><b>ครูสอนแทน / ควบห้อง: ครั้ง / คาบ</b><span>1 ครั้ง = แทนครูที่ลา 1 คนใน 1 วัน · ภาษาต่างประเทศก่อน</span></div>`+(cv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>กลุ่มสาระ</th><th>สอนแทน (ครั้ง)</th><th>สอนแทน (คาบ)</th><th>ควบห้อง (ครั้ง)</th><th>ควบห้อง (คาบ)</th><th>แลกคาบ (ครั้ง)</th><th>รวมคาบ</th></tr></thead><tbody>
+    ${cv.map(([id,c])=>`<tr><td><b>${esc(byId[id].short)}</b> <span class="hint">${id}</span></td><td class="hint">${esc(byId[id].dept)}</td><td>${c.subOcc.size}</td><td>${c.sub}</td><td>${c.combOcc.size}</td><td>${c.comb}</td><td>${c.swap}</td><td><b>${c.sub+c.comb}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการสอนแทนในช่วงนี้</p>')+`</div>`;
+  // details
+  const long=S.rRange==='term'||S.rRange==='all'||S.rRange==='month';
+  let det='';
+  if(!rows.length)det=`<div class="empty"><b>ยังไม่มีรายการในช่วงนี้</b>จัดครูสอนแทนในแท็บ "สอนแทน" หรือกด "บันทึกการแลก" ในแท็บ "แลกคาบ" แล้วรายการจะขึ้นที่นี่</div>`;
+  else{
+    let cur='',buf='';
+    const flush=()=>{if(cur)det+=`<div class="rday"><h3>วัน${DAYS[weekday(cur)]}ที่ ${thaiDate(cur)}<span>${buf.n} รายการ</span></h3><div class="rtable-wrap"><table class="rtable"><thead><tr><th>คาบ</th><th>ชั้น / วิชา / ห้อง</th><th>ประเภท</th><th>ผู้สอนแทน</th><th>แทนครู</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${buf.s}</tbody></table></div></div>`};
+    for(const x of rows){
+      if(x.date!==cur){flush();cur=x.date;buf={s:'',n:0}}
+      const k=rowParts(x);buf.n++;
+      buf.s+=`<tr><td class="p">${x.p}<small>${TIMES[x.p][0]}–${TIMES[x.p][1]}</small></td><td><b>${esc(k.cls)}</b><br><span class="hint">${esc(k.code)} · ${esc(k.room)}</span></td><td><span class="kind k-${k.kind}">${KIND[k.kind]}</span></td><td><b>${esc(k.by)}</b></td><td>${esc(k.owner)}</td><td class="hint">${esc(k.note)}</td><td>${x.leg===1&&!x.virtual?`<button class="del" data-delrec="${x.r.id}">ลบ</button>`:''}</td></tr>`;
+    }
+    flush();
+  }
+  h+=long&&rows.length?`<details class="days"><summary>รายละเอียดรายวัน (${rows.length} รายการ)</summary>${det}</details>`:`<div class="grp"><div class="grp-h"><b>รายละเอียดรายวัน</b></div>${det}</div>`;
+  h+=`<div class="record"><div class="record-h"><h3>ข้อความรายงาน</h3><div class="row-actions"><span class="toast" id="toast"></span><button class="btn" data-copyrep>คัดลอกรายงาน</button></div></div>
+    <textarea id="rep" aria-label="ข้อความรายงาน">${esc(reportText(a,b,label,I,long))}</textarea></div>
+    <details class="backup"><summary>สำรอง / ย้ายข้อมูลไปเครื่องอื่น (${REC.length} รายการในเครื่องนี้)</summary>
+      <p class="hint">ใช้ย้ายข้อมูลจากหน้าเดิมบน claude.ai: กด "สร้างข้อความสำรอง" ที่หน้าเดิม แล้วนำมาวางที่นี่และกด "นำเข้า" ถ้าเข้าสู่ระบบอยู่ ข้อมูลจะขึ้นข้อมูลกลางทันที</p>
+      <textarea id="bk" aria-label="ข้อมูลสำรอง"></textarea>
+      <div class="row-actions"><button class="btn ghost" data-bkout>สร้างข้อความสำรอง</button><button class="btn ghost" data-bkin>นำเข้า (รวมกับของเดิม)</button><span class="saved" id="bkmsg"></span></div></details></div>`;
+  view.innerHTML=h;
+  const rm=document.getElementById('rmonth');if(rm)rm.addEventListener('change',e=>{S.rMonth=e.target.value;render()});
+  for(const id of ['term-a','term-b']){const el=document.getElementById(id);if(el)el.addEventListener('change',()=>{const a2=document.getElementById('term-a').value,b2=document.getElementById('term-b').value;if(a2&&b2&&a2<=b2){store.set('term-v1',{a:a2,b:b2});render()}})}
+}
+
+
+/* ---------- shareable summary image ---------- */
+const IMG_C={bg:'#f6f7fb',card:'#ffffff',ink:'#24303e',muted:'#5f6a7a',line:'#e6e9f0',brand:'#e0655a',
+  sub:['#1f7650','#e2f4eb'],comb:['#1d7ea6','#e0f1f8'],swap:['#c8621c','#fdecdc'],eng:['#6a4fc8','#efeafd']};
+const IMG_FONT_D='"Mitr","IBM Plex Sans Thai Looped",sans-serif',IMG_FONT_B='"IBM Plex Sans Thai Looped","IBM Plex Sans Thai",sans-serif';
+let IMG_URL=null;
+function imgRange(){
+  if(S.imgRange==='week'){const w=mondayOf(S.date);return [w,addDays(w,4),`สัปดาห์ ${shortDate(w)} – ${thaiDate(addDays(w,4))}`]}
+  return [S.date,S.date,`วัน${DAYS[weekday(S.date)]||''}ที่ ${thaiDate(S.date)}`];
+}
+function imgRows(a,b,dept){
+  return rowsIn(a,b).map(x=>({x,k:rowParts(x)})).filter(({x,k})=>{
+    if(!dept)return true;
+    const own=byId[x.leg===2?x.r.by:x.r.absent],by=byId[x.leg===2?x.r.absent:x.r.by];
+    return (own&&own.dept===dept)||(by&&by.dept===dept);
+  });
+}
+function segWords(ctx,text,maxW){
+  const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(text)].map(s=>s.segment):text.split(/(\s+)/);
+  const lines=[];let cur='';
+  for(const w of seg){const t=cur+w;if(ctx.measureText(t).width>maxW&&cur.trim()){lines.push(cur.trimEnd());cur=w.trimStart()}else cur=t}
+  if(cur.trim())lines.push(cur.trimEnd());return lines.length?lines:[''];
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function pill(ctx,x,y,text,fg,bg,size){ctx.font=`500 ${size}px ${IMG_FONT_D}`;const w=ctx.measureText(text).width+size*1.1,h=size*1.75;ctx.fillStyle=bg;rr(ctx,x,y,w,h,h/2);ctx.fill();ctx.fillStyle=fg;ctx.textBaseline='middle';ctx.fillText(text,x+size*.55,y+h/2+1);ctx.textBaseline='alphabetic';return w}
+function drawSummary(){
+  const [a,b,label]=imgRange();const dept=S.imgDept;const rows=imgRows(a,b,dept);
+  const W=1080,P=56,IW=W-P*2,SC=2;
+  const c=document.createElement('canvas');const ctx=c.getContext('2d');
+  // group by date + owner
+  const groups=[];let g=null;
+  const sorted=rows.slice().sort((p,q)=>p.x.date.localeCompare(q.x.date)||p.k.owner.localeCompare(q.k.owner,'th')||p.x.p-q.x.p);
+  for(const r of sorted){const key=r.x.date+'|'+r.k.owner+'|'+(r.k.kind==='swap'?'s':'a');if(!g||g.key!==key){g={key,date:r.x.date,owner:r.k.owner,swap:r.k.kind==='swap',reason:r.x.r.reason,items:[]};groups.push(g)}g.items.push(r)}
+  const cnt={sub:0,comb:0,swap:0,eng:0};for(const r of rows){if(r.k.kind==='swap'){if(r.x.leg===1)cnt.swap++}else cnt[r.k.kind]++}
+  const load={};for(const r of rows)if(r.k.kind==='sub'||r.k.kind==='comb')load[r.k.by]=(load[r.k.by]||0)+1;
+  // layout pass (measure) then draw pass
+  const rowH=118,gHead=74,gGap=26;
+  const plan=(draw)=>{
+    let y=P;
+    // header
+    if(draw){ctx.fillStyle=IMG_C.bg;ctx.fillRect(0,0,W,c.height/SC);
+      ctx.fillStyle=IMG_C.brand;ctx.beginPath();ctx.arc(P+14,y+40,14,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=IMG_C.muted;ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText('โรงเรียนวรราชาทินัดดามาตุวิทยา · ภาคเรียนที่ 2/2569',P+40,y+20);
+      ctx.fillStyle=IMG_C.ink;ctx.font=`500 50px ${IMG_FONT_D}`;ctx.fillText('สรุปการสอนแทนและควบห้อง',P+40,y+78);}
+    y+=104;
+    if(draw){ctx.fillStyle=IMG_C.ink;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText(label,P,y+30);
+      if(dept){ctx.font=`400 32px ${IMG_FONT_B}`;const lw=ctx.measureText(label).width;pill(ctx,P+lw+18,y+2,'กลุ่มสาระ'+dept.replace(/^ครูต่างชาติ.*/,'ครูต่างชาติ'),IMG_C.brand,'#fdebe8',24)}}
+    y+=62;
+    // stat tiles
+    const tiles=[['สอนแทน',cnt.sub,'sub'],['ควบห้อง',cnt.comb,'comb'],['แลกคาบ',cnt.swap,'swap'],['ENG ดูแล',cnt.eng,'eng']];
+    const tw=(IW-3*16)/4;
+    tiles.forEach(([t,n,k],i)=>{if(!draw)return;const x=P+i*(tw+16);ctx.fillStyle=IMG_C[k][1];rr(ctx,x,y,tw,112,22);ctx.fill();
+      ctx.fillStyle=IMG_C[k][0];ctx.font=`500 52px ${IMG_FONT_D}`;ctx.fillText(String(n),x+24,y+62);
+      ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText(t+(k==='swap'?' (ครั้ง)':' (คาบ)'),x+24,y+96)});
+    y+=112+40;
+    if(!groups.length){if(draw){ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,150,24);ctx.fill();ctx.fillStyle=IMG_C.muted;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText('ไม่มีการสอนแทนหรือควบห้องในช่วงนี้',P+36,y+88)}y+=150+30}
+    let lastDate='';
+    for(const gr of groups){
+      if(S.imgRange==='week'&&gr.date!==lastDate){lastDate=gr.date;if(draw){ctx.fillStyle=IMG_C.ink;ctx.font=`500 34px ${IMG_FONT_D}`;ctx.fillText(`วัน${DAYS[weekday(gr.date)]}ที่ ${thaiDate(gr.date)}`,P,y+38)}y+=60}
+      const h=gHead+gr.items.length*rowH+18;
+      if(draw){
+        ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,h,26);ctx.fill();
+        ctx.fillStyle=IMG_C.ink;ctx.font=`500 34px ${IMG_FONT_D}`;
+        const head=gr.swap?`แลกคาบ · ${gr.owner}`:`${gr.owner} ลา`;ctx.fillText(head,P+32,y+52);
+        if(!gr.swap&&gr.reason){const hw=ctx.measureText(head).width;pill(ctx,P+32+hw+16,y+22,gr.reason,IMG_C.muted,IMG_C.bg,22)}
+        ctx.fillStyle=IMG_C.line;ctx.fillRect(P+32,y+gHead,IW-64,2);
+      }
+      let ry=y+gHead;
+      gr.items.forEach((r,i)=>{
+        if(draw){const k=r.k.kind;const [fg,bg]=IMG_C[k];
+          ctx.fillStyle=fg;rr(ctx,P+32,ry+20,8,rowH-40,4);ctx.fill();
+          ctx.fillStyle=IMG_C.ink;ctx.font=`500 36px ${IMG_FONT_D}`;ctx.fillText(`คาบ ${r.x.p}`,P+60,ry+56);
+          ctx.fillStyle=IMG_C.muted;ctx.font=`400 24px ${IMG_FONT_B}`;ctx.fillText(`${TIMES[r.x.p][0]}–${TIMES[r.x.p][1]}`,P+60,ry+92);
+          const cx=P+250;
+          ctx.fillStyle=IMG_C.ink;ctx.font=`500 32px ${IMG_FONT_B}`;
+          const who=k==='eng'?r.k.by:r.k.by;ctx.fillText(segWords(ctx,who,IW-250-260)[0],cx,ry+54);
+          ctx.fillStyle=IMG_C.muted;ctx.font=`400 25px ${IMG_FONT_B}`;
+          ctx.fillText(segWords(ctx,`${r.k.cls} · ${r.k.code}${r.k.room?' · '+r.k.room:''}${k==='comb'&&r.x.r.ownCls?' · ควบกับ '+clsDisp(r.x.r.ownCls):''}`,IW-250-260)[0],cx,ry+92);
+          const tag=KIND[k];ctx.font=`500 26px ${IMG_FONT_D}`;const pw=ctx.measureText(tag).width+28;
+          pill(ctx,W-P-32-pw,ry+34,tag,fg,bg,26);
+          if(i<gr.items.length-1){ctx.fillStyle=IMG_C.line;ctx.fillRect(cx,ry+rowH-1,IW-250-32,1)}}
+        ry+=rowH;
+      });
+      y+=h+gGap;
+    }
+    // load footer
+    const ld=Object.entries(load).sort((p,q)=>q[1]-p[1]);
+    if(ld.length){
+      ctx.font=`400 28px ${IMG_FONT_B}`;
+      const items=ld.map(([n,v])=>`${n} ${v} คาบ`);const lines=[];let cur='';
+      for(const it of items){const t=cur?cur+'   ·   '+it:it;if(ctx.measureText(t).width>IW-64&&cur){lines.push(cur);cur=it}else cur=t}
+      if(cur)lines.push(cur);const h=70+lines.length*42;
+      if(draw){ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,h,26);ctx.fill();ctx.fillStyle=IMG_C.ink;ctx.font=`500 30px ${IMG_FONT_D}`;ctx.fillText('ภาระสอนแทน/ควบห้องของแต่ละคน',P+32,y+48);
+        ctx.fillStyle=IMG_C.muted;ctx.font=`400 28px ${IMG_FONT_B}`;lines.forEach((l,i)=>ctx.fillText(l,P+32,y+92+i*42))}
+      y+=h+gGap;
+    }
+    if(draw){ctx.fillStyle=IMG_C.muted;ctx.font=`400 22px ${IMG_FONT_B}`;
+      ctx.fillText('ขอบคุณคุณครูทุกท่านที่ช่วยดูแลนักเรียน 🙏',P,y+20);
+      const d=new Date();ctx.textAlign='right';ctx.fillText(`ระบบสอนแทนและแลกคาบ · ${d.getDate()} ${TH_MON_S[d.getMonth()]} ${d.getFullYear()+543}`,W-P,y+20);ctx.textAlign='left'}
+    return y+50;
+  };
+  // measure needs a font on ctx
+  c.width=W*SC;c.height=10;
+  ctx.setTransform(SC,0,0,SC,0,0);
+  const H=Math.ceil(plan(false));
+  c.width=W*SC;c.height=H*SC;ctx.setTransform(SC,0,0,SC,0,0);
+  plan(true);
+  return {canvas:c,rows:rows.length};
+}
+function renderImg(){
+  const depts=DEPT_ORDER;
+  let h=`<div class="card"><div class="rfilters"><div class="segm" role="group" aria-label="ช่วงเวลา"><button data-imgrange="day" aria-pressed="${S.imgRange!=='week'}">วันที่เลือก</button><button data-imgrange="week" aria-pressed="${S.imgRange==='week'}">ทั้งสัปดาห์</button></div>
+    <select id="imgdept" class="fsearch" style="max-width:300px" aria-label="กลุ่มสาระ"><option value="">ทุกกลุ่มสาระ</option>${depts.map(d=>`<option value="${esc(d)}"${S.imgDept===d?' selected':''}>กลุ่มสาระ${esc(d)}</option>`).join('')}</select></div>
+    <p class="hint">ภาพสรุปสำหรับส่งในกลุ่ม LINE ของกลุ่มสาระ แสดงรายการที่ครูในกลุ่มสาระที่เลือกเป็นผู้ลาหรือผู้สอนแทน เปลี่ยนวันที่ได้ที่ช่องวันที่ด้านบน</p>
+    <div class="row-actions"><button class="btn" data-imgcopy>คัดลอกภาพ</button><span class="toast" id="toast"></span><span class="hint">บนมือถือ กดค้างที่ภาพเพื่อบันทึกหรือแชร์ · บนคอมพิวเตอร์ คลิกขวาที่ภาพแล้วเลือกบันทึกภาพ</span></div>
+    <div class="imgbox"><img id="sumimg" alt="ภาพสรุปการสอนแทนและควบห้อง"></div></div>`;
+  view.innerHTML=h;
+  document.getElementById('imgdept').addEventListener('change',e=>{S.imgDept=e.target.value;persist();render()});
+  const go=()=>{const {canvas}=drawSummary();S._imgCanvas=canvas;if(IMG_URL)URL.revokeObjectURL(IMG_URL);
+    canvas.toBlob(bl=>{IMG_URL=URL.createObjectURL(bl);const im=document.getElementById('sumimg');if(im)im.src=IMG_URL});};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>Promise.all([document.fonts.load(`500 40px ${IMG_FONT_D}`),document.fonts.load(`400 30px ${IMG_FONT_B}`),document.fonts.load(`500 30px ${IMG_FONT_B}`)]).catch(()=>{})).then(go,go);
+}
+async function copyImg(){
+  const c=S._imgCanvas;if(!c)return;
+  try{const blob=new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);flash('คัดลอกภาพแล้ว วางในแชท LINE ได้เลย')}
+  catch(e){flash('คัดลอกภาพไม่ได้ในอุปกรณ์นี้ กดค้างหรือคลิกขวาที่ภาพเพื่อบันทึกแทน')}
+}
+
+/* ---------- shell ---------- */
+function render(){
+  invalidate();
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+  document.getElementById('ctl').hidden=S.tab==='tt';
+  const t=byId[S.teacher], d=weekday(S.date);
+  document.getElementById('tq').value=t.id+' '+t.short;
+  document.getElementById('dt').value=S.date;
+  document.getElementById('why').value=S.reason;
+  document.getElementById('why').parentElement.hidden=S.tab!=='sub';
+  document.getElementById('tq').parentElement.hidden=S.tab==='free'||S.tab==='report'||S.tab==='img';
+  const L=d?loadOn(t,S.date):null;
+  document.getElementById('daypill').innerHTML=S.tab==='free'||S.tab==='report'||S.tab==='img'?(d?`วัน${DAYS[d]}ที่ ${thaiDate(S.date)}`:'วันที่เลือกเป็นวันเสาร์–อาทิตย์'):d?`<b>${esc(t.dept)}</b> · วัน${DAYS[d]} · ภาระวันนี้ ${L.total} คาบ (สอน ${L.c}${L.a?' · กิจกรรม/ประชุม '+L.a:''}${L.s?' · แทน/แลก '+L.s:''}${L.cb?' · ควบ '+L.cb:''})`:'วันที่เลือกเป็นวันเสาร์–อาทิตย์';
+  ({sub:renderSub,swap:renderSwap,free:renderFree,tt:renderTT,img:renderImg,report:renderReport})[S.tab]();
+}
+
+/* ---------- teacher combobox ---------- */
+const tq=document.getElementById('tq'),tl=document.getElementById('tlist');let hi=0,matches=[];
+function openList(){
+  const q=tq.value.trim().toLowerCase(),cur=byId[S.teacher];
+  const filt=q&&q!==(cur.id+' '+cur.short).toLowerCase();
+  matches=ALLT.filter(t=>!filt||t.name.toLowerCase().includes(q)||t.id.includes(q)).slice(0,40);hi=0;
+  tl.innerHTML=matches.length?matches.map((t,i)=>`<button type="button" data-tid="${t.id}" class="${i===hi?'hi':''}"><span class="cid">${t.id}</span>${esc(t.short)}<span class="dp">${esc(t.dept)}</span></button>`).join(''):'<div class="hint" style="padding:8px">ไม่พบชื่อครู</div>';
+  tl.hidden=false;
+}
+function choose(id){S.teacher=id;S.expand={};S.sel=null;tl.hidden=true;persist();render()}
+tq.addEventListener('focus',()=>{tq.select();openList()});
+tq.addEventListener('input',openList);
+tq.addEventListener('keydown',e=>{
+  if(tl.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;[...tl.children].forEach((c,i)=>c.classList.toggle('hi',i===hi));tl.children[hi]?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&matches[hi]){e.preventDefault();choose(matches[hi].id);tq.blur()}
+  else if(e.key==='Escape'){tl.hidden=true;render()}
+});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.combo')&&!tl.hidden){tl.hidden=true;render()}});
+tl.addEventListener('mousedown',e=>{const b=e.target.closest('[data-tid]');if(b){e.preventDefault();choose(b.dataset.tid);tq.blur()}});
+document.getElementById('dt').addEventListener('change',e=>{if(e.target.value){S.date=e.target.value;S.expand={};S.freeD=0;S.week=mondayOf(S.date);render()}});
+document.getElementById('why').addEventListener('change',e=>{S.reason=e.target.value;persist();render()});
+
+function flash(msg,id='toast'){const el=document.getElementById(id);if(el){el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},2500)}}
+async function copyText(txt,fallbackEl){
+  try{await navigator.clipboard.writeText(txt);flash('คัดลอกแล้ว')}
+  catch(err){if(fallbackEl){fallbackEl.focus();fallbackEl.select();flash('เลือกข้อความแล้ว กด Ctrl+C เพื่อคัดลอก')}else flash('คัดลอกไม่ได้ในหน้านี้')}
+}
+function swapData(spec){
+  const [p,bid,d2,p2]=spec.split('|').map((v,i)=>i===1?v:+v);
+  const a=byId[S.teacher],b=byId[bid],date=S.date,d=weekday(date);
+  const e=teachingOf(a,d).find(x=>x.p===p);const f=b.slots[d2+'-'+p2].find(x=>x.kind==='class');
+  return {a,b,e,f,p,d2,p2,date,date2:dateOfWeekday(date,d2),d};
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-imgrange],[data-imgcopy],[data-engalt],[data-autoall],[data-subview],[data-cell],[data-cellclose],[data-engopen],[data-tab],[data-assign],[data-delrec],[data-expand],[data-copyrep],[data-free],[data-swapcopy],[data-swapsave],[data-view],[data-wk],[data-ttmode],[data-tt],[data-ttc],[data-ttr],[data-dept],[data-range],[data-bkout],[data-bkin]');
+  if(!el)return;const ds=el.dataset;
+  if(ds.tab){S.tab=ds.tab;try{history.replaceState(null,'','#'+ds.tab)}catch(_){};render()}
+  else if(ds.assign){
+    const t=byId[S.teacher],p=+ds.assign,e=teachingOf(t,weekday(S.date)).find(x=>x.p===p);
+    const rec={id:uid(),kind:ds.k,date:S.date,p,absent:t.id,by:ds.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,ts:Date.now()};
+    if(ds.k==='comb'){const own=eff(S.date).find(x=>x.tid===ds.id&&x.p===p&&!x.moved);if(own){rec.ownCls=own.cls;rec.ownRoom=own.room}}
+    REC=REC.filter(r=>!(r.date===S.date&&r.absent===t.id&&r.p===p));REC.push(rec);saveRec();render()}
+  else if(ds.delrec){REC=REC.filter(r=>r.id!==ds.delrec);saveRec();render()}
+  else if(ds.expand){S.expand[ds.expand]=!S.expand[ds.expand];render()}
+  else if('copyrep' in ds){const ta=document.getElementById('rep');copyText(ta.value,ta)}
+  else if(ds.free){const [d,p]=ds.free.split('-').map(Number);S.freeD=d;S.freeP=p;render()}
+  else if(ds.swapcopy||ds.swapsave){
+    const x=swapData(ds.swapcopy||ds.swapsave);
+    if(ds.swapsave){
+      REC=REC.filter(r=>!(r.date===x.date&&r.absent===x.a.id&&r.p===x.p));
+      REC.push({id:uid(),kind:'swap',date:x.date,p:x.p,absent:x.a.id,by:x.b.id,cls:x.e.cls,code:x.e.code,room:x.e.room,code2:x.f.code,date2:x.date2,d2:x.d2,p2:x.p2,room2:x.f.room,reason:'แลกคาบ',ts:Date.now()});
+      saveRec();render();flash('บันทึกการแลกคาบแล้ว');return}
+    const txt=`ข้อตกลงแลกคาบ ชั้น ${clsDisp(baseCls(x.e.cls))}\n1) วัน${DAYS[x.d]}ที่ ${thaiDate(x.date)} คาบ ${x.p} (${TIMES[x.p][0]}–${TIMES[x.p][1]} น.) ${x.b.name} เข้าสอนวิชา ${x.f.code} ${roomDisp(x.e.room)} (เดิมเป็นคาบ ${x.e.code} ของ ${x.a.short})\n2) วัน${DAYS[x.d2]}ที่ ${thaiDate(x.date2)} คาบ ${x.p2} (${TIMES[x.p2][0]}–${TIMES[x.p2][1]} น.) ${x.a.name} เข้าสอนวิชา ${x.e.code} ${roomDisp(x.f.room)} (เดิมเป็นคาบ ${x.f.code} ของ ${x.b.short})\n\nลงชื่อ..............................${x.a.short}\nลงชื่อ..............................${x.b.short}`;
+    copyText(txt,null)}
+  else if(ds.view){S.view=ds.view;render()}
+  else if(ds.subview){S.subView=ds.subview;if(S.tab!=='sub'){S.tab='sub'}persist();render()}
+  else if(ds.cell){const [date,pp,tid]=ds.cell.split('|');if(tid&&byId[tid]&&tid!==S.teacher){S.teacher=tid;S.engOpen={}}S.date=date;S.sel={date,p:+pp};S.expand={};if(S.tab!=='sub'||S.subView!=='table'){S.tab='sub';S.subView='table';try{history.replaceState(null,'','#sub')}catch(_){};persist()}render();const sp=document.getElementById('selpanel');if(sp)sp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+  else if('cellclose' in ds){S.sel=null;render()}
+  else if(ds.engopen){S.engOpen[ds.engopen]=!S.engOpen[ds.engopen];render()}
+  else if(ds.imgrange){S.imgRange=ds.imgrange;render()}
+  else if('imgcopy' in ds){copyImg()}
+  else if(ds.engalt){S.engAlt[ds.engalt]=!S.engAlt[ds.engalt];render()}
+  else if('autoall' in ds){const t=byId[S.teacher],d=weekday(S.date);let n=0;
+    for(const e of teachingOf(t,d)){const st=periodState(t,S.date,e);if(!st.auto)continue;const pt=st.partner.t;
+      REC.push({id:uid(),kind:'sub',date:S.date,p:e.p,absent:t.id,by:pt.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,auto:true,ts:Date.now()});n++;invalidate()}
+    saveRec();render();flash(`บันทึก ${n} คาบแล้ว`)}
+  else if(ds.wk){const n=+ds.wk;if(S.tab==='tt'){S.week=n?addDays(S.week||mondayOf(S.date),n):mondayOf(todayISO())}else{S.date=n?addDays(S.date,n):nextSchoolDay(todayISO());S.week=mondayOf(S.date)}render()}
+  else if(ds.ttmode){S.ttMode=ds.ttmode;S.ttQ='';persist();render()}
+  else if(ds.tt){S.ttTeacher=ds.tt;persist();render()}
+  else if(ds.ttc){S.ttCls=ds.ttc;persist();render()}
+  else if(ds.ttr){S.ttRoom=ds.ttr;persist();render()}
+  else if('dept' in ds){S.ttDept=ds.dept;persist();render()}
+  else if(ds.range){S.rRange=ds.range;persist();if(ds.range==='month')S.rMonth=S.rMonth||ym(S.date);render()}
+  else if('bkout' in ds){const ta=document.getElementById('bk');ta.value=JSON.stringify({v:1,records:REC});ta.focus();ta.select();try{navigator.clipboard.writeText(ta.value).then(()=>flash('คัดลอกข้อความสำรองแล้ว','bkmsg'),()=>flash('เลือกข้อความแล้ว กด Ctrl+C','bkmsg'))}catch(_){flash('เลือกข้อความแล้ว กด Ctrl+C','bkmsg')}}
+  else if('bkin' in ds){try{const o=JSON.parse(document.getElementById('bk').value);const ids=new Set(REC.map(r=>r.id));let n=0;for(const r of (o.records||[]))if(r&&r.id&&!ids.has(r.id)&&byId[r.absent]&&byId[r.by]){REC.push(r);n++}saveRec();render();flash(`นำเข้า ${n} รายการ`,'bkmsg')}catch(err){flash('ข้อความสำรองไม่ถูกต้อง','bkmsg')}}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('td[data-cell]')){e.preventDefault();e.target.click()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){S.tab=h;render()}});
+render();
+
+/* ---------- Supabase: ข้อมูลกลาง (โปรเจกต์ timetable-ftt เดียวกับ Teacher Dashboard) ---------- */
+const SB_URL='https://lhtxkaakztygfxvcodqx.supabase.co';
+const SB_KEY='sb_publishable_G3UGEKJ0-Y9vYB-y1G2-bw_btlGVyMl';
+const TT_ID='2-2569';
+const cloud={client:null,user:null,editor:false,state:'local',msg:'',synced:new Map(),chan:null};
+function recRow(r){return {id:r.id,kind:r.kind,date:r.date,absent_id:r.absent,by_id:r.by,data:r,updated_at:new Date().toISOString()}}
+function setSync(state,msg){cloud.state=state;cloud.msg=msg||'';renderCloud()}
+function renderCloud(){
+  const el=document.getElementById('cloudbar');if(!el)return;
+  const name=cloud.user?(cloud.user.email||''):'';
+  let h='';
+  if(cloud.editor){
+    const st={ok:['ok','บันทึกในข้อมูลกลางแล้ว'],saving:['saving','กำลังบันทึก…'],err:['err','บันทึกไม่สำเร็จ'],loading:['saving','กำลังโหลดข้อมูลกลาง…']}[cloud.state]||['ok','ข้อมูลกลาง'];
+    h=`<span class="sync ${st[0]}" title="${esc(cloud.msg)}"><i></i>${st[1]}${cloud.state==='err'&&cloud.msg?' · '+esc(cloud.msg):''}</span><span class="who">${esc(name)}</span><button class="linkbtn" data-logout>ออกจากระบบ</button>`;
+  }else if(cloud.user){
+    h=`<span class="sync err"><i></i>บัญชีนี้ยังไม่มีสิทธิ์บันทึก</span><span class="who">${esc(name)}</span><button class="linkbtn" data-logout>ออกจากระบบ</button>`;
+  }else{
+    h=`<span class="sync local"><i></i>ยังไม่ได้เข้าสู่ระบบ · บันทึกเฉพาะเครื่องนี้</span><button class="linkbtn strong" data-login>เข้าสู่ระบบ</button>`;
+  }
+  el.innerHTML=h;
+}
+async function cloudInit(){
+  renderCloud();
+  if(!window.supabase||!window.supabase.createClient){setSync('local');return}
+  cloud.client=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  try{const {data}=await cloud.client.auth.getSession();await afterAuth(data.session)}catch(e){setSync('local')}
+  cloud.client.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')afterAuth(s)});
+}
+async function afterAuth(session){
+  const uid=session&&session.user?session.user.id:null;
+  if(cloud.user&&uid===cloud.user.id&&cloud.editor)return;
+  cloud.user=session?session.user:null;cloud.editor=false;
+  if(cloud.chan){cloud.client.removeChannel(cloud.chan);cloud.chan=null}
+  if(cloud.user){
+    try{const {data,error}=await cloud.client.rpc('sub_can_edit');cloud.editor=!error&&data===true}catch(e){cloud.editor=false}
+  }
+  if(cloud.editor){setSync('loading');await pullAll();subscribe();seedTimetable()}
+  else{cloud.synced=new Map();REC=store.get(RKEY)||[];invalidate();setSync('local')}
+  renderCloud();render();
+}
+async function pullAll(){
+  const {data,error}=await cloud.client.from('sub_records').select('data');
+  if(error){setSync('err',error.message);return}
+  const remote=data.map(x=>x.data);const ids=new Set(remote.map(r=>r.id));
+  const localOnly=(store.get(RKEY)||[]).filter(r=>r&&r.id&&!ids.has(r.id)&&byId[r.absent]&&byId[r.by]);
+  REC=remote.concat(localOnly);
+  cloud.synced=new Map(remote.map(r=>[r.id,JSON.stringify(r)]));
+  invalidate();
+  if(localOnly.length){await pushDiff();if(cloud.state==='ok')store.set(RKEY,[])}else setSync('ok');
+}
+let pushing=null,pushAgain=false;
+async function pushDiff(){
+  if(!cloud.editor)return;
+  if(pushing){pushAgain=true;return pushing}
+  pushing=(async()=>{
+    do{
+      pushAgain=false;
+      const cur=new Map(REC.map(r=>[r.id,r]));const ups=[],dels=[];
+      for(const [id,r] of cur){if(cloud.synced.get(id)!==JSON.stringify(r))ups.push(r)}
+      for(const id of cloud.synced.keys())if(!cur.has(id))dels.push(id);
+      if(!ups.length&&!dels.length){setSync('ok');continue}
+      setSync('saving');
+      try{
+        if(ups.length){const {error}=await cloud.client.from('sub_records').upsert(ups.map(recRow));if(error)throw error;ups.forEach(r=>cloud.synced.set(r.id,JSON.stringify(r)))}
+        if(dels.length){const {error}=await cloud.client.from('sub_records').delete().in('id',dels);if(error)throw error;dels.forEach(id=>cloud.synced.delete(id))}
+        setSync('ok');
+      }catch(e){setSync('err',e.message||String(e));break}
+    }while(pushAgain);
+    pushing=null;
+  })();
+  return pushing;
+}
+function subscribe(){
+  cloud.chan=cloud.client.channel('sub_records').on('postgres_changes',{event:'*',schema:'public',table:'sub_records'},p=>{
+    if(p.eventType==='DELETE'){const id=p.old&&p.old.id;if(!id)return;REC=REC.filter(r=>r.id!==id);cloud.synced.delete(id)}
+    else{const r=p.new&&p.new.data;if(!r||!r.id)return;const j=JSON.stringify(r);if(cloud.synced.get(r.id)===j)return;REC=REC.filter(x=>x.id!==r.id).concat([r]);cloud.synced.set(r.id,j)}
+    invalidate();
+    const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;render();
+  }).subscribe();
+}
+async function seedTimetable(){
+  try{
+    const {data,error}=await cloud.client.from('sub_timetable').select('id,data').eq('id',TT_ID).maybeSingle();
+    if(error)return;
+    if(data&&JSON.stringify(data.data)===JSON.stringify(DATA))return;
+    await cloud.client.from('sub_timetable').upsert({id:TT_ID,term:'ภาคเรียนที่ 2/2569',data:DATA,updated_at:new Date().toISOString()});
+  }catch(e){}
+}
+function needLogin(){return !cloud.editor&&!!cloud.client}
+function loginDialog(){
+  const d=document.getElementById('logindlg');d.querySelector('#lg-err').textContent='';
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+  setTimeout(()=>d.querySelector('#lg-email').focus(),30);
+}
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='loginform')return;e.preventDefault();
+  const f=e.target,btn=f.querySelector('[type=submit]'),err=f.querySelector('#lg-err');
+  btn.disabled=true;err.textContent='';
+  try{
+    const {error}=await cloud.client.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+    if(error)throw error;
+    const {data:ok}=await cloud.client.rpc('sub_can_edit');
+    if(ok!==true){err.textContent='บัญชีนี้ยังไม่มีสิทธิ์บันทึก ติดต่อผู้ดูแลระบบ';btn.disabled=false;return}
+    document.getElementById('logindlg').close();f.reset();
+  }catch(ex){err.textContent=/invalid login/i.test(ex.message||'')?'อีเมลหรือรหัสผ่านไม่ถูกต้อง':'เข้าสู่ระบบไม่สำเร็จ: '+(ex.message||ex)}
+  btn.disabled=false;
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-login]'))loginDialog();
+  else if(e.target.closest('[data-logout]')&&cloud.client)cloud.client.auth.signOut();
+  else if(e.target.closest('[data-lgclose]'))document.getElementById('logindlg').close();
+},true);
+
+function saveRec(){if(cloud.editor)pushDiff();else store.set(RKEY,REC)}
+
+cloudInit();
+
+
+
+</script>
+
+</body>
+</html>
