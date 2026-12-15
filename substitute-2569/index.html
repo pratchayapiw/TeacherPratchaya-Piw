@@ -388,6 +388,11 @@ td.cover{background:var(--sub-soft)}
 .dchip[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow)}
 details.backup,details.days{border-style:solid;border-color:var(--line);border-radius:14px}
 .note{max-width:90ch}
+.csearch{position:relative;display:flex;align-items:center}
+.csearch svg{position:absolute;left:12px;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.csearch input{width:100%;font:inherit;font-size:16.5px;padding:9px 12px 9px 40px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.csearch input:focus{outline:none;border-color:var(--brand);background:var(--surface)}
+
 .mast-r{display:grid;gap:8px;justify-items:end}
 .cloudbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end;font-size:14.5px;color:var(--muted)}
 .sync{display:inline-flex;align-items:center;gap:7px;padding:3px 12px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
@@ -673,10 +678,10 @@ function swapsFor(a,date,e){
 const saved=store.get('sub-v2')||{};
 let S={tab:'sub',teacher:saved.teacher&&byId[saved.teacher]?saved.teacher:'0905',date:nextSchoolDay(todayISO()),reason:saved.reason||'ลากิจ',expand:{},
   freeD:0,freeP:0,ttMode:saved.ttMode||'t',ttTeacher:saved.ttTeacher||'0905',ttCls:saved.ttCls||'3/4',ttRoom:saved.ttRoom||'443',ttDept:saved.ttDept2??'',ttQ:'',
-  view:'grid',rRange:saved.rRange||'month',week:null,subView:saved.subView||'list',sel:null,engOpen:{},engAlt:{},imgRange:'day',imgDept:saved.imgDept??PRIORITY_DEPT};
+  view:'grid',rRange:saved.rRange||'month',week:null,subView:saved.subView||'list',sel:null,engOpen:{},engAlt:{},imgRange:'day',imgDept:saved.imgDept2??''};
 const TABS=['sub','swap','free','tt','img','report'];
 const hashTab=(location.hash||'').slice(1);if(TABS.includes(hashTab))S.tab=hashTab;
-function persist(){store.set('sub-v2',{imgDept:S.imgDept,rRange:S.rRange,subView:S.subView,teacher:S.teacher,reason:S.reason,ttMode:S.ttMode,ttTeacher:S.ttTeacher,ttCls:S.ttCls,ttRoom:S.ttRoom,ttDept2:S.ttDept})}
+function persist(){store.set('sub-v2',{imgDept2:S.imgDept,rRange:S.rRange,subView:S.subView,teacher:S.teacher,reason:S.reason,ttMode:S.ttMode,ttTeacher:S.ttTeacher,ttCls:S.ttCls,ttRoom:S.ttRoom,ttDept2:S.ttDept})}
 // migrate assignments from the earlier version once
 (function migrate(){const old=store.get('sub-v1');if(!old||!old.assign||store.get('sub-v1-migrated'))return;
   const [tid,date]=(old.assignKey||'').split('|');if(!byId[tid]||!date)return;const d=weekday(date);
@@ -761,6 +766,10 @@ function engKey(t,date,p){return t.id+'|'+date+'|'+p}
 function periodState(t,date,e){const r=recOf(t.id,date,e.p);
   if(t.eng){const pt=engPartner(e.d,e.p,e.cls,e.room);const ok=pt&&!absentOn(date).has(pt.t.id);return {r,g:null,engSkip:false,partner:ok?pt:null,auto:!r&&ok&&!S.engAlt[engKey(t,date,e.p)]}}
   const g=engFor(e.d,e.p,e.cls,e.room,date);return {r,g,engSkip:!r&&g&&!S.engOpen[engKey(t,date,e.p)]}}
+// ค้นหาชื่อครูในรายชื่อที่เสนอ (แสดงช่องค้นหาเมื่อมีมากกว่า 5 คน)
+const CQ_MIN=5;
+function cqMatch(q){q=(q||'').trim().toLowerCase();return t=>!q||t.name.toLowerCase().includes(q)||t.short.toLowerCase().includes(q)||t.id.includes(q)}
+function cqBox(key,total){const v=(S.cq||{})[key]||'';return `<div class="csearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" data-csearch="${esc(key)}" value="${esc(v)}" placeholder="ค้นหาชื่อหรือรหัสครู (${total} รายชื่อ)" aria-label="ค้นหาชื่อครูที่สอนแทน ควบห้อง หรือแลกคาบ"></div>`}
 function periodBody(t,date,e,opt={}){
   let h='';const st=periodState(t,date,e),{r,g,engSkip}=st;const d=weekday(date);
   if(st.auto){const pt=st.partner.t;const L=loadOn(pt,date);
@@ -774,22 +783,28 @@ function periodBody(t,date,e,opt={}){
     else{const cn=r.kind==='comb'?combOn(date,s.id):0;const L=loadOn(s,date);
       h+=`<div class="chosen c-${r.kind}${cn>COMB_LIMIT?' over':''}"><span class="mode">${r.kind==='comb'?'ควบห้อง'+(cn>1?' ('+cn+' คาบวันนี้)':''):'สอนแทน'}</span><b>${esc(s.name)}</b><span>${esc(s.dept)} · ภาระวันนี้ ${L.total} คาบ</span><button data-delrec="${r.id}">เปลี่ยน</button></div>`}
   }else{
-    const list=candidatesFor(t,date,e.p,e.cls), comb=combineFor(t,date,e.p,e);
-    const n=S.expand[e.p]?list.length:Math.min(4,list.length);
-    const nc=S.expand['c'+e.p]?comb.length:Math.min(list.length?2:4,comb.length);
+    const list0=candidatesFor(t,date,e.p,e.cls), comb0=combineFor(t,date,e.p,e);
+    const sw0=opt.swap&&!t.eng?swapsFor(t,date,e):[];
+    const cqKey=date+'|'+e.p, q=((S.cq||{})[cqKey]||'').trim(), mt=cqMatch(q);
+    const list=list0.filter(c=>mt(c.t)); list.breaks=list0.breaks; const comb=comb0.filter(c=>mt(c.t)); opt._sw=sw0.filter(s=>mt(s.b));
+    const total=new Set([...list0.map(c=>c.t.id),...comb0.map(c=>c.t.id),...sw0.map(s=>s.b.id)]).size;
+    if(total>CQ_MIN)h+=cqBox(cqKey,total);
+    if(q&&!list.length&&!comb.length&&!opt._sw.length)h+=`<p class="none">ไม่พบครูชื่อ "${esc(q)}" ที่ว่าง ควบห้อง หรือแลกคาบได้ในคาบนี้</p>`;
+    const n=q||S.expand[e.p]?list.length:Math.min(4,list.length);
+    const nc=q||S.expand['c'+e.p]?comb.length:Math.min(list.length?2:4,comb.length);
     if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด${list.breaks?` · ไม่รวม ${list.breaks} คนที่คาบนี้เป็นคาบพัก`:''}</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
-      ${list.length>4?`<button class="more" data-expand="${e.p}">${S.expand[e.p]?'แสดงเฉพาะ 4 อันดับแรก':'ดูครูว่างทั้งหมด '+list.length+' คน'}</button>`:''}</div>`;
-    else h+=`<p class="none">ไม่มีครูว่างในคาบนี้ ใช้การควบห้องด้านล่าง หรือแท็บ "แลกคาบ"</p>`;
+      ${list.length>4&&!q?`<button class="more" data-expand="${e.p}">${S.expand[e.p]?'แสดงเฉพาะ 4 อันดับแรก':'ดูครูว่างทั้งหมด '+list.length+' คน'}</button>`:''}</div>`;
+    else if(!q)h+=`<p class="none">ไม่มีครูว่างในคาบนี้ ใช้การควบห้องด้านล่าง หรือแท็บ "แลกคาบ"</p>`;
     if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>ครูที่สอนคาบนี้ในอาคารเดียวกัน ${comb.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
-      ${comb.length>nc||S.expand['c'+e.p]?`<button class="more" data-expand="c${e.p}">${S.expand['c'+e.p]?'แสดงน้อยลง':'ดูทั้งหมด '+comb.length+' คน'}</button>`:''}</div>`;
-    else if(!isRoomNo(e.room))h+=`<p class="hint">${e.room?'คาบนี้เรียนที่'+esc(e.room):'คาบนี้ไม่ได้ระบุห้องในตารางสอน'} จึงควบห้องไม่ได้</p>`;
+      ${!q&&(comb.length>nc||S.expand['c'+e.p])?`<button class="more" data-expand="c${e.p}">${S.expand['c'+e.p]?'แสดงน้อยลง':'ดูทั้งหมด '+comb.length+' คน'}</button>`:''}</div>`;
+    else if(!q&&!isRoomNo(e.room))h+=`<p class="hint">${e.room?'คาบนี้เรียนที่'+esc(e.room):'คาบนี้ไม่ได้ระบุห้องในตารางสอน'} จึงควบห้องไม่ได้</p>`;
   }
 
-  if(!r&&opt.swap&&!t.eng){
-    const list=swapsFor(t,date,e);
-    const n=S.expand['s'+e.p]?list.length:Math.min(3,list.length);
-    h+=`<div class="grp"><div class="grp-h"><b>แลกคาบ (ชั้นเดียวกัน)</b><span>${list.length?list.length+' ทางเลือก':'ไม่มีคาบที่แลกได้ในสัปดาห์นี้'}</span></div><div class="cands">${list.slice(0,n).map(sw=>swapHTML(t,e,d,sw)).join('')}</div>
-      ${list.length>3?`<button class="more" data-expand="s${e.p}">${S.expand['s'+e.p]?'แสดงน้อยลง':'ดูทางเลือกทั้งหมด '+list.length+' แบบ'}</button>`:''}</div>`;
+  if(!r&&opt.swap&&!t.eng&&!st.auto&&!engSkip){
+    const list=opt._sw||swapsFor(t,date,e);const q=((S.cq||{})[date+'|'+e.p]||'').trim();
+    const n=q||S.expand['s'+e.p]?list.length:Math.min(3,list.length);
+    if(!(q&&!list.length))h+=`<div class="grp"><div class="grp-h"><b>แลกคาบ (ชั้นเดียวกัน)</b><span>${list.length?list.length+' ทางเลือก':'ไม่มีคาบที่แลกได้ในสัปดาห์นี้'}</span></div><div class="cands">${list.slice(0,n).map(sw=>swapHTML(t,e,d,sw)).join('')}</div>
+      ${list.length>3&&!q?`<button class="more" data-expand="s${e.p}">${S.expand['s'+e.p]?'แสดงน้อยลง':'ดูทางเลือกทั้งหมด '+list.length+' แบบ'}</button>`:''}</div>`;
   }
   return h;
 }
@@ -893,9 +908,12 @@ function renderSwap(){
       h+=r.kind==='swap'?`<div class="chosen c-swap"><span class="mode">แลกคาบแล้ว</span><b>${esc(s.short)}</b><span>เข้าสอนคาบนี้ · ${esc(a.short)} ไปสอนคืนวัน${DAYS[r.d2]} ${shortDate(r.date2)} คาบ ${r.p2} ${esc(roomDisp(r.room2))}</span><button data-delrec="${r.id}">ยกเลิก</button></div>`
         :`<div class="chosen"><span class="mode">${r.kind==='comb'?'ควบห้อง':'สอนแทน'}</span><b>${esc(s.short)}</b><span>จัดไว้ในแท็บสอนแทนแล้ว</span><button data-delrec="${r.id}">ยกเลิก</button></div>`;
     }else{
-      const list=swapsFor(a,date,e);
-      const n=S.expand['s'+e.p]?list.length:Math.min(4,list.length);
-      if(!list.length)h+=`<p class="none">ไม่มีคาบที่แลกได้ในชั้น ${esc(clsDisp(baseCls(e.cls)))} ใช้แท็บ "สอนแทน" แทน</p>`;
+      const list0=swapsFor(a,date,e);const cqKey='sw|'+date+'|'+e.p,q=((S.cq||{})[cqKey]||'').trim(),mt=cqMatch(q);
+      const list=list0.filter(s=>mt(s.b));const nT=new Set(list0.map(s=>s.b.id)).size;
+      if(nT>CQ_MIN)h+=cqBox(cqKey,nT);
+      const n=q||S.expand['s'+e.p]?list.length:Math.min(4,list.length);
+      if(q&&!list.length)h+=`<p class="none">ไม่พบครูชื่อ "${esc(q)}" ที่แลกคาบได้</p>`;
+      else if(!list.length)h+=`<p class="none">ไม่มีคาบที่แลกได้ในชั้น ${esc(clsDisp(baseCls(e.cls)))} ใช้แท็บ "สอนแทน" แทน</p>`;
       else h+=`<div class="cands">${list.slice(0,n).map(s=>`<div class="swap">
         <div class="side"><span class="who">${esc(s.b.short)} เข้าสอนคาบนี้</span><span class="when">วัน${DAYS[d]} คาบ ${e.p} · สอนวิชาตนเอง ${esc(s.f.code)} · ${esc(roomDisp(e.room))}</span></div>
         <div class="arrow" aria-hidden="true">⇄</div>
@@ -1113,12 +1131,31 @@ function imgRange(){
   if(S.imgRange==='week'){const w=mondayOf(S.date);return [w,addDays(w,4),`สัปดาห์ ${shortDate(w)} – ${thaiDate(addDays(w,4))}`]}
   return [S.date,S.date,`วัน${DAYS[weekday(S.date)]||''}ที่ ${thaiDate(S.date)}`];
 }
-function imgRows(a,b,dept){
-  return rowsIn(a,b).map(x=>({x,k:rowParts(x)})).filter(({x,k})=>{
-    if(!dept)return true;
-    const own=byId[x.leg===2?x.r.by:x.r.absent],by=byId[x.leg===2?x.r.absent:x.r.by];
-    return (own&&own.dept===dept)||(by&&by.dept===dept);
-  });
+// ทุกครูที่ลาในช่วงที่เลือก: ทุกคาบสอนของวันนั้น พร้อมสถานะ (สอนแทน / ควบห้อง / ENG ดูแล / ยังไม่ได้จัด)
+function leaveSummary(a,b,dept){
+  const days=new Map();
+  for(const r of REC){if(r.kind==='swap'||r.date<a||r.date>b)continue;const k=r.date+'|'+r.absent;if(!days.has(k))days.set(k,{date:r.date,tid:r.absent,reasons:new Set()});if(r.reason)days.get(k).reasons.add(r.reason)}
+  const groups=[];
+  for(const g of days.values()){
+    const t=byId[g.tid];if(!t)continue;if(dept&&t.dept!==dept)continue;
+    const d=weekday(g.date);const items=[];
+    for(const e of teachingOf(t,d)){
+      const r=recOf(t.id,g.date,e.p);
+      if(r&&r.kind!=='swap'){items.push({p:e.p,e,kind:r.kind,by:byId[r.by]?.short||r.by,note:r.kind==='comb'&&r.ownCls?'ควบกับ '+clsDisp(r.ownCls)+(r.ownRoom?' '+roomDisp(r.ownRoom):''):''});continue}
+      if(r&&r.kind==='swap'){items.push({p:e.p,e,kind:'swap',by:byId[r.by]?.short||r.by,note:'แลกคาบ'});continue}
+      const eg=!t.eng&&engFor(d,e.p,e.cls,e.room,g.date);
+      if(eg){items.push({p:e.p,e,kind:'eng',by:eg.who,note:'ครูต่างชาติสอนอยู่แล้ว'});continue}
+      items.push({p:e.p,e,kind:'todo',by:'ยังไม่ได้จัด',note:''});
+    }
+    groups.push({date:g.date,t,reason:[...g.reasons].join(', '),items});
+  }
+  groups.sort((x,y)=>x.date.localeCompare(y.date)||prio(x.t)-prio(y.t)||x.t.id.localeCompare(y.t.id));
+  const swaps=REC.filter(r=>r.kind==='swap'&&r.date>=a&&r.date<=b&&(!dept||byId[r.absent]?.dept===dept||byId[r.by]?.dept===dept)&&!groups.some(g=>g.date===r.date&&g.t.id===r.absent))
+    .map(r=>({date:r.date,r}));
+  const cnt={teachers:new Set(groups.map(g=>g.t.id)).size,sub:0,comb:0,swap:swaps.length,eng:0,todo:0};
+  const load={};
+  for(const g of groups)for(const it of g.items){cnt[it.kind]=(cnt[it.kind]||0)+1;if(it.kind==='sub'||it.kind==='comb')load[it.by]=(load[it.by]||0)+1}
+  return {groups,swaps,cnt,load};
 }
 function segWords(ctx,text,maxW){
   const seg=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(text)].map(s=>s.segment):text.split(/(\s+)/);
@@ -1129,101 +1166,105 @@ function segWords(ctx,text,maxW){
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function pill(ctx,x,y,text,fg,bg,size){ctx.font=`500 ${size}px ${IMG_FONT_D}`;const w=ctx.measureText(text).width+size*1.1,h=size*1.75;ctx.fillStyle=bg;rr(ctx,x,y,w,h,h/2);ctx.fill();ctx.fillStyle=fg;ctx.textBaseline='middle';ctx.fillText(text,x+size*.55,y+h/2+1);ctx.textBaseline='alphabetic';return w}
 function drawSummary(){
-  const [a,b,label]=imgRange();const dept=S.imgDept;const rows=imgRows(a,b,dept);
+  const [a,b,label]=imgRange();const dept=S.imgDept;const L=leaveSummary(a,b,dept);const cnt=L.cnt;
   const W=1080,P=56,IW=W-P*2,SC=2;
   const c=document.createElement('canvas');const ctx=c.getContext('2d');
-  // group by date + owner
-  const groups=[];let g=null;
-  const sorted=rows.slice().sort((p,q)=>p.x.date.localeCompare(q.x.date)||p.k.owner.localeCompare(q.k.owner,'th')||p.x.p-q.x.p);
-  for(const r of sorted){const key=r.x.date+'|'+r.k.owner+'|'+(r.k.kind==='swap'?'s':'a');if(!g||g.key!==key){g={key,date:r.x.date,owner:r.k.owner,swap:r.k.kind==='swap',reason:r.x.r.reason,items:[]};groups.push(g)}g.items.push(r)}
-  const cnt={sub:0,comb:0,swap:0,eng:0};for(const r of rows){if(r.k.kind==='swap'){if(r.x.leg===1)cnt.swap++}else cnt[r.k.kind]++}
-  const load={};for(const r of rows)if(r.k.kind==='sub'||r.k.kind==='comb')load[r.k.by]=(load[r.k.by]||0)+1;
-  // layout pass (measure) then draw pass
-  const rowH=118,gHead=74,gGap=26;
+  const COL={...IMG_C,todo:['#a86b12','#fdf2d9']};
+  const KN={sub:'สอนแทน',comb:'ควบห้อง',swap:'แลกคาบ',eng:'ENG ดูแล',todo:'ยังไม่ได้จัด'};
+  const rowH=112,gHead=84,gGap=24;
   const plan=(draw)=>{
     let y=P;
-    // header
-    if(draw){ctx.fillStyle=IMG_C.bg;ctx.fillRect(0,0,W,c.height/SC);
-      ctx.fillStyle=IMG_C.brand;ctx.beginPath();ctx.arc(P+14,y+40,14,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=IMG_C.muted;ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText('โรงเรียนวรราชาทินัดดามาตุวิทยา · ภาคเรียนที่ 2/2569',P+40,y+20);
-      ctx.fillStyle=IMG_C.ink;ctx.font=`500 50px ${IMG_FONT_D}`;ctx.fillText('สรุปการสอนแทนและควบห้อง',P+40,y+78);}
+    if(draw){ctx.fillStyle=COL.bg;ctx.fillRect(0,0,W,c.height/SC);
+      ctx.fillStyle=COL.brand;ctx.beginPath();ctx.arc(P+14,y+40,14,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=COL.muted;ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText('โรงเรียนวรราชาทินัดดามาตุวิทยา · ภาคเรียนที่ 2/2569',P+40,y+20);
+      ctx.fillStyle=COL.ink;ctx.font=`500 48px ${IMG_FONT_D}`;ctx.fillText('สรุปครูลาและการจัดสอนแทน',P+40,y+78);}
     y+=104;
-    if(draw){ctx.fillStyle=IMG_C.ink;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText(label,P,y+30);
-      if(dept){ctx.font=`400 32px ${IMG_FONT_B}`;const lw=ctx.measureText(label).width;pill(ctx,P+lw+18,y+2,'กลุ่มสาระ'+dept.replace(/^ครูต่างชาติ.*/,'ครูต่างชาติ'),IMG_C.brand,'#fdebe8',24)}}
+    if(draw){ctx.fillStyle=COL.ink;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText(label,P,y+30);
+      const lw=ctx.measureText(label).width;pill(ctx,P+lw+18,y+2,dept?'กลุ่มสาระ'+dept.replace(/^ครูต่างชาติ.*/,'ครูต่างชาติ'):'ครูทุกกลุ่มสาระ',COL.brand,'#fdebe8',24)}
     y+=62;
-    // stat tiles
-    const tiles=[['สอนแทน',cnt.sub,'sub'],['ควบห้อง',cnt.comb,'comb'],['แลกคาบ',cnt.swap,'swap'],['ENG ดูแล',cnt.eng,'eng']];
-    const tw=(IW-3*16)/4;
-    tiles.forEach(([t,n,k],i)=>{if(!draw)return;const x=P+i*(tw+16);ctx.fillStyle=IMG_C[k][1];rr(ctx,x,y,tw,112,22);ctx.fill();
-      ctx.fillStyle=IMG_C[k][0];ctx.font=`500 52px ${IMG_FONT_D}`;ctx.fillText(String(n),x+24,y+62);
-      ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText(t+(k==='swap'?' (ครั้ง)':' (คาบ)'),x+24,y+96)});
-    y+=112+40;
-    if(!groups.length){if(draw){ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,150,24);ctx.fill();ctx.fillStyle=IMG_C.muted;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText('ไม่มีการสอนแทนหรือควบห้องในช่วงนี้',P+36,y+88)}y+=150+30}
+    const tiles=[['ครูลา','คน',cnt.teachers,'ink'],['สอนแทน','คาบ',cnt.sub,'sub'],['ควบห้อง','คาบ',cnt.comb,'comb'],['ENG ดูแล','คาบ',cnt.eng,'eng'],['ยังไม่ได้จัด','คาบ',cnt.todo,'todo']];
+    const tw=(IW-4*12)/5;
+    tiles.forEach(([t,u,n,k],i)=>{if(!draw)return;const x=P+i*(tw+12);const [fg,bg]=k==='ink'?[COL.ink,'#e9ecf3']:COL[k];
+      ctx.fillStyle=bg;rr(ctx,x,y,tw,112,20);ctx.fill();ctx.fillStyle=fg;ctx.font=`500 48px ${IMG_FONT_D}`;ctx.fillText(String(n),x+20,y+58);
+      ctx.font=`400 22px ${IMG_FONT_B}`;ctx.fillText(`${t} (${u})`,x+20,y+94)});
+    y+=112+36;
+    if(!L.groups.length&&!L.swaps.length){if(draw){ctx.fillStyle=COL.card;rr(ctx,P,y,IW,150,24);ctx.fill();ctx.fillStyle=COL.muted;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText('ไม่มีครูลาหรือการแลกคาบในช่วงนี้',P+36,y+88)}y+=150+30}
     let lastDate='';
-    for(const gr of groups){
-      if(S.imgRange==='week'&&gr.date!==lastDate){lastDate=gr.date;if(draw){ctx.fillStyle=IMG_C.ink;ctx.font=`500 34px ${IMG_FONT_D}`;ctx.fillText(`วัน${DAYS[weekday(gr.date)]}ที่ ${thaiDate(gr.date)}`,P,y+38)}y+=60}
-      const h=gHead+gr.items.length*rowH+18;
+    const dayHead=(date)=>{if(S.imgRange==='week'&&date!==lastDate){lastDate=date;if(draw){ctx.fillStyle=COL.ink;ctx.font=`500 34px ${IMG_FONT_D}`;ctx.fillText(`วัน${DAYS[weekday(date)]}ที่ ${thaiDate(date)}`,P,y+38)}y+=60}};
+    for(const gr of L.groups){
+      dayHead(gr.date);
+      const n=Math.max(gr.items.length,1);const h=gHead+n*rowH+18;
       if(draw){
-        ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,h,26);ctx.fill();
-        ctx.fillStyle=IMG_C.ink;ctx.font=`500 34px ${IMG_FONT_D}`;
-        const head=gr.swap?`แลกคาบ · ${gr.owner}`:`${gr.owner} ลา`;ctx.fillText(head,P+32,y+52);
-        if(!gr.swap&&gr.reason){const hw=ctx.measureText(head).width;pill(ctx,P+32+hw+16,y+22,gr.reason,IMG_C.muted,IMG_C.bg,22)}
-        ctx.fillStyle=IMG_C.line;ctx.fillRect(P+32,y+gHead,IW-64,2);
+        ctx.fillStyle=COL.card;rr(ctx,P,y,IW,h,26);ctx.fill();
+        ctx.fillStyle=COL.ink;ctx.font=`500 34px ${IMG_FONT_D}`;const head=`${gr.t.short} ลา`;ctx.fillText(head,P+32,y+50);
+        let hx=P+32+ctx.measureText(head).width+14;
+        if(gr.reason)hx+=pill(ctx,hx,y+20,gr.reason,COL.muted,COL.bg,22)+10;
+        ctx.fillStyle=COL.muted;ctx.font=`400 22px ${IMG_FONT_B}`;ctx.textAlign='right';ctx.fillText(`${gr.t.dept} · สอน ${gr.items.length} คาบ`,W-P-32,y+48);ctx.textAlign='left';
+        ctx.fillStyle=COL.line;ctx.fillRect(P+32,y+gHead-10,IW-64,2);
       }
-      let ry=y+gHead;
-      gr.items.forEach((r,i)=>{
-        if(draw){const k=r.k.kind;const [fg,bg]=IMG_C[k];
+      let ry=y+gHead-10;
+      if(!gr.items.length&&draw){ctx.fillStyle=COL.muted;ctx.font=`400 26px ${IMG_FONT_B}`;ctx.fillText('ไม่มีคาบสอนในวันนี้',P+60,ry+64)}
+      gr.items.forEach((it,i)=>{
+        if(draw){const [fg,bg]=COL[it.kind];
           ctx.fillStyle=fg;rr(ctx,P+32,ry+20,8,rowH-40,4);ctx.fill();
-          ctx.fillStyle=IMG_C.ink;ctx.font=`500 36px ${IMG_FONT_D}`;ctx.fillText(`คาบ ${r.x.p}`,P+60,ry+56);
-          ctx.fillStyle=IMG_C.muted;ctx.font=`400 24px ${IMG_FONT_B}`;ctx.fillText(`${TIMES[r.x.p][0]}–${TIMES[r.x.p][1]}`,P+60,ry+92);
-          const cx=P+250;
-          ctx.fillStyle=IMG_C.ink;ctx.font=`500 32px ${IMG_FONT_B}`;
-          const who=k==='eng'?r.k.by:r.k.by;ctx.fillText(segWords(ctx,who,IW-250-260)[0],cx,ry+54);
-          ctx.fillStyle=IMG_C.muted;ctx.font=`400 25px ${IMG_FONT_B}`;
-          ctx.fillText(segWords(ctx,`${r.k.cls} · ${r.k.code}${r.k.room?' · '+r.k.room:''}${k==='comb'&&r.x.r.ownCls?' · ควบกับ '+clsDisp(r.x.r.ownCls):''}`,IW-250-260)[0],cx,ry+92);
-          const tag=KIND[k];ctx.font=`500 26px ${IMG_FONT_D}`;const pw=ctx.measureText(tag).width+28;
-          pill(ctx,W-P-32-pw,ry+34,tag,fg,bg,26);
-          if(i<gr.items.length-1){ctx.fillStyle=IMG_C.line;ctx.fillRect(cx,ry+rowH-1,IW-250-32,1)}}
+          ctx.fillStyle=COL.ink;ctx.font=`500 34px ${IMG_FONT_D}`;ctx.fillText(`คาบ ${it.p}`,P+60,ry+54);
+          ctx.fillStyle=COL.muted;ctx.font=`400 23px ${IMG_FONT_B}`;ctx.fillText(`${TIMES[it.p][0]}–${TIMES[it.p][1]}`,P+60,ry+88);
+          const cx=P+240,maxW=IW-240-250;
+          ctx.fillStyle=it.kind==='todo'?fg:COL.ink;ctx.font=`500 31px ${IMG_FONT_B}`;ctx.fillText(segWords(ctx,it.by,maxW)[0],cx,ry+52);
+          ctx.fillStyle=COL.muted;ctx.font=`400 24px ${IMG_FONT_B}`;
+          ctx.fillText(segWords(ctx,`${clsDisp(it.e.cls)} · ${it.e.code}${it.e.room?' · '+roomDisp(it.e.room):''}${it.note?' · '+it.note:''}`,maxW)[0],cx,ry+88);
+          const tag=KN[it.kind];ctx.font=`500 25px ${IMG_FONT_D}`;const pw=ctx.measureText(tag).width+28;
+          pill(ctx,W-P-32-pw,ry+32,tag,fg,bg,25);
+          if(i<gr.items.length-1){ctx.fillStyle=COL.line;ctx.fillRect(cx,ry+rowH-1,IW-240-32,1)}}
         ry+=rowH;
       });
       y+=h+gGap;
     }
-    // load footer
-    const ld=Object.entries(load).sort((p,q)=>q[1]-p[1]);
+    for(const sw of L.swaps){
+      dayHead(sw.date);const r=sw.r,A=byId[r.absent],B=byId[r.by];const h=150;
+      if(draw){ctx.fillStyle=COL.card;rr(ctx,P,y,IW,h,26);ctx.fill();const [fg,bg]=COL.swap;
+        ctx.fillStyle=fg;rr(ctx,P+32,y+28,8,h-56,4);ctx.fill();
+        ctx.fillStyle=COL.ink;ctx.font=`500 32px ${IMG_FONT_D}`;ctx.fillText(segWords(ctx,`แลกคาบ ${A.short} ⇄ ${B.short}`,IW-260)[0],P+60,y+58);
+        ctx.fillStyle=COL.muted;ctx.font=`400 24px ${IMG_FONT_B}`;
+        ctx.fillText(segWords(ctx,`${clsDisp(r.cls)} · คาบ ${r.p} ${shortDate(r.date)}: ${B.short} สอน · คาบ ${r.p2} ${shortDate(r.date2)}: ${A.short} สอนคืน`,IW-120)[0],P+60,y+100);
+        const pw=ctx.measureText('แลกคาบ').width+40;pill(ctx,W-P-32-pw,y+28,'แลกคาบ',fg,bg,25)}
+      y+=h+gGap;
+    }
+    const ld=Object.entries(L.load).sort((p,q)=>q[1]-p[1]);
     if(ld.length){
       ctx.font=`400 28px ${IMG_FONT_B}`;
       const items=ld.map(([n,v])=>`${n} ${v} คาบ`);const lines=[];let cur='';
       for(const it of items){const t=cur?cur+'   ·   '+it:it;if(ctx.measureText(t).width>IW-64&&cur){lines.push(cur);cur=it}else cur=t}
       if(cur)lines.push(cur);const h=70+lines.length*42;
-      if(draw){ctx.fillStyle=IMG_C.card;rr(ctx,P,y,IW,h,26);ctx.fill();ctx.fillStyle=IMG_C.ink;ctx.font=`500 30px ${IMG_FONT_D}`;ctx.fillText('ภาระสอนแทน/ควบห้องของแต่ละคน',P+32,y+48);
-        ctx.fillStyle=IMG_C.muted;ctx.font=`400 28px ${IMG_FONT_B}`;lines.forEach((l,i)=>ctx.fillText(l,P+32,y+92+i*42))}
+      if(draw){ctx.fillStyle=COL.card;rr(ctx,P,y,IW,h,26);ctx.fill();ctx.fillStyle=COL.ink;ctx.font=`500 30px ${IMG_FONT_D}`;ctx.fillText('ภาระสอนแทน/ควบห้องของแต่ละคน',P+32,y+48);
+        ctx.fillStyle=COL.muted;ctx.font=`400 28px ${IMG_FONT_B}`;lines.forEach((l,i)=>ctx.fillText(l,P+32,y+92+i*42))}
       y+=h+gGap;
     }
-    if(draw){ctx.fillStyle=IMG_C.muted;ctx.font=`400 22px ${IMG_FONT_B}`;
+    if(draw){ctx.fillStyle=COL.muted;ctx.font=`400 22px ${IMG_FONT_B}`;
       ctx.fillText('ขอบคุณคุณครูทุกท่านที่ช่วยดูแลนักเรียน 🙏',P,y+20);
       const d=new Date();ctx.textAlign='right';ctx.fillText(`ระบบสอนแทนและแลกคาบ · ${d.getDate()} ${TH_MON_S[d.getMonth()]} ${d.getFullYear()+543}`,W-P,y+20);ctx.textAlign='left'}
     return y+50;
   };
-  // measure needs a font on ctx
-  c.width=W*SC;c.height=10;
-  ctx.setTransform(SC,0,0,SC,0,0);
+  c.width=W*SC;c.height=10;ctx.setTransform(SC,0,0,SC,0,0);
   const H=Math.ceil(plan(false));
   c.width=W*SC;c.height=H*SC;ctx.setTransform(SC,0,0,SC,0,0);
   plan(true);
-  return {canvas:c,rows:rows.length};
+  return {canvas:c};
 }
 function renderImg(){
   const depts=DEPT_ORDER;
   let h=`<div class="card"><div class="rfilters"><div class="segm" role="group" aria-label="ช่วงเวลา"><button data-imgrange="day" aria-pressed="${S.imgRange!=='week'}">วันที่เลือก</button><button data-imgrange="week" aria-pressed="${S.imgRange==='week'}">ทั้งสัปดาห์</button></div>
-    <select id="imgdept" class="fsearch" style="max-width:300px" aria-label="กลุ่มสาระ"><option value="">ทุกกลุ่มสาระ</option>${depts.map(d=>`<option value="${esc(d)}"${S.imgDept===d?' selected':''}>กลุ่มสาระ${esc(d)}</option>`).join('')}</select></div>
-    <p class="hint">ภาพสรุปสำหรับส่งในกลุ่ม LINE ของกลุ่มสาระ แสดงรายการที่ครูในกลุ่มสาระที่เลือกเป็นผู้ลาหรือผู้สอนแทน เปลี่ยนวันที่ได้ที่ช่องวันที่ด้านบน</p>
+    <select id="imgdept" class="fsearch" style="max-width:300px" aria-label="กลุ่มสาระ"><option value="">ครูทุกกลุ่มสาระ</option>${depts.map(d=>`<option value="${esc(d)}"${S.imgDept===d?' selected':''}>กลุ่มสาระ${esc(d)}</option>`).join('')}</select></div>
+    <p class="hint">สรุปครูทุกคนที่ลาในวันที่เลือกหรือทั้งสัปดาห์ แสดงทุกคาบสอนของครูที่ลา ว่าใครสอนแทน ควบห้อง ENG ดูแล หรือยังไม่ได้จัด เลือกกลุ่มสาระเพื่อดูเฉพาะครูในกลุ่มนั้น เปลี่ยนวันที่ได้ที่ช่องวันที่ด้านบน</p>
     <div class="row-actions"><button class="btn" data-imgcopy>คัดลอกภาพ</button><span class="toast" id="toast"></span><span class="hint">บนมือถือ กดค้างที่ภาพเพื่อบันทึกหรือแชร์ · บนคอมพิวเตอร์ คลิกขวาที่ภาพแล้วเลือกบันทึกภาพ</span></div>
     <div class="imgbox"><img id="sumimg" alt="ภาพสรุปการสอนแทนและควบห้อง"></div></div>`;
   view.innerHTML=h;
   document.getElementById('imgdept').addEventListener('change',e=>{S.imgDept=e.target.value;persist();render()});
-  const go=()=>{const {canvas}=drawSummary();S._imgCanvas=canvas;if(IMG_URL)URL.revokeObjectURL(IMG_URL);
+  const go=()=>{if(S.tab!=='img')return;const {canvas}=drawSummary();S._imgCanvas=canvas;if(IMG_URL)URL.revokeObjectURL(IMG_URL);
     canvas.toBlob(bl=>{IMG_URL=URL.createObjectURL(bl);const im=document.getElementById('sumimg');if(im)im.src=IMG_URL});};
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>Promise.all([document.fonts.load(`500 40px ${IMG_FONT_D}`),document.fonts.load(`400 30px ${IMG_FONT_B}`),document.fonts.load(`500 30px ${IMG_FONT_B}`)]).catch(()=>{})).then(go,go);
+  let canPull=false;try{canPull=cloud.editor&&!S._imgPulled}catch(_){}
+  const fresh=canPull?(S._imgPulled=true,pullAll().then(()=>{invalidate()})):Promise.resolve();
+  fresh.then(()=>document.fonts&&document.fonts.ready?document.fonts.ready:null).then(()=>Promise.all([document.fonts.load(`500 40px ${IMG_FONT_D}`),document.fonts.load(`400 30px ${IMG_FONT_B}`),document.fonts.load(`500 30px ${IMG_FONT_B}`)]).catch(()=>{})).then(go,go);
 }
 async function copyImg(){
   const c=S._imgCanvas;if(!c)return;
@@ -1324,6 +1365,12 @@ document.addEventListener('click',e=>{
   else if('bkout' in ds){const ta=document.getElementById('bk');ta.value=JSON.stringify({v:1,records:REC});ta.focus();ta.select();try{navigator.clipboard.writeText(ta.value).then(()=>flash('คัดลอกข้อความสำรองแล้ว','bkmsg'),()=>flash('เลือกข้อความแล้ว กด Ctrl+C','bkmsg'))}catch(_){flash('เลือกข้อความแล้ว กด Ctrl+C','bkmsg')}}
   else if('bkin' in ds){try{const o=JSON.parse(document.getElementById('bk').value);const ids=new Set(REC.map(r=>r.id));let n=0;for(const r of (o.records||[]))if(r&&r.id&&!ids.has(r.id)&&byId[r.absent]&&byId[r.by]){REC.push(r);n++}saveRec();render();flash(`นำเข้า ${n} รายการ`,'bkmsg')}catch(err){flash('ข้อความสำรองไม่ถูกต้อง','bkmsg')}}
 });
+document.addEventListener('input',e=>{
+  const el=e.target.closest&&e.target.closest('[data-csearch]');if(!el)return;
+  if(!S.cq)S.cq={};const key=el.dataset.csearch;S.cq[key]=el.value;const pos=el.selectionStart;
+  render();
+  const n=document.querySelector(`[data-csearch="${CSS.escape(key)}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}
+});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('td[data-cell]')){e.preventDefault();e.target.click()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){S.tab=h;render()}});
 render();
@@ -1349,7 +1396,15 @@ function renderCloud(){
   }
   el.innerHTML=h;
 }
+const GH_URL='https://pratchayapiw.github.io/TeacherPratchaya-Piw/substitute-2569/';
+// หน้าเดียวกันที่เปิดนอก GitHub Pages (เช่น ใน claude.ai) เชื่อมข้อมูลกลางไม่ได้ จึงพาไปที่ลิงก์หลัก
+const OFFSITE=location.protocol!=='file:'&&!/github\.io$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname);
 async function cloudInit(){
+  if(OFFSITE){const el=document.getElementById('cloudbar');if(el)el.innerHTML=`<span class="sync local"><i></i>หน้านี้บันทึกเฉพาะเครื่องนี้</span>`;
+    const w=document.querySelector('.wrap');if(w&&!document.getElementById('ghnote')){const d=document.createElement('div');d.id='ghnote';d.className='alert';
+      d.innerHTML=`<b>ใช้ระบบที่ลิงก์หลักเพื่อให้ข้อมูลตรงกันทุกเครื่อง</b><span>การสอนแทนที่บันทึกในลิงก์หลักจะไม่ขึ้นที่หน้านี้ และภาพสรุปที่นี่จะมีเฉพาะรายการในเครื่องนี้ เปิดลิงก์หลัก: <a href="${GH_URL}" target="_blank" rel="noopener">${GH_URL}</a></span>`;
+      w.insertBefore(d,w.children[1])}
+    return}
   renderCloud();
   if(!window.supabase||!window.supabase.createClient){setSync('local');return}
   cloud.client=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
@@ -1405,7 +1460,7 @@ function subscribe(){
     if(p.eventType==='DELETE'){const id=p.old&&p.old.id;if(!id)return;REC=REC.filter(r=>r.id!==id);cloud.synced.delete(id)}
     else{const r=p.new&&p.new.data;if(!r||!r.id)return;const j=JSON.stringify(r);if(cloud.synced.get(r.id)===j)return;REC=REC.filter(x=>x.id!==r.id).concat([r]);cloud.synced.set(r.id,j)}
     invalidate();
-    const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;render();
+    const ae=document.activeElement;if(S.tab!=='img'&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;render();
   }).subscribe();
 }
 async function seedTimetable(){
