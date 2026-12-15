@@ -1982,7 +1982,7 @@ function reportDocHTML(noSign){
   const dk=Object.keys(dep).sort((x,y)=>DEPT_ORDER.indexOf(x)-DEPT_ORDER.indexOf(y));
   if(dk.length)h+=sec('สรุปตามกลุ่มสาระ')+`<table><thead>${th(['กลุ่มสาระ','ครูที่ลา (คน)','วันลา','คาบที่กระทบ','รับสอนแทน (คาบ)','รับควบห้อง (คาบ)'])}</thead><tbody>${dk.map(k=>tr([E(k),dep[k].lv,dep[k].days,dep[k].per,dep[k].sub,dep[k].comb])).join('')}</tbody></table>`;
   // details
-  h+=sec('รายละเอียดรายวัน')+(rows.length?`<table class="det"><thead>${th(['วันที่','คาบ','ชั้น / วิชา / ห้อง','ครูที่ลา / เจ้าของคาบ','ผู้สอนแทน','ประเภท','หมายเหตุ'])}</thead><tbody>${rows.map(x=>{const k=rowParts(x);return tr([shortDate(x.date),`${x.p}<br><span class="small">${TIMES[x.p][0]}–${TIMES[x.p][1]}</span>`,`${E(k.cls)}<br><span class="small">${E(k.code)} · ${E(k.room)}</span>`,E(k.owner),E(k.by),KIND[k.kind]+(x.r.scope==='personal'?'<br><span class="small">(ส่วนตัว)</span>':''),E(k.note)])}).join('')}</tbody></table>`:'<p>ไม่มีรายการ</p>');
+  h+=sec('รายละเอียดรายวัน')+(rows.length?`<table class="det"><thead>${th(['วันที่','คาบ','ชั้น / วิชา / ห้อง','ครูที่ลา / ไปราชการ','ผู้สอนแทน','หมายเหตุ'])}</thead><tbody>${rows.map(x=>{const k=rowParts(x);const rs=x.r.kind==='swap'?'':(leaveReason(x.r.absent,x.date)||x.r.reason||'');return tr([shortDate(x.date),`${x.p}<br><span class="small">${TIMES[x.p][0]}–${TIMES[x.p][1]}</span>`,`${E(k.cls)}<br><span class="small">${E(k.code)} · ${E(k.room)}</span>`,E(k.owner)+(rs?`<br><span class="small">(${E(rs)})</span>`:''),E(k.by),k.kind==='comb'?`ควบห้อง<br><span class="small">${E(k.note.replace('ควบกับ','กับ'))}</span>`:k.kind==='eng'?'ENG ดูแล':k.kind==='swap'?`แลกคาบ<br><span class="small">${E(k.note)}</span>`:''])}).join('')}</tbody></table>`:'<p>ไม่มีรายการ</p>');
   // unassigned list
   if(pend.length)h+=`<p class="small"><b>คาบที่ยังไม่มีบันทึกการจัด:</b> ${pend.join(' · ')}</p>`;
   // observations
@@ -2059,8 +2059,8 @@ function memoHTML(){
   <p><b>สิ่งที่ส่งมาด้วย</b> รายงานสรุปการลาและการจัดครูสอนแทน ควบห้อง และแลกคาบ จำนวน 1 ชุด</p>
   <p class="ip">ตามที่ข้าพเจ้า ${sg.n1?E(sg.n1)+' ':''}ได้รับมอบหมายให้ทำหน้าที่จัดครูสอนแทน ควบห้อง และแลกคาบ ของ${E(dept)} ในกรณีที่ครูลาหรือไปราชการ เพื่อให้นักเรียนได้รับการจัดการเรียนการสอนอย่างต่อเนื่องและไม่มีชั้นเรียนใดขาดครูดูแล นั้น</p>
   <p class="ip">บัดนี้ ข้าพเจ้าได้ดำเนินการจัดครูสอนแทน${rng} โดยบันทึกข้อมูลผ่านระบบจัดสอนแทนและแลกคาบของโรงเรียน จึงขอรายงานผลการดำเนินงาน โดยสรุปรายบุคคล ดังนี้</p>
-  ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา','ครั้ง','วัน','คาบที่กระทบ'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),L.times,L.days,L.periods]))}`:''}
-  ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','ครั้ง','คาบ','ทำหน้าที่'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.subOcc.size+c.combOcc.size,c.sub+c.comb,[c.sub?`สอนแทน ${c.sub} คาบ`:'',c.comb?`ควบห้อง ${c.comb} คาบ`:''].filter(Boolean).join(' · ')])):''}
+  ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา / ไปราชการ','ประเภท','ครั้ง','วัน','คาบที่กระทบ'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),Object.entries(L.reasons||{}).map(([r,n])=>`${E(r)} ${n} วัน`).join('<br>'),L.times,L.days,L.periods]))}`:''}
+  ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','สอนแทน (คาบ)','ควบห้อง (คาบ)','รวม (คาบ)','หมายเหตุ'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.sub,c.comb,c.sub+c.comb,c.comb?`ควบห้อง ${c.comb} คาบ`:''])):''}
   <p class="ip">ทั้งนี้ ได้แนบรายงานสรุปฉบับละเอียด ซึ่งประกอบด้วยสถิติครูลา สถิติครูสอนแทนรายบุคคล และรายละเอียดรายวัน มาพร้อมบันทึกนี้</p>
   <p class="ip">จึงเรียนมาเพื่อโปรดทราบ</p>
   <table class="signs mo2 two"><tr><td>${sig(sg.n1,SIGN_ROLE.n1)}</td><td>${sig(sg.n2,'หัวหน้า'+dept)}</td></tr></table>
