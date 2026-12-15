@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do และ PA Checklist · ค.ศ.3</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2e6;--paper:#fffdf6;--ink:#20302a;--muted:#5d6b64;--line:#ddd7c4;--green:#2f7d4f;--g2:#e3f1e7;--amber:#b7791f;--a2:#fdf1d8;--red:#b3261e;--r2:#fbe3e1;--blue:#2b6cb0;--b2:#e2edf9}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;color:var(--ink);background:radial-gradient(circle at 0 0,#e6f3df,transparent 45%),radial-gradient(circle at 100% 100%,#fbe9c9,transparent 45%),var(--bg);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#1f4d36,#2f7d4f);color:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 12px 30px rgba(31,77,54,.25)}
+.hero h1{font-family:'Kanit';font-weight:600;font-size:26px;margin:0 0 4px}
+.hero p{margin:2px 0;opacity:.92}
+.hero a{color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:12px;padding:6px 14px;font-family:'Kanit';font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.stat b{font-family:'Kanit';font-size:24px;color:var(--green)}
+.bar{height:8px;background:#ece6d3;border-radius:6px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.tabs{display:flex;gap:6px;margin:18px 0 10px;flex-wrap:wrap}
+.tabs button{font-family:'Kanit';font-size:15px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.mode{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+.mode.edit{color:var(--green)}
+.phase{font-family:'Kanit';font-weight:600;font-size:18px;color:var(--green);margin:18px 0 8px}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.item input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.item .txt{flex:1;line-height:1.55}
+.item.done .txt{color:var(--muted);text-decoration:line-through}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:13px}
+.due{border-radius:8px;padding:1px 8px;background:var(--b2);color:var(--blue)}
+.due.late{background:var(--r2);color:var(--red)}
+.due.soon{background:var(--a2);color:var(--amber)}
+.meta a{color:var(--green);font-family:'Kanit'}
+.x{border:none;background:none;color:var(--muted);cursor:pointer;font-size:18px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.add input,.add select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.add input.t{flex:1;min-width:200px}
+.btn{font-family:'Kanit';border:none;border-radius:10px;padding:8px 16px;background:var(--green);color:#fff;cursor:pointer;font-size:14.5px}
+.btn.alt{background:#e8e3d2;color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font-family:'Kanit';font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff}
+.tw{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-family:'Kanit';font-weight:500;background:#f1ecdc;position:sticky;top:0}
+td.c{white-space:nowrap;font-family:'Kanit'}
+.st{display:inline-block;border-radius:10px;padding:2px 10px;font-family:'Kanit';font-size:13px;white-space:nowrap;border:none}
+.st.s0{background:var(--r2);color:var(--red)}.st.s1{background:var(--a2);color:var(--amber)}.st.s2{background:var(--b2);color:var(--blue)}.st.s3{background:var(--g2);color:var(--green)}
+button.st{cursor:pointer}
+.save{position:sticky;bottom:12px;display:none;justify-content:center;margin-top:14px}
+.save.show{display:flex}
+.save div{background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px}
+@media (max-width:560px){.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>✅ To-do และ PA Checklist</h1>
+    <p>งาน PA ค.ศ.3 · อ31208 ม.4/4 · First Conditional VS. Second Conditional (+ Unless / If I were you) — Eco Hero Planet Rescue</p>
+    <div class="nav"><a href="./">← หน้ารวมงาน PA</a><a href="../">Teacher Dashboard</a></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button data-t="todo" class="on">📋 งานที่ต้องทำ</button><button data-t="ck">🏅 PA Checklist 60 ข้อ</button></div>
+  <div class="mode" id="mode"></div>
+  <div id="view"></div>
+  <div class="save" id="save"><div><span id="savemsg">มีการเปลี่ยนแปลงที่ยังไม่บันทึก</span><button class="btn" id="savebtn">บันทึก</button></div></div>
+  <footer>ข้อมูลเก็บในฐานข้อมูล Teacher Dashboard · ทุกคนเปิดดูได้ · แก้ไขได้เมื่อเข้าสู่ระบบโหมดครูที่ Teacher Dashboard</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../supabase-config.js"></script>
+<script type="application/json" id="seed">{"todos": [{"id": "t01", "phase": "ธ.ค. 2569", "due": "2026-12-20", "t": "เปิดทุกลิงก์ในหน้ารวมงาน PA (kru.3) ตรวจว่าเปิดได้ และทดลอง Lifeline กับประโยค unless", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/", "done": false}, {"id": "t02", "phase": "ธ.ค. 2569", "due": "2026-12-20", "t": "ตัดสินใจชื่อต้นไม้ (Tree of Hope / Eco Hero Tree) · ข้อความโน้ตเหลืองบนสไลด์ · ตั้งตัวจับเวลาสไลด์ให้เป็น 5/7/8/22/8 นาที", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/eco-heroes/", "done": false}, {"id": "t03", "phase": "ธ.ค. 2569", "due": "2026-12-20", "t": "ใส่ข้อความประเด็นท้าทายจริงจากข้อตกลง PA 2/ส และตรวจว่าแผนชุดที่ 1–2 ตรงกัน", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.pdf", "done": false}, {"id": "t04", "phase": "ธ.ค. 2569", "due": "2026-12-20", "t": "คัดลอก claude/instruction-ks3.md ทั้งฉบับไปวางในช่อง Instruction ของโปรเจกต์ คศ.3", "link": "", "done": false}, {"id": "t05", "phase": "ธ.ค. 2569", "due": "2026-12-22", "t": "ให้นักเรียน ม.4/4 ทำแบบทดสอบก่อนเรียน แล้วกรอกคะแนนในชีตผลลัพธ์ (ใช้กำหนดทีม Full Track)", "link": "", "done": false}, {"id": "t06", "phase": "ธ.ค. 2569", "due": "2026-12-25", "t": "ตรวจตัวเลขบนการ์ดมิชชันกับแหล่งที่มาให้เป็นปัจจุบัน แล้วพิมพ์ Mission Pack 7 ชุด เคลือบ", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-mission-pack.pdf", "done": false}, {"id": "t07", "phase": "ธ.ค. 2569", "due": "2026-12-25", "t": "พิมพ์ World Eco Report (Fast/Full) + Proposal Frame 7 ชุด · โน้ต 3-2-1 สามสี 40 ชุด · แบบทดสอบหลังเรียน 40 แผ่น · ใบภารกิจต่อยอดพร้อม QR", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-world-eco-report-proposal-frame.pdf", "done": false}, {"id": "t08", "phase": "ธ.ค. 2569", "due": "2026-12-28", "t": "คลังอ้างอิง: เติม 4 รายการรอตรวจ · ตรวจปี/ฉบับพิมพ์ของตำรา · เลือก 12–18 รายการใส่แผนชุดที่ 1", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/references.html", "done": false}, {"id": "t09", "phase": "ธ.ค. 2569", "due": "2026-12-28", "t": "แก้เอกสารที่ยังเป็นบริบทโรงเรียน: กติกาเกม ม.4 · ภาพ Sentence Mat ในแผนชุดที่ 1 · ตัดสินใจเรื่องสาระท้องถิ่น", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/planet-rescue-rules.html", "done": false}, {"id": "t10", "phase": "ธ.ค. 2569", "due": "2026-12-31", "t": "ส่ง IOC ให้ผู้เชี่ยวชาญ 3 ท่าน รวบรวมผลและคำนวณ IOC (ผ่าน ≥ 0.50)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-IOC.docx", "done": false}, {"id": "t11", "phase": "ม.ค. 2570", "due": "2027-01-10", "t": "ซ้อมสอนเต็ม 1 รอบ จับเวลา (Explain 15 หน้าใน 8 นาที) ตรวจมุมกล้อง เสียง และแสง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan2-teacher-script.pdf", "done": false}, {"id": "t12", "phase": "ม.ค. 2570", "due": "2027-01-31", "t": "ถ่ายคลิปการสอน ม.4/4 (ต้องเห็นครบ 5 ขั้น ตัวเลื่อนเต่า การวงดาว และ 3-2-1)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/eco-heroes/", "done": false}, {"id": "t13", "phase": "ม.ค. 2570", "due": "2027-01-31", "t": "สอบ K1 หลังเรียนต้นคาบถัดไป · กรอกคะแนนจริง · ติดตาม A2 และงานต่อยอด 2 สัปดาห์", "link": "", "done": false}, {"id": "t14", "phase": "ม.ค. 2570", "due": "2027-01-31", "t": "เก็บและสแกนผลงานจริง 3 ระดับ (เก่ง/กลาง/อ่อน): Record Sheet · Proposal · 3-2-1", "link": "", "done": false}, {"id": "t15", "phase": "ก.พ. 2570", "due": "2027-02-15", "t": "แทนข้อมูลจำลองทุกจุดในแผนชุดที่ 1 และบันทึกหลังสอนด้วยผลจริง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.docx", "done": false}, {"id": "t16", "phase": "ก.พ. 2570", "due": "2027-02-28", "t": "ตัดต่อคลิปการสอน + คลิปแรงบันดาลใจ แล้วยื่นผ่านระบบ DPA", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/inspiration/", "done": false}], "checklist": [{"code": "1.1-1", "ind": "ด้าน 1 ตชว.1 เข้าใจบทเรียน", "crit": "เนื้อหาถูกต้อง ตรงหลักสูตร", "status": "มีแล้ว", "ev": "อ31208 ผลการเรียนรู้ข้อ 2 (หลัก) ข้อ 3 (รอง) ข้อ 1 (เชื่อมโยง) · ต 1.1 ต 1.2 ต 1.3 ต 2.2", "act": "—"}, {"code": "1.1-2", "ind": "ด้าน 1 ตชว.1 เข้าใจบทเรียน", "crit": "โครงสร้างบทเรียนเป็นระบบ เวลาเหมาะสม", "status": "มีแล้ว", "ev": "5E + Guided Discovery 50 นาที (5/7/8/22/8) มีฉบับ 60 นาที", "act": "คลิปต้องเห็นครบ 5 ขั้น และพูดชื่อขั้นก่อนเริ่ม"}, {"code": "1.1-3", "ind": "ด้าน 1 ตชว.1 เข้าใจบทเรียน", "crit": "สื่อเหมาะสม ช่วยบรรลุจุดประสงค์", "status": "มีแล้ว", "ev": "สไลด์สอน 24 หน้า · เกมกระดาน Eco Hero Planet Rescue (ชุด ม.4) · Lifeline + ตัวเลื่อนเต่า · Sentence Mat", "act": "ถ่ายตอนใช้สื่อแต่ละชิ้น"}, {"code": "1.1-4", "ind": "ด้าน 1 ตชว.1 เข้าใจบทเรียน", "crit": "แสดงการแก้ปัญหาให้ผู้เรียนเข้าใจบทเรียน", "status": "มีแล้ว", "ev": "Sentence Mat 3 แถว + Memory Map บนโต๊ะทีมกลุ่มอ่อน", "act": "ถ่ายกลุ่มอ่อนใช้ Mat ช่วง 20:00–32:00"}, {"code": "1.1-5", "ind": "ด้าน 1 ตชว.1 เข้าใจบทเรียน", "crit": "ผลการแก้ปัญหาดีต่อผู้เรียน (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.2-1", "ind": "ด้าน 1 ตชว.2 เชื่อมความรู้เดิม", "crit": "ทบทวนความรู้/ประสบการณ์เดิม", "status": "มีแล้ว", "ev": "Magic Wand “I would…” ทบทวนประโยคสมมติจาก ม.3 (3:00–5:00)", "act": "ถ่ายช่วง Engage"}, {"code": "1.2-2", "ind": "ด้าน 1 ตชว.2 เชื่อมความรู้เดิม", "crit": "เข้าถึงผู้เรียนที่ยังไม่พร้อม", "status": "มีแล้ว", "ev": "Fast/Full Track ระดับทีม: ทีมที่มีกลุ่มอ่อน ≥ 2 คน หรือคะแนนก่อนเรียนเฉลี่ย < 7/10", "act": "ถ่ายครูแจกใบงาน Full Track"}, {"code": "1.2-3", "ind": "ด้าน 1 ตชว.2 เชื่อมความรู้เดิม", "crit": "ช่วยผู้เรียนพื้นฐานไม่พอ (อธิบาย ยกตัวอย่าง เกม)", "status": "มีแล้ว", "ev": "Full Track: Function Sort มีตัวอย่าง 1 แถว + Sentence Mat · ครูสาธิตประโยคแรก (10:00)", "act": "ถ่ายช่วงครูสาธิตกับทีม Full Track"}, {"code": "1.2-4", "ind": "ด้าน 1 ตชว.2 เชื่อมความรู้เดิม", "crit": "แสดงการแก้ปัญหาให้เชื่อมโยงความรู้เดิมได้", "status": "มีแล้ว", "ev": "การ์ดหน้าที่ 4 สี + Sentence Mat เขียนในแผนเป็นวิธีที่ครูริเริ่ม", "act": "—"}, {"code": "1.2-5", "ind": "ด้าน 1 ตชว.2 เชื่อมความรู้เดิม", "crit": "ผลการแก้ปัญหาดีต่อผู้เรียน (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.3-1", "ind": "ด้าน 1 ตชว.3 สร้างความรู้เอง", "crit": "ออกแบบกิจกรรมให้สร้างความรู้ เหมาะวัย/บริบท", "status": "มีแล้ว", "ev": "Parallel Worlds + Function Sort จาก World Eco Report · Explain Step 1–6 แบบ Guided Discovery", "act": "—"}, {"code": "1.3-2", "ind": "ด้าน 1 ตชว.3 สร้างความรู้เอง", "crit": "ลงมือทำกิจกรรมที่ใช้หลายทักษะ", "status": "มีแล้ว", "ev": "เกม: อ่าน เจรจา ประกอบประโยค ตรวจ เขียน", "act": "—"}, {"code": "1.3-3", "ind": "ด้าน 1 ตชว.3 สร้างความรู้เอง", "crit": "ผู้เรียนสรุปความรู้เอง (แผนผัง ตาราง นำเสนอ)", "status": "มีแล้ว", "ev": "Step 5 Build the Rule: ตัวแทนทีมวางจิ๊กซอว์สร้างกฎเองก่อนครูยืนยัน (15:30)", "act": "ถ่ายตอนนักเรียนวางจิ๊กซอว์"}, {"code": "1.3-4", "ind": "ด้าน 1 ตชว.3 สร้างความรู้เอง", "crit": "ริเริ่มวิธีใหม่ให้สร้างความรู้เอง", "status": "มีแล้ว", "ev": "เกมกระดาน Eco Hero Planet Rescue + Sentence Mat + Lifeline", "act": "—"}, {"code": "1.3-5", "ind": "ด้าน 1 ตชว.3 สร้างความรู้เอง", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.4-1", "ind": "ด้าน 1 ตชว.4 แรงจูงใจ", "crit": "กิจกรรมเชื่อมชีวิตจริง/ชุมชน", "status": "มีแล้ว", "ev": "ปัญหาสิ่งแวดล้อมจริงระดับโลก (UNEP · WMO · FAO · WHO · ITU) เชื่อมสู่ Green Choice ของตนเอง", "act": "—"}, {"code": "1.4-2", "ind": "ด้าน 1 ตชว.4 แรงจูงใจ", "crit": "ท้าทาย ระดับยากง่ายเหมาะสม", "status": "มีแล้ว", "ev": "บันไดการเขียน 5 ขั้น ลดตัวช่วยทีละขั้น", "act": "—"}, {"code": "1.4-3", "ind": "ด้าน 1 ตชว.4 แรงจูงใจ", "crit": "ผู้เรียนสะท้อน นำเสนอความสำเร็จ/อธิบายข้อผิด", "status": "มีแล้ว", "ev": "นำเสนอ Green Proposal + 2 Stars & 1 Wish (42:00–44:00)", "act": "ถ่ายขั้น Evaluate"}, {"code": "1.4-4", "ind": "ด้าน 1 ตชว.4 แรงจูงใจ", "crit": "ริเริ่มวิธีใหม่กระตุ้นแรงจูงใจ", "status": "มีแล้ว", "ev": "เกมร่วมมือ + จดหมายเปิดผนึกถึงผู้นำโลกเผยแพร่บน Padlet", "act": "—"}, {"code": "1.4-5", "ind": "ด้าน 1 ตชว.4 แรงจูงใจ", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "แบบประเมินความพึงพอใจ (ไม่ใช้ตัดสินผล)", "act": "ใช้ผลพึงพอใจประกอบตัวชี้วัดที่ 4 เท่านั้น"}, {"code": "1.5-1", "ind": "ด้าน 1 ตชว.5 ทักษะ", "crit": "ฝึกทักษะครบตามวัตถุประสงค์", "status": "มีแล้ว", "ev": "P1 3-2-1 Exit Ticket · P2 Record Sheet · P3 Green Proposal ครอบคลุม K-P-A", "act": "—"}, {"code": "1.5-2", "ind": "ด้าน 1 ตชว.5 ทักษะ", "crit": "บูรณาการทักษะลงสู่กิจกรรม", "status": "มีแล้ว", "ev": "อ่าน ฟัง–พูด เขียน และสืบค้นข้อมูลในกิจกรรมเดียว", "act": "—"}, {"code": "1.5-3", "ind": "ด้าน 1 ตชว.5 ทักษะ", "crit": "ประยุกต์ใช้ในสถานการณ์ใหม่", "status": "มีแล้ว", "ev": "Green Proposal ถึงผู้นำโลก และคำสัญญา 1 ข้อบนโน้ตสีเขียว", "act": "—"}, {"code": "1.5-4", "ind": "ด้าน 1 ตชว.5 ทักษะ", "crit": "ริเริ่มวิธีใหม่พัฒนาทักษะ", "status": "มีแล้ว", "ev": "Check Card 5 ข้อ + Lifeline ตรวจประโยค", "act": "—"}, {"code": "1.5-5", "ind": "ด้าน 1 ตชว.5 ทักษะ", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.6-1", "ind": "ด้าน 1 ตชว.6 สะท้อนกลับ", "crit": "สังเกต/ค้นหาข้อผิดระหว่างเรียน", "status": "มีแล้ว", "ev": "ครูเดินสังเกตทุกทีม ถามนำทีมที่ Disaster Meter สูง", "act": "ถ่ายครูชี้จุดผิด"}, {"code": "1.6-2", "ind": "ด้าน 1 ตชว.6 สะท้อนกลับ", "crit": "ประเมินระหว่างเรียนด้วยวิธีเหมาะสม", "status": "มีแล้ว", "ev": "CCQ · Grammar Detective · ตรวจไขว้ Record Sheet", "act": "—"}, {"code": "1.6-3", "ind": "ด้าน 1 ตชว.6 สะท้อนกลับ", "crit": "นำผลประเมินสะท้อนกลับให้ผู้เรียน", "status": "มีแล้ว", "ev": "ตัวเลื่อนเต่าบอกโซนข้อผิดโดยไม่เฉลย", "act": "ถ่ายตอนเลื่อนเต่าและนักเรียนแก้เอง (14:10–15:30)"}, {"code": "1.6-4", "ind": "ด้าน 1 ตชว.6 สะท้อนกลับ", "crit": "ริเริ่มวิธีใหม่ให้ข้อมูลสะท้อนกลับ", "status": "มีแล้ว", "ev": "Eco-Crisis Lifeline ตรวจประโยคทันที รับ unless แล้ว (อัปเดตบน GitHub 13 ธ.ค. 69)", "act": "ทดลองกับประโยค unless ก่อนใช้จริง"}, {"code": "1.6-5", "ind": "ด้าน 1 ตชว.6 สะท้อนกลับ", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.7-1", "ind": "ด้าน 1 ตชว.7 บรรยากาศ", "crit": "ครูเป็นแบบอย่างภาษา พฤติกรรม เจตคติ", "status": "มีแล้ว", "ev": "บทพูดไทย–อังกฤษในแผนชุดที่ 2", "act": "ซ้อมพูดภาษาอังกฤษให้ชัด"}, {"code": "1.7-2", "ind": "ด้าน 1 ตชว.7 บรรยากาศ", "crit": "กระตุ้นความมั่นใจ อิสระในการคิด/ทดลอง", "status": "มีแล้ว", "ev": "ชมแบบเจาะจง เช่น “Great! Your if-part is correct.” (ชุดที่ 2 ส่วนที่ 8.1)", "act": "ถ่ายช่วงครูชม"}, {"code": "1.7-3", "ind": "ด้าน 1 ตชว.7 บรรยากาศ", "crit": "สื่อ/ตัวอย่างหลากหลาย คิดเปรียบเทียบ", "status": "มีแล้ว", "ev": "ตัวอย่างหลายแบบ: Predict · Imagine · Advise · Unless (Warn)", "act": "—"}, {"code": "1.7-4", "ind": "ด้าน 1 ตชว.7 บรรยากาศ", "crit": "ริเริ่มวิธีใหม่สร้างบรรยากาศ", "status": "มีแล้ว", "ev": "ทีมคละ (เก่ง 8 · กลาง 18 · อ่อน 9) บทบาทหมุนเวียน ข้อผิดเป็นส่วนหนึ่งของภารกิจ", "act": "—"}, {"code": "1.7-5", "ind": "ด้าน 1 ตชว.7 บรรยากาศ", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "บันทึกหลังสอนในแผนชุดที่ 1 (แบบฟอร์มพร้อม ข้อมูลจำลอง)", "act": "แทนตัวเลขจำลองด้วยผลจริงหลังสอน ม.4/4 (ม.ค. 70)"}, {"code": "1.8-1", "ind": "ด้าน 1 ตชว.8 กำกับตนเอง", "crit": "ผู้เรียนกำหนดเป้าหมาย", "status": "มีแล้ว", "ev": "ทีมวงดาวเป้าหมาย 1–3 ดวงใน Mission Record Book (4:25)", "act": "ถ่ายตอนวงดาว"}, {"code": "1.8-2", "ind": "ด้าน 1 ตชว.8 กำกับตนเอง", "crit": "ประเมินตนเอง/เพื่อนประเมิน", "status": "มีแล้ว", "ev": "จุดสีประเมินตนเองบนโน้ตเขียวของ 3-2-1 เทียบดาวเป้าหมายทีม (49:00) · 2 Stars & 1 Wish", "act": "ถ่ายจุดสีให้เห็นในคลิป"}, {"code": "1.8-3", "ind": "ด้าน 1 ตชว.8 กำกับตนเอง", "crit": "มอบหมายงานเรียนรู้ต่อเนื่อง", "status": "มีแล้ว", "ev": "ภารกิจต่อยอด: ฝึก 5 ประโยคกับ Lifeline ฉบับเว็บ + สืบค้นเพิ่ม + Green Choice 2 สัปดาห์", "act": "—"}, {"code": "1.8-4", "ind": "ด้าน 1 ตชว.8 กำกับตนเอง", "crit": "ริเริ่มวิธีใหม่ให้กำกับการเรียนรู้เอง", "status": "มีแล้ว", "ev": "วงจรตั้งเป้า → ตรวจตนเอง → ฝึกต่อ", "act": "—"}, {"code": "1.8-5", "ind": "ด้าน 1 ตชว.8 กำกับตนเอง", "crit": "ผลของวิธีใหม่ (บันทึกหลังสอน)", "status": "กำลังทำ", "ev": "แบบติดตาม A2 + คอลัมน์ฝึกต่อยอดในชีตผลลัพธ์", "act": "ติดตาม 2 สัปดาห์หลังสอน กรอก ____/35"}, {"code": "2.1-1", "ind": "ด้าน 2 ตชว.1 ผลจากการสอน", "crit": "ตรงเป้าหมาย/วัตถุประสงค์ในแผน", "status": "กำลังทำ", "ev": "ชีตผลลัพธ์การเรียนรู้ ม.4/4 (รายชื่อจริง สูตรคำนวณพร้อม)", "act": "กรอกคะแนนจริงหลังสอน · เป้าหมายร้อยละ 70"}, {"code": "2.1-2", "ind": "ด้าน 2 ตชว.1 ผลจากการสอน", "crit": "เหมาะกับวัยและพัฒนาการ", "status": "มีแล้ว", "ev": "เนื้อหาระดับ ม.4 · Get Involved! B1 Unit 7", "act": "—"}, {"code": "2.1-3", "ind": "ด้าน 2 ตชว.1 ผลจากการสอน", "crit": "สอดคล้องสภาพและบริบทผู้เรียน", "status": "มีแล้ว", "ev": "ปัญหาสิ่งแวดล้อมระดับโลกที่เชื่อมกับการลงมือทำของนักเรียน", "act": "—"}, {"code": "2.1-4", "ind": "ด้าน 2 ตชว.1 ผลจากการสอน", "crit": "เกิดจากผู้เรียน ไม่ใช่ผลงานครู", "status": "กำลังทำ", "ev": "Record Sheet · Green Proposal · 3-2-1 ตัวจริงของนักเรียน", "act": "เก็บและสแกนผลงานจริง 3 ระดับ (เก่ง/กลาง/อ่อน)"}, {"code": "2.1-5", "ind": "ด้าน 2 ตชว.1 ผลจากการสอน", "crit": "เหมาะสม คุ้มค่า เป็นประโยชน์", "status": "มีแล้ว", "ev": "ข้อเสนอเผยแพร่ถึงผู้นำโลกบน Padlet · Green Choice ทำได้จริงในชีวิตประจำวัน", "act": "—"}, {"code": "2.2-1", "ind": "ด้าน 2 ตชว.2 Basic Skills", "crit": "สื่อสารโดยพูด/เขียน", "status": "มีแล้ว", "ev": "เขียนประโยค + พูดนำเสนอ + เจรจาในเกม", "act": "—"}, {"code": "2.2-2", "ind": "ด้าน 2 ตชว.2 Basic Skills", "crit": "นำเสนออย่างเป็นระบบ น่าสนใจ", "status": "มีแล้ว", "ev": "Proposal Frame: ปัญหา+ข้อมูล → ทางแก้ → คำเตือน → โลกในฝัน → คำแนะนำ", "act": "—"}, {"code": "2.2-3", "ind": "ด้าน 2 ตชว.2 Basic Skills", "crit": "ใช้เครื่องมือ/อุปกรณ์", "status": "มีแล้ว", "ev": "Lifeline การ์ด Mat Padlet สื่อดิจิทัล", "act": "—"}, {"code": "2.2-4", "ind": "ด้าน 2 ตชว.2 Basic Skills", "crit": "ความถูกต้องในการคิด/ปฏิบัติ", "status": "กำลังทำ", "ev": "P1 P2 ผ่านเกณฑ์", "act": "กรอกคะแนนจริงหลังสอน"}, {"code": "2.2-5", "ind": "ด้าน 2 ตชว.2 Basic Skills", "crit": "ออกแบบและวางแผน", "status": "มีแล้ว", "ev": "วางแผนข้อเสนอและเลือก Green Choice ของตนเอง", "act": "—"}, {"code": "2.3-1", "ind": "ด้าน 2 ตชว.3 Cognitive", "crit": "คิดยืดหยุ่น/เชื่อมโยง", "status": "มีแล้ว", "ev": "จำแนกหน้าที่ประโยคตามบริบท (Function Sort)", "act": "—"}, {"code": "2.3-2", "ind": "ด้าน 2 ตชว.3 Cognitive", "crit": "คิดสร้างสรรค์", "status": "มีแล้ว", "ev": "ทางแก้ปัญหาโลกในฝัน (Second Conditional)", "act": "—"}, {"code": "2.3-3", "ind": "ด้าน 2 ตชว.3 Cognitive", "crit": "สืบเสาะ/ตัดสินใจ", "status": "มีแล้ว", "ev": "เลือก First หรือ Second ตามความเป็นจริงของแผน", "act": "—"}, {"code": "2.3-4", "ind": "ด้าน 2 ตชว.3 Cognitive", "crit": "คิดเชิงเหตุผล", "status": "มีแล้ว", "ev": "CCQ “Real or dream?” · Grammar Detective อธิบายเหตุผล", "act": "—"}, {"code": "2.3-5", "ind": "ด้าน 2 ตชว.3 Cognitive", "crit": "คิดเชิงระบบ", "status": "มีแล้ว", "ev": "ผลกระทบต่อเนื่อง: ปัญหา → ทางแก้ → คำเตือน (Unless)", "act": "—"}, {"code": "2.4-1", "ind": "ด้าน 2 ตชว.4 Cross-functional", "crit": "ทักษะกระบวนการ (วางแผน กำกับตนเอง)", "status": "มีแล้ว", "ev": "วางแผนเป้าหมายทีมและบริหารเวลาในเกม", "act": "—"}, {"code": "2.4-2", "ind": "ด้าน 2 ตชว.4 Cross-functional", "crit": "ทักษะสังคม (ร่วมมือ สอนเพื่อน)", "status": "มีแล้ว", "ev": "ทีมคละ ช่วยกันตรวจ Check Card", "act": "—"}, {"code": "2.4-3", "ind": "ด้าน 2 ตชว.4 Cross-functional", "crit": "ทักษะการจัดการ (เวลา ทีม)", "status": "มีแล้ว", "ev": "จับเวลาแต่ละขั้น บทบาท Banker/Checker", "act": "—"}, {"code": "2.4-4", "ind": "ด้าน 2 ตชว.4 Cross-functional", "crit": "ทักษะเฉพาะวิชา", "status": "มีแล้ว", "ev": "First/Second Conditional + Unless + If I were you", "act": "—"}, {"code": "2.4-5", "ind": "ด้าน 2 ตชว.4 Cross-functional", "crit": "แก้ปัญหาซับซ้อน หลายขั้นตอน", "status": "มีแล้ว", "ev": "เกม 2 มิชชัน → Proposal หลายขั้นตอน", "act": "—"}], "note": "แก้ได้เมื่อเข้าสู่ระบบโหมดครูใน Teacher Dashboard"}</script>
+<script>
+(function(){
+var ID='pa-todo',ST=['ต้องเพิ่ม','กำลังทำ','มีแล้ว','เสร็จ'];
+var D=JSON.parse(document.getElementById('seed').textContent),base=null,admin=false,dirty=false,tab='todo',filter='';
+var cfg=window.TP_SUPABASE_CONFIG,client=null;
+try{client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rest(path,opt){
+  opt=opt||{};
+  return client.auth.getSession().then(function(r){
+    var h={'apikey':cfg.anonKey,'Content-Type':'application/json'};
+    var tk=r.data&&r.data.session&&r.data.session.access_token;if(tk)h.Authorization='Bearer '+tk;
+    for(var k in (opt.headers||{}))h[k]=opt.headers[k];
+    return fetch(cfg.url+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body});
+  }).then(function(r){return r.text().then(function(t){var j=t?JSON.parse(t):null;if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j;});});
+}
+function load(){
+  if(!client){render();return;}
+  rest('hub_pages?id=eq.'+ID+'&select=data,updated_at').then(function(rows){
+    if(rows&&rows[0]){D=rows[0].data;base=rows[0].updated_at;}
+    return rest('rpc/hub_is_admin',{method:'POST',body:'{}'}).then(function(ok){admin=ok===true;},function(){admin=false;});
+  }).then(render,function(){render();});
+}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function thDate(s){if(!s)return'';var m=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],p=s.split('-');return (+p[2])+' '+m[+p[1]-1]+' '+(+p[0]+543-2500);}
+function dueClass(t){if(t.done||!t.due)return'';var n=today();if(t.due<n)return' late';var d=(new Date(t.due)-new Date(n))/864e5;return d<=5?' soon':'';}
+function stats(){
+  var td=D.todos||[],ck=D.checklist||[],a=td.filter(function(t){return t.done;}).length,late=td.filter(function(t){return !t.done&&t.due&&t.due<today();}).length;
+  var c=[0,0,0,0];ck.forEach(function(r){var i=ST.indexOf(r.status);if(i>=0)c[i]++;});
+  var ready=c[2]+c[3];
+  function box(lab,val,of,extra){return '<div class="stat">'+lab+'<br><b>'+val+'</b> / '+of+(extra||'')+'<div class="bar"><i style="width:'+(of?Math.round(val/of*100):0)+'%"></i></div></div>';}
+  document.getElementById('stats').innerHTML=box('งานที่ทำเสร็จแล้ว',a,td.length,late?' · <span style="color:var(--red)">เลยกำหนด '+late+'</span>':'')+box('PA Checklist มีหลักฐานแล้ว',ready,ck.length,' · กำลังทำ '+c[1]+(c[0]?' · ต้องเพิ่ม '+c[0]:''));
+}
+function render(){
+  stats();
+  var m=document.getElementById('mode');
+  m.className='mode'+(admin?' edit':'');
+  m.innerHTML=admin?'✏️ โหมดครู: ติ๊กงาน เปลี่ยนสถานะ หรือเพิ่มงานได้ แล้วกดบันทึก':'👀 โหมดดูอย่างเดียว · <a href="../">เข้าสู่ระบบโหมดครูที่ Teacher Dashboard</a> แล้วกลับมาหน้านี้เพื่อแก้ไข';
+  var v=document.getElementById('view');
+  if(tab==='todo'){
+    var html='',ph='';
+    (D.todos||[]).slice().sort(function(a,b){return (a.due||'9')<(b.due||'9')?-1:1;}).forEach(function(t){
+      if(t.phase!==ph){ph=t.phase;html+='<div class="phase">'+esc(ph||'อื่น ๆ')+'</div>';}
+      html+='<div class="item'+(t.done?' done':'')+'"><input type="checkbox" data-id="'+esc(t.id)+'"'+(t.done?' checked':'')+(admin?'':' disabled')+'><div class="txt">'+esc(t.t)+'<div class="meta">'+(t.due?'<span class="due'+dueClass(t)+'">กำหนด '+thDate(t.due)+'</span>':'')+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">เปิดไฟล์ ↗</a>':'')+'</div></div>'+(admin?'<button class="x" title="ลบ" data-del="'+esc(t.id)+'">×</button>':'')+'</div>';
+    });
+    if(admin)html+='<div class="add"><input class="t" id="nt" placeholder="งานใหม่"><input type="date" id="nd"><input id="nl" placeholder="ลิงก์ (ถ้ามี)"><button class="btn" id="addbtn">+ เพิ่มงาน</button></div>';
+    v.innerHTML=html;
+  }else{
+    var fs=['ทั้งหมด'].concat(ST),fh='<div class="filters">'+fs.map(function(f){var k=f==='ทั้งหมด'?'':f;return '<button data-f="'+k+'"'+(filter===k?' class="on"':'')+'>'+f+'</button>';}).join('')+'</div>';
+    var rows=(D.checklist||[]).filter(function(r){return !filter||r.status===filter;}).map(function(r){
+      var i=ST.indexOf(r.status);
+      var st=admin?'<button class="st s'+i+'" data-code="'+esc(r.code)+'" title="กดเพื่อเปลี่ยนสถานะ">'+esc(r.status)+'</button>':'<span class="st s'+i+'">'+esc(r.status)+'</span>';
+      return '<tr><td class="c">'+esc(r.code)+'</td><td>'+esc(r.ind)+'<br><span style="color:var(--muted)">'+esc(r.crit)+'</span></td><td>'+st+'</td><td>'+esc(r.ev)+'</td><td>'+esc(r.act)+'</td></tr>';
+    }).join('');
+    v.innerHTML=fh+'<div class="tw"><table><thead><tr><th>รหัส</th><th>ตัวชี้วัด / เกณฑ์</th><th>สถานะ</th><th>หลักฐาน / ชิ้นงาน</th><th>สิ่งที่ต้องทำ / ช็อตในคลิป</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+  document.getElementById('save').className='save'+(dirty?' show':'');
+}
+function touch(){dirty=true;document.getElementById('savemsg').textContent='มีการเปลี่ยนแปลงที่ยังไม่บันทึก';render();}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('.tabs button')){tab=t.closest('button').dataset.t;document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===tab);});render();return;}
+  if(t.dataset.f!==undefined&&t.closest('.filters')){filter=t.dataset.f;render();return;}
+  if(!admin)return;
+  if(t.dataset.del){if(confirm('ลบงานนี้?')){D.todos=D.todos.filter(function(x){return x.id!==t.dataset.del;});touch();}return;}
+  if(t.dataset.code){var r=D.checklist.find(function(x){return x.code===t.dataset.code;});r.status=ST[(ST.indexOf(r.status)+1)%ST.length];touch();return;}
+  if(t.id==='addbtn'){var tx=document.getElementById('nt').value.trim();if(!tx)return;var due=document.getElementById('nd').value;
+    var mm=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    D.todos.push({id:'t'+Date.now().toString(36),phase:due?mm[+due.split('-')[1]-1]+' '+(+due.split('-')[0]+543):'อื่น ๆ',due:due,t:tx,link:document.getElementById('nl').value.trim(),done:false});touch();return;}
+  if(t.id==='savebtn')save();
+});
+document.addEventListener('change',function(e){var t=e.target;if(t.type==='checkbox'&&t.dataset.id&&admin){var x=D.todos.find(function(y){return y.id===t.dataset.id;});x.done=t.checked;touch();}});
+function save(){
+  var msg=document.getElementById('savemsg');msg.textContent='กำลังบันทึก…';
+  var next=new Date().toISOString();
+  rest('hub_pages?id=eq.'+ID+'&updated_at=eq.'+encodeURIComponent(base),{method:'PATCH',headers:{'Prefer':'return=representation'},body:JSON.stringify({data:D,updated_at:next})})
+  .then(function(rows){if(!rows||!rows.length){msg.textContent='มีการแก้จากเครื่องอื่น กรุณาโหลดหน้าใหม่';return;}base=rows[0].updated_at;dirty=false;render();},
+  function(err){msg.textContent='บันทึกไม่สำเร็จ: '+err.message;});
+}
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+load();
+})();
+</script>
+</body>
+</html>
