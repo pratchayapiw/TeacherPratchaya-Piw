@@ -390,6 +390,7 @@ details.backup,details.days{border-style:solid;border-color:var(--line);border-r
 .note{max-width:90ch}
 
 /* admin */
+.covn{background:#f6e3d6;color:#9a4a1c;border-radius:8px;padding:0 5px;margin-left:2px}
 .memo-row{margin:10px 0 4px;flex-wrap:wrap;justify-content:flex-start}.memo-row .hint{flex:1 1 240px}
 .ad-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
 .ad-lab{font-size:14px;color:var(--muted)}
@@ -545,7 +546,7 @@ button,select,input{min-height:40px}
 
   <section id="view"></section>
 
-  <p class="note">"ว่าง" หมายถึงไม่มีคาบสอน ประชุม หรือกิจกรรมในตารางสอนคาบนั้น และรวมการสอนแทน/แลกคาบที่บันทึกแล้ว · คาบพัก: ครูที่มีภาระคาบ 3 และ 5 จะไม่ถูกจัดในคาบ 4 และครูที่มีภาระคาบ 4 และ 6 จะไม่ถูกจัดในคาบ 5 · คาบค้นคว้าอิสระนับเป็นคาบสอน ต้องจัดสอนแทนเหมือนคาบสอน · ภาระรายวันนับคาบ 1–8 ทั้งคาบสอนและคาบกิจกรรม/ประชุมที่ไม่มีรหัสวิชา ไม่นับโฮมรูมและ PLC · รายชื่อและตารางเรียงกลุ่มสาระภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด · ควบห้องได้ไม่จำกัดคาบต่อวัน ระบบเตือนเมื่อครูคนเดียวควบเกิน 2 คาบ · เมื่อเข้าสู่ระบบ การสอนแทนและแลกคาบจะบันทึกในข้อมูลกลาง (Supabase) ทุกเครื่องเห็นตรงกันทันที ถ้ายังไม่เข้าสู่ระบบจะบันทึกเฉพาะเครื่องนี้ และส่งขึ้นข้อมูลกลางให้เมื่อเข้าสู่ระบบ · เมื่อ ENG1/ENG2 ลา ระบบเสนอครูไทยที่สอนคาบ ชั้น และห้องเดียวกันเป็นผู้สอนแทนอัตโนมัติ แก้ไขได้ · ข้อมูลจากตารางสอนรายกลุ่มสาระ 10 ไฟล์ ครู 84 คน และ ENG1/ENG2</p>
+  <p class="note">"ว่าง" หมายถึงไม่มีคาบสอน ประชุม หรือกิจกรรมในตารางสอนคาบนั้น และรวมการสอนแทน/แลกคาบที่บันทึกแล้ว · คาบพัก: ครูที่มีภาระคาบ 3 และ 5 จะไม่ถูกจัดในคาบ 4 และครูที่มีภาระคาบ 4 และ 6 จะไม่ถูกจัดในคาบ 5 · คาบค้นคว้าอิสระนับเป็นคาบสอน ต้องจัดสอนแทนเหมือนคาบสอน · ภาระรายวันนับคาบ 1–8 ทั้งคาบสอนและคาบกิจกรรม/ประชุมที่ไม่มีรหัสวิชา ไม่นับโฮมรูมและ PLC · รายชื่อเรียงกลุ่มสาระภาษาต่างประเทศก่อน แล้วเรียงจากครูที่สอนแทน/ควบห้องน้อยที่สุดในภาคเรียนนี้ (นับทุกการจัด) ถ้าเท่ากันเรียงจากภาระวันนั้นน้อยที่สุด · ควบห้องได้ไม่จำกัดคาบต่อวัน ระบบเตือนเมื่อครูคนเดียวควบเกิน 2 คาบ · เมื่อเข้าสู่ระบบ การสอนแทนและแลกคาบจะบันทึกในข้อมูลกลาง (Supabase) ทุกเครื่องเห็นตรงกันทันที ถ้ายังไม่เข้าสู่ระบบจะบันทึกเฉพาะเครื่องนี้ และส่งขึ้นข้อมูลกลางให้เมื่อเข้าสู่ระบบ · เมื่อ ENG1/ENG2 ลา ระบบเสนอครูไทยที่สอนคาบ ชั้น และห้องเดียวกันเป็นผู้สอนแทนอัตโนมัติ แก้ไขได้ · ข้อมูลจากตารางสอนรายกลุ่มสาระ 10 ไฟล์ ครู 84 คน และ ENG1/ENG2</p>
 </div>
 
 
@@ -721,6 +722,13 @@ const building=r=>isRoomNo(r)?r[0]:null;
 const floorOf=r=>isRoomNo(r)?r[1]:null;
 
 /* ---------- candidates ---------- */
+// จำนวนคาบที่ครูแต่ละคนสอนแทน/ควบห้องแล้วในภาคเรียนนี้ (ทุกขอบเขต) ใช้เรียงให้คนที่สอนแทนน้อยสุดขึ้นก่อน
+let _covCache={key:'',m:{}};
+function coverCounts(){const tr=termRange();const key=REC.length+'|'+(REC.length?REC[REC.length-1].id:'')+'|'+REC.reduce((s,r)=>s+(r.by||'').length,0)+'|'+tr.a+tr.b;
+  if(_covCache.key===key)return _covCache.m;const m={};
+  for(const r of REC){if((r.kind==='sub'||r.kind==='comb')&&r.by&&r.date>=tr.a&&r.date<=tr.b)m[r.by]=(m[r.by]||0)+1}
+  _covCache={key,m};return m}
+const covOf=id=>coverCounts()[id]||0;
 function candidatesFor(abs,date,p,cls){
   const out=[];out.breaks=0;const away={has:id=>absentAt(id,date,p)};
   for(const t of T){
@@ -729,9 +737,9 @@ function candidatesFor(abs,date,p,cls){
     const L=loadOn(t,date);
     const knowsClass=t.classes.has(baseCls(cls)), sameDept=t.dept===abs.dept;
     const adjacent=effBusy(t,date,p-1)&&effBusy(t,date,p+1);
-    out.push({t,L,load:L.total,knowsClass,sameDept,adjacent,score:(knowsClass?30:0)+(sameDept?20:0)});
+    out.push({t,L,load:L.total,cov:covOf(t.id),knowsClass,sameDept,adjacent,score:(knowsClass?30:0)+(sameDept?20:0)});
   }
-  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.load-b.load||b.score-a.score||a.t.id.localeCompare(b.t.id));
+  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.cov-b.cov||a.load-b.load||b.score-a.score||a.t.id.localeCompare(b.t.id));
 }
 function combineFor(abs,date,p,e){
   const b=building(e.room);if(!b)return [];
@@ -745,9 +753,9 @@ function combineFor(abs,date,p,e){
     const sameFloor=floorOf(own.room)===floorOf(e.room);
     const dist=sameFloor?Math.abs(+own.room-+e.room):99;
     const L=loadOn(t,date);
-    out.push({t,own,L,load:L.total,sameFloor,dist,sameGrade:baseCls(own.cls)[0]===baseCls(e.cls)[0],knowsClass:t.classes.has(baseCls(e.cls)),sameDept:t.dept===abs.dept,cc:combOn(date,t.id)});
+    out.push({t,own,L,load:L.total,cov:covOf(t.id),sameFloor,dist,sameGrade:baseCls(own.cls)[0]===baseCls(e.cls)[0],knowsClass:t.classes.has(baseCls(e.cls)),sameDept:t.dept===abs.dept,cc:combOn(date,t.id)});
   }
-  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.load-b.load||(b.sameFloor-a.sameFloor)||a.dist-b.dist||a.t.id.localeCompare(b.t.id));
+  return out.sort((a,b)=>prio(a.t)-prio(b.t)||a.cov-b.cov||a.load-b.load||(b.sameFloor-a.sameFloor)||a.dist-b.dist||a.t.id.localeCompare(b.t.id));
 }
 function swapsFor(a,date,e){
   const d=weekday(date),c=baseCls(e.cls),res=[];
@@ -887,10 +895,10 @@ function periodBody(t,date,e,opt={}){
     if(q&&!list.length&&!comb.length&&!opt._sw.length)h+=`<p class="none">ไม่พบครูชื่อ "${esc(q)}" ที่ว่าง ควบห้อง หรือแลกคาบได้ในคาบนี้</p>`;
     const n=q||S.expand[e.p]?list.length:Math.min(4,list.length);
     const nc=q||S.expand['c'+e.p]?comb.length:Math.min(list.length?2:4,comb.length);
-    if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด${list.breaks?` · ไม่รวม ${list.breaks} คนที่คาบนี้เป็นคาบพัก`:''}</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
+    if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากคนที่สอนแทนน้อยที่สุดในภาคเรียนนี้ และภาระวันนี้น้อยที่สุด${list.breaks?` · ไม่รวม ${list.breaks} คนที่คาบนี้เป็นคาบพัก`:''}</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
       ${list.length>4&&!q?`<button class="more" data-expand="${e.p}">${S.expand[e.p]?'แสดงเฉพาะ 4 อันดับแรก':'ดูครูว่างทั้งหมด '+list.length+' คน'}</button>`:''}</div>`;
     else if(!q)h+=`<p class="none">ไม่มีครูว่างในคาบนี้ ใช้การควบห้องด้านล่าง หรือแท็บ "แลกคาบ"</p>`;
-    if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>ครูที่สอนคาบนี้ในอาคารเดียวกัน ${comb.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากภาระน้อยที่สุด</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
+    if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>ครูที่สอนคาบนี้ในอาคารเดียวกัน ${comb.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากคนที่สอนแทนน้อยที่สุด</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
       ${!q&&(comb.length>nc||S.expand['c'+e.p])?`<button class="more" data-expand="c${e.p}">${S.expand['c'+e.p]?'แสดงน้อยลง':'ดูทั้งหมด '+comb.length+' คน'}</button>`:''}</div>`;
     else if(!q&&!isRoomNo(e.room))h+=`<p class="hint">${e.room?'คาบนี้เรียนที่'+esc(e.room):'คาบนี้ไม่ได้ระบุห้องในตารางสอน'} จึงควบห้องไม่ได้</p>`;
   }
@@ -917,15 +925,16 @@ function loadTag(L){
   return `<span class="load${L.total>=6?' hi':L.total<=3?' lo':''}" title="นับคาบ 1–8 ไม่รวมโฮมรูมและ PLC"><b>${L.total}</b> คาบ<span>${det.join(' · ')}</span></span>`;
 }
 const prioTag=t=>t.dept===PRIORITY_DEPT?'<span class="tag brand">ภาษาต่างประเทศ</span>':`<span class="tag">${esc(t.dept)}</span>`;
+function covTag(n){return n?`<span class="tag">สอนแทนแล้ว ${n} คาบ</span>`:'<span class="tag good">ยังไม่เคยสอนแทน</span>'}
 function candHTML(c,p){
-  const tags=[loadTag(c.L),prioTag(c.t)];
+  const tags=[covTag(c.cov),loadTag(c.L),prioTag(c.t)];
   if(c.knowsClass)tags.push('<span class="tag good">สอนชั้นนี้อยู่แล้ว</span>');
   if(c.adjacent)tags.push('<span class="tag warn">ติดคาบก่อน–หลัง</span>');
   return `<div class="cand"><div class="nm"><small>${c.t.id}</small>${esc(c.t.short)}<div class="tags">${tags.join('')}</div></div>
     <button class="pick" data-assign="${p}" data-id="${c.t.id}" data-k="sub">เลือก</button></div>`;
 }
 function combHTML(c,p){
-  const tags=[loadTag(c.L),prioTag(c.t)];
+  const tags=[covTag(c.cov),loadTag(c.L),prioTag(c.t)];
   if(c.cc>=COMB_LIMIT)tags.push(`<span class="tag warn">ควบแล้ว ${c.cc} คาบ · เลือกอีกจะเกิน ${COMB_LIMIT}</span>`);
   tags.push(c.sameFloor?`<span class="tag good">${c.dist<=2?'ห้องติดกัน':'ชั้นเดียวกัน'}</span>`:'<span class="tag warn">ต่างชั้น</span>');
   if(c.knowsClass)tags.push('<span class="tag good">สอนชั้นนี้อยู่แล้ว</span>');
@@ -1046,10 +1055,10 @@ function renderFree(){
     h+='</tr>';}
   h+='</tbody></table></div></div>';
   const d=S.freeD,p=S.freeP,date=addDays(week,d-1);
-  const free=freeList(date,p).sort((a,b)=>loadOn(a,date).total-loadOn(b,date).total);
-  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>ว่างวัน${DAYS[d]} ${shortDate(date)} คาบ ${p}</h2><span class="meta">${TIMES[p][0]}–${TIMES[p][1]} น. · <b>${free.length}</b> คน · ขอบเขียว = ภาระวันนี้ไม่เกิน 3 คาบ · ตัวเลขท้ายชื่อคือภาระวันนี้</span></div><div class="freelist">`;
+  const free=freeList(date,p).sort((a,b)=>covOf(a.id)-covOf(b.id)||loadOn(a,date).total-loadOn(b,date).total);
+  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>ว่างวัน${DAYS[d]} ${shortDate(date)} คาบ ${p}</h2><span class="meta">${TIMES[p][0]}–${TIMES[p][1]} น. · <b>${free.length}</b> คน · เรียงจากครูที่สอนแทนน้อยที่สุดในภาคเรียนนี้ · ขอบเขียว = ภาระวันนี้ไม่เกิน 3 คาบ · ตัวเลขท้ายชื่อคือภาระวันนี้ · ส้ม = จำนวนคาบที่สอนแทนแล้ว</span></div><div class="freelist">`;
   for(const dep of DEPT_ORDER){const g=free.filter(t=>t.dept===dep);if(!g.length)continue;
-    h+=`<div class="dgroup"><h4 style="--h:${HUE[dep]}"><i></i>${esc(dep)} <span>${g.length} คน</span></h4><div class="chips">${g.map(t=>{const l=loadOn(t,date).total;return `<span class="chip${l<=3?' light':''}"><small>${t.id}</small>${esc(t.short)} <small>${l}</small></span>`}).join('')}</div></div>`}
+    h+=`<div class="dgroup"><h4 style="--h:${HUE[dep]}"><i></i>${esc(dep)} <span>${g.length} คน</span></h4><div class="chips">${g.map(t=>{const l=loadOn(t,date).total;return `<span class="chip${l<=3?' light':''}"><small>${t.id}</small>${esc(t.short)} <small>${l}</small>${covOf(t.id)?`<small class="covn" title="สอนแทนแล้ว ${covOf(t.id)} คาบ">${covOf(t.id)}</small>`:''}</span>`}).join('')}</div></div>`}
   view.innerHTML=h+'</div></div>';
 }
 
