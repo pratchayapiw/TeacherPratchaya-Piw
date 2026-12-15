@@ -1153,7 +1153,7 @@ function infoStats(a,b){
     if(!inScope(r)||r.kind==='leave')continue;
     if(r.kind==='swap'){if(r.date>=a&&r.date<=b){C(r.by).swap++;C(r.absent).swap++}continue}
     if(r.date<a||r.date>b)continue;const c=C(r.by);
-    if(r.kind==='sub'){c.sub++;c.subOcc.add(r.absent+'|'+r.date)}else{c.comb++;c.combOcc.add(r.absent+'|'+r.date)}}
+    if(r.kind==='sub'){c.sub++;c.subOcc.add(r.absent+'|'+r.date)}else{c.comb++;c.combOcc.add(r.absent+'|'+r.date);(c.pairs=c.pairs||new Set()).add(clsDisp(r.cls)+(r.ownCls?' กับ '+clsDisp(r.ownCls):''))}}
   const eng=rowsIn(a,b).filter(x=>x.r.kind==='eng').length;
   const tot={teachers:Object.keys(leave).length,times:0,days:0,periods:0,sub:0,comb:0,swap:REC.filter(r=>inScope(r)&&r.kind==='swap'&&r.date>=a&&r.date<=b).length,eng};
   for(const id in leave){tot.times+=leave[id].times;tot.days+=leave[id].days;tot.periods+=leave[id].periods}
@@ -1209,6 +1209,7 @@ function reportText(a,b,label,I,long){
 function renderReport(){return withScope(S.rScope,renderReport0)}
 function scopeSegHTML(attr,cur){return `<div class="segm" role="group" aria-label="จัดในนาม">${[['dept','ในนามกลุ่มสาระ'],['personal','ส่วนตัว']].map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
 // อันดับ 3 อันดับแรก (คะแนนเท่ากันได้อันดับเดียวกัน) ลาติดต่อกันนับเป็น 1 ครั้ง
+const combNote=c=>c.pairs&&c.pairs.size?`ควบห้อง ${c.comb} คาบ: `+[...c.pairs].join(', '):'';
 function rankTop(arr,keys,n=3){const s=arr.slice().sort((x,y)=>{for(const k of keys){const d=k(y)-k(x);if(d)return d}return 0});
   const out=[];let rank=0;s.forEach((x,i)=>{if(i===0||keys.some(k=>k(x)!==k(s[i-1])))rank=i+1;if(rank<=n)out.push({rank,x})});return out}
 function topStats(I){
@@ -1974,7 +1975,7 @@ function reportDocHTML(noSign){
   const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days||x[0].localeCompare(y[0]));
   h+=sec('สถิติครูลา (รายบุคคล)')+(lv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','กลุ่มสาระ','ครั้ง','วัน','คาบที่กระทบ','วันที่ เหตุผล และช่วงเวลา'])}</thead><tbody>${lv.map(([id,L],i)=>tr([i+1,E(byId[id].name),E(byId[id].dept),L.times,L.days+(L.part?` <span class="small">(บางช่วง ${L.part})</span>`:''),L.periods,(L.spans||[]).map(E).join('<br>')])).join('')}</tbody></table>`:'<p>ไม่มีการลาในช่วงนี้</p>');
   const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb)||x[0].localeCompare(y[0]));
-  h+=sec('สถิติครูสอนแทน / ควบห้อง (รายบุคคล)')+(cv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','กลุ่มสาระ','สอนแทน (ครั้ง)','สอนแทน (คาบ)','ควบห้อง (ครั้ง)','ควบห้อง (คาบ)','แลกคาบ (ครั้ง)','รวมคาบ'])}</thead><tbody>${cv.map(([id,c],i)=>tr([i+1,E(byId[id].name),E(byId[id].dept),c.subOcc.size,c.sub,c.combOcc.size,c.comb,c.swap,'<b>'+(c.sub+c.comb)+'</b>'])).join('')}</tbody></table><p class="small">1 ครั้ง = รับดูแลแทนครูที่ลา 1 คนใน 1 วัน</p>`:'<p>ไม่มีการสอนแทนในช่วงนี้</p>');
+  h+=sec('สถิติครูสอนแทน / ควบห้อง (รายบุคคล)')+(cv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','สอนแทน (ครั้ง)','สอนแทน (คาบ)','ควบห้อง (ครั้ง)','ควบห้อง (คาบ)','แลกคาบ (ครั้ง)','รวมคาบ','หมายเหตุ'])}</thead><tbody>${cv.map(([id,c],i)=>tr([i+1,E(byId[id].name),c.subOcc.size,c.sub,c.combOcc.size,c.comb,c.swap,'<b>'+(c.sub+c.comb)+'</b>',E(combNote(c))])).join('')}</tbody></table><p class="small">1 ครั้ง = รับดูแลแทนครูที่ลา 1 คนใน 1 วัน</p>`:'<p>ไม่มีการสอนแทนในช่วงนี้</p>');
   // by department
   const dep={};const D=k=>dep[k]=dep[k]||{lv:0,days:0,per:0,sub:0,comb:0};
   for(const [id,L] of lv){const x=D(byId[id].dept);x.lv++;x.days+=L.days;x.per+=L.periods}
@@ -2000,7 +2001,7 @@ function reportDocHTML(noSign){
   if(!noSign)h+=`<table class="signs"><tr>${box(sg.n1,SIGN_ROLE.n1,false)}${box(sg.n2,'หัวหน้า'+(sg.dept||'กลุ่มสาระการเรียนรู้'),false)}</tr><tr>${box(sg.n3,SIGN_ROLE.n3,true)}${box(sg.n4,SIGN_ROLE.n4,true)}</tr></table>`;
   return h;});
 }
-var DOC_CSS=`body{font-family:"TH Sarabun New","Sarabun","TH SarabunPSK",sans-serif;font-size:16pt;line-height:1.25;color:#000}
+var DOC_CSS=`body{font-family:"TH SarabunPSK","TH Sarabun New","Sarabun",sans-serif;font-size:16pt;line-height:1.25;color:#000}
 .hd{text-align:center;margin-bottom:8pt}.hd h1{font-size:20pt;margin:0 0 2pt}.hd p{margin:0}
 h2{font-size:17pt;margin:12pt 0 4pt;page-break-after:avoid}
 table{border-collapse:collapse;width:100%;margin:2pt 0 6pt;page-break-inside:auto}
@@ -2060,7 +2061,7 @@ function memoHTML(){
   <p class="ip">ตามที่ข้าพเจ้า ${sg.n1?E(sg.n1)+' ':''}ได้รับมอบหมายให้ทำหน้าที่จัดครูสอนแทน ควบห้อง และแลกคาบ ของ${E(dept)} ในกรณีที่ครูลาหรือไปราชการ เพื่อให้นักเรียนได้รับการจัดการเรียนการสอนอย่างต่อเนื่องและไม่มีชั้นเรียนใดขาดครูดูแล นั้น</p>
   <p class="ip">บัดนี้ ข้าพเจ้าได้ดำเนินการจัดครูสอนแทน${rng} โดยบันทึกข้อมูลผ่านระบบจัดสอนแทนและแลกคาบของโรงเรียน จึงขอรายงานผลการดำเนินงาน โดยสรุปรายบุคคล ดังนี้</p>
   ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา / ไปราชการ','ประเภท','ครั้ง','วัน','คาบที่กระทบ'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),Object.entries(L.reasons||{}).map(([r,n])=>`${E(r)} ${n} วัน`).join('<br>'),L.times,L.days,L.periods]))}`:''}
-  ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','สอนแทน (คาบ)','ควบห้อง (คาบ)','รวม (คาบ)','หมายเหตุ'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.sub,c.comb,c.sub+c.comb,c.comb?`ควบห้อง ${c.comb} คาบ`:''])):''}
+  ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','สอนแทน (คาบ)','ควบห้อง (คาบ)','รวม (คาบ)','หมายเหตุ'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.sub,c.comb,c.sub+c.comb,E(combNote(c))])):''}
   <p class="ip">ทั้งนี้ ได้แนบรายงานสรุปฉบับละเอียด ซึ่งประกอบด้วยสถิติครูลา สถิติครูสอนแทนรายบุคคล และรายละเอียดรายวัน มาพร้อมบันทึกนี้</p>
   <p class="ip">จึงเรียนมาเพื่อโปรดทราบ</p>
   <table class="signs mo2 two"><tr><td>${sig(sg.n1,SIGN_ROLE.n1)}</td><td>${sig(sg.n2,'หัวหน้า'+dept)}</td></tr></table>
