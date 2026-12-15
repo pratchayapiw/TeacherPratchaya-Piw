@@ -451,6 +451,7 @@ button,select,input{min-height:40px}
   .chosen button{margin-left:0}
   .summary .progress{margin-left:0}
 }
+.stat b{font-family:var(--f-body);font-weight:600}
 </style>
 </head>
 <body>
@@ -1141,7 +1142,7 @@ function leaveSummary(a,b,dept){
     const d=weekday(g.date);const items=[];
     for(const e of teachingOf(t,d)){
       const r=recOf(t.id,g.date,e.p);
-      if(r&&r.kind!=='swap'){items.push({p:e.p,e,kind:r.kind,by:byId[r.by]?.short||r.by,note:r.kind==='comb'&&r.ownCls?'ควบกับ '+clsDisp(r.ownCls)+(r.ownRoom?' '+roomDisp(r.ownRoom):''):''});continue}
+      if(r&&r.kind!=='swap'){items.push({p:e.p,e,kind:r.kind,by:byId[r.by]?.short||r.by,note:r.kind==='comb'&&r.ownCls?'ควบกับ '+clsDisp(r.ownCls):''});continue}
       if(r&&r.kind==='swap'){items.push({p:e.p,e,kind:'swap',by:byId[r.by]?.short||r.by,note:'แลกคาบ'});continue}
       const eg=!t.eng&&engFor(d,e.p,e.cls,e.room,g.date);
       if(eg){items.push({p:e.p,e,kind:'eng',by:eg.who,note:'ครูต่างชาติสอนอยู่แล้ว'});continue}
@@ -1185,7 +1186,7 @@ function drawSummary(){
     const tiles=[['ครูลา','คน',cnt.teachers,'ink'],['สอนแทน','คาบ',cnt.sub,'sub'],['ควบห้อง','คาบ',cnt.comb,'comb'],['ENG ดูแล','คาบ',cnt.eng,'eng'],['ยังไม่ได้จัด','คาบ',cnt.todo,'todo']];
     const tw=(IW-4*12)/5;
     tiles.forEach(([t,u,n,k],i)=>{if(!draw)return;const x=P+i*(tw+12);const [fg,bg]=k==='ink'?[COL.ink,'#e9ecf3']:COL[k];
-      ctx.fillStyle=bg;rr(ctx,x,y,tw,112,20);ctx.fill();ctx.fillStyle=fg;ctx.font=`500 48px ${IMG_FONT_D}`;ctx.fillText(String(n),x+20,y+58);
+      ctx.fillStyle=bg;rr(ctx,x,y,tw,112,20);ctx.fill();ctx.fillStyle=fg;ctx.font=`600 50px ${IMG_FONT_B}`;ctx.fillText(String(n),x+20,y+58);
       ctx.font=`400 22px ${IMG_FONT_B}`;ctx.fillText(`${t} (${u})`,x+20,y+94)});
     y+=112+36;
     if(!L.groups.length&&!L.swaps.length){if(draw){ctx.fillStyle=COL.card;rr(ctx,P,y,IW,150,24);ctx.fill();ctx.fillStyle=COL.muted;ctx.font=`400 32px ${IMG_FONT_B}`;ctx.fillText('ไม่มีครูลาหรือการแลกคาบในช่วงนี้',P+36,y+88)}y+=150+30}
@@ -1212,7 +1213,7 @@ function drawSummary(){
           const cx=P+240,maxW=IW-240-250;
           ctx.fillStyle=it.kind==='todo'?fg:COL.ink;ctx.font=`500 31px ${IMG_FONT_B}`;ctx.fillText(segWords(ctx,it.by,maxW)[0],cx,ry+52);
           ctx.fillStyle=COL.muted;ctx.font=`400 24px ${IMG_FONT_B}`;
-          ctx.fillText(segWords(ctx,`${clsDisp(it.e.cls)} · ${it.e.code}${it.e.room?' · '+roomDisp(it.e.room):''}${it.note?' · '+it.note:''}`,maxW)[0],cx,ry+88);
+          {const full=`${clsDisp(it.e.cls)} · ${it.e.code}${it.e.room?' · '+roomDisp(it.e.room):''}${it.note?' · '+it.note:''}`,short=`${clsDisp(it.e.cls)}${it.e.room?' · '+roomDisp(it.e.room):''}${it.note?' · '+it.note:''}`;let tx=ctx.measureText(full).width<=maxW?full:short;while(ctx.measureText(tx).width>maxW&&tx.length>4)tx=tx.slice(0,-2);if(tx!==full&&tx!==short)tx=tx.trimEnd()+'…';ctx.fillText(tx,cx,ry+88)}
           const tag=KN[it.kind];ctx.font=`500 25px ${IMG_FONT_D}`;const pw=ctx.measureText(tag).width+28;
           pill(ctx,W-P-32-pw,ry+32,tag,fg,bg,25);
           if(i<gr.items.length-1){ctx.fillStyle=COL.line;ctx.fillRect(cx,ry+rowH-1,IW-240-32,1)}}
