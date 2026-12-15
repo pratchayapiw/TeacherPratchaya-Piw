@@ -390,6 +390,7 @@ details.backup,details.days{border-style:solid;border-color:var(--line);border-r
 .note{max-width:90ch}
 
 /* admin */
+.memo-row{margin:10px 0 4px;flex-wrap:wrap;justify-content:flex-start}.memo-row .hint{flex:1 1 240px}
 .ad-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
 .ad-lab{font-size:14px;color:var(--muted)}
 .ad-list{max-height:260px}
@@ -1218,7 +1219,7 @@ function renderReport0(){
     flush();
   }
   h+=long&&rows.length?`<details class="days"><summary>รายละเอียดรายวัน (${rows.length} รายการ)</summary>${det}</details>`:`<div class="grp"><div class="grp-h"><b>รายละเอียดรายวัน</b></div>${det}</div>`;
-  h+=`<div class="record docexp"><div class="record-h"><h3>รายงานฉบับเสนอลงนาม</h3><div class="row-actions"><button class="btn primary" data-repprint>พิมพ์ / บันทึก PDF</button><button class="btn" data-repword>ดาวน์โหลด Word</button></div></div><p class="hint">รายงานละเอียดตามช่วงเวลาและขอบเขตที่เลือกด้านบน มีสถิติครูลา ครูสอนแทน/ควบห้องรายคน สรุปตามกลุ่มสาระ รายละเอียดรายวัน และช่องลงนาม ผู้จัดตารางสอนแทน · หัวหน้ากลุ่มสาระ · ผู้ช่วยผู้อำนวยการ · รองผู้อำนวยการ</p>${signFormHTML()}</div>`;
+  h+=`<div class="record docexp"><div class="record-h"><h3>รายงานฉบับเสนอลงนาม</h3><div class="row-actions"><button class="btn primary" data-repprint>พิมพ์ / บันทึก PDF</button><button class="btn" data-repword>ดาวน์โหลด Word</button></div></div><div class="row-actions memo-row"><span class="hint"><b>บันทึกข้อความรายงานผล</b> เสนอผู้อำนวยการ แนบรายงานฉบับนี้</span><button class="btn primary" data-memoprint>พิมพ์ / PDF บันทึกข้อความ</button><button class="btn" data-memoword>บันทึกข้อความ Word</button></div><p class="hint">รายงานละเอียดตามช่วงเวลาและขอบเขตที่เลือกด้านบน มีสถิติครูลา ครูสอนแทน/ควบห้องรายคน สรุปตามกลุ่มสาระ รายละเอียดรายวัน และช่องลงนาม ผู้จัดตารางสอนแทน · หัวหน้ากลุ่มสาระ · ผู้ช่วยผู้อำนวยการ · รองผู้อำนวยการ</p>${signFormHTML()}</div>`;
   h+=`<div class="record"><div class="record-h"><h3>ข้อความรายงาน</h3><div class="row-actions"><span class="toast" id="toast"></span><button class="btn" data-copyrep>คัดลอกรายงาน</button></div></div>
     <textarea id="rep" aria-label="ข้อความรายงาน">${esc(reportText(a,b,label,I,long))}</textarea></div>
     <details class="backup"><summary>สำรอง / ย้ายข้อมูลไปเครื่องอื่น (${REC.length} รายการในเครื่องนี้)</summary>
@@ -1680,7 +1681,7 @@ function swapData(spec){
   return {a,b,e,f,p,d2,p2,date,date2:dateOfWeekday(date,d2),d};
 }
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-repprint],[data-repword],[data-lpreset],[data-ldel],[data-scope],[data-rscope],[data-imgscope],[data-commit],[data-discard],[data-imgrange],[data-imgcopy],[data-engalt],[data-autoall],[data-subview],[data-cell],[data-cellclose],[data-engopen],[data-tab],[data-assign],[data-delrec],[data-expand],[data-copyrep],[data-free],[data-swapcopy],[data-swapsave],[data-view],[data-wk],[data-ttmode],[data-tt],[data-ttc],[data-ttr],[data-dept],[data-range],[data-bkout],[data-bkin]');
+  const el=e.target.closest('[data-memoprint],[data-memoword],[data-repprint],[data-repword],[data-lpreset],[data-ldel],[data-scope],[data-rscope],[data-imgscope],[data-commit],[data-discard],[data-imgrange],[data-imgcopy],[data-engalt],[data-autoall],[data-subview],[data-cell],[data-cellclose],[data-engopen],[data-tab],[data-assign],[data-delrec],[data-expand],[data-copyrep],[data-free],[data-swapcopy],[data-swapsave],[data-view],[data-wk],[data-ttmode],[data-tt],[data-ttc],[data-ttr],[data-dept],[data-range],[data-bkout],[data-bkin]');
   if(!el)return;const ds=el.dataset;
   if(ds.tab){S.tab=ds.tab;try{history.replaceState(null,'','#'+ds.tab)}catch(_){};render()}
   else if(ds.assign){
@@ -1898,7 +1899,7 @@ cloudInit();
 
 
 /* ---------- รายงานฉบับทางการ: พิมพ์ / PDF / Word พร้อมช่องลงนาม ---------- */
-var SIGN_DEFAULT={org:'',dept:'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ',n1:'',n2:'',n3:'',n4:''};
+var SIGN_DEFAULT={org:'',dept:'กลุ่มสาระการเรียนรู้ภาษาต่างประเทศ',n1:'',n2:'',n3:'',n4:'',n5:''};
 function signCfg(){return {...SIGN_DEFAULT,...(store.get('sign-v1')||{})}}
 function reportDocHTML(){
   return withScope(S.rScope,()=>{
@@ -1971,11 +1972,60 @@ function signFormHTML(){const g=signCfg();return `<details class="backup signbox
   <label class="field"><span class="ad-lab">ผู้จัดตารางสอนแทน</span><input class="fsearch" data-sign="n1" value="${esc(g.n1)}"></label>
   <label class="field"><span class="ad-lab">หัวหน้ากลุ่มสาระ</span><input class="fsearch" data-sign="n2" value="${esc(g.n2)}"></label>
   <label class="field"><span class="ad-lab">ผู้ช่วยผู้อำนวยการ</span><input class="fsearch" data-sign="n3" value="${esc(g.n3)}"></label>
-  <label class="field"><span class="ad-lab">รองผู้อำนวยการ</span><input class="fsearch" data-sign="n4" value="${esc(g.n4)}"></label></div>
+  <label class="field"><span class="ad-lab">รองผู้อำนวยการ</span><input class="fsearch" data-sign="n4" value="${esc(g.n4)}"></label>
+  <label class="field"><span class="ad-lab">ผู้อำนวยการ</span><input class="fsearch" data-sign="n5" value="${esc(g.n5)}"></label></div>
   <p class="hint">เว้นว่างไว้จะเป็นช่องให้เขียนชื่อด้วยลายมือ ชื่อที่กรอกจำไว้ในเครื่องนี้</p></details>`}
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.sign;if(!k)return;const g=signCfg();g[k]=e.target.value.trim();store.set('sign-v1',g)});
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-repprint]')){printReport()}else if(e.target.closest('[data-repword]')){wordReport()}});
+/* ---------- บันทึกข้อความรายงานผล ---------- */
+function memoHTML(){
+  return withScope(S.rScope,()=>{
+  const [a,b,label]=rangeOf();const I=infoStats(a,b),t=I.tot;const sg=signCfg();const E=esc;
+  const L2=leaveSummary(a,b,'');const pend=[];for(const g of L2.groups)for(const it of g.items)if(it.kind==='todo')pend.push(`${shortDate(g.date)} คาบ ${it.p} ${clsDisp(it.e.cls)} (${g.t.short})`);
+  const done=t.sub+t.comb+t.eng,pct=t.periods?Math.round(done/t.periods*10000)/100:0;
+  const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||x[0].localeCompare(y[0]));
+  const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb));
+  const tots=cv.map(([,c])=>c.sub+c.comb);
+  const over=Object.values(REC.filter(r=>inScope(r)&&r.kind==='comb'&&r.date>=a&&r.date<=b).reduce((m,r)=>{const k=r.by+'|'+r.date;m[k]=(m[k]||0)+1;return m},{})).filter(v=>v>COMB_LIMIT).length;
+  const sender=sg.n1||'..................................................';const dept=sg.dept||'กลุ่มสาระการเรียนรู้';
+  const items=[`ครูที่ลาหรือไปราชการ จำนวน ${t.teachers} คน รวม ${t.times} ครั้ง ${t.days} วัน มีคาบสอนที่ได้รับผลกระทบ ${t.periods} คาบ`,
+    `จัดครูสอนแทน ${t.sub} คาบ ควบห้อง ${t.comb} คาบ ครูต่างชาติ (ENG1/ENG2) ดูแล ${t.eng} คาบ และแลกคาบ ${t.swap} ครั้ง รวมจัดแล้ว ${done} คาบ คิดเป็นร้อยละ ${pct} ของคาบที่ได้รับผลกระทบ`];
+  if(cv.length)items.push(`มีครูช่วยสอนแทนหรือควบห้อง จำนวน ${cv.length} คน คนละ ${Math.min(...tots)}${Math.max(...tots)>Math.min(...tots)?'–'+Math.max(...tots):''} คาบ ${over?`มีครูควบห้องเกิน ${COMB_LIMIT} คาบต่อวัน ${over} ครั้ง`:`ไม่มีครูคนใดควบห้องเกิน ${COMB_LIMIT} คาบต่อวัน`}`);
+  items.push(pend.length?`คาบที่ยังไม่มีบันทึกการจัดครูสอนแทน ${pend.length} คาบ ได้แก่ ${pend.join(' และ ')} อยู่ระหว่างตรวจสอบว่าเป็นการลาเพียงบางช่วงเวลาหรือต้องจัดครูเพิ่มเติม`:'ทุกคาบที่ได้รับผลกระทบได้รับการจัดครูดูแลครบถ้วน');
+  const rng=a==='0000'?'ที่ผ่านมา':(a===b?`วันที่ ${thaiDate(a)}`:`ระหว่างวันที่ ${thaiDate(a)} – ${thaiDate(b)}`);
+  const tb=(head,rows)=>`<table class="mt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td${i===1?'':' class="c"'}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const sig=(name,role)=>`<div class="ms"><div>ลงชื่อ ..................................................</div><div>( ${name?E(name):'..................................................'} )</div><div>${E(role)}</div></div>`;
+  const op=(title,name,role,extra)=>`<td><div class="mo"><b>${title}</b></div>${extra?`<div>${extra}</div>`:''}<div class="dl">.......................................................................</div><div class="dl">.......................................................................</div>${sig(name,role)}</td>`;
+  return `<div class="memo"><div class="mh">บันทึกข้อความ</div>
+  <p><b class="mk">ส่วนราชการ</b> โรงเรียนวรราชาทินัดดามาตุวิทยา ${E(dept)}</p>
+  <p><b class="mk">ที่</b> ........................................ <span class="tabv"><b class="mk">วันที่</b> ${thaiDate(todayISO())}</span></p>
+  <p class="ml"><b class="mk">เรื่อง</b> รายงานผลการจัดครูสอนแทน ควบห้อง และแลกคาบ ${E(TERM_LABEL)}</p>
+  <p><b>เรียน</b> ผู้อำนวยการโรงเรียนวรราชาทินัดดามาตุวิทยา</p>
+  <p><b>สิ่งที่ส่งมาด้วย</b> รายงานสรุปการลาและการจัดครูสอนแทน ควบห้อง และแลกคาบ จำนวน 1 ชุด</p>
+  <p class="ip">ตามที่ข้าพเจ้า ${sg.n1?E(sg.n1)+' ':''}ได้รับมอบหมายให้ทำหน้าที่จัดครูสอนแทน ควบห้อง และแลกคาบ ของ${E(dept)} ในกรณีที่ครูลาหรือไปราชการ เพื่อให้นักเรียนได้รับการจัดการเรียนการสอนอย่างต่อเนื่องและไม่มีชั้นเรียนใดขาดครูดูแล นั้น</p>
+  <p class="ip">บัดนี้ ข้าพเจ้าได้ดำเนินการจัดครูสอนแทน${rng} (${E(label)}) โดยบันทึกข้อมูลผ่านระบบจัดสอนแทนและแลกคาบของโรงเรียน จึงขอรายงานผลการดำเนินงาน ดังนี้</p>
+  <ol class="mi">${items.map(s=>`<li>${E(s)}</li>`).join('')}</ol>
+  ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา','ครั้ง','วัน','คาบที่กระทบ'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),L.times,L.days,L.periods]))}`:''}
+  ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','ครั้ง','คาบ','ทำหน้าที่'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.subOcc.size+c.combOcc.size,c.sub+c.comb,[c.sub?`สอนแทน ${c.sub} คาบ`:'',c.comb?`ควบห้อง ${c.comb} คาบ`:''].filter(Boolean).join(' · ')])):''}
+  <p class="ip">ทั้งนี้ ได้แนบรายงานสรุปฉบับละเอียด ซึ่งประกอบด้วยสถิติครูลา สถิติครูสอนแทนรายบุคคล และรายละเอียดรายวัน มาพร้อมบันทึกนี้</p>
+  <p class="ip">จึงเรียนมาเพื่อโปรดทราบ</p>
+  <div class="mr">${sig(sg.n1,'ผู้จัดตารางสอนแทน')}</div>
+  <table class="signs mo2"><tr>${op('ความเห็นหัวหน้ากลุ่มสาระการเรียนรู้',sg.n2,'หัวหน้า'+dept)}${op('ความเห็นผู้ช่วยผู้อำนวยการ',sg.n3,'ผู้ช่วยผู้อำนวยการกลุ่มบริหารวิชาการ')}</tr>
+  <tr>${op('ความเห็นรองผู้อำนวยการ',sg.n4,'รองผู้อำนวยการกลุ่มบริหารวิชาการ')}${op('คำสั่ง / ความเห็นผู้อำนวยการ',sg.n5,'ผู้อำนวยการโรงเรียนวรราชาทินัดดามาตุวิทยา','☐ ทราบ &nbsp;&nbsp; ☐ อนุมัติ &nbsp;&nbsp; ☐ อื่น ๆ')}</tr></table></div>`;});
+}
+var MEMO_CSS=`.memo p{margin:0 0 4pt}.mh{text-align:center;font-size:29pt;font-weight:bold;margin-bottom:8pt}.mk{font-size:20pt}
+.tabv{margin-left:60pt}.ml{border-bottom:1pt solid #000;padding-bottom:4pt;margin-bottom:8pt!important}
+.ip{text-indent:2.5cm;text-align:justify}.mi{margin:0 0 4pt 2.5cm;padding-left:18pt}.sub{margin-left:2.5cm!important}
+table.mt{margin:2pt 0 6pt}table.mt td.c{text-align:center}
+.mr{margin:16pt 0 0 50%}.ms{text-align:center;margin-top:16pt}.ms div{margin:0}
+table.mo2{margin-top:14pt}table.mo2 td{text-align:left;vertical-align:top}.dl{white-space:nowrap;overflow:hidden}`;
+function memoDocHTML(word){return `${word?'<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">':'<!DOCTYPE html><html lang="th">'}<head><meta charset="utf-8"><title>บันทึกข้อความ</title><style>${DOC_CSS}${MEMO_CSS}${word?'@page WordSection1{size:21cm 29.7cm;margin:2cm 2cm 2cm 3cm}div.WordSection1{page:WordSection1}':'@page{size:A4;margin:2cm 2cm 2cm 3cm}'}</style></head><body><div class="WordSection1">${memoHTML()}</div></body></html>`}
+function printMemo(){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  const d=f.contentDocument;d.open();d.write(memoDocHTML(false).replace('</head>','<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet"></head>'));d.close();
+  setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)},900)}
+function wordMemo(){const [a,b]=rangeOf();adDownload(`บันทึกข้อความ รายงานผลการจัดครูสอนแทน ${a===b?a:a+'_'+b}.doc`.replace('0000_9999','ทั้งหมด'),'﻿'+memoDocHTML(true),'application/msword')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-memoprint]'))printMemo();else if(e.target.closest('[data-memoword]'))wordMemo()});
 </script>
 
 </body>
