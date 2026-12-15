@@ -421,6 +421,7 @@ body{padding-bottom:110px}
 .scope-lab{font-size:14.5px;color:var(--muted)}
 .ltime{display:inline-flex;gap:6px;align-items:center;font-size:15px}
 .ltime input{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.stag.dept{background:#e3efe8;color:#2f6b4c}
 .stag{font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
 
 .csearch{position:relative;display:flex;align-items:center}
@@ -676,7 +677,7 @@ function presetOf(lv){if(!lv)return 'full';const [a,b]=spanOf(lv);for(const k in
 function spanLabel(lv){const k=presetOf(lv);const [a,b]=spanOf(lv);return k==='full'?'ทั้งวัน':`${k==='custom'?'':LEAVE_PRESETS[k][2]+' '}${tdot(a)}–${tdot(b)} น.`}
 function leaveReason(tid,date){const lv=leaveOf(tid,date);if(lv&&lv.reason)return lv.reason;const r=REC.find(x=>x.date===date&&x.absent===tid&&x.kind!=='swap'&&x.reason);return r?r.reason:''}
 function ensureLeave(t,date){let lv=leaveOf(t.id,date);
-  if(!lv){const [a,b]=S.lspan||LEAVE_PRESETS.full;lv={id:uid(),kind:'leave',date,absent:t.id,by:'',reason:S.reason,t1:a,t2:b,scope:S.scope,user:curUser(),ts:Date.now()};REC.push(lv)}
+  if(!lv){const [a,b]=S.lspan||LEAVE_PRESETS.full;lv={id:uid(),kind:'leave',date,absent:t.id,by:'',reason:S.reason,t1:a,t2:b,scope:curScope(),user:curUser(),ts:Date.now()};REC.push(lv)}
   return lv}
 function setLeave(t,date,a,b){let lv=leaveOf(t.id,date);
   if(lv)REC=REC.map(r=>r===lv?{...r,t1:a,t2:b}:r);else{S.lspan=[a,b];ensureLeave(t,date)}
@@ -722,11 +723,11 @@ const building=r=>isRoomNo(r)?r[0]:null;
 const floorOf=r=>isRoomNo(r)?r[1]:null;
 
 /* ---------- candidates ---------- */
-// จำนวนคาบที่ครูแต่ละคนสอนแทน/ควบห้องแล้วในภาคเรียนนี้ (ทุกขอบเขต) ใช้เรียงให้คนที่สอนแทนน้อยสุดขึ้นก่อน
+// จำนวนคาบที่ครูแต่ละคนสอนแทน/ควบห้องแล้วในภาคเรียนนี้ (เฉพาะการจัดในนามกลุ่มสาระ) ใช้เรียงให้คนที่สอนแทนน้อยสุดขึ้นก่อน
 let _covCache={key:'',m:{}};
 function coverCounts(){const tr=termRange();const key=REC.length+'|'+(REC.length?REC[REC.length-1].id:'')+'|'+REC.reduce((s,r)=>s+(r.by||'').length,0)+'|'+tr.a+tr.b;
   if(_covCache.key===key)return _covCache.m;const m={};
-  for(const r of REC){if((r.kind==='sub'||r.kind==='comb')&&r.by&&r.date>=tr.a&&r.date<=tr.b)m[r.by]=(m[r.by]||0)+1}
+  for(const r of REC){if((r.kind==='sub'||r.kind==='comb')&&r.by&&scopeOf(r)==='dept'&&r.date>=tr.a&&r.date<=tr.b)m[r.by]=(m[r.by]||0)+1}
   _covCache={key,m};return m}
 const covOf=id=>coverCounts()[id]||0;
 function candidatesFor(abs,date,p,cls){
@@ -781,7 +782,7 @@ function swapsFor(a,date,e){
 const saved=store.get('sub-v2')||{};
 let S={tab:'sub',teacher:saved.teacher&&byId[saved.teacher]?saved.teacher:'0905',date:nextSchoolDay(todayISO()),reason:saved.reason||'ลากิจ',expand:{},
   freeD:0,freeP:0,ttMode:saved.ttMode||'t',ttTeacher:saved.ttTeacher||'0905',ttCls:saved.ttCls||'3/4',ttRoom:saved.ttRoom||'443',ttDept:saved.ttDept2??'',ttQ:'',
-  view:'grid',rRange:saved.rRange||'month',week:null,subView:saved.subView||'list',sel:null,engOpen:{},engAlt:{},imgRange:'day',imgDept:saved.imgDept2??'',scope:saved.scope==='personal'?'personal':'dept',rScope:'all',imgScope:'all'};
+  view:'grid',rRange:saved.rRange||'month',week:null,subView:saved.subView||'list',sel:null,engOpen:{},engAlt:{},imgRange:'day',imgDept:saved.imgDept2??'',scope:saved.scope==='dept'?'dept':saved.scope==='personal'?'personal':null,rScope:'dept',imgScope:'dept'};
 const TABS=['sub','swap','free','tt','img','report','admin'];
 const hashTab=(location.hash||'').slice(1);if(TABS.includes(hashTab))S.tab=hashTab;
 function persist(){store.set('sub-v2',{scope:S.scope,imgDept2:S.imgDept,rRange:S.rRange,subView:S.subView,teacher:S.teacher,reason:S.reason,ttMode:S.ttMode,ttTeacher:S.ttTeacher,ttCls:S.ttCls,ttRoom:S.ttRoom,ttDept2:S.ttDept})}
@@ -947,6 +948,7 @@ function recOf(tid,date,p){return REC.find(r=>r.date===date&&r.absent===tid&&r.p
 // จัดในนามกลุ่มสาระ / ส่วนตัว
 let SCOPE_F=null;
 const scopeOf=r=>r.scope==='personal'?'personal':'dept';
+function curScope(){if(S.scope)return S.scope;let ed=false;try{ed=cloud.editor}catch(_){}return ed?'dept':'personal'}
 const inScope=r=>!SCOPE_F||scopeOf(r)===SCOPE_F;
 const SCOPE_TH={dept:'ในนามกลุ่มสาระ',personal:'ส่วนตัว'};
 function withScope(sc,fn){const old=SCOPE_F;SCOPE_F=sc&&sc!=='all'?sc:null;try{return fn()}finally{SCOPE_F=old}}
@@ -1180,7 +1182,7 @@ function reportText(a,b,label,I,long){
   return L.join('\n');
 }
 function renderReport(){return withScope(S.rScope,renderReport0)}
-function scopeSegHTML(attr,cur){return `<div class="segm" role="group" aria-label="จัดในนาม">${[['all','ทั้งหมด'],['dept','ในนามกลุ่มสาระ'],['personal','ส่วนตัว']].map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
+function scopeSegHTML(attr,cur){return `<div class="segm" role="group" aria-label="จัดในนาม">${[['dept','ในนามกลุ่มสาระ'],['personal','ส่วนตัว']].map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
 function renderReport0(){
   const [a,b,label]=rangeOf();const rows=rowsIn(a,b);const I=infoStats(a,b),tt=I.tot;
   const term=termRange();
@@ -1189,7 +1191,7 @@ function renderReport0(){
     monthSel=`<select id="rmonth" class="fsearch" style="max-width:220px" aria-label="เลือกเดือน">${ms.map(m=>`<option value="${m}"${m===cur?' selected':''}>${monthLabel(m)}</option>`).join('')}</select>`}
   const termEdit=S.rRange==='term'?`<span class="row-actions term-edit"><label>เริ่ม <input type="date" id="term-a" value="${term.a}"></label><label>สิ้นสุด <input type="date" id="term-b" value="${term.b}"></label></span>`:'';
   let h=`<div class="card"><div class="rfilters"><div class="segm" role="group" aria-label="ช่วงเวลา">${[['day','วัน'],['week','สัปดาห์'],['month','เดือน'],['term','ภาคเรียน'],['all','ทั้งหมด']].map(([k,l])=>`<button data-range="${k}" aria-pressed="${S.rRange===k}">${l}</button>`).join('')}</div>
-    ${scopeSegHTML('rscope',S.rScope)}${monthSel}${termEdit}<span class="meta" style="font-size:15.5px;color:var(--muted)">${label}</span></div>
+    <span class="stag dept">ในนามกลุ่มสาระ</span>${(()=>{const np=REC.filter(r=>scopeOf(r)==='personal'&&r.kind!=='leave'&&r.date>=a&&r.date<=b).length;return np?`<span class="hint">ไม่รวมการจัดส่วนตัวของครู ${np} รายการ</span>`:''})()}${monthSel}${termEdit}<span class="meta" style="font-size:15.5px;color:var(--muted)">${label}</span></div>
     ${loginNote('รายงานนี้')}<h3 class="info-h">สารสนเทศการลาและการสอนแทน</h3>
     <div class="stats3 stats8">
       <div class="stat"><b>${tt.teachers}</b><span>ครูที่ลา (คน)</span></div>
@@ -1645,8 +1647,9 @@ function render(){
       document.getElementById('lhint').textContent=`${tdot(a)}–${tdot(b)} น. · คาบสอนที่กระทบ: ${aff.length?aff.map(e=>e.p).join(', '):'ไม่มี'}${lv?'':' (ยังไม่ได้บันทึกการลา)'}`;
       document.getElementById('ldel').hidden=!lv}}
   const sr=document.getElementById('scoperow');if(sr){sr.hidden=!(S.tab==='sub'||S.tab==='swap');
-    sr.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===S.scope));
-    document.getElementById('scopehint').textContent=S.scope==='personal'?'ครูจัดผู้สอนแทนเอง (แยกในรายงาน)':'ผู้จัดตารางสอนแทนของกลุ่มสาระเป็นผู้จัด'}
+    const SC=curScope();sr.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===SC));
+    let ed=false;try{ed=cloud.editor}catch(_){}
+    document.getElementById('scopehint').textContent=SC==='personal'?'ครูใช้วางแผนสอนแทนเอง · ไม่นับในรายงานและสถิติของกลุ่มสาระ'+(ed?'':' · บันทึกในเครื่องนี้'):'ผู้จัดตารางสอนแทนของกลุ่มสาระ · นับในรายงาน สถิติ และลำดับการสอนแทน'+(ed?'':' · ต้องเข้าสู่ระบบจึงจะบันทึกเข้าข้อมูลกลาง')}
   ({sub:renderSub,swap:renderSwap,free:renderFree,tt:renderTT,img:renderImg,report:renderReport,admin:renderAdmin})[S.tab]();
   renderSaveBar();
 }
@@ -1695,7 +1698,7 @@ document.addEventListener('click',e=>{
   if(ds.tab){S.tab=ds.tab;try{history.replaceState(null,'','#'+ds.tab)}catch(_){};render()}
   else if(ds.assign){
     const t=byId[S.teacher],p=+ds.assign,e=teachingOf(t,weekday(S.date)).find(x=>x.p===p);
-    const rec={id:uid(),kind:ds.k,date:S.date,p,absent:t.id,by:ds.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,scope:S.scope,user:curUser(),ts:Date.now()};
+    const rec={id:uid(),kind:ds.k,date:S.date,p,absent:t.id,by:ds.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,scope:curScope(),user:curUser(),ts:Date.now()};
     if(ds.k==='comb'){const own=eff(S.date).find(x=>x.tid===ds.id&&x.p===p&&!x.moved);if(own){rec.ownCls=own.cls;rec.ownRoom=own.room}}
     REC=REC.filter(r=>!(r.date===S.date&&r.absent===t.id&&r.p===p));REC.push(rec);ensureLeave(t,S.date);saveRec();render()}
   else if(ds.delrec){REC=REC.filter(r=>r.id!==ds.delrec);saveRec();render()}
@@ -1706,7 +1709,7 @@ document.addEventListener('click',e=>{
     const x=swapData(ds.swapcopy||ds.swapsave);
     if(ds.swapsave){
       REC=REC.filter(r=>!(r.date===x.date&&r.absent===x.a.id&&r.p===x.p));
-      REC.push({id:uid(),kind:'swap',date:x.date,p:x.p,absent:x.a.id,by:x.b.id,cls:x.e.cls,code:x.e.code,room:x.e.room,code2:x.f.code,date2:x.date2,d2:x.d2,p2:x.p2,room2:x.f.room,reason:'แลกคาบ',scope:S.scope,user:curUser(),ts:Date.now()});
+      REC.push({id:uid(),kind:'swap',date:x.date,p:x.p,absent:x.a.id,by:x.b.id,cls:x.e.cls,code:x.e.code,room:x.e.room,code2:x.f.code,date2:x.date2,d2:x.d2,p2:x.p2,room2:x.f.room,reason:'แลกคาบ',scope:curScope(),user:curUser(),ts:Date.now()});
       saveRec();render();flash('เพิ่มการแลกคาบแล้ว กด "บันทึก" ด้านล่างเพื่อยืนยัน');return}
     const txt=`ข้อตกลงแลกคาบ ชั้น ${clsDisp(baseCls(x.e.cls))}\n1) วัน${DAYS[x.d]}ที่ ${thaiDate(x.date)} คาบ ${x.p} (${TIMES[x.p][0]}–${TIMES[x.p][1]} น.) ${x.b.name} เข้าสอนวิชา ${x.f.code} ${roomDisp(x.e.room)} (เดิมเป็นคาบ ${x.e.code} ของ ${x.a.short})\n2) วัน${DAYS[x.d2]}ที่ ${thaiDate(x.date2)} คาบ ${x.p2} (${TIMES[x.p2][0]}–${TIMES[x.p2][1]} น.) ${x.a.name} เข้าสอนวิชา ${x.e.code} ${roomDisp(x.f.room)} (เดิมเป็นคาบ ${x.f.code} ของ ${x.b.short})\n\nลงชื่อ..............................${x.a.short}\nลงชื่อ..............................${x.b.short}`;
     copyText(txt,null)}
@@ -1728,7 +1731,7 @@ document.addEventListener('click',e=>{
   else if(ds.engalt){S.engAlt[ds.engalt]=!S.engAlt[ds.engalt];render()}
   else if('autoall' in ds){const t=byId[S.teacher],d=weekday(S.date);let n=0;
     for(const e of teachingOf(t,d)){const st=periodState(t,S.date,e);if(!st.auto)continue;const pt=st.partner.t;
-      REC.push({id:uid(),kind:'sub',date:S.date,p:e.p,absent:t.id,by:pt.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,auto:true,scope:S.scope,user:curUser(),ts:Date.now()});n++;invalidate()}
+      REC.push({id:uid(),kind:'sub',date:S.date,p:e.p,absent:t.id,by:pt.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,auto:true,scope:curScope(),user:curUser(),ts:Date.now()});n++;invalidate()}
     if(n)ensureLeave(t,S.date);
     saveRec();render();flash(`จัดแล้ว ${n} คาบ กด "บันทึก" ด้านล่างเพื่อยืนยัน`)}
   else if(ds.wk){const n=+ds.wk;if(S.tab==='tt'){S.week=n?addDays(S.week||mondayOf(S.date),n):mondayOf(todayISO())}else{S.date=n?addDays(S.date,n):nextSchoolDay(todayISO());S.week=mondayOf(S.date)}render()}
@@ -1917,7 +1920,7 @@ function reportDocHTML(){
   const L2=leaveSummary(a,b,'');const pend=[];for(const g of L2.groups)for(const it of g.items)if(it.kind==='todo')pend.push(`${esc(g.t.short)} ${shortDate(g.date)} คาบ ${it.p} ${esc(clsDisp(it.e.cls))}`);
   const covered=t.sub+t.comb+t.eng,todo=pend.length;
   const pct=t.periods?Math.round(covered/t.periods*1000)/10:0;
-  const scopeTxt=S.rScope==='dept'?'เฉพาะการจัดในนามกลุ่มสาระ':S.rScope==='personal'?'เฉพาะการจัดส่วนตัวของครู':'การจัดในนามกลุ่มสาระและการจัดส่วนตัว';
+  const scopeTxt=true?'เฉพาะการจัดในนามกลุ่มสาระ':S.rScope==='personal'?'เฉพาะการจัดส่วนตัวของครู':'การจัดในนามกลุ่มสาระและการจัดส่วนตัว';
   const E=esc;const tr=(cells,cls)=>`<tr${cls?` class="${cls}"`:''}>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
   const th=cells=>`<tr>${cells.map(c=>`<th>${c}</th>`).join('')}</tr>`;
   let n=0;const sec=title=>`<h2>${++n}. ${title}</h2>`;
