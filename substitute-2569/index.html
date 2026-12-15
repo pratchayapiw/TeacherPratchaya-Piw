@@ -392,6 +392,12 @@ details.backup,details.days{border-style:solid;border-color:var(--line);border-r
 /* admin */
 .covn{background:#f6e3d6;color:#9a4a1c;border-radius:8px;padding:0 5px;margin-left:2px}
 .cand.busy{background:#fffaf3}.pick.warnbtn{border-color:var(--warn);color:var(--warn)}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.topcol{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card,#fff)}.topcol h4{margin:0 0 8px;font-size:16px}
+.topcol ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.topcol li{display:flex;align-items:center;gap:10px}
+.topcol .rk{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#eee}
+.topcol .r1 .rk{background:#f3d27a}.topcol .r2 .rk{background:#d9dde3}.topcol .r3 .rk{background:#e8c4a6}
+.topcol .rn{flex:1;display:flex;flex-direction:column;line-height:1.3}.topcol .rn small{color:var(--muted);font-size:13.5px}.topcol .rv{font-weight:700;white-space:nowrap}
 .memo-row{margin:10px 0 4px;flex-wrap:wrap;justify-content:flex-start}.memo-row .hint{flex:1 1 240px}
 .ad-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
 .ad-lab{font-size:14px;color:var(--muted)}
@@ -1188,6 +1194,8 @@ function reportText(a,b,label,I,long){
     `สรุป: ครูลา ${t.teachers} คน · ${t.times} ครั้ง · ${t.days} วัน · ${t.periods} คาบ`,
     `สอนแทน ${t.sub} คาบ · ควบห้อง ${t.comb} คาบ · แลกคาบ ${t.swap} ครั้ง · ENG ดูแล ${t.eng} คาบ`,''];
   if(long&&(S.rRange==='term'||S.rRange==='all')){const mr=monthlyRows(a,b);if(mr.length){L.push('■ รายเดือน');for(const x of mr)L.push(`  ${monthLabel(x.m)}: ลา ${x.teachers} คน ${x.times} ครั้ง ${x.days} วัน · สอนแทน ${x.sub} คาบ · ควบ ${x.comb} คาบ · แลก ${x.swap} ครั้ง`);L.push('')}}
+  {const T3=topStats(I);if(T3.lv.length){L.push('■ ลาบ่อย 3 อันดับแรก (ลาติดกันนับ 1 ครั้ง)');for(const r of T3.lv)L.push(`  ${r.rank}. ${r.x.t.short}: ${r.x.times} ครั้ง ${r.x.days} วัน`);L.push('')}
+    if(T3.cv.length){L.push('■ สอนแทนมากที่สุด 3 อันดับแรก');for(const r of T3.cv)L.push(`  ${r.rank}. ${r.x.t.short}: ${r.x.total} คาบ (${r.x.occ} ครั้ง)`);L.push('')}}
   const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days);
   if(lv.length){L.push('■ ครูลา (ครั้ง/วัน)');for(const [id,v] of lv)L.push(`  ${byId[id].short}: ${v.times} ครั้ง ${v.days} วัน${v.part?' (บางช่วง '+v.part+' วัน)':''} คาบที่กระทบ ${v.periods} คาบ · ${(v.spans||[]).join('; ')}`);L.push('')}
   const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb));
@@ -1200,6 +1208,18 @@ function reportText(a,b,label,I,long){
 }
 function renderReport(){return withScope(S.rScope,renderReport0)}
 function scopeSegHTML(attr,cur){return `<div class="segm" role="group" aria-label="จัดในนาม">${[['dept','ในนามกลุ่มสาระ'],['personal','ส่วนตัว']].map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`}
+// อันดับ 3 อันดับแรก (คะแนนเท่ากันได้อันดับเดียวกัน) ลาติดต่อกันนับเป็น 1 ครั้ง
+function rankTop(arr,keys,n=3){const s=arr.slice().sort((x,y)=>{for(const k of keys){const d=k(y)-k(x);if(d)return d}return 0});
+  const out=[];let rank=0;s.forEach((x,i)=>{if(i===0||keys.some(k=>k(x)!==k(s[i-1])))rank=i+1;if(rank<=n)out.push({rank,x})});return out}
+function topStats(I){
+  const lv=rankTop(Object.entries(I.leave).map(([id,L])=>({id,t:byId[id],times:L.times,days:L.days,periods:L.periods})),[x=>x.times,x=>x.days,x=>x.periods]);
+  const cv=rankTop(Object.entries(I.cover).filter(([,c])=>c.sub||c.comb).map(([id,c])=>({id,t:byId[id],total:c.sub+c.comb,sub:c.sub,comb:c.comb,occ:c.subOcc.size+c.combOcc.size})),[x=>x.total,x=>x.occ]);
+  return {lv,cv}}
+function topHTML(I){const T3=topStats(I);if(!T3.lv.length&&!T3.cv.length)return '';
+  const li=(r,main,sub)=>`<li class="r${Math.min(r.rank,3)}"><span class="rk">${r.rank}</span><span class="rn"><b>${esc(r.x.t.short)}</b><small>${sub}</small></span><span class="rv">${main}</span></li>`;
+  return `<div class="grp"><div class="grp-h"><b>3 อันดับแรก</b><span>ลาติดต่อกันหลายวันนับเป็น 1 ครั้ง · คะแนนเท่ากันได้อันดับเดียวกัน</span></div><div class="top3">
+  <div class="topcol"><h4>ลาบ่อยที่สุด</h4><ol>${T3.lv.map(r=>li(r,`${r.x.times} ครั้ง`,`${r.x.days} วัน · ${r.x.periods} คาบที่กระทบ`)).join('')||'<li class="none">ไม่มี</li>'}</ol></div>
+  <div class="topcol"><h4>ได้รับมอบหมายสอนแทนมากที่สุด</h4><ol>${T3.cv.map(r=>li(r,`${r.x.total} คาบ`,`สอนแทน ${r.x.sub} · ควบห้อง ${r.x.comb} คาบ · ${r.x.occ} ครั้ง`)).join('')||'<li class="none">ไม่มี</li>'}</ol></div></div></div>`}
 function renderReport0(){
   const [a,b,label]=rangeOf();const rows=rowsIn(a,b);const I=infoStats(a,b),tt=I.tot;
   const term=termRange();
@@ -1218,7 +1238,7 @@ function renderReport0(){
       <div class="stat s-sub"><b>${tt.sub}</b><span>สอนแทน (คาบ)</span></div>
       <div class="stat s-comb"><b>${tt.comb}</b><span>ควบห้อง (คาบ)</span></div>
       <div class="stat s-swap"><b>${tt.swap}</b><span>แลกคาบ (ครั้ง)</span></div>
-      <div class="stat s-eng"><b>${tt.eng}</b><span>ENG ดูแล (คาบ)</span></div></div>`;
+      <div class="stat s-eng"><b>${tt.eng}</b><span>ENG ดูแล (คาบ)</span></div></div>`+topHTML(I);
   // monthly table
   if((S.rRange==='term'||S.rRange==='all')){const mr=monthlyRows(a,b);if(mr.length){
     h+=`<div class="grp"><div class="grp-h"><b>สรุปรายเดือน</b></div><div class="rtable-wrap"><table class="rtable num"><thead><tr><th>เดือน</th><th>ครูที่ลา (คน)</th><th>การลา (ครั้ง)</th><th>วันลา</th><th>คาบที่ลา</th><th>สอนแทน (คาบ)</th><th>ควบห้อง (คาบ)</th><th>แลกคาบ (ครั้ง)</th><th>ENG ดูแล</th></tr></thead><tbody>
@@ -1948,6 +1968,7 @@ function reportDocHTML(noSign){
   h+=sec('สรุปภาพรวม')+`<table><thead>${th(['รายการ','จำนวน','หน่วย'])}</thead><tbody>
     ${[['ครูที่ลา',t.teachers,'คน'],['การลา (ลาต่อเนื่องนับ 1 ครั้ง)',t.times,'ครั้ง'],['วันลารวม',t.days,'วัน'],['คาบสอนที่กระทบจากการลา',t.periods,'คาบ'],['จัดครูสอนแทน',t.sub,'คาบ'],['จัดควบห้อง',t.comb,'คาบ'],['ครูต่างชาติ ENG1/ENG2 ดูแล',t.eng,'คาบ'],['แลกคาบ',t.swap,'ครั้ง'],['คาบที่ยังไม่มีบันทึกการจัด',todo,'คาบ'],['สัดส่วนคาบที่จัดแล้ว',pct,'%'],['ครูที่ช่วยสอนแทน/ควบห้อง',Object.values(I.cover).filter(c=>c.sub||c.comb).length,'คน']].map(r=>tr([E(r[0]),r[1],r[2]])).join('')}</tbody></table>`;
   if(S.rScope==='all')h+=`<p class="small">แยกตามผู้จัด: ในนามกลุ่มสาระ สอนแทน ${all.d.sub} คาบ ควบห้อง ${all.d.comb} คาบ แลกคาบ ${all.d.swap} ครั้ง · จัดส่วนตัว สอนแทน ${all.p.sub} คาบ ควบห้อง ${all.p.comb} คาบ แลกคาบ ${all.p.swap} ครั้ง</p>`;
+  {const T3=topStats(I);if(T3.lv.length||T3.cv.length){h+=sec('3 อันดับแรก')+`<table><thead>${th(['อันดับ','ครูที่ลาบ่อยที่สุด','ครั้ง / วัน','อันดับ','ครูที่ได้รับมอบหมายสอนแทนมากที่สุด','คาบ (ครั้ง)'])}</thead><tbody>${Array.from({length:Math.max(T3.lv.length,T3.cv.length)},(_,i)=>{const l=T3.lv[i],c=T3.cv[i];return tr([l?l.rank:'',l?E(l.x.t.name):'',l?`${l.x.times} ครั้ง / ${l.x.days} วัน`:'',c?c.rank:'',c?E(c.x.t.name):'',c?`${c.x.total} คาบ (${c.x.occ} ครั้ง)`:''])}).join('')}</tbody></table><p class="small">ลาติดต่อกันหลายวันนับเป็น 1 ครั้ง · คะแนนเท่ากันได้อันดับเดียวกัน</p>`}}
   const mr=monthlyRows(a,b);
   if(mr.length>1){h+=sec('สรุปรายเดือน')+`<table><thead>${th(['เดือน','ครูที่ลา (คน)','การลา (ครั้ง)','วันลา','คาบที่กระทบ','สอนแทน','ควบห้อง','แลกคาบ'])}</thead><tbody>${mr.map(x=>tr([monthLabel(x.m),x.teachers,x.times,x.days,x.periods,x.sub,x.comb,x.swap])).join('')}${tr(['<b>รวม</b>',t.teachers,t.times,t.days,t.periods,t.sub,t.comb,t.swap],'tot')}</tbody></table>`}
   const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days||x[0].localeCompare(y[0]));
