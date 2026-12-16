@@ -176,6 +176,25 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 </table></div>
 </section>
 
+<style>
+#pick{--k:var(--pink)}
+#who{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink)}
+#pick label{font-weight:700}
+#duties td:first-child{white-space:normal;min-width:6em}
+#duties td:nth-child(2){min-width:8em}
+#pickmsg{margin:0;color:var(--mute);font-size:.95rem}
+</style>
+<section class="doc" id="pick">
+<div><div class="no">ค้นหน้าที่รายบุคคล</div>
+<h2>เลือกชื่อครูเพื่อดูหน้าที่</h2></div>
+<label for="who">ชื่อครู</label>
+<select id="who"><option value="">เลือกชื่อครู</option></select>
+<p id="pickmsg">รายชื่อมาจากคำสั่งโรงเรียน ที่ 726/2569 ค่ายลูกเสือ ม.2–3 ส่วนคำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล</p>
+<div class="tw"><table id="duties" hidden>
+<thead><tr><th>คำสั่ง</th><th>ฝ่าย</th><th>หน้าที่</th></tr></thead><tbody></tbody>
+</table></div>
+</section>
+
 <div class="divider" aria-hidden="true"><span>❀</span></div>
 <div class="find">
 <label for="q">ค้นหาชื่อครูหรือหน่วยงาน</label>
@@ -418,6 +437,39 @@ q.addEventListener('input',function(){
   });
   document.querySelectorAll('details.w').forEach(function(w){w.open=!!t&&!!w.querySelector('.hit');});
   out.textContent=!t?'':(n?'พบ '+n+' รายการ แตะหัวข้อเพื่อดูหน้าที่':'ไม่พบคำนี้ในรายชื่อ ลองพิมพ์เฉพาะชื่อหรือนามสกุล');
+});
+})();
+</script>
+<script>
+(function(){
+var camp=document.getElementById('camp'),sel=document.getElementById('who'),tb=document.querySelector('#duties tbody'),tbl=document.getElementById('duties'),msg=document.getElementById('pickmsg');
+if(!camp||!sel)return;
+var map={},ME='นางสาวปรัชญา ทรงบรรพต';
+function key(n){return n.replace(/^(ว่าที่ ร\.ต\.หญิง|นางสาว|นาง|นาย)/,'').trim();}
+camp.querySelectorAll('details').forEach(function(d){
+  var sm=d.querySelector('summary');if(!sm)return;
+  var c=sm.cloneNode(true),x=c.querySelector('small');if(x)x.remove();
+  var grp=c.textContent.trim();if(!/^\d/.test(grp))return;
+  var bus=/^10\./.test(grp);
+  d.querySelectorAll('li').forEach(function(li,i){
+    var l=li.cloneNode(true),em=l.querySelector('em'),role=em?em.textContent.trim():'';if(em)em.remove();
+    l.textContent.split(', ').forEach(function(n){
+      n=n.trim().replace('ธีระพงศ์','ธีระพงษ์');if(!n)return;
+      (map[n]=map[n]||[]).push({g:grp,r:bus?'ครูประจำรถคันที่ '+(i+1):(role||'กรรมการ')});
+    });
+  });
+});
+var names=Object.keys(map);if(names.indexOf(ME)<0)names.push(ME);
+names.sort(function(a,b){return key(a).localeCompare(key(b),'th');});
+names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+function cell(t){var td=document.createElement('td');td.textContent=t;return td;}
+sel.addEventListener('change',function(){
+  var n=sel.value,rows=map[n]||[];tb.textContent='';
+  if(!n){tbl.hidden=true;msg.textContent='รายชื่อมาจากคำสั่งโรงเรียน ที่ 726/2569 ค่ายลูกเสือ ม.2–3 ส่วนคำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล';return;}
+  rows.forEach(function(r){var tr=document.createElement('tr');tr.appendChild(cell('726/2569'));tr.appendChild(cell(r.g));tr.appendChild(cell(r.r));tb.appendChild(tr);});
+  var tr=document.createElement('tr');tr.appendChild(cell('290/2569'));tr.appendChild(cell('พิธีถวายดอกไม้จันทน์'));tr.appendChild(cell('คำสั่งไม่ระบุชื่อบุคคล โรงเรียนส่ง 10 คนสลับเปลี่ยนพาน 16 ธ.ค. 09.00–10.00 น.'));tb.appendChild(tr);
+  tbl.hidden=false;
+  msg.textContent=rows.length?n+' มีหน้าที่ในคำสั่ง 726/2569 จำนวน '+rows.length+' รายการ ค่ายลูกเสือ 16–18 ธ.ค. 2569':n+' ไม่มีชื่อในคำสั่ง 726/2569';
 });
 })();
 </script>
