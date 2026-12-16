@@ -90,6 +90,19 @@ footer::before{content:"✧ ❀ ✧";display:block;color:var(--pink);margin-bott
 .sum td:first-child{font-weight:500;white-space:normal;min-width:5.5em}.sum td:nth-child(3){min-width:9em}
 #summary{--k:var(--red)}
 </style>
+<style>
+.covers{grid-template-columns:1fr!important}
+.full{border-top:1px dashed var(--rose);margin:0 14px 14px}
+.full>summary{color:var(--k);font-family:var(--disp);font-size:1rem;padding:12px 0;list-style:none;justify-content:flex-start;gap:8px}
+.full>summary::-webkit-details-marker{display:none}
+.full>summary::before{content:"❀";transition:transform .2s}
+.full[open]>summary::before{transform:rotate(90deg)}
+.fullin{display:flex;flex-direction:column;gap:16px}
+.sub{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:20px}
+.fullin>.sub:first-child{border-top:0;padding-top:0}
+.sub h2{font-size:1.1rem}
+.lk-note{margin:0;font-size:.9rem;color:var(--mute)}
+</style>
 </head>
 <body>
 <main>
@@ -109,94 +122,6 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 </header>
 
 <style>
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.days div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:6px;padding:10px}
-.days b{display:block;font-family:var(--disp);font-size:1.05rem}
-.days span{display:block;font-size:.88rem;color:var(--mute);line-height:1.45}
-@media (max-width:460px){.days{grid-template-columns:1fr}}
-</style>
-<section class="days" aria-label="ภาพรวมสามวัน">
-<div><b>พุธ 16 ธ.ค.</b><span>ค่ายลูกเสือวันแรก</span><span>พิธีถวายดอกไม้จันทน์ วัดบัวแก้วเกษร 09.00–22.00 น.</span></div>
-<div><b>พฤหัสบดี 17 ธ.ค.</b><span>ค่ายลูกเสือวันที่สอง</span><span>พิธีบำเพ็ญกุศลเถ้าดอกไม้จันทน์ 08.30 น.</span></div>
-<div><b>ศุกร์ 18 ธ.ค.</b><span>ค่ายลูกเสือวันสุดท้าย เดินทางกลับ</span></div>
-</section>
-
-<style>
-.covers{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:560px){.covers{grid-template-columns:repeat(2,1fr)}}
-.cv{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px -14px var(--k)}
-.cv img{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--line)}
-.cap{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
-.cap h3{font-size:1.05rem;color:var(--k)}
-.cap dl{margin:0;display:grid;gap:2px}
-.cap dt{font-size:.8rem;font-weight:700;color:var(--k);margin-top:4px}
-.cap dd{margin:0;font-size:.95rem;line-height:1.5}
-.more{align-self:flex-start;font-weight:700;color:var(--k);font-size:.92rem}
-#c-district,#district{--k:var(--red)}#c-camp,#camp{--k:var(--blue)}#c-schedule,#schedule{--k:var(--green)}#c-guideline,#guideline{--k:var(--yellow)}
-.who{margin:0;font-size:.95rem;color:var(--mute)}
-</style>
-<p class="who">หน้าที่ในแต่ละฉบับคือหน้าที่ของนางสาวปรัชญา ทรงบรรพต ตามที่ปรากฏในเอกสาร</p>
-<section class="covers" aria-label="เอกสารจัดกลุ่มตามเรื่อง">
-<article class="cv wide" id="c-district">
-<div class="trio"><a class="thumb" href="#district"><span class="tag">คำสั่ง</span><img src="cover-district.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a><a class="thumb" href="#guideline"><span class="tag">ประชาสัมพันธ์</span><img src="cover-guideline.jpg" width="453" height="640" alt="ครึ่งบนของภาพประชาสัมพันธ์ แนวทางปฏิบัติกระทรวงมหาดไทย"></a><a class="thumb" href="#schedule"><span class="tag">กำหนดการ</span><img src="cover-schedule.jpg" width="453" height="640" alt="ครึ่งบนของกำหนดการพิธีถวายดอกไม้จันทน์"></a></div>
-<div class="cap"><h3>เรื่องที่ 1 · พิธีถวายดอกไม้จันทน์</h3>
-<dl><dt>คำสั่งเลขที่</dt><dd>290/2569 อำเภอลาดหลุมแก้ว</dd>
-<dt>เรื่อง</dt><dd>มอบหมายให้ข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชน งานพระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</dd>
-<dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 ช่วงของโรงเรียน 09.00–10.00 น. (พิธีทั้งวัน 08.30–22.00 น.)</dd>
-<dt>หน้าที่</dt><dd>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ถ้าได้รับมอบหมาย ต้องแต่งชุดปกติขาว ไว้ทุกข์ และคอยเปลี่ยนพานที่ประชาชนวางดอกไม้จันทน์แล้วเป็นพานใหม่</dd>
-<dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd>
-<dt>เอกสาร</dt><dd>คำสั่ง · ภาพประชาสัมพันธ์ · กำหนดการ</dd></dl>
-<a class="more" href="#g-flower">อ่านรายละเอียด</a></div>
-</article>
-<article class="cv" id="c-camp">
-<a class="thumb" href="#camp"><span class="tag">คำสั่ง</span><img src="cover-camp.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งโรงเรียน ที่ 726/2569"></a>
-<div class="cap"><h3>เรื่องที่ 2 · ค่ายลูกเสือ ม.2–3</h3>
-<dl><dt>คำสั่งเลขที่</dt><dd>726/2569 โรงเรียนวรราชาทินัดดามาตุวิทยา</dd>
-<dt>เรื่อง</dt><dd>แต่งตั้งคณะกรรมการดำเนินงานกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3 ประจำปีการศึกษา 2569</dd>
-<dt>วันที่</dt><dd>16–18 ธันวาคม 2569</dd>
-<dt>หน้าที่</dt><dd>ไม่มีชื่อในทั้ง 12 ฝ่าย จึงไม่มีหน้าที่ตามคำสั่งนี้</dd>
-<dt>สถานที่</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd></dl>
-<a class="more" href="#g-camp">อ่านรายละเอียด</a></div>
-</article>
-</section>
-
-<style>
-.find{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:4px}
-.find label{font-weight:700;font-size:.95rem}
-.find input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink)}
-#hits{font-size:.9rem;color:var(--mute);min-height:1.3em}
-</style>
-<section class="doc" id="summary">
-<div><div class="no">สรุปภาระงาน</div>
-<h2>สรุปภาระงานที่ได้รับมอบหมาย ของนางสาวปรัชญา ทรงบรรพต</h2></div>
-<div class="tw"><table class="sum">
-<tr><th>วันเดือนปี</th><th>คำสั่งเลขที่</th><th>หน้าที่ของปรัชญา</th></tr>
-<tr><td>16 ธ.ค. 2569<br>09.00–10.00 น.</td><td>290/2569</td><td>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ณ วัดบัวแก้วเกษร</td></tr>
-<tr><td>16–18 ธ.ค. 2569</td><td>726/2569</td><td>ไม่มีชื่อในคำสั่ง ไม่มีหน้าที่ที่ค่ายลูกเสือ</td></tr>
-</table></div>
-</section>
-
-<style>
-#pick{--k:var(--pink)}
-#who{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink)}
-#pick label{font-weight:700}
-#duties td:first-child{white-space:normal;min-width:6em}
-#duties td:nth-child(2){min-width:8em}
-#pickmsg{margin:0;color:var(--mute);font-size:.95rem}
-</style>
-<section class="doc" id="pick">
-<div><div class="no">ค้นหน้าที่รายบุคคล</div>
-<h2>เลือกชื่อครูเพื่อดูหน้าที่</h2></div>
-<label for="who">ชื่อครู</label>
-<input id="whoQ" type="search" placeholder="พิมพ์ชื่อหรือนามสกุล เช่น ฉลอง" autocomplete="off" aria-label="พิมพ์ค้นหาชื่อครู" style="width:100%;font:inherit;padding:10px 16px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink)">
-<select id="who"><option value="">เลือกชื่อครู</option></select>
-<p id="pickmsg">รายชื่อมาจากคำสั่งโรงเรียน ที่ 726/2569 ค่ายลูกเสือ ม.2–3 ส่วนคำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล</p>
-<div class="tw"><table id="duties" hidden>
-<thead><tr><th>คำสั่ง</th><th>ฝ่าย</th><th>หน้าที่</th></tr></thead><tbody></tbody>
-</table></div>
-</section>
-
-<style>
 #lookup{--k:var(--pink)}
 .lk label{font-weight:700;font-size:.95rem}
 .lk input{width:100%;font:inherit;padding:10px 18px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink);margin-top:4px}
@@ -212,7 +137,7 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 </style>
 <section class="doc" id="lookup">
 <div><div class="no">ค้นหาหน้าที่รายบุคคล</div>
-<h2>เลือกหรือพิมพ์ชื่อครู เพื่อดูหน้าที่ในคำสั่ง 726/2569</h2></div>
+<h2>ค้นหาชื่อครูและหน้าที่ที่ได้รับมอบหมาย</h2></div>
 <div class="lk"><label for="lk">ชื่อครู</label>
 <input id="lk" type="search" list="lknames" placeholder="พิมพ์ชื่อหรือนามสกุล แล้วแตะชื่อที่ต้องการ" autocomplete="off">
 <datalist id="lknames"></datalist></div>
@@ -220,51 +145,48 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 <div id="lkout"><p>พิมพ์อย่างน้อย 2 ตัวอักษร ระบบจะแสดงชื่อที่ตรงกันให้แตะเลือก แล้วสรุปทุกฝ่ายและตำแหน่งของครูท่านนั้น</p></div>
 </section>
 
+<section class="doc" id="summary">
+<div><div class="no">สรุปภาระงาน</div>
+<h2>สรุปภาระงานที่ได้รับมอบหมาย ของนางสาวปรัชญา ทรงบรรพต</h2></div>
+<div class="tw"><table class="sum">
+<tr><th>วันเดือนปี</th><th>คำสั่งเลขที่</th><th>หน้าที่ของปรัชญา</th></tr>
+<tr><td>16 ธ.ค. 2569<br>09.00–10.00 น.</td><td>290/2569</td><td>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ณ วัดบัวแก้วเกษร</td></tr>
+<tr><td>16–18 ธ.ค. 2569</td><td>726/2569</td><td>ไม่มีชื่อในคำสั่ง ไม่มีหน้าที่ที่ค่ายลูกเสือ</td></tr>
+</table></div>
+</section>
+
 <div class="divider" aria-hidden="true"><span>❀</span></div>
-<div class="find">
-<label for="q">ค้นหาชื่อครูหรือหน่วยงาน</label>
-<input id="q" type="search" placeholder="เช่น ฉลอง, วิชุดา, วรราชาทินัดดา" autocomplete="off">
-<div id="hits" aria-live="polite"></div>
+
+
+<style>
+.covers{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:560px){.covers{grid-template-columns:repeat(2,1fr)}}
+.cv{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px -14px var(--k)}
+.cv img{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--line)}
+.cap{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.cap h3{font-size:1.05rem;color:var(--k)}
+.cap dl{margin:0;display:grid;gap:2px}
+.cap dt{font-size:.8rem;font-weight:700;color:var(--k);margin-top:4px}
+.cap dd{margin:0;font-size:.95rem;line-height:1.5}
+.more{align-self:flex-start;font-weight:700;color:var(--k);font-size:.92rem}
+#c-district,#district{--k:var(--red)}#c-camp,#camp{--k:var(--blue)}#c-schedule,#schedule{--k:var(--green)}#c-guideline,#guideline{--k:var(--yellow)}
+.who{margin:0;font-size:.95rem;color:var(--mute)}
+</style>
+<p class="who">หน้าที่ใต้ภาพคำสั่งคือหน้าที่ของนางสาวปรัชญา ทรงบรรพต แตะ “รายละเอียด” ใต้แต่ละเรื่องเพื่อดูคำสั่งฉบับเต็ม</p>
+<section class="covers" aria-label="เอกสารจัดกลุ่มตามเรื่อง">
+<article class="cv wide" id="c-district">
+<div class="trio"><a class="thumb" href="#c-district"><span class="tag">คำสั่ง</span><img src="cover-district.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a><a class="thumb" href="#c-district"><span class="tag">ประชาสัมพันธ์</span><img src="cover-guideline.jpg" width="453" height="640" alt="ครึ่งบนของภาพประชาสัมพันธ์ แนวทางปฏิบัติกระทรวงมหาดไทย"></a><a class="thumb" href="#c-district"><span class="tag">กำหนดการ</span><img src="cover-schedule.jpg" width="453" height="640" alt="ครึ่งบนของกำหนดการพิธีถวายดอกไม้จันทน์"></a></div>
+<div class="cap"><h3>เรื่องที่ 1 · พิธีถวายดอกไม้จันทน์</h3>
+<dl><dt>คำสั่งเลขที่</dt><dd>290/2569 อำเภอลาดหลุมแก้ว</dd>
+<dt>เรื่อง</dt><dd>มอบหมายให้ข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชน งานพระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</dd>
+<dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 ช่วงของโรงเรียน 09.00–10.00 น. (พิธีทั้งวัน 08.30–22.00 น.)</dd>
+<dt>หน้าที่</dt><dd>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ถ้าได้รับมอบหมาย ต้องแต่งชุดปกติขาว ไว้ทุกข์ และคอยเปลี่ยนพานที่ประชาชนวางดอกไม้จันทน์แล้วเป็นพานใหม่</dd>
+<dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd>
+<dt>เอกสาร</dt><dd>คำสั่ง · ภาพประชาสัมพันธ์ · กำหนดการ</dd></dl>
 </div>
-
-
-
-
-
-<style>
-.ours{border:2px solid var(--acc);border-radius:6px;padding:12px;background:var(--mark)}
-.ours b{font-family:var(--disp)}
-.ours p{margin:4px 0 0}
-.slot{border-top:1px solid var(--line);padding:8px 0}
-.slot h3{font-size:1rem;font-variant-numeric:tabular-nums;margin-bottom:2px}
-.slot ul{margin:0;padding-left:1.2em;font-size:.95rem}
-.slot li b{font-weight:500;color:var(--mute)}
-</style>
-
-
-
-
-
-
-<h2 class="grp" id="g-flower"><small>เรื่องที่ 1</small>พิธีถวายดอกไม้จันทน์ วัดบัวแก้วเกษร</h2>
-<style>
-.doc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:110px}
-.doc h2{font-size:1.25rem}
-.no{font-size:.85rem;font-weight:700;color:var(--acc);letter-spacing:.02em}
-.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.96rem}
-.open{align-self:flex-start;display:inline-block;background:var(--acc);color:var(--card);font-weight:700;text-decoration:none;padding:9px 14px;border-radius:6px}
-.meta dt{font-weight:700}
-.meta dt{color:var(--mute)}.meta dd{margin:0}
-details{border-top:1px solid var(--line)}
-summary{cursor:pointer;padding:10px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
-summary small{font-weight:400;color:var(--mute);white-space:nowrap}
-details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
-.p{margin:0 0 12px;padding-left:2em;font-variant-numeric:tabular-nums}
-.p li{padding:2px 0}
-.p em{font-style:normal;color:var(--mute);font-size:.9rem;margin-left:6px}
-.hit{background:var(--mark)}
-</style>
-<section class="doc" id="district">
+<details class="full"><summary>รายละเอียดคำสั่ง ภาพประชาสัมพันธ์ และกำหนดการ</summary>
+<div class="fullin">
+<div class="sub" id="district">
 <div><div class="no">คำสั่ง · อำเภอลาดหลุมแก้ว ที่ 290/2569</div>
 <h2>มอบหมายข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชน</h2></div>
 <dl class="meta">
@@ -293,17 +215,8 @@ details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
 </details>
 <details class="g"><summary>หน่วยงานที่ได้รับหนังสือ <small>26 รายการ</small></summary>
 <p>หนังสืออำเภอ ที่ ปท 0318/ว ลงวันที่ 11 ธันวาคม 2569 ส่งถึงหัวหน้าส่วนราชการระดับอำเภอ ผู้กำกับการ สภ.ลาดหลุมแก้วและ สภ.คูบางหลวง ผู้อำนวยการโรงพยาบาล ผู้อำนวยการสถานศึกษาในพื้นที่ทุกแห่ง ธนาคาร ไปรษณีย์ หมวดทางหลวง นายกเทศมนตรีตำบลและนายก อบต. ทุกแห่ง ปลัดอำเภอ กำนัน และผู้ใหญ่บ้านทุกหมู่บ้าน องค์กรปกครองส่วนท้องถิ่นจัดรถรับส่งประชาชนในพื้นที่ของตน</p></details>
-</section>
-
-<style>
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.94rem}
-th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
-th{color:var(--mute);font-weight:500}
-td:first-child{font-weight:700;white-space:nowrap}
-.pl{margin:0;padding-left:1.2em}
-</style>
-<section class="doc" id="guideline">
+</div>
+<div class="sub" id="guideline">
 <div><div class="no">ภาพประชาสัมพันธ์ · แนวทางปฏิบัติ กระทรวงมหาดไทย</div>
 <h2>แนวทางปฏิบัติในการจัดพิธีถวายดอกไม้จันทน์ในส่วนภูมิภาค 16–17 ธันวาคม 2569</h2></div>
 <figure class="fig"><img src="cover-guideline.jpg" width="453" height="640" loading="lazy" alt="ภาพประชาสัมพันธ์แนวทางปฏิบัติของกระทรวงมหาดไทย"></figure>
@@ -328,15 +241,8 @@ td:first-child{font-weight:700;white-space:nowrap}
 <ul class="pl"><li>06.00 น. เจ้าหน้าที่วางถุงเถ้าและโกศหรือลุ้งที่โต๊ะหมู่</li><li>08.00 น. ผู้ร่วมพิธีถึงสถานที่</li><li>08.30 น. พระสงฆ์ 9 รูปเจริญพระพุทธมนต์ ถวายเครื่องไทยธรรม ทอดผ้าไตร 9 ไตร</li><li>นำเถ้าดอกไม้จันทน์ไปลอยหรือฝังตามความเหมาะสม</li></ul><p></p></details>
 <details class="g"><summary>มหรสพสมโภช</summary>
 <p>จัดแสดงได้ 09.00–21.30 น. บริเวณโดยรอบสถานที่จัดพิธี และหยุดแสดงช่วง 16.30–18.00 น.</p></details>
-</section>
-
-<style>
-.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tl li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
-.tl b{display:block}.tl span{color:var(--mute);font-size:.94rem}
-</style>
-<section class="doc" id="schedule">
+</div>
+<div class="sub" id="schedule">
 <div><div class="no">กำหนดการ · ไม่มีเลขที่</div>
 <h2>พิธีถวายดอกไม้จันทน์สำหรับประชาชน ณ วัดบัวแก้วเกษร วันพุธที่ 16 ธันวาคม 2569</h2></div>
 <figure class="fig"><img src="cover-schedule.jpg" width="453" height="640" loading="lazy" alt="หน้าแรกของกำหนดการพิธีถวายดอกไม้จันทน์"></figure>
@@ -355,10 +261,22 @@ td:first-child{font-weight:700;white-space:nowrap}
 <li><time>18.00</time><div><b>ถวายดอกไม้จันทน์ รอบที่ 2 ถึง 21.30 น.</b><span>ปฏิบัติเหมือนรอบที่ 1 เมื่อหยุดพิธี เจ้าหน้าที่นำดอกไม้จันทน์ไปยังเมรุ</span></div></li>
 <li><time>22.00</time><div><b>พิธีเผาดอกไม้จันทน์ ณ เมรุวัดบัวแก้วเกษร</b><span>ประธานต่อไฟหลวงพระราชทานแล้ววางในเมรุ หลังประธานกลับ เจ้าหน้าที่เผาดอกไม้จันทน์ให้หมดและเก็บเถ้าห่อผ้าขาวสำหรับพิธีวันรุ่งขึ้น</span></div></li>
 </ol>
-</section>
+</div>
+</div></details>
 
-<h2 class="grp" id="g-camp"><small>เรื่องที่ 2</small>ค่ายลูกเสือ–เนตรนารี ม.2–3</h2>
-<section class="doc" id="camp">
+</article>
+<article class="cv" id="c-camp">
+<a class="thumb" href="#c-camp"><span class="tag">คำสั่ง</span><img src="cover-camp.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งโรงเรียน ที่ 726/2569"></a>
+<div class="cap"><h3>เรื่องที่ 2 · ค่ายลูกเสือ ม.2–3</h3>
+<dl><dt>คำสั่งเลขที่</dt><dd>726/2569 โรงเรียนวรราชาทินัดดามาตุวิทยา</dd>
+<dt>เรื่อง</dt><dd>แต่งตั้งคณะกรรมการดำเนินงานกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3 ประจำปีการศึกษา 2569</dd>
+<dt>วันที่</dt><dd>16–18 ธันวาคม 2569</dd>
+<dt>หน้าที่</dt><dd>ไม่มีชื่อในทั้ง 12 ฝ่าย จึงไม่มีหน้าที่ตามคำสั่งนี้</dd>
+<dt>สถานที่</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd></dl>
+</div>
+<details class="full"><summary>รายละเอียดคำสั่งและรายชื่อทุกฝ่าย</summary>
+<div class="fullin">
+<div class="sub" id="camp">
 <div><div class="no">คำสั่ง · โรงเรียน ที่ 726/2569</div>
 <h2>แต่งตั้งคณะกรรมการกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3</h2></div>
 <dl class="meta">
@@ -422,7 +340,81 @@ td:first-child{font-weight:700;white-space:nowrap}
 <details class="g"><summary>12. ฝ่ายประเมินผล <small>5 คน</small></summary>
 <p>จัดทำแบบประเมินและสรุปผลรายงานผู้บริหาร จัดทำแบบบันทึกคะแนน สรุปคะแนนประกาศรางวัลกองชนะเลิศ (ตรงต่อเวลา มีระเบียบวินัย ให้ความร่วมมือ เชื่อฟังคำสั่ง และคะแนนรวม)</p>
 <ol class="p"><li>นางสาวนัฐมล แท่นศิลา <em>ประธานกรรมการ</em></li><li>นางสาวลิตาพัชร์ โชตินิธิศพนธ์ <em>รองประธาน</em></li><li>นางสาวณัฐธิดา ประดิษฐ์</li><li>นางสาวศศิลักษณ์ ไชยโชค</li><li>นางสาววิชุดา ผจงกิจการ <em>กรรมการและเลขานุการ</em></li></ol></details>
+</div>
+</div></details>
+
+</article>
 </section>
+
+<style>
+.find{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-direction:column;gap:4px}
+.find label{font-weight:700;font-size:.95rem}
+.find input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink)}
+#hits{font-size:.9rem;color:var(--mute);min-height:1.3em}
+</style>
+
+
+
+
+
+
+
+
+
+
+<style>
+.ours{border:2px solid var(--acc);border-radius:6px;padding:12px;background:var(--mark)}
+.ours b{font-family:var(--disp)}
+.ours p{margin:4px 0 0}
+.slot{border-top:1px solid var(--line);padding:8px 0}
+.slot h3{font-size:1rem;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.slot ul{margin:0;padding-left:1.2em;font-size:.95rem}
+.slot li b{font-weight:500;color:var(--mute)}
+</style>
+
+
+
+
+
+
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:110px}
+.doc h2{font-size:1.25rem}
+.no{font-size:.85rem;font-weight:700;color:var(--acc);letter-spacing:.02em}
+.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.96rem}
+.open{align-self:flex-start;display:inline-block;background:var(--acc);color:var(--card);font-weight:700;text-decoration:none;padding:9px 14px;border-radius:6px}
+.meta dt{font-weight:700}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+summary small{font-weight:400;color:var(--mute);white-space:nowrap}
+details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
+.p{margin:0 0 12px;padding-left:2em;font-variant-numeric:tabular-nums}
+.p li{padding:2px 0}
+.p em{font-style:normal;color:var(--mute);font-size:.9rem;margin-left:6px}
+.hit{background:var(--mark)}
+</style>
+
+
+<style>
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+.pl{margin:0;padding-left:1.2em}
+</style>
+
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:.94rem}
+</style>
+
+
+
 
 <style>
 #check{border-color:var(--warn)}
@@ -458,74 +450,6 @@ footer{color:var(--mute);font-size:.88rem}
 </main>
 <script>
 (function(){
-var q=document.getElementById('q'),out=document.getElementById('hits');
-var groups=[].slice.call(document.querySelectorAll('.g'));
-q.addEventListener('input',function(){
-  var t=q.value.trim().toLowerCase(),n=0;
-  groups.forEach(function(g){
-    var m=0;
-    g.querySelectorAll('li').forEach(function(li){
-      var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;
-      li.hidden=!ok;li.classList.toggle('hit',!!t&&ok);if(ok)m++;
-    });
-    g.hidden=!!t&&!m;
-    if(g.tagName==='DETAILS')g.open=!!t&&m>0;
-    if(t)n+=m;
-  });
-  document.querySelectorAll('details.w').forEach(function(w){w.open=!!t&&!!w.querySelector('.hit');});
-  out.textContent=!t?'':(n?'พบ '+n+' รายการ แตะหัวข้อเพื่อดูหน้าที่':'ไม่พบคำนี้ในรายชื่อ ลองพิมพ์เฉพาะชื่อหรือนามสกุล');
-});
-})();
-</script>
-<script>
-(function(){
-var camp=document.getElementById('camp'),sel=document.getElementById('who'),tb=document.querySelector('#duties tbody'),tbl=document.getElementById('duties'),msg=document.getElementById('pickmsg');
-if(!camp||!sel)return;
-var map={},ME='นางสาวปรัชญา ทรงบรรพต';
-function key(n){return n.replace(/^(ว่าที่ ร\.ต\.หญิง|นางสาว|นาง|นาย)/,'').trim();}
-camp.querySelectorAll('details').forEach(function(d){
-  var sm=d.querySelector('summary');if(!sm)return;
-  var c=sm.cloneNode(true),x=c.querySelector('small');if(x)x.remove();
-  var grp=c.textContent.trim();if(!/^\d/.test(grp))return;
-  var bus=/^10\./.test(grp);
-  d.querySelectorAll('li').forEach(function(li,i){
-    var l=li.cloneNode(true),em=l.querySelector('em'),role=em?em.textContent.trim():'';if(em)em.remove();
-    l.textContent.split(', ').forEach(function(n){
-      n=n.trim().replace('ธีระพงศ์','ธีระพงษ์');if(!n)return;
-      (map[n]=map[n]||[]).push({g:grp,r:bus?'ครูประจำรถคันที่ '+(i+1):(role||'กรรมการ')});
-    });
-  });
-});
-var names=Object.keys(map);if(names.indexOf(ME)<0)names.push(ME);
-names.sort(function(a,b){return key(a).localeCompare(key(b),'th');});
-names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
-function cell(t){var td=document.createElement('td');td.textContent=t;return td;}
-sel.addEventListener('change',function(){
-  var n=sel.value,rows=map[n]||[];tb.textContent='';
-  if(!n){tbl.hidden=true;msg.textContent='รายชื่อมาจากคำสั่งโรงเรียน ที่ 726/2569 ค่ายลูกเสือ ม.2–3 ส่วนคำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล';return;}
-  rows.forEach(function(r){var tr=document.createElement('tr');tr.appendChild(cell('726/2569'));tr.appendChild(cell(r.g));tr.appendChild(cell(r.r));tb.appendChild(tr);});
-  var tr=document.createElement('tr');tr.appendChild(cell('290/2569'));tr.appendChild(cell('พิธีถวายดอกไม้จันทน์'));tr.appendChild(cell('คำสั่งไม่ระบุชื่อบุคคล โรงเรียนส่ง 10 คนสลับเปลี่ยนพาน 16 ธ.ค. 09.00–10.00 น.'));tb.appendChild(tr);
-  tbl.hidden=false;
-  msg.textContent=rows.length?n+' มีหน้าที่ในคำสั่ง 726/2569 จำนวน '+rows.length+' รายการ ค่ายลูกเสือ 16–18 ธ.ค. 2569':n+' ไม่มีชื่อในคำสั่ง 726/2569';
-});
-})();
-</script>
-<script>
-(function(){
-var q=document.getElementById('whoQ'),sel=document.getElementById('who'),msg=document.getElementById('pickmsg'),all=null;
-function go(){sel.dispatchEvent(new Event('change',{bubbles:true}));}
-q.addEventListener('input',function(){
-  if(!all)all=[].slice.call(sel.options,1).map(function(o){return [o.value,o.textContent];});
-  var t=q.value.trim(),m=all.filter(function(o){return !t||o[1].indexOf(t)>-1;});
-  sel.length=1;sel.options[0].textContent=t?('พบ '+m.length+' ท่าน แตะเพื่อเลือก'):'เลือกชื่อครู';
-  m.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];sel.appendChild(e);});
-  if(t&&m.length===1){sel.value=m[0][0];go();}
-  else{sel.value='';go();if(t&&!m.length&&msg)msg.textContent='ไม่พบชื่อนี้ในคำสั่ง 726/2569 ลองพิมพ์เฉพาะชื่อหรือนามสกุล';}
-});
-})();
-</script>
-<script>
-(function(){
 var idx={},order=[];
 document.querySelectorAll('#camp details.g').forEach(function(d){
   var sm=d.querySelector('summary');if(!sm)return;
@@ -545,7 +469,7 @@ order.forEach(function(n){var o=document.createElement('option');o.value=n;dl.ap
 function show(n){
   var h='<h3>'+n+'</h3><p>มีหน้าที่ '+idx[n].length+' รายการ ในคำสั่ง 726/2569 ค่ายลูกเสือ ม.2–3 วันที่ 16–18 ธ.ค. 2569</p><ul>';
   idx[n].forEach(function(r){h+='<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>';});
-  out.innerHTML=h+'</ul>';chips.innerHTML='';
+  out.innerHTML=h+'</ul><p class="lk-note">คำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล โรงเรียนส่ง 10 คนสลับเปลี่ยนพานรับดอกไม้จันทน์ 16 ธ.ค. 09.00–10.00 น.</p>';chips.innerHTML='';
 }
 function upd(){
   var t=inp.value.trim();chips.innerHTML='';
