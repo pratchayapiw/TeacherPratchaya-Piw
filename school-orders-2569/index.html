@@ -188,6 +188,7 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 <div><div class="no">ค้นหน้าที่รายบุคคล</div>
 <h2>เลือกชื่อครูเพื่อดูหน้าที่</h2></div>
 <label for="who">ชื่อครู</label>
+<input id="whoQ" type="search" placeholder="พิมพ์ชื่อหรือนามสกุล เช่น ฉลอง" autocomplete="off" aria-label="พิมพ์ค้นหาชื่อครู" style="width:100%;font:inherit;padding:10px 16px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink)">
 <select id="who"><option value="">เลือกชื่อครู</option></select>
 <p id="pickmsg">รายชื่อมาจากคำสั่งโรงเรียน ที่ 726/2569 ค่ายลูกเสือ ม.2–3 ส่วนคำสั่งอำเภอ 290/2569 ไม่ระบุชื่อบุคคล</p>
 <div class="tw"><table id="duties" hidden>
@@ -470,6 +471,20 @@ sel.addEventListener('change',function(){
   var tr=document.createElement('tr');tr.appendChild(cell('290/2569'));tr.appendChild(cell('พิธีถวายดอกไม้จันทน์'));tr.appendChild(cell('คำสั่งไม่ระบุชื่อบุคคล โรงเรียนส่ง 10 คนสลับเปลี่ยนพาน 16 ธ.ค. 09.00–10.00 น.'));tb.appendChild(tr);
   tbl.hidden=false;
   msg.textContent=rows.length?n+' มีหน้าที่ในคำสั่ง 726/2569 จำนวน '+rows.length+' รายการ ค่ายลูกเสือ 16–18 ธ.ค. 2569':n+' ไม่มีชื่อในคำสั่ง 726/2569';
+});
+})();
+</script>
+<script>
+(function(){
+var q=document.getElementById('whoQ'),sel=document.getElementById('who'),msg=document.getElementById('pickmsg'),all=null;
+function go(){sel.dispatchEvent(new Event('change',{bubbles:true}));}
+q.addEventListener('input',function(){
+  if(!all)all=[].slice.call(sel.options,1).map(function(o){return [o.value,o.textContent];});
+  var t=q.value.trim(),m=all.filter(function(o){return !t||o[1].indexOf(t)>-1;});
+  sel.length=1;sel.options[0].textContent=t?('พบ '+m.length+' ท่าน แตะเพื่อเลือก'):'เลือกชื่อครู';
+  m.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];sel.appendChild(e);});
+  if(t&&m.length===1){sel.value=m[0][0];go();}
+  else{sel.value='';go();if(t&&!m.length&&msg)msg.textContent='ไม่พบชื่อนี้ในคำสั่ง 726/2569 ลองพิมพ์เฉพาะชื่อหรือนามสกุล';}
 });
 })();
 </script>
