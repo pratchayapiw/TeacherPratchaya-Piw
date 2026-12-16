@@ -1,0 +1,59 @@
+/* Eco Hero Planet Rescue — ธีมกลางของหน้างาน PA (kru.3)
+   watercolor sky + pastel glass (ไอคอนแบบที่ 6 Clean Pastel Eco Glassmorphism) */
+:root{
+  --ink:#21352a;--muted:#5d7063;--green:#2a8047;--green2:#46a75c;--leaf:#7cc142;--sky:#5aa9e6;
+  --glass:rgba(255,255,255,.66);--glass-line:rgba(255,255,255,.92);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sarabun',sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(ellipse 60% 40% at 8% 0%,rgba(150,215,255,.55),transparent 70%),
+    radial-gradient(ellipse 50% 35% at 92% 4%,rgba(255,236,170,.55),transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 100%,rgba(170,225,160,.55),transparent 70%),
+    radial-gradient(ellipse 35% 30% at 100% 60%,rgba(200,240,210,.6),transparent 70%),
+    linear-gradient(180deg,#eef8ff 0%,#f4fbf2 45%,#eef8ea 100%);
+  background-attachment:fixed}
+a{color:var(--green)}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(255,255,255,.56));border:1px solid var(--glass-line);border-radius:22px;
+  box-shadow:0 10px 28px rgba(50,120,80,.12),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+
+/* header bar */
+.eco-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 18px;margin:0 auto;max-width:1320px;
+  background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(240,250,244,.72));border-bottom:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 6px 18px rgba(40,110,70,.1);border-radius:0 0 22px 22px}
+.eco-top .brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.eco-top .brand img{width:40px;height:40px}
+.eco-top .brand b{display:block;font-family:'Fredoka','Kanit',sans-serif;font-weight:700;font-size:21px;color:#1f7a3c;line-height:1}
+.eco-top .brand small{display:block;font-family:'Fredoka','Kanit',sans-serif;font-weight:600;font-size:13px;color:#46a75c;letter-spacing:.4px}
+.eco-top .pills{display:flex;gap:4px;margin:0 auto;background:rgba(255,255,255,.7);border:1px solid #d9ecdd;border-radius:999px;padding:4px}
+.eco-top .pills a{display:flex;align-items:center;gap:6px;text-decoration:none;color:#285c3a;font-family:'Kanit';font-size:14.5px;padding:5px 14px 5px 8px;border-radius:999px;white-space:nowrap}
+.eco-top .pills a img{width:24px;height:24px}
+.eco-top .pills a.on{background:linear-gradient(180deg,#3d9b57,#2a8047);color:#fff;box-shadow:0 4px 10px rgba(40,120,70,.3)}
+.eco-top .right{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.eco-top .bell{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);border:1px solid #d9ecdd}
+.eco-top .bell img{width:26px;height:26px}
+.eco-top .bell i{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:#ff6b5a;color:#fff;font:600 11.5px/19px 'Kanit';text-align:center;font-style:normal;padding:0 4px}
+.eco-top .dash,.eco-top .back{font-family:'Kanit';font-size:14px;text-decoration:none;color:#1f6f3a;background:rgba(255,255,255,.85);border:1px solid #cfe6d4;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.eco-foot{text-align:center;color:var(--muted);font-size:12.5px;margin:34px 0 6px}
+@media (max-width:860px){.eco-top .pills{display:none}.eco-top{border-radius:0;padding:8px 14px}}
+
+/* banner strip for inner pages */
+.eco-strip{height:clamp(84px,12vw,150px);background:url(eco-banner.jpg) left center/cover no-repeat;border-radius:22px;margin:12px auto 0;max-width:1100px;border:3px solid rgba(255,255,255,.9);box-shadow:0 10px 26px rgba(40,110,70,.16);position:relative;overflow:hidden}
+.eco-strip span{position:absolute;left:32%;top:50%;transform:translateY(-50%);font-family:'Fredoka','Kanit',sans-serif;font-weight:700;color:#1f7a3c;font-size:clamp(20px,3.2vw,40px);text-shadow:0 2px 0 #fff,0 0 14px #fff,0 0 26px rgba(255,255,255,.9);white-space:nowrap}
+@media (max-width:640px){.eco-strip{border-radius:0;margin-top:0;border-width:0 0 3px;background-image:url(eco-banner-s.jpg);background-position:15% center}.eco-strip span{left:36%}}
+
+/* ---------- docs/*.html (template .top + .doc) ---------- */
+body.eco-doc{font-size:17px;line-height:1.75}
+body.eco-doc .top{position:sticky;top:0;z-index:5;max-width:1100px;margin:0 auto;border-radius:0 0 20px 20px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(240,250,244,.78));color:var(--ink);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(40,110,70,.12);border:1px solid #fff}
+body.eco-doc .top b{color:#1f6f3a}
+body.eco-doc .top a{color:#1f6f3a!important;background:rgba(255,255,255,.85)!important;border:1px solid #cfe6d4;border-radius:999px!important}
+body.eco-doc .doc{background:linear-gradient(160deg,rgba(255,255,255,.93),rgba(255,255,255,.82));border:1px solid #fff;border-radius:24px;box-shadow:0 14px 34px rgba(50,120,80,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.eco-doc h1{color:#1f7a3c}
+body.eco-doc h2{color:#1f7a3c;border-bottom-color:#cfe8d5}
+body.eco-doc th{background:#e4f4e8}
+@media print{.eco-strip,.eco-top{display:none!important}body{background:#fff!important}}
+.eco-old{max-width:860px;margin:14px auto 0;background:#fff4e0;border:1px solid #f3cf8e;color:#6b4300;border-radius:16px;padding:10px 16px;font-family:'Kanit',sans-serif;font-size:15px;line-height:1.55}
+.eco-old a{color:#6b4300}
+@media (max-width:640px){.eco-old{margin:10px 12px 0}}
