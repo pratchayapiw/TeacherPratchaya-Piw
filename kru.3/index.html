@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eco Hero Planet Rescue · งานประเมินครูชำนาญการพิเศษ</title>
+<meta property="og:image" content="https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/assets/eco-banner-og.jpg">
 <meta name="description" content="ศูนย์รวมไฟล์และงานสำหรับยื่นประเมินวิทยฐานะครูชำนาญการพิเศษผ่านระบบ DPA · ส่งภายใน 19 พฤษภาคม 2570">
 <link rel="icon" href="assets/icons/seedling.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,15 +24,6 @@
 .chips{display:none}
 main{min-width:0}
 section{scroll-margin-top:90px}
-
-/* hero */
-.hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 14px 36px rgba(40,110,70,.18);border:3px solid rgba(255,255,255,.85)}
-.hero picture,.hero img.bn{display:block;width:100%;height:clamp(170px,22vw,300px);object-fit:cover;object-position:left center}
-.hero .ttl{position:absolute;left:30%;right:22%;top:10%;text-align:center}
-.hero h1{font-family:'Fredoka',sans-serif;font-weight:700;color:#1f7a3c;font-size:clamp(28px,4.4vw,58px);line-height:1.02;margin:0;letter-spacing:.3px;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.95),0 0 30px rgba(255,255,255,.8)}
-.hero h1 span{display:block;font-size:.62em;color:#2e8f4c}
-.ribbon{display:inline-block;white-space:nowrap;margin-top:10px;background:linear-gradient(90deg,#2c8a4b,#46a75c);color:#fff;font-family:'Kanit';font-size:clamp(12.5px,1.25vw,16px);padding:6px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(30,100,50,.3);transform:rotate(-1.2deg)}
-.who{margin:10px 2px 0;color:#3d5a49;font-size:14.5px}
 
 /* icon tiles */
 .tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:16px 0}
@@ -151,7 +143,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:#1d6b3a;font-family:'Kanit';font-size:14px;background:rgba(255,255,255,.88);border:1px solid #cfe6d4;border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 3px 8px rgba(40,110,70,.1)}
   .chips a img{width:24px;height:24px}
-  .hero .ttl{left:24%;right:4%;top:8%}
 }
 @media (max-width:640px){
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -159,11 +150,7 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
   .tile .ic{width:48px;height:48px;border-radius:15px}.tile .ic img{width:34px;height:34px}
   .tile em{display:none}
   .row3,.grid2,.grid3,.phases,.opts{grid-template-columns:minmax(0,1fr)}
-  .hero img.bn{object-position:18% center}
-  .hero .ttl{left:30%;right:2%;top:6%}
-  .ribbon{padding:4px 10px;font-size:11.5px;white-space:normal;line-height:1.35;max-width:100%}
-  .hero h1{font-size:30px}
-  .ribbon .rd{display:none}
+  .eco-title em .rd{display:none}
   .challenge>img{display:none}
   .who{font-size:13.5px}
 }
@@ -196,6 +183,8 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
   <a href="todo.html"><img src="assets/icons/check.png" alt="">To-do</a>
 </nav>
 
+<div class="eco-hero"><picture><source media="(max-width:700px)" srcset="assets/eco-banner-s.jpg"><img src="assets/eco-banner.jpg" alt="ภาพประกอบโลกสีเขียว ฮีโร่ผู้พิทักษ์โลก กังหันลม แผงโซลาร์ และต้นกล้าในลูกแก้ว"></picture><div class="eco-title"><b>Eco Hero</b><span>Planet Rescue</span><em>งานประเมินครูชำนาญการพิเศษ<span class="rd"> · ส่ง 19 พ.ค. 2570</span></em></div></div>
+
 <div class="app">
   <aside class="side" aria-label="เมนูหลัก">
     <a href="#home" class="on"><img src="assets/icons/house.png" alt="">หน้าแรก</a>
@@ -213,13 +202,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
 
   <main>
     <section id="home">
-      <div class="hero">
-        <picture><source media="(max-width:700px)" srcset="assets/eco-banner-s.jpg"><img class="bn" src="assets/eco-banner.jpg" alt="ภาพประกอบโลกสีเขียว ฮีโร่ผู้พิทักษ์โลก กังหันลม และต้นกล้าในลูกแก้ว"></picture>
-        <div class="ttl">
-          <h1>Eco Hero<span>Planet Rescue</span></h1>
-          <div class="ribbon">งานประเมินครูชำนาญการพิเศษ<span class="rd"> · ส่ง 19 พ.ค. 2570</span></div>
-        </div>
-      </div>
       <p class="who"><b>First Conditional VS. Second Conditional (+ Unless / If I were you)</b><br>นางสาวปรัชญา ทรงบรรพต · อ31208 ไวยากรณ์น่ารู้ 2 · ม.4/4 · โรงเรียนวรราชาทินัดดามาตุวิทยา สพม.ปทุมธานี</p>
 
       <div class="tiles">
@@ -384,17 +366,13 @@ var MEDIA=[
  {ic:'survey',tint:'#eef0f2',t:'แบบประเมินความพึงพอใจ',d:'ออนไลน์ + ฉบับพิมพ์ · ไม่ใช้ตัดสินผล',b:[['survey/','ออนไลน์'],['survey/#teacher','สรุปผล (ครู)',1],['forms/satisfaction-form-m4.pdf','ฉบับพิมพ์',1]]},
  {ic:'bulb',tint:'#fff5d6',t:'สไลด์คลิปแรงบันดาลใจ',d:'25 หน้า พร้อมโน้ตผู้บรรยาย · เติมผลจริงก่อนอัด',b:[['inspiration/','เปิดสไลด์']]},
  {ic:'bookmark',tint:'#e6f5ea',t:'คลังอ้างอิงและงานวิจัย',d:'APA 7 · ยืนยันแล้ว / ตำรามาตรฐาน / รอตรวจ 4 รายการ',b:[['docs/references.html','เปิดคลัง']]},
- {ic:'warn',tint:'#fde2e0',t:'กติกาเกม (บนเว็บยังเป็นฉบับ ม.3)',d:'ยังเป็นการ์ด Disaster · Game Record · 3 รอบ ไม่ตรงชุด ม.4 — ดูเรื่องที่ 5 ด้านล่าง',b:[['docs/planet-rescue-rules.html','เปิดดู',1]]},
+ {ic:'card',tint:'#e6f5ea',t:'กติกาเกม ฉบับ ม.4',d:'มิชชันปัญหาโลก 6 ใบ · การ์ด Action V.1 ชมพู / V.2 แดง · Check Card 5 ข้อ · 5 บทบาท · 2 มิชชัน 12 นาที',b:[['docs/planet-rescue-rules-m4.html','อ่านกติกา'],['docs/planet-rescue-rules-m4.pdf','PDF',1],['docs/planet-rescue-rules-m4.docx','Word',1]]},
  {ic:'sparkles',tint:'#f1e9ff',t:'สื่อเสริม: Eco Hero Sentence Race',d:'เกมเรียงประโยคออนไลน์ ฝึกนอกคาบ · ไม่อยู่ในแผน ไม่ต้องส่ง',b:[['https://pratchayapiw.github.io/eco-hero-sentence-speedy/','เปิดเกม',1]]}
 ];
 
 /* ---------- เรื่องที่ต้องเลือก ---------- */
 var DEC=[
- ['ชื่อต้นไม้ติดโน้ต 3-2-1',['The Tree of Hope','อยู่ในสไลด์สอน สไลด์คลิปแรงบันดาลใจ แบบสอบถาม'],['Eco Hero Tree','อยู่ในแผนชุดที่ 1–2 และ instruction'],0,'สไลด์ที่เห็นในคลิปเป็นงานเดิมของครู แก้แผน 2 ไฟล์ให้ตรงจะง่ายกว่า'],
- ['โน้ตเหลืองบนสไลด์ 3-2-1',['แก้สไลด์เป็น "2 sentences I can write"','ตรงกับ P1 ที่ให้คะแนนประโยคที่เขียนเอง'],['คงสไลด์ "2 Things I remember well"','P1 จะไม่ได้วัดการเขียนประโยค ต้องแก้แผนและเกณฑ์'],0,''],
- ['ตัวจับเวลาในสไลด์สอน',['แก้สไลด์ให้ตรงแผน 5/7/8/22/8','Explain 8′ · Elaborate 22′'],['คงตัวจับเวลาเดิม','Explain 22′ · Elaborate 10′ ไม่ตรงแผน'],0,''],
  ['สคริปต์คลิปแรงบันดาลใจ (มี 3 ฉบับ)',['สไลด์ inspiration + โน้ตผู้บรรยาย','ฉบับ ม.4 ล่าสุด · แก้กลุ่ม 8/18/9 แล้ว'],['สคริปต์ 18 พ.ย. / บทพูดสภาพปัญหา 17 พ.ย.','ยังเป็น ม.3 · บทพูดฉบับหลังใช้ "กระผมนาย…ครับ"'],0,'ถ้าอยากได้สคริปต์ฉบับพิมพ์ ฉันทำฉบับ ม.4 จากโน้ตสไลด์ให้ได้'],
- ['กติกาเกมบนเว็บ',['ทำหน้ากติกาฉบับ ม.4','มิชชันปัญหาโลก 6 ใบ · Check Card · Record Sheet · 2 มิชชัน 12 นาที (มีในแท็บ "ฉบับ ม.4" ของเอกสารกติกาเดิม)'],['คงฉบับ ม.3','การ์ด Disaster · Game Record · 3 รอบ 15–20 นาที'],0,''],
  ['ชุดเอกสาร IOC',['M4-IOC.docx + หนังสือเชิญจากชุดเก่า','แก้ติดตามผลเป็น 2 สัปดาห์ และตัดผลประเมินจำลองออก'],['ชุดเอกสาร IOC 11 ธ.ค. ทั้งชุด','ติดตามผล 4 สัปดาห์ · มีผลประเมินจำลองของผู้เชี่ยวชาญ (ห้ามส่ง)'],0,''],
  ['เกณฑ์ทีม Full Track',['ทีมที่มีกลุ่มอ่อน ≥ 2 คน หรือก่อนเรียนเฉลี่ย < 7/10','ตามที่เขียนในแผนตอนนี้ (ข้อสมมติ)'],['ใช้คะแนนก่อนเรียนอย่างเดียว','ต้องรอผลสอบก่อนเรียน'],0,'ยืนยันหลังสอบก่อนเรียน'],
  ['สาระท้องถิ่น',['ไม่ใส่ (บริบทปัญหาโลก)','แผนตอนนี้เป็นแบบนี้'],['เชื่อมเฉพาะงาน A2 My Green Choice ที่บ้านและชุมชน','เพิ่ม 1–2 บรรทัดในแผน'],-1,'ครูเลือกได้ทั้งสองทาง']
@@ -406,6 +384,7 @@ var ARCH=[
  ['สคริปต์คลิปแรงบันดาลใจ 18 พ.ย.','docs/inspiration-script.html','ยังเป็น ม.3 · ใช้สไลด์ inspiration แทน'],
  ['ชุดเอกสาร IOC 11 ธ.ค.','docs/ioc-documents.html','มีผลประเมินจำลองของผู้เชี่ยวชาญและติดตามผล 4 สัปดาห์ · ใช้ M4-IOC.docx แทน'],
  ['ต้นฉบับแบบสอบถาม (เว็บ/Word)','docs/satisfaction-form-source.html','ซ้ำกับฉบับพิมพ์ PDF'],
+ ['กติกาเกมฉบับ ม.3','docs/planet-rescue-rules.html','การ์ด Disaster · Game Record · 3 รอบ · ใช้ฉบับ ม.4 แทน'],
  ['หน้า DPA เดิม','dpa/','รวมเข้าหน้านี้แล้ว (ลิงก์เดิมพามาหน้านี้)']
 ];
 
