@@ -76,6 +76,14 @@ h1{font-size:1.9rem!important;color:var(--red)!important}
 footer{text-align:center}
 footer::before{content:"✧ ❀ ✧";display:block;color:var(--pink);margin-bottom:6px;letter-spacing:.4em}
 </style>
+<style>
+.covers{grid-template-columns:1fr!important}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.trio .thumb{border-bottom:0;aspect-ratio:3/4}
+.trio .tag{font-size:.7rem;padding:2px 8px;top:6px;left:6px}
+.grp{font-size:1.3rem;color:var(--red);display:flex;flex-direction:column;gap:2px;margin-top:10px;padding-left:12px;border-left:4px solid var(--pink);scroll-margin-top:110px}
+.grp small{font-family:var(--body);font-size:.8rem;color:var(--pink);font-weight:700;letter-spacing:.04em}
+</style>
 </head>
 <body>
 <main>
@@ -91,7 +99,7 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 <div class="orn" aria-hidden="true"><span class="f1"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><span class="f2"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><span class="f3"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><i class="sp s1">✦</i><i class="sp s2">✧</i><i class="sp s3">✦</i></div>
 <div class="ribbon">ปีการศึกษา 2569 · ธันวาคม</div>
 <h1>รวมคำสั่ง ปีการศึกษา 2569</h1>
-<p>โรงเรียนวรราชาทินัดดามาตุวิทยา · เอกสาร 4 ฉบับ เรียงตามเลขคำสั่งจากน้อยไปมาก ช่วงวันที่ 16–18 ธันวาคม 2569</p>
+<p>โรงเรียนวรราชาทินัดดามาตุวิทยา · เอกสาร 4 ฉบับ จัดเป็น 2 เรื่อง เรียงตามเลขคำสั่ง ในแต่ละเรื่องเรียงคำสั่ง ภาพประชาสัมพันธ์ และกำหนดการ ช่วงวันที่ 16–18 ธันวาคม 2569</p>
 </header>
 
 <style>
@@ -122,30 +130,27 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 .who{margin:0;font-size:.95rem;color:var(--mute)}
 </style>
 <p class="who">หน้าที่ในแต่ละฉบับคือหน้าที่ของนางสาวปรัชญา ทรงบรรพต ตามที่ปรากฏในเอกสาร</p>
-<section class="covers" aria-label="เอกสารเรียงตามเลขคำสั่ง">
-<article class="cv" id="c-district">
-<a class="thumb" href="#district"><span class="tag">ลำดับ 1</span><img src="cover-district.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a>
-<div class="cap"><h3>คำสั่งอำเภอลาดหลุมแก้ว</h3>
-<dl><dt>คำสั่งเลขที่</dt><dd>290/2569</dd><dt>เรื่อง</dt><dd>มอบหมายให้ข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชนในอำเภอลาดหลุมแก้ว</dd><dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 ช่วงของโรงเรียน 09.00–10.00 น.</dd><dt>หน้าที่</dt><dd>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ถ้าได้รับมอบหมาย ต้องแต่งชุดปกติขาว ไว้ทุกข์ และคอยเปลี่ยนพานที่ประชาชนวางดอกไม้จันทน์แล้วเป็นพานใหม่</dd><dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd></dl>
-<a class="more" href="#district">อ่านรายละเอียด</a></div>
+<section class="covers" aria-label="เอกสารจัดกลุ่มตามเรื่อง">
+<article class="cv wide" id="c-district">
+<div class="trio"><a class="thumb" href="#district"><span class="tag">คำสั่ง</span><img src="cover-district.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a><a class="thumb" href="#guideline"><span class="tag">ประชาสัมพันธ์</span><img src="cover-guideline.jpg" width="453" height="640" alt="ครึ่งบนของภาพประชาสัมพันธ์ แนวทางปฏิบัติกระทรวงมหาดไทย"></a><a class="thumb" href="#schedule"><span class="tag">กำหนดการ</span><img src="cover-schedule.jpg" width="453" height="640" alt="ครึ่งบนของกำหนดการพิธีถวายดอกไม้จันทน์"></a></div>
+<div class="cap"><h3>เรื่องที่ 1 · พิธีถวายดอกไม้จันทน์</h3>
+<dl><dt>คำสั่งเลขที่</dt><dd>290/2569 อำเภอลาดหลุมแก้ว</dd>
+<dt>เรื่อง</dt><dd>มอบหมายให้ข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชน งานพระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</dd>
+<dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 ช่วงของโรงเรียน 09.00–10.00 น. (พิธีทั้งวัน 08.30–22.00 น.)</dd>
+<dt>หน้าที่</dt><dd>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ถ้าได้รับมอบหมาย ต้องแต่งชุดปกติขาว ไว้ทุกข์ และคอยเปลี่ยนพานที่ประชาชนวางดอกไม้จันทน์แล้วเป็นพานใหม่</dd>
+<dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd>
+<dt>เอกสาร</dt><dd>คำสั่ง · ภาพประชาสัมพันธ์ · กำหนดการ</dd></dl>
+<a class="more" href="#g-flower">อ่านรายละเอียด</a></div>
 </article>
 <article class="cv" id="c-camp">
-<a class="thumb" href="#camp"><span class="tag">ลำดับ 2</span><img src="cover-camp.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งโรงเรียน ที่ 726/2569"></a>
-<div class="cap"><h3>คำสั่งโรงเรียนวรราชาทินัดดามาตุวิทยา</h3>
-<dl><dt>คำสั่งเลขที่</dt><dd>726/2569</dd><dt>เรื่อง</dt><dd>แต่งตั้งคณะกรรมการดำเนินงานกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3 ประจำปีการศึกษา 2569</dd><dt>วันที่</dt><dd>16–18 ธันวาคม 2569</dd><dt>หน้าที่</dt><dd>ไม่มีชื่อในทั้ง 12 ฝ่าย จึงไม่มีหน้าที่ตามคำสั่งนี้</dd><dt>สถานที่</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd></dl>
-<a class="more" href="#camp">อ่านรายละเอียด</a></div>
-</article>
-<article class="cv" id="c-schedule">
-<a class="thumb" href="#schedule"><span class="tag">ลำดับ 3</span><img src="cover-schedule.jpg" width="453" height="640" alt="หน้าแรกของกำหนดการพิธีถวายดอกไม้จันทน์"></a>
-<div class="cap"><h3>กำหนดการ</h3>
-<dl><dt>ประเภทเอกสาร</dt><dd>ไม่ใช่คำสั่ง เป็นกำหนดการประกอบคำสั่ง 290/2569</dd><dt>เรื่อง</dt><dd>กำหนดการพิธีถวายดอกไม้จันทน์สำหรับประชาชน งานพระราชพิธีถวายพระเพลิงพระบรมศพ</dd><dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 เวลา 08.30–22.00 น.</dd><dt>หน้าที่</dt><dd>ไม่มีรายชื่อบุคคล ใช้ดูลำดับพิธี ผู้ร่วมพิธีพร้อมกันที่ซุ้ม 08.30 น. และเริ่มถวายดอกไม้จันทน์ 09.00 น.</dd><dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd></dl>
-<a class="more" href="#schedule">อ่านรายละเอียด</a></div>
-</article>
-<article class="cv" id="c-guideline">
-<a class="thumb" href="#guideline"><span class="tag">ลำดับ 4</span><img src="cover-guideline.jpg" width="453" height="640" alt="ปกแนวทางปฏิบัติของกระทรวงมหาดไทย"></a>
-<div class="cap"><h3>แนวทางปฏิบัติ กระทรวงมหาดไทย</h3>
-<dl><dt>ประเภทเอกสาร</dt><dd>ไม่ใช่คำสั่ง เป็นแนวทางปฏิบัติ</dd><dt>เรื่อง</dt><dd>แนวทางปฏิบัติในการจัดพิธีถวายดอกไม้จันทน์ในส่วนภูมิภาค</dd><dt>วันที่</dt><dd>16–17 ธันวาคม 2569</dd><dt>หน้าที่</dt><dd>ไม่มีรายชื่อบุคคล ใช้อ้างอิงการแต่งกายและขั้นตอนพิธี</dd><dt>สถานที่</dt><dd>ทุกจังหวัดและอำเภอ ของ อ.ลาดหลุมแก้วคือวัดบัวแก้วเกษร</dd></dl>
-<a class="more" href="#guideline">อ่านรายละเอียด</a></div>
+<a class="thumb" href="#camp"><span class="tag">คำสั่ง</span><img src="cover-camp.jpg" width="453" height="640" alt="ครึ่งบนของคำสั่งโรงเรียน ที่ 726/2569"></a>
+<div class="cap"><h3>เรื่องที่ 2 · ค่ายลูกเสือ ม.2–3</h3>
+<dl><dt>คำสั่งเลขที่</dt><dd>726/2569 โรงเรียนวรราชาทินัดดามาตุวิทยา</dd>
+<dt>เรื่อง</dt><dd>แต่งตั้งคณะกรรมการดำเนินงานกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3 ประจำปีการศึกษา 2569</dd>
+<dt>วันที่</dt><dd>16–18 ธันวาคม 2569</dd>
+<dt>หน้าที่</dt><dd>ไม่มีชื่อในทั้ง 12 ฝ่าย จึงไม่มีหน้าที่ตามคำสั่งนี้</dd>
+<dt>สถานที่</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd></dl>
+<a class="more" href="#g-camp">อ่านรายละเอียด</a></div>
 </article>
 </section>
 
@@ -162,6 +167,26 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 <div id="hits" aria-live="polite"></div>
 </div>
 
+
+
+
+
+<style>
+.ours{border:2px solid var(--acc);border-radius:6px;padding:12px;background:var(--mark)}
+.ours b{font-family:var(--disp)}
+.ours p{margin:4px 0 0}
+.slot{border-top:1px solid var(--line);padding:8px 0}
+.slot h3{font-size:1rem;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.slot ul{margin:0;padding-left:1.2em;font-size:.95rem}
+.slot li b{font-weight:500;color:var(--mute)}
+</style>
+
+
+
+
+
+
+<h2 class="grp" id="g-flower"><small>เรื่องที่ 1</small>พิธีถวายดอกไม้จันทน์ วัดบัวแก้วเกษร</h2>
 <style>
 .doc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:110px}
 .doc h2{font-size:1.25rem}
@@ -180,7 +205,7 @@ details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
 .hit{background:var(--mark)}
 </style>
 <section class="doc" id="district">
-<div><div class="no">ลำดับ 1 · คำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569</div>
+<div><div class="no">คำสั่ง · อำเภอลาดหลุมแก้ว ที่ 290/2569</div>
 <h2>มอบหมายข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชน</h2></div>
 <dl class="meta">
 <dt>สถานที่จัด</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd>
@@ -210,8 +235,69 @@ details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
 <p>หนังสืออำเภอ ที่ ปท 0318/ว ลงวันที่ 11 ธันวาคม 2569 ส่งถึงหัวหน้าส่วนราชการระดับอำเภอ ผู้กำกับการ สภ.ลาดหลุมแก้วและ สภ.คูบางหลวง ผู้อำนวยการโรงพยาบาล ผู้อำนวยการสถานศึกษาในพื้นที่ทุกแห่ง ธนาคาร ไปรษณีย์ หมวดทางหลวง นายกเทศมนตรีตำบลและนายก อบต. ทุกแห่ง ปลัดอำเภอ กำนัน และผู้ใหญ่บ้านทุกหมู่บ้าน องค์กรปกครองส่วนท้องถิ่นจัดรถรับส่งประชาชนในพื้นที่ของตน</p></details>
 </section>
 
+<style>
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+td:first-child{font-weight:700;white-space:nowrap}
+.pl{margin:0;padding-left:1.2em}
+</style>
+<section class="doc" id="guideline">
+<div><div class="no">ภาพประชาสัมพันธ์ · แนวทางปฏิบัติ กระทรวงมหาดไทย</div>
+<h2>แนวทางปฏิบัติในการจัดพิธีถวายดอกไม้จันทน์ในส่วนภูมิภาค 16–17 ธันวาคม 2569</h2></div>
+<dl class="meta">
+<dt>สถานที่จัด</dt><dd>76 จังหวัดและปริมณฑล 2 แห่ง รวม 880 แห่ง · อ.ลาดหลุมแก้วใช้วัดบัวแก้วเกษรทั้งจัดพิธีและเผาดอกไม้จันทน์</dd>
+<dt>หน่วยงานที่จัด</dt><dd>กลุ่มงานประสานราชการ กองกลาง สำนักงานปลัดกระทรวงมหาดไทย</dd>
+<dt>วันที่จัด</dt><dd>16 ธันวาคม 2569 ตั้งแต่ 09.00 น. และ 17 ธันวาคม 2569 เวลา 08.30 น.</dd>
+<dt>วิธีดำเนินการ</dt><dd>กำหนดลำดับพิธี การแต่งกายแต่ละช่วง วัสดุอุปกรณ์ และการจัดสถานที่ให้เหมือนกันทุกแห่ง</dd>
+</dl>
+<a class="open" href="https://pratchayapiw.github.io/TeacherPratchaya-Piw/school-orders-2569/04-moi-guideline.pdf" target="_blank" rel="noopener">เปิดเอกสารต้นฉบับ (PDF 26 MB)</a>
+<div class="tw"><table>
+<caption style="text-align:left;font-weight:700;padding-bottom:4px">การแต่งกายตามช่วงพิธี</caption>
+<tr><th>ช่วง</th><th>ข้าราชการพลเรือน</th><th>นักเรียน องค์กรเอกชน</th><th>ประชาชน</th></tr>
+<tr><td>รอบ 1 และ 2</td><td>ปกติขาว ไว้ทุกข์ สวมหมวก ในอาคารไม่ต้องสวม</td><td>เครื่องแบบหน่วยงาน ไว้ทุกข์ หรือชุดไทยสีดำ</td><td>ชุดสุภาพ สีดำ</td></tr>
+<tr><td>16.30–18.00</td><td>เต็มยศ ไว้ทุกข์ ประดับเครื่องราชฯ ชั้นสูงสุด</td><td>ไม่ระบุ</td><td>ไม่ระบุ</td></tr>
+<tr><td>เผา 22.00</td><td>ปกติขาว ไว้ทุกข์ สวมหมวก</td><td>ไม่ระบุ</td><td>ไม่ระบุ</td></tr>
+<tr><td>17 ธ.ค.</td><td>ปกติขาว ไว้ทุกข์ ไม่สวมหมวก</td><td>เครื่องแบบหน่วยงาน ไว้ทุกข์ หรือชุดไทยสีดำ</td><td>ชุดสุภาพ สีดำ</td></tr>
+</table></div>
+<details class="g"><summary>วัสดุอุปกรณ์ในพิธี</summary>
+<ul class="pl"><li>พานวางดอกไม้จันทน์ สีเงินหรือสีทอง สีใดสีหนึ่งเท่านั้น</li><li>กล่องบรรจุดอกไม้จันทน์ สีขาวหรือสีน้ำตาล ขนาดเดียวกัน หน้ากล่องระบุข้อความ</li><li>ช่อดอกไม้จันทน์สำหรับประธาน 3 ช่อ ตามพิธี 09.00, 17.30 และ 22.00 น.</li><li>ระบายผ้าดำและขาว ผ้าขาวคลุมพาน</li><li>โกศหรือลุ้งใส่เถ้าดอกไม้จันทน์ สีเงินหรือสีทอง และถุงผ้าขาว</li></ul><p></p></details>
+<details class="g"><summary>พิธีบำเพ็ญกุศลเถ้าดอกไม้จันทน์ 17 ธ.ค. <small>08.30 น.</small></summary>
+<ul class="pl"><li>06.00 น. เจ้าหน้าที่วางถุงเถ้าและโกศหรือลุ้งที่โต๊ะหมู่</li><li>08.00 น. ผู้ร่วมพิธีถึงสถานที่</li><li>08.30 น. พระสงฆ์ 9 รูปเจริญพระพุทธมนต์ ถวายเครื่องไทยธรรม ทอดผ้าไตร 9 ไตร</li><li>นำเถ้าดอกไม้จันทน์ไปลอยหรือฝังตามความเหมาะสม</li></ul><p></p></details>
+<details class="g"><summary>มหรสพสมโภช</summary>
+<p>จัดแสดงได้ 09.00–21.30 น. บริเวณโดยรอบสถานที่จัดพิธี และหยุดแสดงช่วง 16.30–18.00 น.</p></details>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:.94rem}
+</style>
+<section class="doc" id="schedule">
+<div><div class="no">กำหนดการ · ไม่มีเลขที่</div>
+<h2>พิธีถวายดอกไม้จันทน์สำหรับประชาชน ณ วัดบัวแก้วเกษร วันพุธที่ 16 ธันวาคม 2569</h2></div>
+<dl class="meta">
+<dt>สถานที่จัด</dt><dd>ซุ้มถวายดอกไม้จันทน์และเมรุ วัดบัวแก้วเกษร</dd>
+<dt>หน่วยงานที่จัด</dt><dd>อำเภอลาดหลุมแก้ว จังหวัดปทุมธานี</dd>
+<dt>วันที่จัด</dt><dd>พุธ 16 ธันวาคม 2569 เวลา 08.30–22.00 น.</dd>
+<dt>วิธีดำเนินการ</dt><dd>ประธานถวายก่อน ตามด้วยข้าราชการ แล้วประชาชนเข้าถวายเป็นชุด วางดอกไม้จันทน์บนพาน ถวายความเคารพพร้อมกัน แล้วรับแผ่นพับที่ระลึก</dd>
+</dl>
+<a class="open" href="https://drive.google.com/file/d/1kJx8rUb2bIbqxfSvDGdbbnpRr5awGdcR/view" target="_blank" rel="noopener">เปิดเอกสารต้นฉบับ (PDF)</a>
+<ol class="tl">
+<li><time>08.30</time><div><b>ผู้ร่วมพิธีพร้อมกัน ณ ซุ้มถวายดอกไม้จันทน์</b><span>08.45 น. ข้าราชการยืนประจำจุดหน้าซุ้ม ถือดอกไม้จันทน์ระดับอก ประชาชนยืนต่อจากข้าราชการ</span></div></li>
+<li><time>09.00</time><div><b>ถวายดอกไม้จันทน์ รอบที่ 1 ถึง 16.30 น.</b><span>ประธานถวายที่พานกลางซุ้ม ผู้ร่วมพิธีถวายที่พานด้านข้าง กลับมายืนประจำจุด ถวายความเคารพพร้อมกัน แล้วรับแผ่นพับที่ระลึก</span></div></li>
+<li><time>16.30</time><div><b>พิธีสวดพระพุทธมนต์ หยุดถวายดอกไม้จันทน์</b><span>พร้อมกัน 16.00 น. พระสงฆ์ 10 รูป สวดบทธัมมะนิยามแบบย่อ แสดงพระธรรมเทศนา บำเพ็ญสมาธิจิต 93 วินาที ทอดผ้าไตร 10 ไตร</span></div></li>
+<li><time>17.30</time><div><b>พิธีถวายพระเพลิงพระบรมศพ ต่อเนื่องจากพิธีสงฆ์</b><span>ชมการถ่ายทอดสด ตั้งแถวรับไฟหลวงพระราชทาน ประธานต่อไฟแล้ววางช่อดอกไม้จันทน์บนพาน ผู้ร่วมพิธีวางที่พานด้านข้างโดยไม่ต้องต่อไฟ</span></div></li>
+<li><time>18.00</time><div><b>ถวายดอกไม้จันทน์ รอบที่ 2 ถึง 21.30 น.</b><span>ปฏิบัติเหมือนรอบที่ 1 เมื่อหยุดพิธี เจ้าหน้าที่นำดอกไม้จันทน์ไปยังเมรุ</span></div></li>
+<li><time>22.00</time><div><b>พิธีเผาดอกไม้จันทน์ ณ เมรุวัดบัวแก้วเกษร</b><span>ประธานต่อไฟหลวงพระราชทานแล้ววางในเมรุ หลังประธานกลับ เจ้าหน้าที่เผาดอกไม้จันทน์ให้หมดและเก็บเถ้าห่อผ้าขาวสำหรับพิธีวันรุ่งขึ้น</span></div></li>
+</ol>
+</section>
+
+<h2 class="grp" id="g-camp"><small>เรื่องที่ 2</small>ค่ายลูกเสือ–เนตรนารี ม.2–3</h2>
 <section class="doc" id="camp">
-<div><div class="no">ลำดับ 2 · คำสั่งโรงเรียน ที่ 726/2569</div>
+<div><div class="no">คำสั่ง · โรงเรียน ที่ 726/2569</div>
 <h2>แต่งตั้งคณะกรรมการกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3</h2></div>
 <dl class="meta">
 <dt>สถานที่จัด</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd>
@@ -274,77 +360,6 @@ details p{margin:0 0 10px;color:var(--mute);font-size:.94rem}
 <details class="g"><summary>12. ฝ่ายประเมินผล <small>5 คน</small></summary>
 <p>จัดทำแบบประเมินและสรุปผลรายงานผู้บริหาร จัดทำแบบบันทึกคะแนน สรุปคะแนนประกาศรางวัลกองชนะเลิศ (ตรงต่อเวลา มีระเบียบวินัย ให้ความร่วมมือ เชื่อฟังคำสั่ง และคะแนนรวม)</p>
 <ol class="p"><li>นางสาวนัฐมล แท่นศิลา <em>ประธานกรรมการ</em></li><li>นางสาวลิตาพัชร์ โชตินิธิศพนธ์ <em>รองประธาน</em></li><li>นางสาวณัฐธิดา ประดิษฐ์</li><li>นางสาวศศิลักษณ์ ไชยโชค</li><li>นางสาววิชุดา ผจงกิจการ <em>กรรมการและเลขานุการ</em></li></ol></details>
-</section>
-
-<style>
-.ours{border:2px solid var(--acc);border-radius:6px;padding:12px;background:var(--mark)}
-.ours b{font-family:var(--disp)}
-.ours p{margin:4px 0 0}
-.slot{border-top:1px solid var(--line);padding:8px 0}
-.slot h3{font-size:1rem;font-variant-numeric:tabular-nums;margin-bottom:2px}
-.slot ul{margin:0;padding-left:1.2em;font-size:.95rem}
-.slot li b{font-weight:500;color:var(--mute)}
-</style>
-
-
-<style>
-.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tl li{display:grid;grid-template-columns:4.6em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-.tl time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
-.tl b{display:block}.tl span{color:var(--mute);font-size:.94rem}
-</style>
-<section class="doc" id="schedule">
-<div><div class="no">ลำดับ 3 · กำหนดการ (ไม่มีเลขที่)</div>
-<h2>พิธีถวายดอกไม้จันทน์สำหรับประชาชน ณ วัดบัวแก้วเกษร วันพุธที่ 16 ธันวาคม 2569</h2></div>
-<dl class="meta">
-<dt>สถานที่จัด</dt><dd>ซุ้มถวายดอกไม้จันทน์และเมรุ วัดบัวแก้วเกษร</dd>
-<dt>หน่วยงานที่จัด</dt><dd>อำเภอลาดหลุมแก้ว จังหวัดปทุมธานี</dd>
-<dt>วันที่จัด</dt><dd>พุธ 16 ธันวาคม 2569 เวลา 08.30–22.00 น.</dd>
-<dt>วิธีดำเนินการ</dt><dd>ประธานถวายก่อน ตามด้วยข้าราชการ แล้วประชาชนเข้าถวายเป็นชุด วางดอกไม้จันทน์บนพาน ถวายความเคารพพร้อมกัน แล้วรับแผ่นพับที่ระลึก</dd>
-</dl>
-<a class="open" href="https://drive.google.com/file/d/1kJx8rUb2bIbqxfSvDGdbbnpRr5awGdcR/view" target="_blank" rel="noopener">เปิดเอกสารต้นฉบับ (PDF)</a>
-<ol class="tl">
-<li><time>08.30</time><div><b>ผู้ร่วมพิธีพร้อมกัน ณ ซุ้มถวายดอกไม้จันทน์</b><span>08.45 น. ข้าราชการยืนประจำจุดหน้าซุ้ม ถือดอกไม้จันทน์ระดับอก ประชาชนยืนต่อจากข้าราชการ</span></div></li>
-<li><time>09.00</time><div><b>ถวายดอกไม้จันทน์ รอบที่ 1 ถึง 16.30 น.</b><span>ประธานถวายที่พานกลางซุ้ม ผู้ร่วมพิธีถวายที่พานด้านข้าง กลับมายืนประจำจุด ถวายความเคารพพร้อมกัน แล้วรับแผ่นพับที่ระลึก</span></div></li>
-<li><time>16.30</time><div><b>พิธีสวดพระพุทธมนต์ หยุดถวายดอกไม้จันทน์</b><span>พร้อมกัน 16.00 น. พระสงฆ์ 10 รูป สวดบทธัมมะนิยามแบบย่อ แสดงพระธรรมเทศนา บำเพ็ญสมาธิจิต 93 วินาที ทอดผ้าไตร 10 ไตร</span></div></li>
-<li><time>17.30</time><div><b>พิธีถวายพระเพลิงพระบรมศพ ต่อเนื่องจากพิธีสงฆ์</b><span>ชมการถ่ายทอดสด ตั้งแถวรับไฟหลวงพระราชทาน ประธานต่อไฟแล้ววางช่อดอกไม้จันทน์บนพาน ผู้ร่วมพิธีวางที่พานด้านข้างโดยไม่ต้องต่อไฟ</span></div></li>
-<li><time>18.00</time><div><b>ถวายดอกไม้จันทน์ รอบที่ 2 ถึง 21.30 น.</b><span>ปฏิบัติเหมือนรอบที่ 1 เมื่อหยุดพิธี เจ้าหน้าที่นำดอกไม้จันทน์ไปยังเมรุ</span></div></li>
-<li><time>22.00</time><div><b>พิธีเผาดอกไม้จันทน์ ณ เมรุวัดบัวแก้วเกษร</b><span>ประธานต่อไฟหลวงพระราชทานแล้ววางในเมรุ หลังประธานกลับ เจ้าหน้าที่เผาดอกไม้จันทน์ให้หมดและเก็บเถ้าห่อผ้าขาวสำหรับพิธีวันรุ่งขึ้น</span></div></li>
-</ol>
-</section>
-
-<style>
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.94rem}
-th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
-th{color:var(--mute);font-weight:500}
-td:first-child{font-weight:700;white-space:nowrap}
-.pl{margin:0;padding-left:1.2em}
-</style>
-<section class="doc" id="guideline">
-<div><div class="no">ลำดับ 4 · แนวทางปฏิบัติ กระทรวงมหาดไทย (ไม่มีเลขที่)</div>
-<h2>แนวทางปฏิบัติในการจัดพิธีถวายดอกไม้จันทน์ในส่วนภูมิภาค 16–17 ธันวาคม 2569</h2></div>
-<dl class="meta">
-<dt>สถานที่จัด</dt><dd>76 จังหวัดและปริมณฑล 2 แห่ง รวม 880 แห่ง · อ.ลาดหลุมแก้วใช้วัดบัวแก้วเกษรทั้งจัดพิธีและเผาดอกไม้จันทน์</dd>
-<dt>หน่วยงานที่จัด</dt><dd>กลุ่มงานประสานราชการ กองกลาง สำนักงานปลัดกระทรวงมหาดไทย</dd>
-<dt>วันที่จัด</dt><dd>16 ธันวาคม 2569 ตั้งแต่ 09.00 น. และ 17 ธันวาคม 2569 เวลา 08.30 น.</dd>
-<dt>วิธีดำเนินการ</dt><dd>กำหนดลำดับพิธี การแต่งกายแต่ละช่วง วัสดุอุปกรณ์ และการจัดสถานที่ให้เหมือนกันทุกแห่ง</dd>
-</dl>
-<a class="open" href="https://pratchayapiw.github.io/TeacherPratchaya-Piw/school-orders-2569/04-moi-guideline.pdf" target="_blank" rel="noopener">เปิดเอกสารต้นฉบับ (PDF 26 MB)</a>
-<div class="tw"><table>
-<caption style="text-align:left;font-weight:700;padding-bottom:4px">การแต่งกายตามช่วงพิธี</caption>
-<tr><th>ช่วง</th><th>ข้าราชการพลเรือน</th><th>นักเรียน องค์กรเอกชน</th><th>ประชาชน</th></tr>
-<tr><td>รอบ 1 และ 2</td><td>ปกติขาว ไว้ทุกข์ สวมหมวก ในอาคารไม่ต้องสวม</td><td>เครื่องแบบหน่วยงาน ไว้ทุกข์ หรือชุดไทยสีดำ</td><td>ชุดสุภาพ สีดำ</td></tr>
-<tr><td>16.30–18.00</td><td>เต็มยศ ไว้ทุกข์ ประดับเครื่องราชฯ ชั้นสูงสุด</td><td>ไม่ระบุ</td><td>ไม่ระบุ</td></tr>
-<tr><td>เผา 22.00</td><td>ปกติขาว ไว้ทุกข์ สวมหมวก</td><td>ไม่ระบุ</td><td>ไม่ระบุ</td></tr>
-<tr><td>17 ธ.ค.</td><td>ปกติขาว ไว้ทุกข์ ไม่สวมหมวก</td><td>เครื่องแบบหน่วยงาน ไว้ทุกข์ หรือชุดไทยสีดำ</td><td>ชุดสุภาพ สีดำ</td></tr>
-</table></div>
-<details class="g"><summary>วัสดุอุปกรณ์ในพิธี</summary>
-<ul class="pl"><li>พานวางดอกไม้จันทน์ สีเงินหรือสีทอง สีใดสีหนึ่งเท่านั้น</li><li>กล่องบรรจุดอกไม้จันทน์ สีขาวหรือสีน้ำตาล ขนาดเดียวกัน หน้ากล่องระบุข้อความ</li><li>ช่อดอกไม้จันทน์สำหรับประธาน 3 ช่อ ตามพิธี 09.00, 17.30 และ 22.00 น.</li><li>ระบายผ้าดำและขาว ผ้าขาวคลุมพาน</li><li>โกศหรือลุ้งใส่เถ้าดอกไม้จันทน์ สีเงินหรือสีทอง และถุงผ้าขาว</li></ul><p></p></details>
-<details class="g"><summary>พิธีบำเพ็ญกุศลเถ้าดอกไม้จันทน์ 17 ธ.ค. <small>08.30 น.</small></summary>
-<ul class="pl"><li>06.00 น. เจ้าหน้าที่วางถุงเถ้าและโกศหรือลุ้งที่โต๊ะหมู่</li><li>08.00 น. ผู้ร่วมพิธีถึงสถานที่</li><li>08.30 น. พระสงฆ์ 9 รูปเจริญพระพุทธมนต์ ถวายเครื่องไทยธรรม ทอดผ้าไตร 9 ไตร</li><li>นำเถ้าดอกไม้จันทน์ไปลอยหรือฝังตามความเหมาะสม</li></ul><p></p></details>
-<details class="g"><summary>มหรสพสมโภช</summary>
-<p>จัดแสดงได้ 09.00–21.30 น. บริเวณโดยรอบสถานที่จัดพิธี และหยุดแสดงช่วง 16.30–18.00 น.</p></details>
 </section>
 
 <style>
