@@ -398,6 +398,7 @@ details.backup,details.days{border-style:solid;border-color:var(--line);border-r
 .topcol .rk{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#eee}
 .topcol .r1 .rk{background:#f3d27a}.topcol .r2 .rk{background:#d9dde3}.topcol .r3 .rk{background:#e8c4a6}
 .topcol .rn{flex:1;display:flex;flex-direction:column;line-height:1.3}.topcol .rn small{color:var(--muted);font-size:13.5px}.topcol .rv{font-weight:700;white-space:nowrap}
+.intlist{margin:8px 0;padding-left:18px;display:grid;gap:4px;font-size:15.5px}.alert.ok{background:#e9f4ee}
 .memo-row{margin:10px 0 4px;flex-wrap:wrap;justify-content:flex-start}.memo-row .hint{flex:1 1 240px}
 .ad-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
 .ad-lab{font-size:14px;color:var(--muted)}
@@ -533,7 +534,7 @@ button,select,input{min-height:40px}
       <div class="field">
         <label for="why">เหตุผล</label>
         <select id="why">
-          <option>ลากิจ</option><option>ลาป่วย</option><option>ไปราชการ</option><option>อบรม/สัมมนา</option><option>พาเด็กไปแข่งขัน</option><option>อื่น ๆ</option>
+          <option>ลาป่วย</option><option>ลากิจ</option><option>ไปราชการ</option><option>อบรม/สัมมนา</option><option>พาเด็กไปแข่งขัน</option><option>อื่น ๆ</option>
         </select>
       </div>
     </div>
@@ -656,7 +657,7 @@ function shortDate(s){const d=parse(s);return `${d.getDate()} ${TH_MON_S[d.getMo
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const RKEY='wnm-sub-records-v1';
 const cloud={client:null,user:null,editor:false,state:'local',msg:'',synced:new Map(),chan:null};
-let REC=store.get(RKEY)||[];
+let REC=normRecs(store.get(RKEY)||[]);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- effective schedule for a date ---------- */
@@ -682,7 +683,10 @@ function affected(t,date){const d=weekday(date);const all=teachingOf(t,d);const 
   return all.filter(e=>periodHit(e.p,a,b)||recOf(t.id,date,e.p))}
 function presetOf(lv){if(!lv)return 'full';const [a,b]=spanOf(lv);for(const k in LEAVE_PRESETS){const [x,y]=LEAVE_PRESETS[k];if(tdot(a)===x&&tdot(b)===y)return k}return 'custom'}
 function spanLabel(lv){const k=presetOf(lv);const [a,b]=spanOf(lv);return k==='full'?'ทั้งวัน':`${k==='custom'?'':LEAVE_PRESETS[k][2]+' '}${tdot(a)}–${tdot(b)} น.`}
-function leaveReason(tid,date){const lv=leaveOf(tid,date);if(lv&&lv.reason)return lv.reason;const r=REC.find(x=>x.date===date&&x.absent===tid&&x.kind!=='swap'&&x.reason);return r?r.reason:''}
+// การลาที่ไม่ระบุประเภท นับเป็นลาป่วย
+function normReason(s){return !s||/^ไม่ระบุ|^ลา \(ไม่ระบุ/.test(s)?'ลาป่วย':s}
+function normRecs(arr){return (arr||[]).filter(r=>r&&r.id&&r.kind).map(r=>{const o={...r};if(o.kind!=='swap'){const n=normReason(o.reason);if(n!==o.reason)o.reason=n}if(!o.scope)o.scope='dept';if(o.p!=null)o.p=+o.p;return o})}
+function leaveReason(tid,date){const lv=leaveOf(tid,date);if(lv&&lv.reason)return normReason(lv.reason);const r=REC.find(x=>x.date===date&&x.absent===tid&&x.kind!=='swap'&&x.reason);return r?normReason(r.reason):''}
 function ensureLeave(t,date){let lv=leaveOf(t.id,date);
   if(!lv){const [a,b]=S.lspan||LEAVE_PRESETS.full;lv={id:uid(),kind:'leave',date,absent:t.id,by:'',reason:S.reason,t1:a,t2:b,scope:curScope(),user:curUser(),ts:Date.now()};REC.push(lv)}
   return lv}
@@ -1145,7 +1149,7 @@ function infoStats(a,b){
   const leave={},cover={},days=new Map();
   for(const r of REC){if(!inScope(r)||r.kind==='swap'||r.date<a||r.date>b)continue;const k=r.absent+'|'+r.date;if(!days.has(k))days.set(k,leaveReason(r.absent,r.date))}
   for(const [k,reason] of days){const [tid,date]=k.split('|');const L=leave[tid]=leave[tid]||{dates:[],periods:0,reasons:{}};
-    const lvr=leaveOf(tid,date);L.dates.push(date);L.periods+=affected(byId[tid],date).length;const rs=reason||'ไม่ระบุ';L.reasons[rs]=(L.reasons[rs]||0)+1;
+    const lvr=leaveOf(tid,date);L.dates.push(date);L.periods+=affected(byId[tid],date).length;const rs=normReason(reason);L.reasons[rs]=(L.reasons[rs]||0)+1;
     if(lvr&&!isFullDay(lvr))L.part=(L.part||0)+1;(L.spans=L.spans||[]).push(`${shortDate(date)} ${rs} ${spanLabel(lvr)}`)}
   for(const id in leave){const L=leave[id];L.dates.sort();let n=0,prev=null;for(const d of L.dates){if(!prev||nextSchool(prev)!==d)n++;prev=d}L.times=n;L.days=L.dates.length}
   const C=id=>cover[id]=cover[id]||{sub:0,subOcc:new Set(),comb:0,combOcc:new Set(),swap:0};
@@ -1545,7 +1549,7 @@ function renderAdmin(){
       </form>`}
     h+=`</div>`;
   }
-  view.innerHTML=h;
+  view.innerHTML=integrityHTML()+h;
   const g=id=>document.getElementById(id);
   g('ad-term').addEventListener('change',e=>{if(AD.dirty&&!confirmLeave())return render();adOpenTerm(e.target.value)});
   for(const [id,k] of [['ad-label','label'],['ad-a','a'],['ad-b','b']])g(id).addEventListener('change',e=>{AD.term[k]=e.target.value;AD.dirty=true;renderAdminBar()});
@@ -1672,6 +1676,7 @@ function render(){
   const t=byId[S.teacher], d=weekday(S.date);
   document.getElementById('tq').value=t.id+' '+t.short;
   document.getElementById('dt').value=S.date;
+  {const ex=leaveReason(t.id,S.date);if(ex&&REC.some(r=>r.absent===t.id&&r.date===S.date&&r.kind!=='swap'))S.reason=ex}
   document.getElementById('why').value=S.reason;
   document.getElementById('why').parentElement.hidden=S.tab!=='sub';
   document.getElementById('tq').parentElement.hidden=S.tab==='free'||S.tab==='report'||S.tab==='img';
@@ -1739,7 +1744,7 @@ document.addEventListener('click',e=>{
     if(ds.warn&&!confirm(`${byId[ds.id].name}\n${ds.warn}\n\nยืนยันมอบหมายให้${ds.k==='comb'?'ควบห้อง':'สอนแทน'} ${clsDisp(e.cls)} คาบ ${p} หรือไม่`))return;
     const rec={id:uid(),kind:ds.k,date:S.date,p,absent:t.id,by:ds.id,cls:e.cls,code:e.code,room:e.room,reason:S.reason,scope:curScope(),user:curUser(),ts:Date.now()};
     if(ds.k==='comb'){const own=eff(S.date).find(x=>x.tid===ds.id&&x.p===p&&!x.moved);if(own){rec.ownCls=own.cls;rec.ownRoom=own.room}}
-    REC=REC.filter(r=>!(r.date===S.date&&r.absent===t.id&&r.p===p));REC.push(rec);ensureLeave(t,S.date);saveRec();render()}
+    REC=REC.filter(r=>!(r.date===S.date&&r.absent===t.id&&r.p===p&&r.kind!=='leave'&&r.kind!=='swap'));const lv=ensureLeave(t,S.date);rec.reason=lv.reason||S.reason;REC.push(rec);saveRec();render()}
   else if(ds.delrec){REC=REC.filter(r=>r.id!==ds.delrec);saveRec();render()}
   else if(ds.expand){S.expand[ds.expand]=!S.expand[ds.expand];render()}
   else if('copyrep' in ds){const ta=document.getElementById('rep');copyText(ta.value,ta)}
@@ -1837,16 +1842,21 @@ async function afterAuth(session){
     try{const {data,error}=await cloud.client.rpc('sub_can_edit');cloud.editor=!error&&data===true}catch(e){cloud.editor=false}
   }
   if(cloud.editor){setSync('loading');await pullAll();subscribe()}
-  else{cloud.synced=new Map();REC=store.get(RKEY)||[];invalidate();setSync('local')}
+  else{cloud.synced=new Map();REC=normRecs(store.get(RKEY)||[]);invalidate();setSync('local')}
   renderCloud();render();
 }
 async function pullAll(){
   const {data,error}=await cloud.client.from('sub_records').select('data');
   if(error){setSync('err',error.message);return}
-  const remote=data.map(x=>x.data);const ids=new Set(remote.map(r=>r.id));
+  const remote=normRecs(data.map(x=>x.data));const ids=new Set(remote.map(r=>r.id));
   // รายการในเครื่องที่ยังไม่อยู่ในข้อมูลกลาง กลายเป็นรายการรอบันทึก
   const localOnly=REC.concat(store.get(RKEY)||[]).filter((r,i,arr)=>r&&r.id&&!ids.has(r.id)&&byId[r.absent]&&(r.kind==='leave'||byId[r.by])&&arr.findIndex(x=>x&&x.id===r.id)===i);
-  REC=remote.concat(localOnly);
+  // ถ้าคาบเดียวกันถูกจัดจากเครื่องอื่นแล้ว ใช้ข้อมูลกลาง ไม่เก็บร่างที่ชนกัน
+  const coverKey=r=>(r.kind==='sub'||r.kind==='comb')?r.absent+'|'+r.date+'|'+r.p:r.kind==='leave'?'L|'+r.absent+'|'+r.date:null;
+  const taken=new Set(remote.map(coverKey).filter(Boolean));let dropped=0;
+  const keep=normRecs(localOnly).filter(r=>{const k=coverKey(r);if(k&&taken.has(k)){dropped++;return false}return true});
+  if(dropped)setTimeout(()=>flash2(`มี ${dropped} รายการที่เครื่องอื่นบันทึกคาบเดียวกันไว้แล้ว ระบบใช้ข้อมูลกลาง`),300);
+  REC=remote.concat(keep);
   cloud.synced=new Map(remote.map(r=>[r.id,JSON.stringify(r)]));
   invalidate();setSync('ok');renderSaveBar();
 }
@@ -1863,10 +1873,15 @@ async function pushDiff(){
       if(!ups.length&&!dels.length){setSync('ok');continue}
       setSync('saving');
       try{
-        if(ups.length){const {error}=await cloud.client.from('sub_records').upsert(ups.map(recRow));if(error)throw error;ups.forEach(r=>cloud.synced.set(r.id,JSON.stringify(r)))}
+        // ลบก่อนแล้วจึงเพิ่ม เพื่อไม่ให้ชนกับรายการเดิมของคาบเดียวกัน
         if(dels.length){const {error}=await cloud.client.from('sub_records').delete().in('id',dels);if(error)throw error;dels.forEach(id=>cloud.synced.delete(id))}
+        const order={leave:0,sub:1,comb:1,swap:2};ups.sort((a,b)=>(order[a.kind]??3)-(order[b.kind]??3));
+        if(ups.length){const {error}=await cloud.client.from('sub_records').upsert(ups.map(recRow));if(error)throw error;ups.forEach(r=>cloud.synced.set(r.id,JSON.stringify(r)))}
         setSync('ok');
-      }catch(e){setSync('err',e.message||String(e));break}
+      }catch(e){
+        if(e&&e.code==='23505'){await pullAll();flash2('มีผู้บันทึกคาบเดียวกันจากเครื่องอื่นไปก่อนแล้ว ระบบโหลดข้อมูลล่าสุดให้ ตรวจแล้วกดบันทึกอีกครั้ง');render()}
+        else setSync('err',(e&&e.message)||String(e));
+        break}
     }while(pushAgain);
     pushing=null;
   })();
@@ -1875,7 +1890,7 @@ async function pushDiff(){
 function subscribe(){
   cloud.chan=cloud.client.channel('sub_records').on('postgres_changes',{event:'*',schema:'public',table:'sub_records'},p=>{
     if(p.eventType==='DELETE'){const id=p.old&&p.old.id;if(!id)return;REC=REC.filter(r=>r.id!==id);cloud.synced.delete(id)}
-    else{const r=p.new&&p.new.data;if(!r||!r.id)return;const j=JSON.stringify(r);if(cloud.synced.get(r.id)===j)return;REC=REC.filter(x=>x.id!==r.id).concat([r]);cloud.synced.set(r.id,j)}
+    else{const r0=p.new&&p.new.data;if(!r0||!r0.id)return;const r=normRecs([r0])[0];const j=JSON.stringify(r);if(cloud.synced.get(r.id)===j)return;REC=REC.filter(x=>x.id!==r.id).concat([r]);cloud.synced.set(r.id,j)}
     invalidate();
     const ae=document.activeElement;if(S.tab!=='img'&&ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;render();
   }).subscribe();
@@ -1965,15 +1980,22 @@ function reportDocHTML(noSign){
   const E=esc;const tr=(cells,cls)=>`<tr${cls?` class="${cls}"`:''}>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
   const th=cells=>`<tr>${cells.map(c=>`<th>${c}</th>`).join('')}</tr>`;
   let n=0;const sec=title=>`<h2>${++n}. ${title}</h2>`;
-  let h=`<div class="hd"><h1>รายงานสรุปการลาและการจัดครูสอนแทน ควบห้อง และแลกคาบ</h1><p>โรงเรียนวรราชาทินัดดามาตุวิทยา${sg.dept?' · '+E(sg.dept):''}</p><p>${E(TERM_LABEL)} · ${E(label)}</p><p>ขอบเขต: ${scopeTxt} · จัดทำเมื่อ ${thaiDate(todayISO())}</p></div>`;
-  h+=sec('สรุปภาพรวม')+`<table><thead>${th(['รายการ','จำนวน','หน่วย'])}</thead><tbody>
-    ${[['ครูที่ลา',t.teachers,'คน'],['การลา (ลาต่อเนื่องนับ 1 ครั้ง)',t.times,'ครั้ง'],['วันลารวม',t.days,'วัน'],['คาบสอนที่กระทบจากการลา',t.periods,'คาบ'],['จัดครูสอนแทน',t.sub,'คาบ'],['จัดควบห้อง',t.comb,'คาบ'],['ครูต่างชาติ ENG1/ENG2 ดูแล',t.eng,'คาบ'],['แลกคาบ',t.swap,'ครั้ง'],['คาบที่ยังไม่มีบันทึกการจัด',todo,'คาบ'],['สัดส่วนคาบที่จัดแล้ว',pct,'%'],['ครูที่ช่วยสอนแทน/ควบห้อง',Object.values(I.cover).filter(c=>c.sub||c.comb).length,'คน']].map(r=>tr([E(r[0]),r[1],r[2]])).join('')}</tbody></table>`;
+  const TY={};for(const L of Object.values(I.leave))for(const [r,n] of Object.entries(L.reasons||{}))TY[r]=(TY[r]||0)+n;
+  const tyTxt=Object.entries(TY).map(([r,n])=>`${r} ${n} วัน`).join(' · ');const helpers=Object.values(I.cover).filter(c=>c.sub||c.comb).length;
+  let h=`<div class="hd"><h1>รายงานสรุปการลาและการจัดครูสอนแทน</h1><p>โรงเรียนวรราชาทินัดดามาตุวิทยา${sg.dept?' · '+E(sg.dept):''}</p><p>${label.startsWith(TERM_LABEL)?E(label):E(TERM_LABEL)+' · '+E(label)}</p><p class="small">จัดทำเมื่อ ${thaiDate(todayISO())} จากข้อมูลในระบบจัดสอนแทนของกลุ่มสาระ</p></div>`;
+  h+=sec('สรุปสั้น')+`<ul class="plain"><li>มีครูลาหรือไปราชการ <b>${t.teachers} คน</b> รวม <b>${t.days} วัน</b>${tyTxt?` (${E(tyTxt)})`:''}</li>
+    <li>ช่วงที่ครูไม่อยู่ มีคาบเรียนที่ต้องหาครูดูแล <b>${t.periods} คาบ</b></li>
+    <li>จัดครูดูแลแล้ว <b>${covered} คาบ</b> คิดเป็น <b>ร้อยละ ${pct}</b> โดยมีครูช่วยดูแล ${helpers} คน</li>
+    <li>${todo?`ยังไม่มีผู้ดูแล <b>${todo} คาบ</b> (รายละเอียดในหัวข้อคาบที่ยังไม่มีบันทึกการจัด)`:'ทุกคาบมีครูดูแลครบ'}</li></ul>`;
+  h+=sec('ตัวเลขสรุป')+`<table><thead>${th(['รายการ','จำนวน'])}</thead><tbody>
+    ${[['ครูที่ลาหรือไปราชการ',t.teachers+' คน'],['จำนวนครั้งที่ลา (ลาติดต่อกันหลายวันนับเป็น 1 ครั้ง)',t.times+' ครั้ง'],['จำนวนวันที่ลารวม',t.days+' วัน'],['คาบเรียนที่ต้องหาครูดูแล',t.periods+' คาบ'],['มีครูเข้าสอนแทน',t.sub+' คาบ'],['ควบห้อง (ครูที่สอนอยู่ดูแลอีกห้องพร้อมกัน)',t.comb+' คาบ'],['ครูต่างชาติที่สอนร่วมในห้องดูแลต่อ',t.eng+' คาบ'],['แลกคาบ (สลับคาบกับครูคนอื่น)',t.swap+' ครั้ง'],['ยังไม่มีผู้ดูแล',todo+' คาบ'],['จัดครูดูแลแล้ว','ร้อยละ '+pct],['ครูที่ช่วยสอนแทนหรือควบห้อง',helpers+' คน']].map(r=>tr([E(r[0]),r[1]])).join('')}</tbody></table>
+    <div class="gloss"><b>คำอธิบาย</b> <b>สอนแทน</b> = ครูที่ว่างเข้าสอนห้องนั้นแทน · <b>ควบห้อง</b> = ครูที่มีคาบสอนอยู่แล้วดูแลอีกห้องที่อยู่ใกล้กันในคาบเดียวกัน · <b>แลกคาบ</b> = ครูสองคนสลับคาบสอนกัน นักเรียนไม่เสียคาบ · <b>ครั้ง</b> = ครูลาติดต่อกันหลายวันนับเป็น 1 ครั้ง ส่วนผู้สอนแทน 1 ครั้งคือการดูแลแทนครู 1 คนใน 1 วัน · การลาที่ไม่ระบุประเภทนับเป็นลาป่วย</div>`;
   if(S.rScope==='all')h+=`<p class="small">แยกตามผู้จัด: ในนามกลุ่มสาระ สอนแทน ${all.d.sub} คาบ ควบห้อง ${all.d.comb} คาบ แลกคาบ ${all.d.swap} ครั้ง · จัดส่วนตัว สอนแทน ${all.p.sub} คาบ ควบห้อง ${all.p.comb} คาบ แลกคาบ ${all.p.swap} ครั้ง</p>`;
   {const T3=topStats(I);if(T3.lv.length||T3.cv.length){h+=sec('3 อันดับแรก')+`<table><thead>${th(['อันดับ','ครูที่ลาบ่อยที่สุด','ครั้ง / วัน','อันดับ','ครูที่ได้รับมอบหมายสอนแทนมากที่สุด','คาบ (ครั้ง)'])}</thead><tbody>${Array.from({length:Math.max(T3.lv.length,T3.cv.length)},(_,i)=>{const l=T3.lv[i],c=T3.cv[i];return tr([l?l.rank:'',l?E(l.x.t.name):'',l?`${l.x.times} ครั้ง / ${l.x.days} วัน`:'',c?c.rank:'',c?E(c.x.t.name):'',c?`${c.x.total} คาบ (${c.x.occ} ครั้ง)`:''])}).join('')}</tbody></table><p class="small">ลาติดต่อกันหลายวันนับเป็น 1 ครั้ง · คะแนนเท่ากันได้อันดับเดียวกัน</p>`}}
   const mr=monthlyRows(a,b);
-  if(mr.length>1){h+=sec('สรุปรายเดือน')+`<table><thead>${th(['เดือน','ครูที่ลา (คน)','การลา (ครั้ง)','วันลา','คาบที่กระทบ','สอนแทน','ควบห้อง','แลกคาบ'])}</thead><tbody>${mr.map(x=>tr([monthLabel(x.m),x.teachers,x.times,x.days,x.periods,x.sub,x.comb,x.swap])).join('')}${tr(['<b>รวม</b>',t.teachers,t.times,t.days,t.periods,t.sub,t.comb,t.swap],'tot')}</tbody></table>`}
+  if(mr.length>1){h+=sec('สรุปรายเดือน')+`<table><thead>${th(['เดือน','ครูที่ลา (คน)','การลา (ครั้ง)','วันลา','คาบที่ต้อง<br>หาครูดูแล','สอนแทน','ควบห้อง','แลกคาบ'])}</thead><tbody>${mr.map(x=>tr([monthLabel(x.m),x.teachers,x.times,x.days,x.periods,x.sub,x.comb,x.swap])).join('')}${tr(['<b>รวม</b>',t.teachers,t.times,t.days,t.periods,t.sub,t.comb,t.swap],'tot')}</tbody></table>`}
   const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days||x[0].localeCompare(y[0]));
-  h+=sec('สถิติครูลา (รายบุคคล)')+(lv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','กลุ่มสาระ','ครั้ง','วัน','คาบที่กระทบ','วันที่ เหตุผล และช่วงเวลา'])}</thead><tbody>${lv.map(([id,L],i)=>tr([i+1,E(byId[id].name),E(byId[id].dept),L.times,L.days+(L.part?` <span class="small">(บางช่วง ${L.part})</span>`:''),L.periods,(L.spans||[]).map(E).join('<br>')])).join('')}</tbody></table>`:'<p>ไม่มีการลาในช่วงนี้</p>');
+  h+=sec('สถิติครูลา (รายบุคคล)')+(lv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','กลุ่มสาระ','ครั้ง','วัน','คาบที่ต้อง<br>หาครูดูแล','วันที่ เหตุผล และช่วงเวลา'])}</thead><tbody>${lv.map(([id,L],i)=>tr([i+1,E(byId[id].name),E(byId[id].dept),L.times,L.days+(L.part?` <span class="small">(บางช่วง ${L.part})</span>`:''),L.periods,(L.spans||[]).map(E).join('<br>')])).join('')}</tbody></table>`:'<p>ไม่มีการลาในช่วงนี้</p>');
   const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb)||x[0].localeCompare(y[0]));
   h+=sec('สถิติครูสอนแทน / ควบห้อง (รายบุคคล)')+(cv.length?`<table><thead>${th(['ที่','ชื่อ-สกุล','สอนแทน (ครั้ง)','สอนแทน (คาบ)','ควบห้อง (ครั้ง)','ควบห้อง (คาบ)','แลกคาบ (ครั้ง)','รวมคาบ','หมายเหตุ'])}</thead><tbody>${cv.map(([id,c],i)=>tr([i+1,E(byId[id].name),c.subOcc.size,c.sub,c.combOcc.size,c.comb,c.swap,'<b>'+(c.sub+c.comb)+'</b>',E(combNote(c))])).join('')}</tbody></table><p class="small">1 ครั้ง = รับดูแลแทนครูที่ลา 1 คนใน 1 วัน</p>`:'<p>ไม่มีการสอนแทนในช่วงนี้</p>');
   // by department
@@ -1981,7 +2003,7 @@ function reportDocHTML(noSign){
   for(const [id,L] of lv){const x=D(byId[id].dept);x.lv++;x.days+=L.days;x.per+=L.periods}
   for(const [id,c] of Object.entries(I.cover)){const x=D(byId[id].dept);x.sub+=c.sub;x.comb+=c.comb}
   const dk=Object.keys(dep).sort((x,y)=>DEPT_ORDER.indexOf(x)-DEPT_ORDER.indexOf(y));
-  if(dk.length)h+=sec('สรุปตามกลุ่มสาระ')+`<table><thead>${th(['กลุ่มสาระ','ครูที่ลา (คน)','วันลา','คาบที่กระทบ','รับสอนแทน (คาบ)','รับควบห้อง (คาบ)'])}</thead><tbody>${dk.map(k=>tr([E(k),dep[k].lv,dep[k].days,dep[k].per,dep[k].sub,dep[k].comb])).join('')}</tbody></table>`;
+  if(dk.length)h+=sec('สรุปตามกลุ่มสาระ')+`<table><thead>${th(['กลุ่มสาระ','ครูที่ลา (คน)','วันลา','คาบที่ต้อง<br>หาครูดูแล','รับสอนแทน (คาบ)','รับควบห้อง (คาบ)'])}</thead><tbody>${dk.map(k=>tr([E(k),dep[k].lv,dep[k].days,dep[k].per,dep[k].sub,dep[k].comb])).join('')}</tbody></table>`;
   // details
   h+=sec('รายละเอียดรายวัน')+(rows.length?`<table class="det"><thead>${th(['วันที่','คาบ','ชั้น / วิชา / ห้อง','ครูที่ลา / ไปราชการ','ผู้สอนแทน','หมายเหตุ'])}</thead><tbody>${rows.map(x=>{const k=rowParts(x);const rs=x.r.kind==='swap'?'':(leaveReason(x.r.absent,x.date)||x.r.reason||'');return tr([shortDate(x.date),`${x.p}<br><span class="small">${TIMES[x.p][0]}–${TIMES[x.p][1]}</span>`,`${E(k.cls)}<br><span class="small">${E(k.code)} · ${E(k.room)}</span>`,E(k.owner)+(rs?`<br><span class="small">(${E(rs)})</span>`:''),E(k.by),k.kind==='comb'?`ควบห้อง<br><span class="small">${E(k.note.replace('ควบกับ','กับ'))}</span>`:k.kind==='eng'?'ENG ดูแล':k.kind==='swap'?`แลกคาบ<br><span class="small">${E(k.note)}</span>`:''])}).join('')}</tbody></table>`:'<p>ไม่มีรายการ</p>');
   // unassigned list
@@ -2008,6 +2030,7 @@ table{border-collapse:collapse;width:100%;margin:2pt 0 6pt;page-break-inside:aut
 th,td{border:0.75pt solid #555;padding:2pt 5pt;vertical-align:top;font-size:14pt}
 th{background:#e8edf5;font-weight:bold}tr{page-break-inside:avoid}tr.tot td{font-weight:bold;background:#f3f5f9}
 .small{font-size:12.5pt;color:#333}ol{margin:0;padding-left:22pt}li{margin-bottom:2pt}
+ul.plain{margin:0 0 6pt;padding-left:20pt}ul.plain li{margin-bottom:2pt}.gloss{border:0.75pt solid #999;background:#f7f7f7;padding:5pt 8pt;font-size:13.5pt;margin:4pt 0 6pt}
 table.signs{margin-top:22pt;page-break-inside:avoid}table.signs td{border:0;text-align:center;width:50%;padding:12pt 6pt;font-size:15pt}
 .cmt{text-align:left;margin-bottom:10pt;font-size:14pt}
 @page{size:A4;margin:2cm 2cm 2cm 2.5cm}`;
@@ -2060,7 +2083,7 @@ function memoHTML(){
   <p><b>สิ่งที่ส่งมาด้วย</b> รายงานสรุปการลาและการจัดครูสอนแทน ควบห้อง และแลกคาบ จำนวน 1 ชุด</p>
   <p class="ip">ตามที่ข้าพเจ้า ${sg.n1?E(sg.n1)+' ':''}ได้รับมอบหมายให้ทำหน้าที่จัดครูสอนแทน ควบห้อง และแลกคาบ ของ${E(dept)} ในกรณีที่ครูลาหรือไปราชการ เพื่อให้นักเรียนได้รับการจัดการเรียนการสอนอย่างต่อเนื่องและไม่มีชั้นเรียนใดขาดครูดูแล นั้น</p>
   <p class="ip">บัดนี้ ข้าพเจ้าได้ดำเนินการจัดครูสอนแทน${rng} โดยบันทึกข้อมูลผ่านระบบจัดสอนแทนและแลกคาบของโรงเรียน จึงขอรายงานผลการดำเนินงาน โดยสรุปรายบุคคล ดังนี้</p>
-  ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา / ไปราชการ','ประเภท','ครั้ง','วัน','คาบที่กระทบ'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),Object.entries(L.reasons||{}).map(([r,n])=>`${E(r)} ${n} วัน`).join('<br>'),L.times,L.days,L.periods]))}`:''}
+  ${lv.length?`<p class="sub"><b>สรุปรายบุคคล</b></p>${tb(['ที่','ครูที่ลา / ไปราชการ','ประเภท','ครั้ง','วัน','คาบที่ต้อง<br>หาครูดูแล'],lv.map(([id,L],i)=>[i+1,E(byId[id].name),Object.entries(L.reasons||{}).map(([r,n])=>`${E(r)} ${n} วัน`).join('<br>'),L.times,L.days,L.periods]))}`:''}
   ${cv.length?tb(['ที่','ครูสอนแทน / ควบห้อง','สอนแทน (คาบ)','ควบห้อง (คาบ)','รวม (คาบ)','หมายเหตุ'],cv.map(([id,c],i)=>[i+1,E(byId[id].name),c.sub,c.comb,c.sub+c.comb,E(combNote(c))])):''}
   <p class="ip">ทั้งนี้ ได้แนบรายงานสรุปฉบับละเอียด ซึ่งประกอบด้วยสถิติครูลา สถิติครูสอนแทนรายบุคคล และรายละเอียดรายวัน มาพร้อมบันทึกนี้</p>
   <p class="ip">จึงเรียนมาเพื่อโปรดทราบ</p>
@@ -2082,6 +2105,55 @@ function printMemo(){const f=document.createElement('iframe');f.style.cssText='p
   setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),60000)},900)}
 function wordMemo(){const [a,b]=rangeOf();adDownload(`บันทึกข้อความและรายงานการจัดสอนแทน ${a===b?a:a+'_'+b}.doc`.replace('0000_9999','ทั้งหมด'),'﻿'+memoDocHTML(true),'application/msword')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-memoprint]'))printMemo();else if(e.target.closest('[data-memoword]'))wordMemo()});
+/* ---------- ตรวจความถูกต้องของข้อมูล ---------- */
+function integrityIssues(){
+  const out=[];const add=(lvl,r,msg,fix)=>out.push({lvl,r,msg,fix});
+  const nm=id=>byId[id]?byId[id].short:'('+id+')';const when=r=>`${shortDate(r.date)}${r.p!=null?' คาบ '+r.p:''}`;
+  const covers=REC.filter(r=>r.kind==='sub'||r.kind==='comb');const seen={};
+  for(const r of REC){
+    if(!byId[r.absent])add('warn',r,`${when(r)} ไม่พบรหัสครู ${r.absent} ในตารางภาคเรียนนี้`);
+    if((r.kind==='sub'||r.kind==='comb')&&!byId[r.by])add('warn',r,`${when(r)} ไม่พบรหัสผู้สอนแทน ${r.by} ในตารางภาคเรียนนี้`);
+    if(r.date<TERM.a||r.date>TERM.b)add('info',r,`${when(r)} ${nm(r.absent)} อยู่นอกช่วง${TERM_LABEL}`);
+  }
+  for(const r of covers){
+    if(!byId[r.absent]||!byId[r.by])continue;
+    const k=r.absent+'|'+r.date+'|'+r.p;(seen[k]=seen[k]||[]).push(r);
+    const lv=leaveOf(r.absent,r.date);
+    if(!lv)add('fix',r,`${when(r)} ${nm(r.absent)} มีการจัดสอนแทนแต่ไม่มีรายการลา`,'leave');
+    else if(normReason(lv.reason)!==normReason(r.reason))add('fix',r,`${when(r)} ${nm(r.absent)} ประเภทการลาไม่ตรงกัน (${r.reason||'-'} / ${lv.reason||'-'})`,'reason');
+    if(lv&&!absentAt(r.absent,r.date,r.p))add('warn',r,`${when(r)} ${nm(r.absent)} คาบนี้อยู่นอกช่วงเวลาลา (${spanLabel(lv)})`);
+    if(absentAt(r.by,r.date,r.p))add('warn',r,`${when(r)} ผู้สอนแทน ${nm(r.by)} ลาอยู่ในคาบนี้`);
+    const d=weekday(r.date);
+    if(r.kind==='sub'&&teachingOf(byId[r.by],d).some(e=>e.p===r.p))add('warn',r,`${when(r)} ผู้สอนแทน ${nm(r.by)} มีคาบสอนของตัวเองในคาบนี้`);
+    const own=teachingOf(byId[r.absent],d).filter(e=>e.p===r.p);
+    if(!own.length)add('warn',r,`${when(r)} ตารางของ ${nm(r.absent)} ไม่มีคาบสอนในคาบนี้แล้ว (ตารางอาจถูกแก้ไข)`);
+    else if(r.cls&&!own.some(e=>e.cls===r.cls))add('info',r,`${when(r)} ${nm(r.absent)} ชั้นในรายการ (${clsDisp(r.cls)}) ต่างจากตารางปัจจุบัน (${own.map(e=>clsDisp(e.cls)).join(', ')})`);
+  }
+  for(const k in seen)if(seen[k].length>1){const s=seen[k];add('fix',s[0],`${when(s[0])} ${nm(s[0].absent)} มีผู้สอนแทน ${s.length} รายการในคาบเดียว (${s.map(r=>nm(r.by)).join(', ')})`,'dup')}
+  const bySlot={};for(const r of covers.filter(r=>r.kind==='sub')){const k=r.by+'|'+r.date+'|'+r.p;(bySlot[k]=bySlot[k]||[]).push(r)}
+  for(const k in bySlot)if(bySlot[k].length>1){const s=bySlot[k];add('warn',s[0],`${when(s[0])} ${nm(s[0].by)} ถูกมอบหมายสอนแทน ${s.length} ห้องพร้อมกัน`)}
+  const rank={fix:0,warn:1,info:2};return out.sort((a,b)=>rank[a.lvl]-rank[b.lvl]||a.r.date.localeCompare(b.r.date))}
+function integrityFix(){
+  let n=0;
+  // รายการซ้ำในคาบเดียว เก็บรายการล่าสุด
+  const g={};for(const r of REC)if(r.kind==='sub'||r.kind==='comb'){const k=r.absent+'|'+r.date+'|'+r.p;(g[k]=g[k]||[]).push(r)}
+  const drop=new Set();for(const k in g)if(g[k].length>1){g[k].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(1).forEach(r=>drop.add(r.id));n+=g[k].length-1}
+  REC=REC.filter(r=>!drop.has(r.id));
+  for(const r of REC.filter(r=>(r.kind==='sub'||r.kind==='comb')&&byId[r.absent])){
+    let lv=leaveOf(r.absent,r.date);
+    if(!lv){lv={id:uid(),kind:'leave',date:r.date,absent:r.absent,by:'',reason:normReason(r.reason),t1:LEAVE_PRESETS.full[0],t2:LEAVE_PRESETS.full[1],scope:r.scope||'dept',user:curUser(),ts:Date.now()};REC.push(lv);invalidate();n++}
+  }
+  REC=REC.map(r=>{if(r.kind!=='sub'&&r.kind!=='comb')return r;const lv=leaveOf(r.absent,r.date);if(lv&&normReason(lv.reason)!==normReason(r.reason)){n++;return {...r,reason:normReason(lv.reason)}}return r});
+  invalidate();saveRec();return n}
+function integrityHTML(){
+  const L=integrityIssues();const c={fix:0,warn:0,info:0};L.forEach(x=>c[x.lvl]++);
+  const tag={fix:'<span class="tag warn">แก้อัตโนมัติได้</span>',warn:'<span class="tag warn">ควรตรวจ</span>',info:'<span class="tag">ข้อมูล</span>'};
+  return `<div class="card"><div class="summary"><h2>ตรวจความถูกต้องของข้อมูล</h2><span class="meta">ตรวจรายการลาและสอนแทนทั้งหมดเทียบกับตารางสอนภาคเรียนนี้ เพื่อไม่ให้ข้อมูลขัดแย้งกัน</span></div>
+  ${L.length?`<div class="alert"><span>พบ ${L.length} รายการ · แก้อัตโนมัติได้ ${c.fix} · ควรตรวจ ${c.warn} · ข้อมูล ${c.info}</span>${c.fix?'<button class="btn primary" data-intfix>แก้รายการที่แก้อัตโนมัติได้</button>':''}</div>
+  <ul class="intlist">${L.slice(0,60).map(x=>`<li>${tag[x.lvl]} ${esc(x.msg)}</li>`).join('')}</ul>${L.length>60?`<p class="hint">แสดง 60 จาก ${L.length} รายการ</p>`:''}`
+  :'<div class="alert ok"><b>ข้อมูลถูกต้อง</b><span>ไม่พบรายการซ้ำ รายการลาครบ ประเภทการลาตรงกัน และผู้สอนแทนไม่ได้ลาในคาบที่ได้รับมอบหมาย</span></div>'}
+  <p class="hint">การแก้อัตโนมัติ: สร้างรายการลาเต็มวันให้การสอนแทนที่ไม่มีรายการลา · ใช้ประเภทการลาจากรายการลาเป็นหลัก · ถ้าคาบเดียวกันมีผู้สอนแทนซ้ำ เก็บรายการล่าสุด แล้วกดบันทึกด้านล่าง</p></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-intfix]')){const n=integrityFix();flash2(`แก้ ${n} รายการแล้ว กดบันทึกเพื่อส่งขึ้นข้อมูลกลาง`);render()}});
 </script>
 
 </body>
