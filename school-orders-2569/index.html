@@ -36,6 +36,46 @@ nav a{border-radius:999px!important;padding:5px 14px!important;border-color:var(
 .ours{border-color:var(--k)!important;border-radius:10px!important}
 #check{--k:var(--warn)}
 </style>
+<style>
+:root{--pink:#d6457f;--red:#b8263e;--rose:#f7d3df;--blush:#fff0f4;--blue:#c93d74;--green:#b8263e;--yellow:#d6457f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rose:#5a2b3b;--blush:#2a1820;--blue:#ff8fbb;--green:#ff8d97;--yellow:#ff8fbb}}
+:root[data-theme="dark"]{--rose:#5a2b3b;--blush:#2a1820;--blue:#ff8fbb;--green:#ff8d97;--yellow:#ff8fbb}
+body{background:var(--bg) radial-gradient(circle at 10% 0,var(--rose),transparent 380px),radial-gradient(circle at 100% 22%,color-mix(in srgb,var(--rose) 70%,transparent),transparent 300px) no-repeat}
+main::before{background:linear-gradient(90deg,var(--pink),var(--red),var(--pink))!important;height:5px!important;border-radius:0 0 6px 6px}
+header{position:relative;text-align:center;padding:30px 0 18px!important;border-bottom:0!important}
+header p{max-width:34em;margin:8px auto 4px!important}
+.orn{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orn span{position:absolute;color:var(--pink);opacity:.22;width:58px}
+.orn svg{display:block;width:100%;height:auto}
+.orn .f1{left:-8px;top:12px;transform:rotate(-12deg)}
+.orn .f2{right:-6px;top:40px;width:44px;color:var(--red);opacity:.18}
+.orn .f3{left:22%;bottom:-6px;width:26px;opacity:.25}
+.orn .sp{position:absolute;font-style:normal;color:var(--pink);font-size:15px;opacity:.6}
+.s1{right:18%;top:14px}.s2{left:14%;top:62px;font-size:12px!important}.s3{right:8%;bottom:16px}
+.ribbon{display:inline-block;background:var(--blush);color:var(--red);border:1px solid var(--rose);border-radius:999px;padding:3px 14px;font-size:.85rem;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+h1{font-size:1.9rem!important;color:var(--red)!important}
+.divider{display:flex;align-items:center;gap:12px;color:var(--pink);margin:4px 0 -8px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.thumb{position:relative;display:block;aspect-ratio:453/320;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%!important;object-fit:cover;object-position:top;border:0!important}
+.thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,rgba(255,255,255,.95))}
+.tag{position:absolute;z-index:1;top:10px;left:10px;background:var(--k);color:#fff;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;box-shadow:0 2px 8px -2px var(--k)}
+.cv{border-radius:16px!important;border-top-width:4px!important;transition:transform .2s,box-shadow .2s}
+.cv:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px var(--k)!important}
+.cap h3{font-size:1.08rem!important}
+.cap h3::before{content:"❀ ";color:var(--pink);font-size:.85em}
+.cap dl{grid-template-columns:5.6em 1fr;gap:6px 10px!important;border-top:1px dashed var(--rose);padding-top:8px}
+.cap dt{margin-top:0!important;font-size:.84rem!important}
+@media (max-width:360px){.cap dl{grid-template-columns:1fr}}
+.days div{background:linear-gradient(180deg,var(--blush),var(--card))!important}
+.days div:nth-child(1){border-top-color:var(--red)!important}.days div:nth-child(2),.days div:nth-child(3){border-top-color:var(--pink)!important}
+.doc{background:linear-gradient(180deg,var(--blush),var(--card) 140px)!important}
+.doc h2::after{content:"";display:block;width:48px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--pink),var(--red))}
+.who{text-align:center}
+#c-district,#district{--k:var(--red)}#c-camp,#camp{--k:var(--pink)}#c-schedule,#schedule{--k:var(--red)}#c-guideline,#guideline{--k:var(--pink)}
+footer{text-align:center}
+footer::before{content:"✧ ❀ ✧";display:block;color:var(--pink);margin-bottom:6px;letter-spacing:.4em}
+</style>
 </head>
 <body>
 <main>
@@ -48,16 +88,10 @@ nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px}
 nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;text-decoration:none;font-size:.92rem;font-weight:500}
 </style>
 <header>
+<div class="orn" aria-hidden="true"><span class="f1"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><span class="f2"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><span class="f3"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g><circle cx="20" cy="20" r="5" fill="#fff3bf"/></svg></span><i class="sp s1">✦</i><i class="sp s2">✧</i><i class="sp s3">✦</i></div>
+<div class="ribbon">ปีการศึกษา 2569 · ธันวาคม</div>
 <h1>รวมคำสั่ง ปีการศึกษา 2569</h1>
 <p>โรงเรียนวรราชาทินัดดามาตุวิทยา · เอกสาร 4 ฉบับ เรียงตามเลขคำสั่งจากน้อยไปมาก ช่วงวันที่ 16–18 ธันวาคม 2569</p>
-<nav aria-label="ไปยังเอกสาร">
-<a href="#district">1 คำสั่งอำเภอ 290/2569</a>
-<a href="#camp">2 คำสั่งโรงเรียน 726/2569</a>
-<a href="#schedule">3 กำหนดการพิธี</a>
-<a href="#guideline">4 แนวทางปฏิบัติ มท.</a>
-<a href="#check">ข้อควรตรวจสอบ</a>
-<a href="https://drive.google.com/drive/folders/1b33hA2HnJhH-ZecnCAyU0e-Q17fIyne0" target="_blank" rel="noopener">โฟลเดอร์ต้นฉบับใน Drive</a>
-</nav>
 </header>
 
 <style>
@@ -90,25 +124,25 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 <p class="who">หน้าที่ในแต่ละฉบับคือหน้าที่ของนางสาวปรัชญา ทรงบรรพต ตามที่ปรากฏในเอกสาร</p>
 <section class="covers" aria-label="เอกสารเรียงตามเลขคำสั่ง">
 <article class="cv" id="c-district">
-<a href="#district"><img src="cover-district.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a>
+<a class="thumb" href="#district"><span class="tag">ลำดับ 1</span><img src="cover-district.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งอำเภอลาดหลุมแก้ว ที่ 290/2569"></a>
 <div class="cap"><h3>คำสั่งอำเภอลาดหลุมแก้ว</h3>
 <dl><dt>คำสั่งเลขที่</dt><dd>290/2569</dd><dt>เรื่อง</dt><dd>มอบหมายให้ข้าราชการปฏิบัติหน้าที่การจัดพิธีถวายดอกไม้จันทน์ของประชาชนในอำเภอลาดหลุมแก้ว</dd><dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 ช่วงของโรงเรียน 09.00–10.00 น.</dd><dt>หน้าที่</dt><dd>คำสั่งไม่ระบุชื่อบุคคล โรงเรียนต้องส่ง 10 คนเป็นเจ้าหน้าที่สลับเปลี่ยนพานรับดอกไม้จันทน์ ถ้าได้รับมอบหมาย ต้องแต่งชุดปกติขาว ไว้ทุกข์ และคอยเปลี่ยนพานที่ประชาชนวางดอกไม้จันทน์แล้วเป็นพานใหม่</dd><dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd></dl>
 <a class="more" href="#district">อ่านรายละเอียด</a></div>
 </article>
 <article class="cv" id="c-camp">
-<a href="#camp"><img src="cover-camp.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งโรงเรียน ที่ 726/2569"></a>
+<a class="thumb" href="#camp"><span class="tag">ลำดับ 2</span><img src="cover-camp.jpg" width="453" height="640" alt="หน้าแรกของคำสั่งโรงเรียน ที่ 726/2569"></a>
 <div class="cap"><h3>คำสั่งโรงเรียนวรราชาทินัดดามาตุวิทยา</h3>
 <dl><dt>คำสั่งเลขที่</dt><dd>726/2569</dd><dt>เรื่อง</dt><dd>แต่งตั้งคณะกรรมการดำเนินงานกิจกรรมเดินทางไกลและอยู่ค่ายพักแรม ลูกเสือ–เนตรนารี ม.2–3 ประจำปีการศึกษา 2569</dd><dt>วันที่</dt><dd>16–18 ธันวาคม 2569</dd><dt>หน้าที่</dt><dd>ไม่มีชื่อในทั้ง 12 ฝ่าย จึงไม่มีหน้าที่ตามคำสั่งนี้</dd><dt>สถานที่</dt><dd>ค่ายลูกเสือพงษ์ลดา อ.มวกเหล็ก จ.สระบุรี</dd></dl>
 <a class="more" href="#camp">อ่านรายละเอียด</a></div>
 </article>
 <article class="cv" id="c-schedule">
-<a href="#schedule"><img src="cover-schedule.jpg" width="453" height="640" alt="หน้าแรกของกำหนดการพิธีถวายดอกไม้จันทน์"></a>
+<a class="thumb" href="#schedule"><span class="tag">ลำดับ 3</span><img src="cover-schedule.jpg" width="453" height="640" alt="หน้าแรกของกำหนดการพิธีถวายดอกไม้จันทน์"></a>
 <div class="cap"><h3>กำหนดการ</h3>
 <dl><dt>ประเภทเอกสาร</dt><dd>ไม่ใช่คำสั่ง เป็นกำหนดการประกอบคำสั่ง 290/2569</dd><dt>เรื่อง</dt><dd>กำหนดการพิธีถวายดอกไม้จันทน์สำหรับประชาชน งานพระราชพิธีถวายพระเพลิงพระบรมศพ</dd><dt>วันที่</dt><dd>พุธ 16 ธันวาคม 2569 เวลา 08.30–22.00 น.</dd><dt>หน้าที่</dt><dd>ไม่มีรายชื่อบุคคล ใช้ดูลำดับพิธี ผู้ร่วมพิธีพร้อมกันที่ซุ้ม 08.30 น. และเริ่มถวายดอกไม้จันทน์ 09.00 น.</dd><dt>สถานที่</dt><dd>วัดบัวแก้วเกษร ต.ระแหง อ.ลาดหลุมแก้ว จ.ปทุมธานี</dd></dl>
 <a class="more" href="#schedule">อ่านรายละเอียด</a></div>
 </article>
 <article class="cv" id="c-guideline">
-<a href="#guideline"><img src="cover-guideline.jpg" width="453" height="640" alt="ปกแนวทางปฏิบัติของกระทรวงมหาดไทย"></a>
+<a class="thumb" href="#guideline"><span class="tag">ลำดับ 4</span><img src="cover-guideline.jpg" width="453" height="640" alt="ปกแนวทางปฏิบัติของกระทรวงมหาดไทย"></a>
 <div class="cap"><h3>แนวทางปฏิบัติ กระทรวงมหาดไทย</h3>
 <dl><dt>ประเภทเอกสาร</dt><dd>ไม่ใช่คำสั่ง เป็นแนวทางปฏิบัติ</dd><dt>เรื่อง</dt><dd>แนวทางปฏิบัติในการจัดพิธีถวายดอกไม้จันทน์ในส่วนภูมิภาค</dd><dt>วันที่</dt><dd>16–17 ธันวาคม 2569</dd><dt>หน้าที่</dt><dd>ไม่มีรายชื่อบุคคล ใช้อ้างอิงการแต่งกายและขั้นตอนพิธี</dd><dt>สถานที่</dt><dd>ทุกจังหวัดและอำเภอ ของ อ.ลาดหลุมแก้วคือวัดบัวแก้วเกษร</dd></dl>
 <a class="more" href="#guideline">อ่านรายละเอียด</a></div>
@@ -121,6 +155,7 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 .find input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--acc);border-radius:6px;background:var(--card);color:var(--ink)}
 #hits{font-size:.9rem;color:var(--mute);min-height:1.3em}
 </style>
+<div class="divider" aria-hidden="true"><span>❀</span></div>
 <div class="find">
 <label for="q">ค้นหาชื่อครูหรือหน่วยงาน</label>
 <input id="q" type="search" placeholder="เช่น ฉลอง, วิชุดา, วรราชาทินัดดา" autocomplete="off">
