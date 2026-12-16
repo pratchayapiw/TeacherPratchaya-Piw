@@ -196,6 +196,30 @@ nav a{border:1px solid var(--line);background:var(--card);border-radius:6px;padd
 </table></div>
 </section>
 
+<style>
+#lookup{--k:var(--pink)}
+.lk label{font-weight:700;font-size:.95rem}
+.lk input{width:100%;font:inherit;padding:10px 18px;border:2px solid var(--pink);border-radius:999px;background:var(--card);color:var(--ink);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.92rem;border:1px solid var(--rose);background:var(--blush);color:var(--red);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chips button:hover{border-color:var(--pink)}
+#lkout h3{font-size:1.05rem;color:var(--red);margin-bottom:6px}
+#lkout ul{margin:0;padding:0;list-style:none}
+#lkout li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-top:1px dashed var(--rose);font-size:.96rem}
+#lkout li b{font-weight:500}
+#lkout li span{color:var(--red);font-weight:700;text-align:right}
+#lkout p{margin:0;color:var(--mute);font-size:.94rem}
+</style>
+<section class="doc" id="lookup">
+<div><div class="no">ค้นหาหน้าที่รายบุคคล</div>
+<h2>เลือกหรือพิมพ์ชื่อครู เพื่อดูหน้าที่ในคำสั่ง 726/2569</h2></div>
+<div class="lk"><label for="lk">ชื่อครู</label>
+<input id="lk" type="search" list="lknames" placeholder="พิมพ์ชื่อหรือนามสกุล แล้วแตะชื่อที่ต้องการ" autocomplete="off">
+<datalist id="lknames"></datalist></div>
+<div class="chips" id="lkchips"></div>
+<div id="lkout"><p>พิมพ์อย่างน้อย 2 ตัวอักษร ระบบจะแสดงชื่อที่ตรงกันให้แตะเลือก แล้วสรุปทุกฝ่ายและตำแหน่งของครูท่านนั้น</p></div>
+</section>
+
 <div class="divider" aria-hidden="true"><span>❀</span></div>
 <div class="find">
 <label for="q">ค้นหาชื่อครูหรือหน่วยงาน</label>
@@ -418,6 +442,18 @@ footer{color:var(--mute);font-size:.88rem}
 </ol>
 </section>
 
+<style>
+#addfile{--k:var(--red)}
+#addfile ol{margin:0;padding-left:1.3em}
+</style>
+<section class="doc" id="addfile">
+<div><div class="no">เพิ่มไฟล์คำสั่ง</div>
+<h2>ส่งไฟล์คำสั่งฉบับใหม่เข้าคลังเอกสาร</h2></div>
+<ol><li>แตะปุ่มด้านล่างเพื่อเปิดโฟลเดอร์ คำสั่ง2569 ใน Google Drive</li><li>อัปโหลดไฟล์ PDF หรือภาพคำสั่งลงโฟลเดอร์</li><li>แจ้งให้อัปเดตเพจ ไฟล์ใหม่จะถูกสรุปและขึ้นหน้านี้</li></ol>
+<a class="open" href="https://drive.google.com/drive/folders/1b33hA2HnJhH-ZecnCAyU0e-Q17fIyne0" target="_blank" rel="noopener">เปิดโฟลเดอร์เพื่อเพิ่มไฟล์คำสั่ง</a>
+<p style="margin:0;color:var(--mute);font-size:.92rem">การเพิ่มไฟล์ต้องเข้าสู่ระบบด้วยบัญชี Google ที่มีสิทธิ์แก้ไขโฟลเดอร์ ผู้อื่นเปิดดูได้อย่างเดียว</p>
+</section>
+
 <footer>สรุปจากไฟล์ PDF ที่ได้รับ 4 ฉบับ รายชื่อคัดตามต้นฉบับ โปรดยึดเอกสารที่ลงนามแล้วเป็นหลัก</footer>
 </main>
 <script>
@@ -486,6 +522,42 @@ q.addEventListener('input',function(){
   if(t&&m.length===1){sel.value=m[0][0];go();}
   else{sel.value='';go();if(t&&!m.length&&msg)msg.textContent='ไม่พบชื่อนี้ในคำสั่ง 726/2569 ลองพิมพ์เฉพาะชื่อหรือนามสกุล';}
 });
+})();
+</script>
+<script>
+(function(){
+var idx={},order=[];
+document.querySelectorAll('#camp details.g').forEach(function(d){
+  var sm=d.querySelector('summary');if(!sm)return;
+  var c=sm.cloneNode(true),x=c.querySelector('small');if(x)x.remove();
+  var grp=c.textContent.trim();if(!/^\d/.test(grp))return;
+  var bus=/^10\./.test(grp);
+  d.querySelectorAll('li').forEach(function(li,i){
+    var l=li.cloneNode(true),em=l.querySelector('em'),role=em?em.textContent.trim():'';if(em)em.remove();
+    l.textContent.split(', ').forEach(function(n){n=n.trim();if(!n)return;
+      if(!idx[n]){idx[n]=[];order.push(n);}
+      idx[n].push([grp,bus?'รถคันที่ '+(i+1):(role||'กรรมการ')]);});
+  });
+});
+order.sort(function(a,b){return a.localeCompare(b,'th');});
+var inp=document.getElementById('lk'),dl=document.getElementById('lknames'),chips=document.getElementById('lkchips'),out=document.getElementById('lkout');
+order.forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o);});
+function show(n){
+  var h='<h3>'+n+'</h3><p>มีหน้าที่ '+idx[n].length+' รายการ ในคำสั่ง 726/2569 ค่ายลูกเสือ ม.2–3 วันที่ 16–18 ธ.ค. 2569</p><ul>';
+  idx[n].forEach(function(r){h+='<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>';});
+  out.innerHTML=h+'</ul>';chips.innerHTML='';
+}
+function upd(){
+  var t=inp.value.trim();chips.innerHTML='';
+  if(idx[t]){show(t);return;}
+  if(t.length<2){out.innerHTML='<p>พิมพ์อย่างน้อย 2 ตัวอักษร ระบบจะแสดงชื่อที่ตรงกันให้แตะเลือก แล้วสรุปทุกฝ่ายและตำแหน่งของครูท่านนั้น</p>';return;}
+  var m=order.filter(function(n){return n.indexOf(t)>-1;});
+  if(!m.length){out.innerHTML='<p>ไม่พบชื่อ “'+t.replace(/[<>&]/g,'')+'” ในคำสั่ง 726/2569 แสดงว่าไม่มีหน้าที่ตามคำสั่งนี้ หรือสะกดต่างจากในคำสั่ง</p>';return;}
+  if(m.length===1){show(m[0]);return;}
+  out.innerHTML='<p>พบ '+m.length+' ชื่อ แตะชื่อที่ต้องการ</p>';
+  m.slice(0,12).forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',function(){inp.value=n;show(n);});chips.appendChild(b);});
+}
+inp.addEventListener('input',upd);inp.addEventListener('change',upd);
 })();
 </script>
 </body>
