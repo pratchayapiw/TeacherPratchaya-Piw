@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/eco-theme.css">
 <style>
 /* ---------- page layout ---------- */
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1320px;margin:0 auto;padding:14px 16px 40px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1320px;margin:0 auto;padding:16px 16px 40px}
 .side{position:sticky;top:84px;align-self:start;background:linear-gradient(170deg,#2c8a4b,#1d6b3a 70%,#185c32);border-radius:24px;padding:14px 10px;color:#fff;box-shadow:0 14px 34px rgba(24,92,50,.28),inset 0 1px 0 rgba(255,255,255,.25)}
 .side a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Kanit';font-size:15.5px;padding:8px 10px;border-radius:14px;margin:2px 0;transition:background .2s}
 .side a img{width:30px;height:30px;flex:none}
@@ -21,7 +21,6 @@
 .side .badge{margin-left:auto;background:#ffb547;color:#5a3500;border-radius:10px;font-size:12.5px;padding:0 7px;font-family:'Kanit'}
 .side hr{border:none;border-top:1px solid rgba(255,255,255,.22);margin:8px 6px}
 .side small{display:block;font-size:12.5px;opacity:.85;padding:4px 10px 2px;line-height:1.5}
-.chips{display:none}
 main{min-width:0}
 section{scroll-margin-top:90px}
 
@@ -139,10 +138,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr);padding-top:6px}
   .side{display:none}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 10px;position:sticky;top:64px;z-index:20;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chips a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:#1d6b3a;font-family:'Kanit';font-size:14px;background:rgba(255,255,255,.88);border:1px solid #cfe6d4;border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 3px 8px rgba(40,110,70,.1)}
-  .chips a img{width:24px;height:24px}
 }
 @media (max-width:640px){
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -150,40 +145,14 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
   .tile .ic{width:48px;height:48px;border-radius:15px}.tile .ic img{width:34px;height:34px}
   .tile em{display:none}
   .row3,.grid2,.grid3,.phases,.opts{grid-template-columns:minmax(0,1fr)}
-  .eco-title em .rd{display:none}
   .challenge>img{display:none}
   .who{font-size:13.5px}
 }
 </style>
 </head>
-<body>
-<header class="eco-top">
-  <a class="brand" href="./"><img src="assets/icons/seedling.png" alt=""><span><b>Eco Hero</b><small>Planet Rescue</small></span></a>
-  <nav class="pills">
-    <a href="#home" class="on"><img src="assets/icons/house.png" alt="">หน้าแรก</a>
-    <a href="#dpa"><img src="assets/icons/outbox.png" alt="">ไฟล์ส่ง DPA</a>
-    <a href="#plan"><img src="assets/icons/calendar.png" alt="">งาน</a>
-    <a href="#inst"><img src="assets/icons/clipboard.png" alt="">เครื่องมือ</a>
-    <a href="#media"><img src="assets/icons/dice.png" alt="">สื่อ</a>
-  </nav>
-  <div class="right">
-    <a class="bell" href="#decide" title="เรื่องที่รอครูเลือก"><img src="assets/icons/bell.png" alt="เรื่องที่รอครูเลือก"><i id="bellN">0</i></a>
-    <a class="dash" href="../">Dashboard</a>
-  </div>
-</header>
+<body data-page="home">
+<script src="assets/eco-shell.js"></script>
 
-<nav class="chips" aria-label="เมนู">
-  <a href="#home"><img src="assets/icons/house.png" alt="">หน้าแรก</a>
-  <a href="#dpa"><img src="assets/icons/outbox.png" alt="">ไฟล์ส่ง DPA</a>
-  <a href="#plan"><img src="assets/icons/calendar.png" alt="">งานตามช่วงเวลา</a>
-  <a href="#docs"><img src="assets/icons/idcard.png" alt="">เอกสารก่อนยื่น</a>
-  <a href="#inst"><img src="assets/icons/clipboard.png" alt="">เครื่องมือวัดผล</a>
-  <a href="#media"><img src="assets/icons/dice.png" alt="">สื่อและนวัตกรรม</a>
-  <a href="#decide"><img src="assets/icons/scale.png" alt="">เรื่องที่ต้องเลือก</a>
-  <a href="todo.html"><img src="assets/icons/check.png" alt="">To-do</a>
-</nav>
-
-<div class="eco-hero"><picture><source media="(max-width:700px)" srcset="assets/eco-banner-s.jpg"><img src="assets/eco-banner.jpg" alt="ภาพประกอบโลกสีเขียว ฮีโร่ผู้พิทักษ์โลก กังหันลม แผงโซลาร์ และต้นกล้าในลูกแก้ว"></picture><div class="eco-title"><b>Eco Hero</b><span>Planet Rescue</span><em>งานประเมินครูชำนาญการพิเศษ<span class="rd"> · ส่ง 19 พ.ค. 2570</span></em></div></div>
 
 <div class="app">
   <aside class="side" aria-label="เมนูหลัก">
@@ -443,7 +412,7 @@ try{
 }catch(e){}
 
 /* active menu */
-var links=[].slice.call(document.querySelectorAll('.side a[href^="#"],.pills a[href^="#"]'));
+var links=[].slice.call(document.querySelectorAll('.side a[href^="#"],.pills a[href^="#"],.chips a[href^="#"]'));
 var secs=['home','dpa','plan','docs','inst','media','decide'].map(function(id){return document.getElementById(id);});
 function spy(){var y=window.scrollY+140,cur='home';secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s.id;});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});}
 window.addEventListener('scroll',spy,{passive:true});spy();
