@@ -236,6 +236,7 @@ td.cover{background:color-mix(in srgb,var(--sage-soft) 70%,transparent)}
 .fsearch{width:100%;font:inherit;font-size:16.5px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 
 /* report */
+.rep-dl{display:inline-flex;gap:8px;margin-left:auto}
 .rfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .stats3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:0}
@@ -515,7 +516,7 @@ button,select,input{min-height:40px}
       <button role="tab" data-tab="tt" aria-selected="false">ตารางสอน/เรียน/ห้อง</button>
       <button role="tab" data-tab="img" aria-selected="false">ภาพสรุป</button>
       <button role="tab" data-tab="report" aria-selected="false">รายงาน</button>
-      <button role="tab" data-tab="admin" aria-selected="false">จัดการตาราง</button>
+      <button role="tab" data-tab="admin" aria-selected="false">ตั้งค่า</button>
     </div>
     </div>
   </header>
@@ -555,7 +556,6 @@ button,select,input{min-height:40px}
 
   <section id="view"></section>
 
-  <p class="note">"ว่าง" หมายถึงไม่มีคาบสอน ประชุม หรือกิจกรรมในตารางสอนคาบนั้น และรวมการสอนแทน/แลกคาบที่บันทึกแล้ว · คาบพัก: ครูที่มีภาระคาบ 3 และ 5 จะไม่ถูกจัดในคาบ 4 และครูที่มีภาระคาบ 4 และ 6 จะไม่ถูกจัดในคาบ 5 · คาบค้นคว้าอิสระนับเป็นคาบสอน ต้องจัดสอนแทนเหมือนคาบสอน · ภาระรายวันนับคาบ 1–8 ทั้งคาบสอนและคาบกิจกรรม/ประชุมที่ไม่มีรหัสวิชา ไม่นับโฮมรูมและ PLC · รายชื่อเรียงกลุ่มสาระภาษาต่างประเทศก่อน แล้วเรียงจากครูที่สอนแทน/ควบห้องน้อยที่สุดในภาคเรียนนี้ (นับทุกการจัด) ถ้าเท่ากันเรียงจากภาระวันนั้นน้อยที่สุด · ควบห้องได้ไม่จำกัดคาบต่อวัน ระบบเตือนเมื่อครูคนเดียวควบเกิน 2 คาบ · เมื่อเข้าสู่ระบบ การสอนแทนและแลกคาบจะบันทึกในข้อมูลกลาง (Supabase) ทุกเครื่องเห็นตรงกันทันที ถ้ายังไม่เข้าสู่ระบบจะบันทึกเฉพาะเครื่องนี้ และส่งขึ้นข้อมูลกลางให้เมื่อเข้าสู่ระบบ · เมื่อ ENG1/ENG2 ลา ระบบเสนอครูไทยที่สอนคาบ ชั้น และห้องเดียวกันเป็นผู้สอนแทนอัตโนมัติ แก้ไขได้ · ข้อมูลจากตารางสอนรายกลุ่มสาระ 10 ไฟล์ ครู 84 คน และ ENG1/ENG2</p>
 </div>
 
 
@@ -911,10 +911,10 @@ function periodBody(t,date,e,opt={}){
     if(busyList.length)h+=`<div class="grp"><div class="grp-h"><b>ครูที่ไม่ว่างหรือมีเงื่อนไข</b><span>${busyList.length} คน · มอบหมายได้ ระบบจะถามยืนยันก่อน</span></div><div class="cands">${busyList.map(x=>busyHTML(x.t,date,e.p,x.why)).join('')}</div></div>`;
     const n=q||S.expand[e.p]?list.length:Math.min(4,list.length);
     const nc=q||S.expand['c'+e.p]?comb.length:Math.min(list.length?2:4,comb.length);
-    if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากคนที่สอนแทนน้อยที่สุดในภาคเรียนนี้ และภาระวันนี้น้อยที่สุด${list.breaks?` · ไม่รวม ${list.breaks} คนที่คาบนี้เป็นคาบพัก`:''}</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
+    if(list.length)h+=`<div class="grp"><div class="grp-h"><b>ครูว่าง</b><span>${list.length} คน · สอนแทนน้อยสุดขึ้นก่อน</span></div><div class="cands">${list.slice(0,n).map(c=>candHTML(c,e.p)).join('')}</div>
       ${list.length>4&&!q?`<button class="more" data-expand="${e.p}">${S.expand[e.p]?'แสดงเฉพาะ 4 อันดับแรก':'ดูครูว่างทั้งหมด '+list.length+' คน'}</button>`:''}</div>`;
     else if(!q)h+=`<p class="none">ไม่มีครูว่างในคาบนี้ ใช้การควบห้องด้านล่าง หรือแท็บ "แลกคาบ"</p>`;
-    if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>ครูที่สอนคาบนี้ในอาคารเดียวกัน ${comb.length} คน · ภาษาต่างประเทศก่อน แล้วเรียงจากคนที่สอนแทนน้อยที่สุด</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
+    if(comb.length)h+=`<div class="grp"><div class="grp-h"><b>ควบห้อง อาคาร ${building(e.room)}</b><span>${comb.length} คน</span></div><div class="cands">${comb.slice(0,nc).map(c=>combHTML(c,e.p)).join('')}</div>
       ${!q&&(comb.length>nc||S.expand['c'+e.p])?`<button class="more" data-expand="c${e.p}">${S.expand['c'+e.p]?'แสดงน้อยลง':'ดูทั้งหมด '+comb.length+' คน'}</button>`:''}</div>`;
     else if(!q&&!isRoomNo(e.room))h+=`<p class="hint">${e.room?'คาบนี้เรียนที่'+esc(e.room):'คาบนี้ไม่ได้ระบุห้องในตารางสอน'} จึงควบห้องไม่ได้</p>`;
   }
@@ -1039,8 +1039,7 @@ function renderSwap(){
   const a=byId[S.teacher], d=weekday(S.date), date=S.date;
   if(!d){view.innerHTML=`<div class="card empty"><b>วันที่เลือกเป็นวันหยุด</b>เลือกวันจันทร์ถึงศุกร์</div>`;return}
   const periods=teachingOf(a,d);
-  let h=`<div class="explain"><b>แลกคาบภายในชั้นเรียนเดียวกัน</b>
-    <span>ระบบเสนอเฉพาะครูที่สอนชั้นเดียวกันในสัปดาห์เดียวกัน ทั้งสองคนสลับเวลาเข้าสอนกัน และแต่ละคนสอนวิชาของตนเอง นักเรียนจึงเรียนครบทุกวิชา ระบบตรวจแล้วว่าครูทั้งสองว่างและไม่ตรงคาบพักในเวลาที่ต้องไปสอน กด "บันทึกการแลก" เพื่อให้ขึ้นในตารางและรายงาน</span></div>`;
+  let h=`<div class="explain"><b>แลกคาบภายในชั้นเรียนเดียวกัน</b><span>ทั้งสองคนสลับเวลาสอนกัน นักเรียนเรียนครบทุกวิชา</span></div>`;
   if(!periods.length){view.innerHTML=h+`<div class="card empty" style="margin-top:14px"><b>${esc(a.short)} ไม่มีคาบสอนวัน${DAYS[d]}</b>เลือกวันอื่นเพื่อหาคาบแลก</div><div style="margin-top:16px">${teacherSheetHTML(a,mondayOf(date),true)}</div>`;return}
   h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>${esc(a.name)}</h2><span class="meta">วัน${DAYS[d]}ที่ ${thaiDate(date)} · สอน <b>${periods.length}</b> คาบ</span><span class="toast" id="toast"></span></div><div class="periods">`;
   for(const e of periods){
@@ -1073,7 +1072,7 @@ function renderSwap(){
 function renderFree(){
   const week=mondayOf(S.date);
   if(!S.freeD){S.freeD=weekday(S.date)||1;S.freeP=S.freeP||1}
-  let h=`<div class="card"><div class="summary"><h2>จำนวนครูที่ว่างแต่ละคาบ</h2><span class="meta">สัปดาห์ ${shortDate(week)} – ${shortDate(addDays(week,4))} · รวมการสอนแทน/แลกคาบที่บันทึกแล้ว · ไม่รวมครูที่ลาและคาบพัก · กดตัวเลขเพื่อดูรายชื่อ</span></div>
+  let h=`<div class="card"><div class="summary"><h2>จำนวนครูที่ว่างแต่ละคาบ</h2><span class="meta">สัปดาห์ ${shortDate(week)} – ${shortDate(addDays(week,4))} · กดตัวเลขเพื่อดูรายชื่อ</span></div>
     <div class="fgrid-wrap"><table class="fgrid"><thead><tr><th class="d">วัน</th>`;
   for(let p=1;p<=8;p++)h+=`<th><b>${p}</b>${TIMES[p][0]}</th>`;
   h+='</tr></thead><tbody>';
@@ -1085,7 +1084,7 @@ function renderFree(){
   h+='</tbody></table></div></div>';
   const d=S.freeD,p=S.freeP,date=addDays(week,d-1);
   const free=freeList(date,p).sort((a,b)=>covOf(a.id)-covOf(b.id)||loadOn(a,date).total-loadOn(b,date).total);
-  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>ว่างวัน${DAYS[d]} ${shortDate(date)} คาบ ${p}</h2><span class="meta">${TIMES[p][0]}–${TIMES[p][1]} น. · <b>${free.length}</b> คน · เรียงจากครูที่สอนแทนน้อยที่สุดในภาคเรียนนี้ · ขอบเขียว = ภาระวันนี้ไม่เกิน 3 คาบ · ตัวเลขท้ายชื่อคือภาระวันนี้ · ส้ม = จำนวนคาบที่สอนแทนแล้ว</span></div><div class="freelist">`;
+  h+=`<div class="card" style="margin-top:14px"><div class="summary"><h2>ว่างวัน${DAYS[d]} ${shortDate(date)} คาบ ${p}</h2><span class="meta">${TIMES[p][0]}–${TIMES[p][1]} น. · <b>${free.length}</b> คน · ตัวเลข = คาบวันนี้ · สีส้ม = คาบที่สอนแทนแล้ว</span></div><div class="freelist">`;
   for(const dep of DEPT_ORDER){const g=free.filter(t=>t.dept===dep);if(!g.length)continue;
     h+=`<div class="dgroup"><h4 style="--h:${HUE[dep]}"><i></i>${esc(dep)} <span>${g.length} คน</span></h4><div class="chips">${g.map(t=>{const l=loadOn(t,date).total;return `<span class="chip${l<=3?' light':''}"><small>${t.id}</small>${esc(t.short)} <small>${l}</small>${covOf(t.id)?`<small class="covn" title="สอนแทนแล้ว ${covOf(t.id)} คาบ">${covOf(t.id)}</small>`:''}</span>`}).join('')}</div></div>`}
   view.innerHTML=h+'</div></div>';
@@ -1222,7 +1221,7 @@ function topStats(I){
   return {lv,cv}}
 function topHTML(I){const T3=topStats(I);if(!T3.lv.length&&!T3.cv.length)return '';
   const li=(r,main,sub)=>`<li class="r${Math.min(r.rank,3)}"><span class="rk">${r.rank}</span><span class="rn"><b>${esc(r.x.t.short)}</b><small>${sub}</small></span><span class="rv">${main}</span></li>`;
-  return `<div class="grp"><div class="grp-h"><b>3 อันดับแรก</b><span>ลาติดต่อกันหลายวันนับเป็น 1 ครั้ง · คะแนนเท่ากันได้อันดับเดียวกัน</span></div><div class="top3">
+  return `<div class="grp"><div class="grp-h"><b>3 อันดับแรก</b></div><div class="top3">
   <div class="topcol"><h4>ลาบ่อยที่สุด</h4><ol>${T3.lv.map(r=>li(r,`${r.x.times} ครั้ง`,`${r.x.days} วัน · ${r.x.periods} คาบที่กระทบ`)).join('')||'<li class="none">ไม่มี</li>'}</ol></div>
   <div class="topcol"><h4>ได้รับมอบหมายสอนแทนมากที่สุด</h4><ol>${T3.cv.map(r=>li(r,`${r.x.total} คาบ`,`สอนแทน ${r.x.sub} · ควบห้อง ${r.x.comb} คาบ · ${r.x.occ} ครั้ง`)).join('')||'<li class="none">ไม่มี</li>'}</ol></div></div></div>`}
 function renderReport0(){
@@ -1233,8 +1232,8 @@ function renderReport0(){
     monthSel=`<select id="rmonth" class="fsearch" style="max-width:220px" aria-label="เลือกเดือน">${ms.map(m=>`<option value="${m}"${m===cur?' selected':''}>${monthLabel(m)}</option>`).join('')}</select>`}
   const termEdit=S.rRange==='term'?`<span class="row-actions term-edit"><label>เริ่ม <input type="date" id="term-a" value="${term.a}"></label><label>สิ้นสุด <input type="date" id="term-b" value="${term.b}"></label></span>`:'';
   let h=`<div class="card"><div class="rfilters"><div class="segm" role="group" aria-label="ช่วงเวลา">${[['day','วัน'],['week','สัปดาห์'],['month','เดือน'],['term','ภาคเรียน'],['all','ทั้งหมด']].map(([k,l])=>`<button data-range="${k}" aria-pressed="${S.rRange===k}">${l}</button>`).join('')}</div>
-    <span class="stag dept">ในนามกลุ่มสาระ</span>${(()=>{const np=REC.filter(r=>scopeOf(r)==='personal'&&r.kind!=='leave'&&r.date>=a&&r.date<=b).length;return np?`<span class="hint">ไม่รวมการจัดส่วนตัวของครู ${np} รายการ</span>`:''})()}${monthSel}${termEdit}<span class="meta" style="font-size:15.5px;color:var(--muted)">${label}</span></div>
-    ${loginNote('รายงานนี้')}<h3 class="info-h">สารสนเทศการลาและการสอนแทน</h3>
+    <span class="rep-dl"><button class="btn primary" data-memoprint>พิมพ์ / PDF</button><button class="btn" data-memoword>Word</button></span>${monthSel}${termEdit}${monthSel?'':`<span class="meta" style="font-size:15.5px;color:var(--muted)">${label}</span>`}</div>
+    ${loginNote('รายงานนี้')}
     <div class="stats3 stats8">
       <div class="stat"><b>${tt.teachers}</b><span>ครูที่ลา (คน)</span></div>
       <div class="stat"><b>${tt.times}</b><span>การลา (ครั้ง)</span></div>
@@ -1251,12 +1250,12 @@ function renderReport0(){
       <tr class="tot"><td>รวม</td><td>${tt.teachers}</td><td>${tt.times}</td><td>${tt.days}</td><td>${tt.periods}</td><td>${tt.sub}</td><td>${tt.comb}</td><td>${tt.swap}</td><td>${tt.eng}</td></tr></tbody></table></div></div>`}}
   // leave per teacher
   const lv=Object.entries(I.leave).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||y[1].days-x[1].days||x[0].localeCompare(y[0]));
-  h+=`<div class="grp"><div class="grp-h"><b>ครูลา: ครั้ง / วัน</b><span>วันลาที่ต่อเนื่องกันนับเป็น 1 ครั้ง · ภาษาต่างประเทศก่อน</span></div>`+(lv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>กลุ่มสาระ</th><th>ครั้ง</th><th>วัน</th><th>คาบที่กระทบ</th><th>เหตุผล / ช่วงเวลา</th></tr></thead><tbody>
-    ${lv.map(([id,L])=>`<tr><td><b>${esc(byId[id].short)}</b> <span class="hint">${id}</span></td><td class="hint">${esc(byId[id].dept)}</td><td>${L.times}</td><td>${L.days}</td><td>${L.periods}</td><td class="hint">${(L.spans||[]).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการลาในช่วงนี้</p>')+`</div>`;
+  h+=`<div class="grp"><div class="grp-h"><b>ครูที่ลา</b><span>ลาติดกันนับ 1 ครั้ง</span></div>`+(lv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>ครั้ง</th><th>วัน</th><th>คาบ</th><th>ประเภท / ช่วงเวลา</th></tr></thead><tbody>
+    ${lv.map(([id,L])=>`<tr><td><b>${esc(byId[id].short)}</b></td><td>${L.times}</td><td>${L.days}</td><td>${L.periods}</td><td class="hint">${(L.spans||[]).map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการลาในช่วงนี้</p>')+`</div>`;
   // cover per teacher
   const cv=Object.entries(I.cover).filter(([,c])=>c.sub||c.comb||c.swap).sort((x,y)=>prio(byId[x[0]])-prio(byId[y[0]])||(y[1].sub+y[1].comb)-(x[1].sub+x[1].comb)||x[0].localeCompare(y[0]));
-  h+=`<div class="grp"><div class="grp-h"><b>ครูสอนแทน / ควบห้อง: ครั้ง / คาบ</b><span>1 ครั้ง = แทนครูที่ลา 1 คนใน 1 วัน · ภาษาต่างประเทศก่อน</span></div>`+(cv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>กลุ่มสาระ</th><th>สอนแทน (ครั้ง)</th><th>สอนแทน (คาบ)</th><th>ควบห้อง (ครั้ง)</th><th>ควบห้อง (คาบ)</th><th>แลกคาบ (ครั้ง)</th><th>รวมคาบ</th></tr></thead><tbody>
-    ${cv.map(([id,c])=>`<tr><td><b>${esc(byId[id].short)}</b> <span class="hint">${id}</span></td><td class="hint">${esc(byId[id].dept)}</td><td>${c.subOcc.size}</td><td>${c.sub}</td><td>${c.combOcc.size}</td><td>${c.comb}</td><td>${c.swap}</td><td><b>${c.sub+c.comb}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการสอนแทนในช่วงนี้</p>')+`</div>`;
+  h+=`<div class="grp"><div class="grp-h"><b>ครูสอนแทน / ควบห้อง</b><span>หน่วยเป็นคาบ</span></div>`+(cv.length?`<div class="rtable-wrap"><table class="rtable num"><thead><tr><th>ครู</th><th>สอนแทน</th><th>ควบห้อง</th><th>รวม</th><th>แลกคาบ (ครั้ง)</th></tr></thead><tbody>
+    ${cv.map(([id,c])=>`<tr><td><b>${esc(byId[id].short)}</b></td><td>${c.sub}</td><td>${c.comb}</td><td><b>${c.sub+c.comb}</b></td><td>${c.swap}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">ไม่มีการสอนแทนในช่วงนี้</p>')+`</div>`;
   // details
   const long=S.rRange==='term'||S.rRange==='all'||S.rRange==='month';
   let det='';
@@ -1272,13 +1271,7 @@ function renderReport0(){
     flush();
   }
   h+=long&&rows.length?`<details class="days"><summary>รายละเอียดรายวัน (${rows.length} รายการ)</summary>${det}</details>`:`<div class="grp"><div class="grp-h"><b>รายละเอียดรายวัน</b></div>${det}</div>`;
-  h+=`<div class="record docexp"><div class="record-h"><h3>บันทึกข้อความรายงานผล + รายงานสรุป</h3><div class="row-actions"><button class="btn primary" data-memoprint>พิมพ์ / บันทึก PDF</button><button class="btn" data-memoword>ดาวน์โหลด Word</button></div></div><p class="hint">ไฟล์เดียว: หน้าแรกเป็นบันทึกข้อความเสนอผู้อำนวยการ ตามด้วยสิ่งที่ส่งมาด้วย (สถิติครูลา ครูสอนแทน/ควบห้องรายคน สรุปรายเดือน รายละเอียดรายวัน) ตามช่วงเวลาที่เลือกด้านบน · ลงนาม: ผู้บันทึกจัดสอนแทน · หัวหน้ากลุ่มสาระ · ความคิดเห็นผู้ช่วยผู้อำนวยการ รองผู้อำนวยการ และผู้อำนวยการ</p>${signFormHTML()}</div>`;
-  h+=`<div class="record"><div class="record-h"><h3>ข้อความรายงาน</h3><div class="row-actions"><span class="toast" id="toast"></span><button class="btn" data-copyrep>คัดลอกรายงาน</button></div></div>
-    <textarea id="rep" aria-label="ข้อความรายงาน">${esc(reportText(a,b,label,I,long))}</textarea></div>
-    <details class="backup"><summary>สำรอง / ย้ายข้อมูลไปเครื่องอื่น (${REC.length} รายการในเครื่องนี้)</summary>
-      <p class="hint">ใช้ย้ายข้อมูลจากหน้าเดิมบน claude.ai: กด "สร้างข้อความสำรอง" ที่หน้าเดิม แล้วนำมาวางที่นี่และกด "นำเข้า" ถ้าเข้าสู่ระบบอยู่ ข้อมูลจะขึ้นข้อมูลกลางทันที</p>
-      <textarea id="bk" aria-label="ข้อมูลสำรอง"></textarea>
-      <div class="row-actions"><button class="btn ghost" data-bkout>สร้างข้อความสำรอง</button><button class="btn ghost" data-bkin>นำเข้า (รวมกับของเดิม)</button><span class="saved" id="bkmsg"></span></div></details></div>`;
+  h+=`</div>`;
   view.innerHTML=h;
   const rm=document.getElementById('rmonth');if(rm)rm.addEventListener('change',e=>{S.rMonth=e.target.value;render()});
   for(const id of ['term-a','term-b']){const el=document.getElementById(id);if(el)el.addEventListener('change',()=>{const a2=document.getElementById('term-a').value,b2=document.getElementById('term-b').value;if(a2&&b2&&a2<=b2){store.set('term-v1',{id:TERM_ID,a:a2,b:b2});render()}})}
@@ -1426,8 +1419,7 @@ function renderImg(){
     ${scopeSegHTML('imgscope',S.imgScope)}
     <select id="imgdept" class="fsearch" style="max-width:300px" aria-label="กลุ่มสาระ"><option value="">ครูทุกกลุ่มสาระ</option>${depts.map(d=>`<option value="${esc(d)}"${S.imgDept===d?' selected':''}>กลุ่มสาระ${esc(d)}</option>`).join('')}</select></div>
     ${loginNote('ภาพนี้')}
-    <p class="hint">สรุปครูทุกคนที่ลาในวันที่เลือกหรือทั้งสัปดาห์ แสดงทุกคาบสอนของครูที่ลา ว่าใครสอนแทน ควบห้อง ENG ดูแล หรือยังไม่ได้จัด เลือกกลุ่มสาระเพื่อดูเฉพาะครูในกลุ่มนั้น เปลี่ยนวันที่ได้ที่ช่องวันที่ด้านบน</p>
-    <div class="row-actions"><button class="btn" data-imgcopy>คัดลอกภาพ</button><span class="toast" id="toast"></span><span class="hint">บนมือถือ กดค้างที่ภาพเพื่อบันทึกหรือแชร์ · บนคอมพิวเตอร์ คลิกขวาที่ภาพแล้วเลือกบันทึกภาพ</span></div>
+    <div class="row-actions"><button class="btn" data-imgcopy>คัดลอกภาพ</button><span class="toast" id="toast"></span><span class="hint">มือถือ: กดค้างที่ภาพเพื่อบันทึก/แชร์</span></div>
     <div class="imgbox"><img id="sumimg" alt="ภาพสรุปการสอนแทนและควบห้อง"></div></div>`;
   view.innerHTML=h;
   document.getElementById('imgdept').addEventListener('change',e=>{S.imgDept=e.target.value;persist();render()});
@@ -1490,7 +1482,7 @@ function renderAdmin(){
   if(!AD.term){view.innerHTML='<div class="card empty"><b>กำลังเปิดภาคเรียน…</b></div>';return}
   const can=adCanSave();
   let h=`<div class="card"><div class="summary"><h2>จัดการตารางสอน ตารางเรียน และตารางการใช้ห้อง</h2>
-    <span class="meta">ตารางเรียนของแต่ละชั้นและตารางการใช้ห้อง สร้างจากตารางสอนของครูโดยอัตโนมัติ ใช้หน้านี้เตรียมข้อมูลภาคเรียนใหม่ในปีต่อ ๆ ไป</span></div>
+    <span class="meta">ตารางเรียนและตารางห้องสร้างจากตารางสอนให้อัตโนมัติ</span></div>
     ${can?'':`<div class="alert"><b>ดูได้อย่างเดียว</b><span>เข้าสู่ระบบด้วยบัญชีผู้ดูแลเพื่อแก้ไขและบันทึกตาราง ส่วนการดาวน์โหลดไฟล์ทำได้ทุกคน <button class="linkbtn strong" data-login>เข้าสู่ระบบ</button></span></div>`}
     ${AD.msg?`<div class="alert"><span>${esc(AD.msg)}</span></div>`:''}
     <div class="ad-terms">
@@ -1549,7 +1541,7 @@ function renderAdmin(){
       </form>`}
     h+=`</div>`;
   }
-  view.innerHTML=integrityHTML()+h;
+  view.innerHTML=integrityHTML()+settingsHTML()+h;
   const g=id=>document.getElementById(id);
   g('ad-term').addEventListener('change',e=>{if(AD.dirty&&!confirmLeave())return render();adOpenTerm(e.target.value)});
   for(const [id,k] of [['ad-label','label'],['ad-a','a'],['ad-b','b']])g(id).addEventListener('change',e=>{AD.term[k]=e.target.value;AD.dirty=true;renderAdminBar()});
@@ -1692,7 +1684,7 @@ function render(){
   const sr=document.getElementById('scoperow');if(sr){sr.hidden=!(S.tab==='sub'||S.tab==='swap');
     const SC=curScope();sr.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===SC));
     let ed=false;try{ed=cloud.editor}catch(_){}
-    document.getElementById('scopehint').textContent=SC==='personal'?'ครูใช้วางแผนสอนแทนเอง · ไม่นับในรายงานและสถิติของกลุ่มสาระ'+(ed?'':' · บันทึกในเครื่องนี้'):'ผู้จัดตารางสอนแทนของกลุ่มสาระ · นับในรายงาน สถิติ และลำดับการสอนแทน'+(ed?'':' · ต้องเข้าสู่ระบบจึงจะบันทึกเข้าข้อมูลกลาง')}
+    document.getElementById('scopehint').textContent=SC==='personal'?'ใช้วางแผนเอง ไม่นับในรายงาน':(ed?'นับในรายงานของกลุ่มสาระ':'ต้องเข้าสู่ระบบจึงจะบันทึกเข้าข้อมูลกลาง')}
   ({sub:renderSub,swap:renderSwap,free:renderFree,tt:renderTT,img:renderImg,report:renderReport,admin:renderAdmin})[S.tab]();
   renderSaveBar();
 }
@@ -2152,8 +2144,14 @@ function integrityHTML(){
   ${L.length?`<div class="alert"><span>พบ ${L.length} รายการ · แก้อัตโนมัติได้ ${c.fix} · ควรตรวจ ${c.warn} · ข้อมูล ${c.info}</span>${c.fix?'<button class="btn primary" data-intfix>แก้รายการที่แก้อัตโนมัติได้</button>':''}</div>
   <ul class="intlist">${L.slice(0,60).map(x=>`<li>${tag[x.lvl]} ${esc(x.msg)}</li>`).join('')}</ul>${L.length>60?`<p class="hint">แสดง 60 จาก ${L.length} รายการ</p>`:''}`
   :'<div class="alert ok"><b>ข้อมูลถูกต้อง</b><span>ไม่พบรายการซ้ำ รายการลาครบ ประเภทการลาตรงกัน และผู้สอนแทนไม่ได้ลาในคาบที่ได้รับมอบหมาย</span></div>'}
-  <p class="hint">การแก้อัตโนมัติ: สร้างรายการลาเต็มวันให้การสอนแทนที่ไม่มีรายการลา · ใช้ประเภทการลาจากรายการลาเป็นหลัก · ถ้าคาบเดียวกันมีผู้สอนแทนซ้ำ เก็บรายการล่าสุด แล้วกดบันทึกด้านล่าง</p></div>`}
+  </div>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-intfix]')){const n=integrityFix();flash2(`แก้ ${n} รายการแล้ว กดบันทึกเพื่อส่งขึ้นข้อมูลกลาง`);render()}});
+
+function settingsHTML(){return `<div class="card"><div class="summary"><h2>รายงานและข้อมูลสำรอง</h2></div>
+  ${signFormHTML()}
+  <details class="backup"><summary>สำรองข้อมูล / ย้ายข้อมูลไปเครื่องอื่น (${REC.length} รายการ)</summary>
+    <textarea id="bk" aria-label="ข้อมูลสำรอง"></textarea>
+    <div class="row-actions"><button class="btn ghost" data-bkout>สร้างข้อความสำรอง</button><button class="btn ghost" data-bkin>นำเข้า (รวมกับของเดิม)</button><span class="saved" id="bkmsg"></span></div></details></div>`}
 </script>
 
 </body>
