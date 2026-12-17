@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<title>แบบสำรวจผู้ร่วมเดินทางทัศนศึกษาคุนหมิง · โรงเรียนวรราชาทินัดดามาตุวิทยา</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#b4232a;--bg:#faf7f2;--line:#ddd}
+*{box-sizing:border-box}body{margin:0;font-family:Sarabun,sans-serif;background:var(--bg);color:#222;font-size:17px}
+.wrap{max-width:720px;margin:auto;padding:16px}
+header{background:var(--c);color:#fff;padding:18px 16px;border-radius:12px}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.95}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--c)}
+label.q{display:block;font-weight:600;margin:14px 0 6px}
+.req::after{content:" *";color:var(--c)}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{border:1px solid #bbb;border-radius:20px;padding:6px 12px;cursor:pointer;background:#fff}
+.opt input{margin-right:6px}
+.note{background:#fff7e6;border-left:4px solid #e0a100;padding:10px 12px;border-radius:6px;font-size:15px}
+button{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+button:disabled{opacity:.5}
+.hide{display:none}.err{color:var(--c);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{background:#f3eee6}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--c)}.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>แบบสำรวจผู้ร่วมเดินทางทัศนศึกษา ณ นครคุนหมิง</h1>
+  <p>โรงเรียนวรราชาทินัดดามาตุวิทยา · สำหรับนักเรียนและครูที่ประสงค์ร่วมเดินทางโดย<b>ออกค่าใช้จ่ายเอง</b> · 3 วัน 2 คืน · มีนาคม–เมษายน 2570</p>
+</header>
+
+<div id="formView">
+<div class="card note">
+  <b>ข้อควรทราบ</b><br>
+  1. ผู้ร่วมเดินทางกลุ่มนี้ออกค่าใช้จ่ายเองทั้งหมด ไม่ใช้งบประมาณโรงเรียน<br>
+  2. ค่าใช้จ่ายต่อคน: <b id="priceTxt">รอใบเสนอราคา จะแจ้งอีกครั้ง</b> (รวมตั๋วเครื่องบิน ที่พัก 2 คืน อาหารตามกำหนดการ รถ ค่าเข้าชม ประกันภัย ไม่รวมค่าหนังสือเดินทาง ค่าทิป อาหารบางมื้อ และค่าใช้จ่ายส่วนตัว)<br>
+  3. การตอบแบบสำรวจ<b>ยังไม่ใช่การสมัครหรือการชำระเงิน</b> โรงเรียนจะแจ้งราคาจริงและเงื่อนไขอีกครั้ง<br>
+  4. ปิดรับคำตอบ <span id="deadTxt">ตามที่โรงเรียนแจ้ง</span>
+</div>
+
+<div class="card">
+  <h2>ข้อมูลผู้ตอบ</h2>
+  <label class="q req">ผู้ตอบเป็น</label>
+  <div class="opt" data-n="type">
+    <label><input type="radio" name="type" value="นักเรียน">นักเรียน (ผู้ปกครองกรอกร่วมกับนักเรียน)</label>
+    <label><input type="radio" name="type" value="ครู/บุคลากร">ครู/บุคลากร</label>
+  </div>
+  <label class="q req">ชื่อ–สกุล (ภาษาไทย)</label><input type="text" id="name" maxlength="100">
+  <label class="q">ชื่อ–สกุล ภาษาอังกฤษ (ตามหนังสือเดินทาง ถ้ามี)</label><input type="text" id="en" maxlength="100">
+  <label class="q req" id="posL">ชั้น/ห้อง</label><input type="text" id="pos" maxlength="60" placeholder="เช่น ม.2/3">
+  <label class="q">เพศ</label>
+  <div class="opt"><label><input type="radio" name="sex" value="ชาย">ชาย</label><label><input type="radio" name="sex" value="หญิง">หญิง</label></div>
+</div>
+
+<div class="card">
+  <h2>ความประสงค์และค่าใช้จ่าย</h2>
+  <label class="q req">ความประสงค์</label>
+  <div class="opt">
+    <label><input type="radio" name="want" value="ประสงค์ร่วมเดินทาง">ประสงค์ร่วมเดินทาง (ออกค่าใช้จ่ายเอง)</label>
+    <label><input type="radio" name="want" value="สนใจ รอทราบราคาจริง">สนใจ ขอทราบราคาจริงก่อน</label>
+    <label><input type="radio" name="want" value="ไม่ประสงค์">ไม่ประสงค์</label>
+  </div>
+  <div id="goBlock">
+  <label class="q">ช่วงราคาที่รับได้ต่อคน</label>
+  <div class="opt">
+    <label><input type="radio" name="price" value="ไม่เกิน 10,000">ไม่เกิน 10,000 บาท</label>
+    <label><input type="radio" name="price" value="10,001–15,000">10,001–15,000</label>
+    <label><input type="radio" name="price" value="15,001–20,000">15,001–20,000</label>
+    <label><input type="radio" name="price" value="มากกว่า 20,000">มากกว่า 20,000</label>
+  </div>
+  <label class="q">วิธีชำระที่สะดวก</label>
+  <div class="opt"><label><input type="radio" name="pay" value="ครั้งเดียว">ชำระครั้งเดียว</label><label><input type="radio" name="pay" value="2 งวด">แบ่ง 2 งวด (มัดจำ + ก่อนเดินทาง)</label></div>
+  <label class="q">หนังสือเดินทาง (ต้องมีอายุเหลือไม่น้อยกว่า 6 เดือนนับจากวันเดินทาง)</label>
+  <div class="opt">
+    <label><input type="radio" name="pp" value="มีแล้ว อายุเหลือพอ">มีแล้ว อายุเหลือพอ</label>
+    <label><input type="radio" name="pp" value="มี แต่หมด/ใกล้หมดอายุ">มี แต่หมด/ใกล้หมดอายุ</label>
+    <label><input type="radio" name="pp" value="ยังไม่มี">ยังไม่มี</label>
+  </div>
+  <label class="q">ช่วงมี.ค.–เม.ย. 2570 มีวันที่ติดภารกิจหรือไม่ (ระบุวัน ถ้าไม่มีเว้นว่าง)</label><input type="text" id="busy" maxlength="200">
+  <label class="q">อาหาร</label>
+  <div class="opt"><label><input type="radio" name="food" value="ทั่วไป">ทั่วไป</label><label><input type="radio" name="food" value="ฮาลาล">ฮาลาล</label><label><input type="radio" name="food" value="มังสวิรัติ">มังสวิรัติ</label><label><input type="radio" name="food" value="อื่น ๆ">อื่น ๆ</label></div>
+  <label class="q">มีโรคประจำตัวหรือแพ้อาหาร/ยาที่ครูควรทราบหรือไม่ (รายละเอียดจะขอเป็นเอกสารภายหลัง)</label>
+  <div class="opt"><label><input type="radio" name="health" value="ไม่มี">ไม่มี</label><label><input type="radio" name="health" value="มี">มี</label></div>
+  </div>
+</div>
+
+<div class="card" id="stuCard">
+  <h2>ผู้ปกครอง (สำหรับนักเรียน)</h2>
+  <label class="q req">ชื่อ–สกุลผู้ปกครอง</label><input type="text" id="parent" maxlength="100">
+  <label class="q req">เบอร์โทรศัพท์ผู้ปกครอง</label><input type="tel" id="tel" maxlength="30">
+  <label class="q req">ความยินยอม</label>
+  <div class="opt"><label><input type="checkbox" id="consent">ข้าพเจ้าเป็นผู้ปกครองของนักเรียน รับทราบข้อมูลข้างต้น และยินยอมให้โรงเรียนเก็บข้อมูลในแบบสำรวจนี้เพื่อวางแผนการเดินทางเท่านั้น (ยังไม่ใช่การอนุญาตให้เดินทาง)</label></div>
+</div>
+
+<div class="card hide" id="tCard">
+  <h2>สำหรับครู/บุคลากร</h2>
+  <label class="q req">เบอร์โทรศัพท์</label><input type="tel" id="ttel" maxlength="30">
+  <label class="q">สถานะการเดินทาง</label>
+  <div class="opt">
+    <label><input type="radio" name="tstatus" value="เดินทางส่วนตัว (ใช้วันลา)">เดินทางส่วนตัว (ใช้วันลา)</label>
+    <label><input type="radio" name="tstatus" value="ยินดีช่วยดูแลนักเรียนหากได้รับแต่งตั้ง">ยินดีช่วยดูแลนักเรียนหากได้รับแต่งตั้ง</label>
+  </div>
+  <label class="q">ผู้ติดตาม (จำนวน/ความสัมพันธ์ ถ้าไม่มีเว้นว่าง)</label><input type="text" id="comp" maxlength="200">
+  <label class="q">ทักษะที่เป็นประโยชน์</label>
+  <div class="opt" id="skills">
+    <label><input type="checkbox" value="ปฐมพยาบาล/CPR">ปฐมพยาบาล/CPR</label>
+    <label><input type="checkbox" value="ภาษาอังกฤษ">ภาษาอังกฤษ</label>
+    <label><input type="checkbox" value="ภาษาจีน">ภาษาจีน</label>
+    <label><input type="checkbox" value="เคยพานักเรียนไปต่างประเทศ/ค้างคืน">เคยพานักเรียนไปต่างประเทศ/ค้างคืน</label>
+  </div>
+</div>
+
+<div class="card">
+  <label class="q">ข้อสงสัยหรือข้อเสนอแนะ</label><textarea id="note" rows="3" maxlength="1000"></textarea>
+  <p id="err" class="err"></p>
+  <button id="send">ส่งแบบสำรวจ</button>
+</div>
+</div>
+
+<div id="doneView" class="card hide">
+  <h2>ส่งแบบสำรวจเรียบร้อยแล้ว ขอบคุณค่ะ/ครับ</h2>
+  <p>โรงเรียนจะแจ้งราคาจริงและขั้นตอนต่อไปให้ทราบอีกครั้ง</p>
+  <button onclick="location.reload()">ตอบอีกครั้ง (ผู้ตอบคนถัดไป)</button>
+</div>
+
+<div id="loginView" class="card hide">
+  <h2>หน้าสรุปผล (สำหรับผู้รับผิดชอบ)</h2>
+  <label class="q">รหัสผู้ดูแล</label><input type="text" id="pw" autocomplete="off">
+  <p id="lerr" class="err"></p><button id="login">เข้าสู่หน้าสรุปผล</button>
+</div>
+<div id="sumView" class="hide">
+  <div class="card"><h2>สรุปผลแบบสำรวจ</h2>
+    <div class="stat" id="stat"></div>
+    <p><button id="csv" style="width:auto">ดาวน์โหลด CSV</button></p>
+    <div id="bands"></div>
+  </div>
+  <div class="card scroll"><table id="tbl"></table></div>
+</div>
+<p style="text-align:center;font-size:13px;opacity:.6"><a href="?admin" style="color:inherit">สำหรับผู้รับผิดชอบ</a></p>
+</div>
+
+<script>
+const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(); if(!r.ok){let m='ส่งไม่สำเร็จ กรุณาลองใหม่';try{m=JSON.parse(t).message||m}catch(e){} throw new Error(m)} return t?JSON.parse(t):null}
+const $ = id => document.getElementById(id);
+const rv = n => (document.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+function upd(){
+  const t = rv('type'), w = rv('want');
+  $('stuCard').classList.toggle('hide', t !== 'นักเรียน');
+  $('tCard').classList.toggle('hide', t !== 'ครู/บุคลากร');
+  $('posL').textContent = t === 'ครู/บุคลากร' ? 'ตำแหน่ง/กลุ่มสาระ' : 'ชั้น/ห้อง';
+  $('goBlock').classList.toggle('hide', w === 'ไม่ประสงค์');
+}
+document.addEventListener('change', upd); upd();
+$('send').onclick = () => {
+  const t = rv('type'), w = rv('want');
+  const d = { type:t, name:$('name').value.trim(), en:$('en').value.trim(), pos:$('pos').value.trim(), sex:rv('sex'),
+    want:w, price:rv('price'), pay:rv('pay'), pp:rv('pp'), busy:$('busy').value.trim(), food:rv('food'), health:rv('health'),
+    note:$('note').value.trim() };
+  if (t === 'นักเรียน') { d.parent=$('parent').value.trim(); d.tel=$('tel').value.trim(); d.consent=$('consent').checked?'ยินยอม':''; }
+  else { d.tel=$('ttel').value.trim(); d.tstatus=rv('tstatus'); d.comp=$('comp').value.trim();
+    d.skills=[...document.querySelectorAll('#skills input:checked')].map(x=>x.value).join(', '); }
+  let e = '';
+  if (!t) e='กรุณาเลือกว่าผู้ตอบเป็นนักเรียนหรือครู';
+  else if (!d.name || !d.pos) e='กรุณากรอกชื่อและชั้น/ตำแหน่ง';
+  else if (!w) e='กรุณาเลือกความประสงค์';
+  else if (!d.tel) e='กรุณากรอกเบอร์โทรศัพท์';
+  else if (t==='นักเรียน' && (!d.parent || (w!=='ไม่ประสงค์' && !d.consent))) e='กรุณากรอกชื่อผู้ปกครองและทำเครื่องหมายยินยอม';
+  $('err').textContent = e; if (e) return;
+  $('send').disabled = true; $('send').textContent = 'กำลังส่ง...';
+  rpc('ks_submit',{d}).then(()=>{ $('formView').classList.add('hide'); $('doneView').classList.remove('hide'); scrollTo(0,0); })
+    .catch(x=>{ $('err').textContent = x.message; $('send').disabled=false; $('send').textContent='ส่งแบบสำรวจ'; });
+};
+const FIELDS=[['at','เวลา'],['type','ประเภท'],['name','ชื่อ-สกุล'],['en','ชื่ออังกฤษ'],['pos','ชั้น/ตำแหน่ง'],['sex','เพศ'],['want','ความประสงค์'],['price','ราคาที่รับได้'],['pay','วิธีชำระ'],['pp','หนังสือเดินทาง'],['busy','วันที่ติดภารกิจ'],['food','อาหาร'],['health','มีข้อจำกัดสุขภาพ/แพ้อาหาร'],['parent','ผู้ปกครอง'],['tel','โทรศัพท์'],['consent','ผู้ปกครองยินยอม'],['tstatus','สถานะครู'],['comp','ผู้ติดตาม'],['skills','ทักษะ'],['note','หมายเหตุ']];
+function showSum(list){
+  const H=FIELDS.map(f=>f[1]), R=list.map(o=>FIELDS.map(f=>f[0]==='at'?new Date(o.at).toLocaleString('th-TH'):(o[f[0]]||'')));
+  $('formView').classList.add('hide'); $('loginView').classList.add('hide'); $('sumView').classList.remove('hide');
+
+    const i=n=>H.indexOf(n);
+    const c=(f)=>R.filter(f).length, st=x=>x[i('ประเภท')]==='นักเรียน';
+    const go=x=>x[i('ความประสงค์')]==='ประสงค์ร่วมเดินทาง', may=x=>x[i('ความประสงค์')]==='สนใจ รอทราบราคาจริง';
+    $('stat').innerHTML = [['ตอบทั้งหมด',R.length],['นักเรียนประสงค์ไป',c(x=>st(x)&&go(x))],['ครูประสงค์ไป',c(x=>!st(x)&&go(x))],
+      ['สนใจ รอราคา',c(may)],['ไม่ประสงค์',c(x=>x[i('ความประสงค์')]==='ไม่ประสงค์')],['ยังไม่มีพาสปอร์ตพร้อม',c(x=>(go(x)||may(x))&&x[i('หนังสือเดินทาง')]&&x[i('หนังสือเดินทาง')]!=='มีแล้ว อายุเหลือพอ')]]
+      .map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
+    const bands=['ไม่เกิน 10,000','10,001–15,000','15,001–20,000','มากกว่า 20,000'];
+    $('bands').innerHTML='<b>ราคาที่รับได้ (เฉพาะผู้ประสงค์ไป/สนใจ):</b> '+bands.map(b=>b+' = '+c(x=>(go(x)||may(x))&&x[i('ราคาที่รับได้')]===b)+' คน').join(' · ');
+    const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+    $('tbl').innerHTML='<tr>'+H.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+R.map(x=>'<tr>'+x.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+    $('csv').onclick=()=>{ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+      const b=new Blob(['\ufeff'+[H].concat(R).map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='survey-kunming.csv'; a.click(); };
+  }
+if (location.search.includes('admin')) {
+  $('formView').classList.add('hide'); $('loginView').classList.remove('hide');
+  const go=()=>{ const p=$('pw').value.trim(); $('lerr').textContent='';
+    rpc('ks_get_all',{p}).then(l=>{ sessionStorage.setItem('ksp',p); showSum(l||[]) }).catch(x=>$('lerr').textContent=x.message) };
+  $('login').onclick=go; $('pw').onkeydown=e=>{ if(e.key==='Enter') go() };
+  const s=sessionStorage.getItem('ksp'); if(s){ $('pw').value=s; go() }
+}
+</script>
+</body>
+</html>
