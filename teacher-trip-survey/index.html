@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<title>แบบสำรวจครูที่ประสงค์ร่วมเดินทางทัศนศึกษาต่างประเทศ · โรงเรียนวรราชาทินัดดามาตุวิทยา</title>
+<title>แบบสำรวจข้อมูลครูผู้ร่วมเดินทางทัศนศึกษาต่างประเทศ · โรงเรียนวรราชาทินัดดามาตุวิทยา</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -26,7 +26,8 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:10px;border:
 .pdpa{font-size:14px;background:#f4f4f8;border-radius:8px;padding:10px 12px}
 button{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
 button:disabled{opacity:.5}
-.hide{display:none}.err{color:#c0392b;font-weight:600}
+.hide{display:none}
+.steps{display:flex;gap:6px;margin:14px 0 0}.steps span{flex:1;text-align:center;padding:8px;border-radius:8px;background:#e6dced;color:#555;font-weight:600}.steps span.on{background:var(--c);color:#fff}.err{color:#c0392b;font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
 th{background:#f1e8f7}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--c)}.scroll{overflow-x:auto}
@@ -37,22 +38,22 @@ th{background:#f1e8f7}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
 <body>
 <div class="wrap">
 <header>
-  <h1>แบบสำรวจครูที่ประสงค์ร่วมเดินทางทัศนศึกษาต่างประเทศ</h1>
+  <h1>แบบสำรวจข้อมูลครูผู้ร่วมเดินทางทัศนศึกษาต่างประเทศ</h1>
   <p>โรงเรียนวรราชาทินัดดามาตุวิทยา · โครงการพานักเรียนผู้ได้รับรางวัล Spelling Bee ทัศนศึกษาต่างประเทศ (สาธารณรัฐประชาชนจีน) · ช่วงมีนาคม–เมษายน 2570</p>
 </header>
 
 <div id="formView">
+<div class="steps"><span id="st1" class="on">1 ข้อมูลผู้เดินทาง</span><span id="st2">2 ข้อมูลที่จำเป็น</span></div>
+<div id="page1">
 <div class="card note">
-  <b>ข้อควรทราบ</b><br>
-  1. แบบสำรวจนี้ใช้เพื่อ<b>รวบรวมรายชื่อครูที่ประสงค์ร่วมเดินทาง</b> ประกอบการวางแผนจำนวนผู้เดินทาง ครูผู้ควบคุมนักเรียน และค่าใช้จ่าย<br>
-  2. จำนวนผู้เดินทาง เมือง และกำหนดการ<b>ยังไม่ได้ข้อยุติ</b> การตอบแบบสำรวจ<b>ยังไม่ใช่การยืนยันสิทธิ์เดินทาง</b> และยังไม่มีการเก็บเงิน<br>
-  3. ครูผู้ควบคุมนักเรียนจะพิจารณาแต่งตั้งตามจำนวนนักเรียนและความเหมาะสม ผู้เดินทางเกินโควตาอาจต้องออกค่าใช้จ่ายเอง<br>
-  4. ค่าใช้จ่ายโดยประมาณจากโปรแกรมตัวอย่างในตลาด ประมาณ 10,000–13,000 บาทต่อคน (ยังไม่รวมค่าทิปและค่าใช้จ่ายส่วนตัว) ราคาจริงจะแจ้งอีกครั้ง<br>
-  5. ไม่ต้องกรอกเลขหนังสือเดินทาง เลขบัตรประชาชน หรือรายละเอียดโรคประจำตัวในแบบสำรวจนี้
+  <b>สำหรับครูที่ประสงค์ร่วมเดินทาง</b><br>
+  1. ให้เฉพาะครูและบุคลากรที่<b>ประสงค์ร่วมเดินทาง</b>กรอกแบบสำรวจนี้<br>
+  2. ข้อมูลใช้สำหรับจองตั๋วเครื่องบิน ที่พัก อาหาร ประกันภัย และดูแลความปลอดภัยระหว่างเดินทาง<br>
+  3. จำนวนผู้เดินทางและกำหนดการจะแจ้งให้ทราบอีกครั้ง<br>
+  4. ไม่ต้องกรอกเลขหนังสือเดินทางหรือเลขบัตรประชาชน
 </div>
-
 <div class="card">
-  <h2>ส่วนที่ 1 ข้อมูลผู้ตอบ</h2>
+  <h2>ส่วนที่ 1 ข้อมูลผู้เดินทาง</h2>
   <label class="q req">ชื่อ–สกุล (ภาษาไทย)</label><input type="text" id="name" maxlength="100">
   <label class="q">ชื่อ–สกุล ภาษาอังกฤษ (ตามหนังสือเดินทาง ถ้ามี)</label><input type="text" id="en" maxlength="100">
   <label class="q req">ตำแหน่ง</label>
@@ -62,103 +63,59 @@ th{background:#f1e8f7}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
   <label class="q req">เพศ <span class="hint">(ใช้จัดห้องพัก)</span></label>
   <div class="opt"><label><input type="radio" name="sex" value="ชาย">ชาย</label><label><input type="radio" name="sex" value="หญิง">หญิง</label></div>
   <label class="q req">เบอร์โทรศัพท์</label><input type="tel" id="tel" maxlength="30" placeholder="0XX-XXX-XXXX">
+  <p id="err1" class="err"></p>
+  <button id="next">ถัดไป ›</button>
+</div>
 </div>
 
+<div id="page2" class="hide">
 <div class="card">
-  <h2>ส่วนที่ 2 ความประสงค์ร่วมเดินทาง</h2>
-  <label class="q req">ความประสงค์</label>
-  <div class="opt">
-    <label><input type="radio" name="want" value="ประสงค์ร่วมเดินทาง">ประสงค์ร่วมเดินทาง</label>
-    <label><input type="radio" name="want" value="สนใจ ขอทราบรายละเอียดก่อน">สนใจ ขอทราบรายละเอียด/ราคาก่อน</label>
-    <label><input type="radio" name="want" value="ไม่ประสงค์">ไม่ประสงค์ร่วมเดินทาง</label>
-  </div>
-  <div id="goBlock">
-  <label class="q req">บทบาทที่ประสงค์</label>
-  <div class="opt">
-    <label><input type="radio" name="role" value="ครูผู้ควบคุมนักเรียน (หากได้รับแต่งตั้ง)">ครูผู้ควบคุมดูแลนักเรียน (หากได้รับแต่งตั้ง)</label>
-    <label><input type="radio" name="role" value="ผู้ร่วมเดินทาง">ผู้ร่วมเดินทาง</label>
-    <label><input type="radio" name="role" value="ได้ทั้งสองแบบ">ได้ทั้งสองแบบ</label>
-  </div>
-  <label class="q req">ค่าใช้จ่าย</label>
-  <div class="hint">กรณีจำนวนครูเกินโควตาที่ได้รับการสนับสนุน</div>
-  <div class="opt">
-    <label><input type="radio" name="pay" value="ยินดีออกค่าใช้จ่ายเองทั้งหมด">ยินดีออกค่าใช้จ่ายเองทั้งหมด</label>
-    <label><input type="radio" name="pay" value="ยินดีออกค่าใช้จ่ายเองบางส่วน">ยินดีออกเองบางส่วน</label>
-    <label><input type="radio" name="pay" value="เดินทางเฉพาะกรณีไม่ต้องออกค่าใช้จ่าย">เดินทางเฉพาะกรณีไม่ต้องออกค่าใช้จ่าย</label>
-  </div>
-  <div id="priceBlock">
-  <label class="q">ค่าใช้จ่ายที่รับได้ต่อคน (กรณีออกเอง)</label>
-  <div class="opt">
-    <label><input type="radio" name="price" value="ไม่เกิน 10,000">ไม่เกิน 10,000 บาท</label>
-    <label><input type="radio" name="price" value="10,001–12,000">10,001–12,000</label>
-    <label><input type="radio" name="price" value="12,001–15,000">12,001–15,000</label>
-    <label><input type="radio" name="price" value="มากกว่า 15,000">มากกว่า 15,000</label>
-  </div>
-  </div>
-  </div>
-</div>
-
-<div class="card" id="detCard">
-  <h2>ส่วนที่ 3 ความพร้อมในการเดินทาง</h2>
-  <label class="q req">หนังสือเดินทาง (Passport)</label>
+  <h2>ส่วนที่ 2 ข้อมูลที่จำเป็นสำหรับการเดินทาง</h2>
+  <p class="hint" id="who"></p>
+  <label class="q req">1. หนังสือเดินทาง (Passport)</label>
   <div class="hint">ต้องมีอายุเหลือไม่น้อยกว่า 6 เดือนนับจากวันเดินทาง</div>
   <div class="opt">
-    <label><input type="radio" name="pp" value="มีแล้ว">มีแล้ว</label>
-    <label><input type="radio" name="pp" value="มี แต่หมดอายุแล้ว">มี แต่หมดอายุแล้ว</label>
-    <label><input type="radio" name="pp" value="ยังไม่มี">ยังไม่มี</label>
+    <label><input type="radio" name="pp" value="มี">มี</label>
+    <label><input type="radio" name="pp" value="ไม่มี">ไม่มี</label>
   </div>
   <div id="expBlock" class="hide">
-    <label class="q">หนังสือเดินทางหมดอายุ (เดือน/ปี พ.ศ.)</label>
+    <label class="q">วันหมดอายุหนังสือเดินทาง (เดือน/ปี พ.ศ.)</label>
     <div class="row"><select id="expM"><option value="">เดือน</option></select><select id="expY"><option value="">ปี พ.ศ.</option></select></div>
   </div>
-  <label class="q req">ช่วงเวลาที่สะดวกเดินทาง (เลือกได้มากกว่า 1)</label>
-  <div class="opt" id="win">
-    <label><input type="checkbox" value="15–21 มี.ค. 70">15–21 มี.ค. 2570</label>
-    <label><input type="checkbox" value="22–28 มี.ค. 70">22–28 มี.ค. 2570</label>
-    <label><input type="checkbox" value="29 มี.ค.–4 เม.ย. 70">29 มี.ค.–4 เม.ย. 2570</label>
-    <label><input type="checkbox" value="18–30 เม.ย. 70 (หลังสงกรานต์)">18–30 เม.ย. 2570 (หลังสงกรานต์)</label>
-    <label><input type="checkbox" value="ได้ทุกช่วง">ได้ทุกช่วง</label>
-  </div>
-  <label class="q">ระยะเวลาที่สะดวก</label>
-  <div class="opt">
-    <label><input type="radio" name="len" value="3 วัน 2 คืน">3 วัน 2 คืน</label>
-    <label><input type="radio" name="len" value="4 วัน 3 คืน">4 วัน 3 คืน</label>
-    <label><input type="radio" name="len" value="ได้ทั้งสองแบบ">ได้ทั้งสองแบบ</label>
-  </div>
-  <label class="q">วันที่ติดภารกิจในช่วงดังกล่าว (ถ้าไม่มีเว้นว่าง)</label><input type="text" id="busy" maxlength="200" placeholder="เช่น 20 มี.ค. ประชุม / คุมสอบ">
-  <label class="q">อาหาร</label>
-  <div class="opt"><label><input type="radio" name="food" value="ทั่วไป">ทั่วไป</label><label><input type="radio" name="food" value="ฮาลาล">ฮาลาล</label><label><input type="radio" name="food" value="มังสวิรัติ/เจ">มังสวิรัติ/เจ</label><label><input type="radio" name="food" value="ไม่ทานเนื้อวัว">ไม่ทานเนื้อวัว</label><label><input type="radio" name="food" value="อื่น ๆ">อื่น ๆ</label></div>
-  <label class="q">มีข้อจำกัดด้านสุขภาพหรือการแพ้อาหาร/ยาที่ผู้จัดควรทราบหรือไม่</label>
-  <div class="hint">ตอบเพียง มี/ไม่มี รายละเอียดจะขอเป็นเอกสารเฉพาะผู้ที่เดินทางภายหลัง</div>
-  <div class="opt"><label><input type="radio" name="health" value="ไม่มี">ไม่มี</label><label><input type="radio" name="health" value="มี">มี</label></div>
-  <label class="q">ทักษะ/ประสบการณ์ที่เป็นประโยชน์ต่อการดูแลนักเรียน</label>
-  <div class="opt" id="skills">
-    <label><input type="checkbox" value="ปฐมพยาบาล/CPR">ปฐมพยาบาล/CPR</label>
-    <label><input type="checkbox" value="ภาษาอังกฤษ">ภาษาอังกฤษ</label>
-    <label><input type="checkbox" value="ภาษาจีน">ภาษาจีน</label>
-    <label><input type="checkbox" value="ถ่ายภาพ/สื่อประชาสัมพันธ์">ถ่ายภาพ/สื่อประชาสัมพันธ์</label>
-    <label><input type="checkbox" value="การเงิน/เอกสาร">การเงิน/เอกสาร</label>
-  </div>
-  <label class="q">ประสบการณ์พานักเรียนไปต่างประเทศ</label>
-  <div class="opt"><label><input type="radio" name="exp" value="เคย">เคย</label><label><input type="radio" name="exp" value="ไม่เคย">ไม่เคย</label></div>
-</div>
+  <div id="ppNo" class="note hide" style="margin-top:8px">กรุณาดำเนินการทำหนังสือเดินทางโดยเร็ว (ใช้เวลาประมาณ 1–2 สัปดาห์)</div>
 
-<div class="card">
-  <label class="q">ข้อสงสัยหรือข้อเสนอแนะ</label><textarea id="note" rows="3" maxlength="1000"></textarea>
+  <label class="q req">2. อาหาร</label>
+  <div class="opt"><label><input type="radio" name="food" value="ทั่วไป">ทั่วไป</label><label><input type="radio" name="food" value="ฮาลาล">ฮาลาล</label><label><input type="radio" name="food" value="มังสวิรัติ/เจ">มังสวิรัติ/เจ</label><label><input type="radio" name="food" value="ไม่ทานเนื้อวัว">ไม่ทานเนื้อวัว</label><label><input type="radio" name="food" value="อื่น ๆ">อื่น ๆ</label></div>
+  <label class="q">อาหารที่แพ้หรือไม่รับประทาน (ถ้ามี)</label><input type="text" id="foodx" maxlength="300" placeholder="เช่น แพ้กุ้ง ไม่ทานเผ็ด">
+
+  <label class="q req">3. โรคประจำตัว/การแพ้ยา</label>
+  <div class="opt"><label><input type="radio" name="dis" value="ไม่มี">ไม่มี</label><label><input type="radio" name="dis" value="มี">มี</label></div>
+  <div id="disBlock" class="hide">
+    <label class="q req">โปรดระบุโรคประจำตัว ยาที่ใช้ประจำ หรือยาที่แพ้</label>
+    <textarea id="disx" rows="2" maxlength="500"></textarea>
+  </div>
+
+  <label class="q req">4. ค่าใช้จ่าย</label>
+  <div class="pdpa"><div class="opt"><label><input type="checkbox" id="ack">ข้าพเจ้ารับทราบว่าการเดินทางครั้งนี้มีค่าใช้จ่าย และครูผู้ร่วมเดินทาง<b>ต้องออกค่าใช้จ่ายเองทั้งหมด</b> ตามอัตราที่โรงเรียนจะแจ้งให้ทราบ</label></div></div>
+
+  <label class="q">ข้อสงสัยหรือข้อเสนอแนะ</label><textarea id="note" rows="2" maxlength="1000"></textarea>
+
   <div class="pdpa" style="margin-top:12px">
     <b>การคุ้มครองข้อมูลส่วนบุคคล</b><br>
-    โรงเรียนเก็บข้อมูลในแบบสำรวจนี้เพื่อวางแผนจำนวนผู้เดินทาง การแต่งตั้งครูผู้ควบคุม การจองที่พัก และการประสานผู้ให้บริการเท่านั้น
-    ผู้ที่เข้าถึงได้คือผู้รับผิดชอบโครงการ ข้อมูลจะถูกลบเมื่อสิ้นสุดโครงการ ท่านขอแก้ไขหรือถอนข้อมูลได้โดยแจ้งผู้รับผิดชอบโครงการ
-    <div class="opt" style="margin-top:8px"><label><input type="checkbox" id="consent">ข้าพเจ้ารับทราบและยินยอมให้เก็บข้อมูลตามวัตถุประสงค์ข้างต้น</label></div>
+    โรงเรียนเก็บข้อมูลนี้เพื่อการจองตั๋วเครื่องบิน ที่พัก อาหาร ประกันภัย และการดูแลความปลอดภัยระหว่างเดินทางเท่านั้น
+    ข้อมูลสุขภาพเป็นข้อมูลอ่อนไหว จะเปิดให้เฉพาะผู้รับผิดชอบโครงการและผู้ดูแลการเดินทางเมื่อจำเป็น และจะลบเมื่อสิ้นสุดโครงการ
+    ท่านขอแก้ไขหรือถอนข้อมูลได้โดยแจ้งผู้รับผิดชอบโครงการ
+    <div class="opt" style="margin-top:8px"><label><input type="checkbox" id="consent">ข้าพเจ้ายินยอมโดยชัดแจ้งให้เก็บและใช้ข้อมูลข้างต้น รวมถึงข้อมูลสุขภาพ ตามวัตถุประสงค์นี้</label></div>
   </div>
   <p id="err" class="err"></p>
-  <button id="send">ส่งแบบสำรวจ</button>
+  <div class="row"><button id="back" style="background:#888">‹ ย้อนกลับ</button><button id="send">ส่งข้อมูล</button></div>
+</div>
 </div>
 </div>
 
 <div id="doneView" class="card hide">
   <h2>ส่งแบบสำรวจเรียบร้อยแล้ว ขอบคุณค่ะ</h2>
-  <p>ผู้รับผิดชอบโครงการจะแจ้งรายละเอียด ราคา และผลการพิจารณาให้ทราบอีกครั้ง หากต้องการแก้ไขคำตอบ ส่งใหม่ได้ ระบบจะใช้คำตอบล่าสุดของชื่อเดียวกัน</p>
+  <p>ผู้รับผิดชอบโครงการจะแจ้งค่าใช้จ่าย กำหนดการ และขั้นตอนต่อไปให้ทราบอีกครั้ง หากต้องการแก้ไขคำตอบ ส่งใหม่ได้ ระบบจะใช้คำตอบล่าสุดของชื่อเดียวกัน</p>
   <button onclick="location.reload()">ตอบอีกครั้ง (ผู้ตอบคนถัดไป)</button>
 </div>
 
@@ -168,14 +125,14 @@ th{background:#f1e8f7}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
   <p id="lerr" class="err"></p><button id="login">เข้าสู่หน้าสรุปผล</button>
 </div>
 <div id="sumView" class="hide">
-  <div class="card"><h2>สรุปผลแบบสำรวจครูที่ประสงค์ร่วมเดินทาง</h2>
-    <p class="hint">นับเฉพาะคำตอบล่าสุดของแต่ละชื่อ · ข้อมูล ณ <span id="asof"></span></p>
+  <div class="card"><h2>สรุปข้อมูลครูผู้ร่วมเดินทาง</h2>
+    <p class="hint">นับเฉพาะข้อมูลล่าสุดของแต่ละชื่อ (ส่งซ้ำ = แก้ไข) · ข้อมูล ณ <span id="asof"></span></p>
     <div class="stat" id="stat"></div>
     <div class="noprint" style="display:flex;gap:8px;margin:12px 0"><button id="csv">ดาวน์โหลด CSV</button><button onclick="print()">พิมพ์</button></div>
     <div id="bars"></div>
   </div>
-  <div class="card scroll"><h2>รายชื่อผู้ประสงค์/สนใจร่วมเดินทาง</h2><table id="tGo"></table></div>
-  <div class="card scroll"><h2>คำตอบทั้งหมด</h2><table id="tbl"></table></div>
+  <div class="card scroll"><h2>รายชื่อผู้ร่วมเดินทาง (ใช้จองตั๋ว/ห้องพัก/อาหาร)</h2><table id="tGo"></table></div>
+  <div class="card scroll"><h2>ข้อมูลที่ส่งทั้งหมด (รวมที่ส่งซ้ำ)</h2><table id="tbl"></table></div>
 </div>
 <p class="noprint" style="text-align:center;font-size:13px;opacity:.6"><a href="?admin" style="color:inherit">สำหรับผู้รับผิดชอบ</a></p>
 </div>
@@ -191,60 +148,54 @@ const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.
 MON.forEach(m=>$('expM').add(new Option(m,m)));
 for(let y=2569;y<=2580;y++)$('expY').add(new Option(y,y));
 function upd(){
-  const w=rv('want'), no=w==='ไม่ประสงค์';
-  $('goBlock').classList.toggle('hide',no); $('detCard').classList.toggle('hide',no);
-  $('priceBlock').classList.toggle('hide',rv('pay')==='เดินทางเฉพาะกรณีไม่ต้องออกค่าใช้จ่าย');
-  $('expBlock').classList.toggle('hide',rv('pp')!=='มีแล้ว');
+  $('expBlock').classList.toggle('hide',rv('pp')!=='มี');
+  $('ppNo').classList.toggle('hide',rv('pp')!=='ไม่มี');
+  $('disBlock').classList.toggle('hide',rv('dis')!=='มี');
 }
 document.addEventListener('change',upd); upd();
+function p1(){return {name:$('name').value.trim(),en:$('en').value.trim(),pos:$('pos').value,dept:$('dept').value,sex:rv('sex'),tel:$('tel').value.trim()}}
+function step(n){$('page1').classList.toggle('hide',n!==1);$('page2').classList.toggle('hide',n!==2);
+  $('st1').classList.toggle('on',n===1);$('st2').classList.toggle('on',n===2);scrollTo(0,0)}
+$('next').onclick=()=>{const d=p1();let e='';
+  if(!d.name)e='กรุณากรอกชื่อ–สกุล';else if(!d.pos||!d.dept)e='กรุณาเลือกตำแหน่งและกลุ่มสาระ/งาน';
+  else if(!d.sex)e='กรุณาเลือกเพศ';else if(!d.tel)e='กรุณากรอกเบอร์โทรศัพท์';
+  $('err1').textContent=e;if(e)return;$('who').textContent='ผู้กรอก: '+d.name+' · '+d.pos;step(2)};
+$('back').onclick=()=>step(1);
 $('send').onclick=()=>{
-  const w=rv('want'), no=w==='ไม่ประสงค์';
-  const d={name:$('name').value.trim(),en:$('en').value.trim(),pos:$('pos').value,dept:$('dept').value,sex:rv('sex'),tel:$('tel').value.trim(),
-    want:w,note:$('note').value.trim(),consent:$('consent').checked?'ยินยอม':''};
-  if(!no){Object.assign(d,{role:rv('role'),pay:rv('pay'),price:rv('pay')==='เดินทางเฉพาะกรณีไม่ต้องออกค่าใช้จ่าย'?'':rv('price'),pp:rv('pp'),
-    ppexp:rv('pp')==='มีแล้ว'&&$('expM').value&&$('expY').value?$('expM').value+' '+$('expY').value:'',
-    win:cb('win'),len:rv('len'),busy:$('busy').value.trim(),food:rv('food'),health:rv('health'),skills:cb('skills'),exp:rv('exp')});}
+  const d=Object.assign(p1(),{want:'ร่วมเดินทาง',pp:rv('pp'),
+    ppexp:rv('pp')==='มี'&&$('expM').value&&$('expY').value?$('expM').value+' '+$('expY').value:'',
+    food:rv('food'),foodx:$('foodx').value.trim(),dis:rv('dis'),disx:rv('dis')==='มี'?$('disx').value.trim():'',
+    ack:$('ack').checked?'รับทราบ':'',note:$('note').value.trim(),consent:$('consent').checked?'ยินยอม':''});
   let e='';
-  if(!d.name)e='กรุณากรอกชื่อ–สกุล';
-  else if(!d.pos||!d.dept)e='กรุณาเลือกตำแหน่งและกลุ่มสาระ/งาน';
-  else if(!d.sex)e='กรุณาเลือกเพศ';
-  else if(!d.tel)e='กรุณากรอกเบอร์โทรศัพท์';
-  else if(!w)e='กรุณาเลือกความประสงค์';
-  else if(!no&&(!d.role||!d.pay))e='กรุณาเลือกบทบาทและค่าใช้จ่าย';
-  else if(!no&&!d.pp)e='กรุณาเลือกสถานะหนังสือเดินทาง';
-  else if(!no&&!d.win)e='กรุณาเลือกช่วงเวลาที่สะดวกอย่างน้อย 1 ช่วง';
+  if(!d.pp)e='กรุณาเลือกสถานะหนังสือเดินทาง';
+  else if(!d.food)e='กรุณาเลือกประเภทอาหาร';
+  else if(!d.dis)e='กรุณาระบุโรคประจำตัว (มี/ไม่มี)';
+  else if(d.dis==='มี'&&!d.disx)e='กรุณาระบุรายละเอียดโรคประจำตัว/ยาที่แพ้';
+  else if(!d.ack)e='กรุณาทำเครื่องหมายรับทราบเรื่องค่าใช้จ่าย';
   else if(!d.consent)e='กรุณาทำเครื่องหมายยินยอมการเก็บข้อมูล';
-  $('err').textContent=e; if(e)return;
-  $('send').disabled=true; $('send').textContent='กำลังส่ง...';
+  $('err').textContent=e;if(e)return;
+  $('send').disabled=true;$('send').textContent='กำลังส่ง...';
   rpc('tt_submit',{d}).then(()=>{$('formView').classList.add('hide');$('doneView').classList.remove('hide');scrollTo(0,0)})
-    .catch(x=>{$('err').textContent=x.message;$('send').disabled=false;$('send').textContent='ส่งแบบสำรวจ'});
+    .catch(x=>{$('err').textContent=x.message;$('send').disabled=false;$('send').textContent='ส่งข้อมูล'});
 };
 const FIELDS=[['at','เวลา'],['name','ชื่อ-สกุล'],['en','ชื่ออังกฤษ'],['pos','ตำแหน่ง'],['dept','กลุ่มสาระ/งาน'],['sex','เพศ'],['tel','โทรศัพท์'],
-  ['want','ความประสงค์'],['role','บทบาท'],['pay','ค่าใช้จ่าย'],['price','ราคาที่รับได้'],['pp','หนังสือเดินทาง'],['ppexp','หมดอายุ'],
-  ['win','ช่วงที่สะดวก'],['len','ระยะเวลา'],['busy','วันติดภารกิจ'],['food','อาหาร'],['health','ข้อจำกัดสุขภาพ'],['skills','ทักษะ'],['exp','เคยพานักเรียนไปต่างประเทศ'],['note','หมายเหตุ']];
+  ['pp','หนังสือเดินทาง'],['ppexp','หมดอายุ'],['food','อาหาร'],['foodx','แพ้/ไม่ทาน'],['dis','โรคประจำตัว'],['disx','รายละเอียดโรค/ยา'],['ack','รับทราบออกค่าใช้จ่ายเอง'],['note','หมายเหตุ']];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const tbl=(cols,rows)=>'<tr><th>#</th>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr>'+rows.map((o,n)=>'<tr><td>'+(n+1)+'</td>'+cols.map(c=>'<td>'+esc(c[0]==='at'?new Date(o.at).toLocaleString('th-TH'):(o[c[0]]||''))+'</td>').join('')+'</tr>').join('');
 function showSum(all){
   $('formView').classList.add('hide');$('loginView').classList.add('hide');$('sumView').classList.remove('hide');
   $('asof').textContent=new Date().toLocaleString('th-TH');
-  const m=new Map(); all.forEach(o=>m.set((o.name||'').replace(/\s+/g,' ').trim(),o)); const L=[...m.values()];
-  const go=o=>o.want==='ประสงค์ร่วมเดินทาง', may=o=>o.want==='สนใจ ขอทราบรายละเอียดก่อน', act=o=>go(o)||may(o);
-  const c=f=>L.filter(f).length, A=L.filter(act);
-  $('stat').innerHTML=[['ผู้ตอบ (ไม่ซ้ำชื่อ)',L.length],['ประสงค์ร่วมเดินทาง',c(go)],['สนใจ รอรายละเอียด',c(may)],['ไม่ประสงค์',c(o=>o.want==='ไม่ประสงค์')],
-    ['ยินดีออกเองทั้งหมด',c(o=>act(o)&&o.pay==='ยินดีออกค่าใช้จ่ายเองทั้งหมด')],['ยินดีเป็นครูผู้ควบคุม',c(o=>act(o)&&o.role!=='ผู้ร่วมเดินทาง')],
-    ['พาสปอร์ตยังไม่พร้อม',c(o=>act(o)&&o.pp!=='มีแล้ว')],['ชาย / หญิง',c(o=>act(o)&&o.sex==='ชาย')+' / '+c(o=>act(o)&&o.sex==='หญิง')]]
+  const m=new Map(); all.forEach(o=>m.set((o.name||'').replace(/\s+/g,' ').trim(),o)); const A=[...m.values()];
+  const c=f=>A.filter(f).length;
+  $('stat').innerHTML=[['ผู้ร่วมเดินทาง',A.length],['ชาย / หญิง',c(o=>o.sex==='ชาย')+' / '+c(o=>o.sex==='หญิง')],
+    ['มีหนังสือเดินทาง',c(o=>o.pp==='มี')],['ยังไม่มีหนังสือเดินทาง',c(o=>o.pp!=='มี')],
+    ['อาหารพิเศษ/แพ้อาหาร',c(o=>(o.food&&o.food!=='ทั่วไป')||o.foodx)],['มีโรคประจำตัว',c(o=>o.dis==='มี')]]
     .map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
-  const grp=(title,key,opts,multi)=>{const mx=Math.max(1,A.length);return '<p><b>'+title+'</b> <span class="hint">(เฉพาะผู้ประสงค์/สนใจ)</span></p>'+opts.map(v=>{
-      const n=A.filter(o=>multi?(o[key]||'').split(', ').includes(v):o[key]===v).length;
+  const grp=(title,key,opts)=>{const mx=Math.max(1,A.length);return '<p><b>'+title+'</b></p>'+opts.map(v=>{
+      const n=A.filter(o=>o[key]===v).length;
       return '<div class="bar"><span>'+esc(v)+'</span><i style="width:'+(n/mx*200)+'px"></i>'+n+' คน</div>'}).join('')};
-  $('bars').innerHTML=grp('ช่วงเวลาที่สะดวก','win',['15–21 มี.ค. 70','22–28 มี.ค. 70','29 มี.ค.–4 เม.ย. 70','18–30 เม.ย. 70 (หลังสงกรานต์)','ได้ทุกช่วง'],1)
-    +grp('ค่าใช้จ่าย','pay',['ยินดีออกค่าใช้จ่ายเองทั้งหมด','ยินดีออกค่าใช้จ่ายเองบางส่วน','เดินทางเฉพาะกรณีไม่ต้องออกค่าใช้จ่าย'])
-    +grp('ราคาที่รับได้','price',['ไม่เกิน 10,000','10,001–12,000','12,001–15,000','มากกว่า 15,000'])
-    +grp('หนังสือเดินทาง','pp',['มีแล้ว','มี แต่หมดอายุแล้ว','ยังไม่มี'])
-    +grp('ระยะเวลา','len',['3 วัน 2 คืน','4 วัน 3 คืน','ได้ทั้งสองแบบ'])
-    +grp('อาหาร','food',['ทั่วไป','ฮาลาล','มังสวิรัติ/เจ','ไม่ทานเนื้อวัว','อื่น ๆ']);
-  const k=['name','pos','dept','sex','tel','want','role','pay','price','pp','ppexp','win','len','food','health'];
-  $('tGo').innerHTML=tbl(FIELDS.filter(f=>k.includes(f[0])),A.sort((a,b)=>go(b)-go(a)));
+  $('bars').innerHTML=grp('อาหาร','food',['ทั่วไป','ฮาลาล','มังสวิรัติ/เจ','ไม่ทานเนื้อวัว','อื่น ๆ'])+grp('หนังสือเดินทาง','pp',['มี','ไม่มี']);
+  $('tGo').innerHTML=tbl(FIELDS.filter(f=>!['at','note'].includes(f[0])),A);
   $('tbl').innerHTML=tbl(FIELDS,all);
   $('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
     const rows=[FIELDS.map(f=>f[1])].concat(all.map(o=>FIELDS.map(f=>f[0]==='at'?new Date(o.at).toLocaleString('th-TH'):(o[f[0]]||''))));
