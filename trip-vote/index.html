@@ -17,13 +17,14 @@ label.q{display:block;font-weight:600;margin:14px 0 6px}.req::after{content:" *"
 input[type=text],textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}
 .opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{border:1px solid #bbb;border-radius:20px;padding:6px 12px;cursor:pointer;background:#fff}
 .opt input{margin-right:6px}
-.prog{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.prog{grid-template-columns:1fr}}
+.prog{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:760px){.prog{grid-template-columns:1fr}}
 .pc{border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:block;font-weight:400}
 .pc h3{margin:0 0 6px;font-size:18px}.pc.A h3{color:var(--a)}.pc.B h3{color:var(--b)}
+.pc.C h3{color:#7b4c99}.pc:has(input:checked).C{border-color:#7b4c99;background:#f5eff9}
 .pc ul{margin:6px 0 0;padding-left:18px;font-size:15px}.pc input{transform:scale(1.3);margin-right:8px}
 .pc:has(input:checked).A{border-color:var(--a);background:#fdf1ee}.pc:has(input:checked).B{border-color:var(--b);background:#eef6fa}
 .places label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}
-.tag{font-size:12px;border-radius:8px;padding:1px 6px;color:#fff;white-space:nowrap}.tA{background:var(--a)}.tB{background:var(--b)}.tAB{background:#666}
+.tag{font-size:12px;border-radius:8px;padding:1px 6px;color:#fff;white-space:nowrap}.tA{background:var(--a)}.tC{background:#7b4c99}.tB{background:var(--b)}.tAB{background:#666}
 .note{background:#fff7e6;border-left:4px solid #e0a100;padding:10px 12px;border-radius:6px;font-size:15px}
 button{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
 button:disabled{opacity:.5}.hide{display:none}.err{color:var(--a);font-weight:600}
@@ -36,15 +37,15 @@ th{background:#eaf1ef}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
 <body>
 <div class="wrap">
 <header>
-  <h1>โหวตโปรแกรมทัศนศึกษา กวางโจว–เซินเจิ้น</h1>
+  <h1>โหวตโปรแกรมทัศนศึกษา กวางโจว–เซินเจิ้น (A / B / C)</h1>
   <p>โรงเรียนวรราชาทินัดดามาตุวิทยา · สำหรับนักเรียนและครูที่มีสิทธิ์ร่วมเดินทาง · 4 วัน 2 คืน (บินคืนแรก)</p>
 </header>
 
 <div id="formView">
-<div class="card" style="text-align:center"><a href="present.html" style="display:inline-block;background:#2f7ea1;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">ดูสไลด์นำเสนอโปรแกรม A และ B ก่อนโหวต</a></div>
+<div class="card" style="text-align:center"><a href="present.html" style="display:inline-block;background:#2f7ea1;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none">ดูสไลด์นำเสนอโปรแกรม A, B และ C ก่อนโหวต</a></div>
 <div class="card note">
   <b>ก่อนโหวต</b><br>
-  1. ทั้งสองโปรแกรมเป็น<b>โปรแกรมทัวร์ตัวอย่างจากตลาด ใช้เทียบเส้นทางและราคา</b> ยังไม่ใช่การเลือกบริษัทผู้ให้บริการ<br>
+  1. ทั้งสามโปรแกรมเป็น<b>โปรแกรมทัวร์ตัวอย่างจากตลาด ใช้เทียบเส้นทางและราคา</b> ยังไม่ใช่การเลือกบริษัทผู้ให้บริการ<br>
   2. ผลโหวตใช้ประกอบการกำหนดเส้นทางและขอบเขตงาน โรงเรียนจะจัดหาผู้ให้บริการตามระเบียบอีกครั้ง<br>
   3. โหวตได้คนละ 1 ครั้ง ถ้าส่งซ้ำ ระบบจะนับคำตอบล่าสุดของชื่อเดียวกัน
 </div>
@@ -72,6 +73,12 @@ th{background:#eaf1ef}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
       <li>หมู่บ้านฮากกากานเคิง, ศาลเจ้ากวนอู, สถานี Shenzhen Eye, COCO Park</li>
       <li>กวางโจว: ตงเหมิน, จัตุรัสฮัวเฉิง, หอคอยกวางโจว, ถนนปักกิ่ง</li>
       <li>รายการร้านช้อปและค่าทิปในไฟล์อ่านไม่ชัด รอยืนยัน</li></ul></label>
+    <label class="pc C"><input type="radio" name="choice" value="C"><h3>โปรแกรม C</h3>
+      <div>ราคาตลาด 9,988–13,988 บาท/คน · มี.ค. 70: 9,988–10,988</div>
+      <ul><li>กวางโจว: จัตุรัสฮัวเฉิง, หอคอยกวางโจว, <b>เกาะซาเมี่ยนและมหาวิหาร</b>, วัดต้าโฝ, ถนนปักกิ่ง</li>
+      <li>เซินเจิ้น: <b>เมืองโบราณหนานโถว</b>, ตึกผิงอัน, COCO Park, ตงเหมิน</li>
+      <li><b>ฮ่องกง 1 วัน</b>: Avenue of Stars, วัดกวนอิมฮองฮำ, จิมซาจุ่ย, วัดแชกงหมิว</li>
+      <li>แวะร้าน 3 แห่ง (อัญมณี, สมุนไพร, หยก) · ข้ามด่านฮ่องกงไป–กลับ</li></ul></label>
   </div>
   <div class="opt" style="margin-top:8px"><label><input type="radio" name="choice" value="ไม่มีความเห็น">ไม่มีความเห็น / ได้ทั้งสองแบบ</label></div>
 </div>
@@ -120,10 +127,12 @@ const $=id=>document.getElementById(id);
 const rv=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
 const PLACES=[
  ['OH Bay และชิงช้าสวรรค์ Bay Glory','AB'],['ร้านหนังสือจงซูเก๋อ (Zhongshuge)','AB'],['MOCAPE พิพิธภัณฑ์ศิลปะร่วมสมัยและผังเมือง','AB'],
- ['หมู่บ้านโบราณฮากกา (กานเคิง)','AB'],['ศาลเจ้ากวนอู','AB'],['ถนนคนเดินตงเหมิน','AB'],['สถานีรถไฟใต้ดิน Shenzhen Eye','AB'],
- ['สวน Shenzhen Talent Park','A'],['ชมการส่งอาหารด้วยโดรน','A'],['ย่านธุรกิจฝูเทียน (Futian CBD)','A'],['COCO Park','AB'],
- ['Window of the World (สวนจำลองสถานที่สำคัญของโลก)','B'],['จัตุรัสฮัวเฉิงและหอคอยกวางโจว','AB'],['วัดต้าโฝ','A'],['ถนนคนเดินปักกิ่ง','AB']];
-$('places').innerHTML=PLACES.map((p,i)=>'<label><input type="checkbox" value="'+p[0]+'"><span>'+p[0]+' <span class="tag t'+p[1]+'">'+(p[1]==='AB'?'A และ B':'เฉพาะ '+p[1])+'</span></span></label>').join('');
+ ['หมู่บ้านโบราณฮากกา (กานเคิง)','AB'],['ศาลเจ้ากวนอู','AB'],['ถนนคนเดินตงเหมิน','ABC'],['สถานีรถไฟใต้ดิน Shenzhen Eye','AB'],
+ ['สวน Shenzhen Talent Park','A'],['ชมการส่งอาหารด้วยโดรน','A'],['ย่านธุรกิจฝูเทียน (Futian CBD)','A'],['COCO Park','ABC'],
+ ['Window of the World (สวนจำลองสถานที่สำคัญของโลก)','B'],['จัตุรัสฮัวเฉิงและหอคอยกวางโจว','ABC'],['วัดต้าโฝ','AC'],['ถนนคนเดินปักกิ่ง','ABC'],
+ ['เกาะซาเมี่ยนและมหาวิหารพระหฤทัย (กวางโจว)','C'],['เมืองโบราณหนานโถว (เซินเจิ้น)','C'],['ตึกผิงอัน (Ping An Finance Center)','C'],
+ ['ฮ่องกง: Avenue of Stars ริมอ่าววิกตอเรีย','C'],['ฮ่องกง: วัดกวนอิมฮองฮำ และวัดแชกงหมิว','C'],['ฮ่องกง: ย่านจิมซาจุ่ย','C']];
+$('places').innerHTML=PLACES.map((p,i)=>'<label><input type="checkbox" value="'+p[0]+'"><span>'+p[0]+' <span class="tag '+(p[1].length>1?'tAB':'t'+p[1])+'">'+(p[1].length>1?p[1].split('').join(', '):'เฉพาะ '+p[1])+'</span></span></label>').join('');
 function upd(){const t=rv('type');$('posL').textContent=t==='ครู/บุคลากร'?'ตำแหน่ง/กลุ่มสาระ':'ชั้น/ห้อง';
   const ch=[...document.querySelectorAll('#places input')],n=ch.filter(x=>x.checked).length;
   ch.forEach(x=>x.disabled=!x.checked&&n>=5);$('cnt').textContent='เลือกแล้ว '+n+'/5';}
@@ -142,10 +151,10 @@ function showSum(all){
   const key=o=>(o.name||'').replace(/\s+/g,'')+'|'+(o.pos||'').replace(/\s+/g,'');
   const m=new Map();all.forEach(o=>m.set(key(o),o));const L=[...m.values()];
   const c=f=>L.filter(f).length;
-  $('stat').innerHTML=[['ผู้โหวต (ไม่ซ้ำ)',L.length],['โปรแกรม A',c(o=>o.choice==='A')],['โปรแกรม B',c(o=>o.choice==='B')],['ไม่มีความเห็น',c(o=>o.choice==='ไม่มีความเห็น')],['ส่งทั้งหมด (รวมซ้ำ)',all.length]]
+  $('stat').innerHTML=[['ผู้โหวต (ไม่ซ้ำ)',L.length],['โปรแกรม A',c(o=>o.choice==='A')],['โปรแกรม B',c(o=>o.choice==='B')],['โปรแกรม C',c(o=>o.choice==='C')],['ไม่มีความเห็น',c(o=>o.choice==='ไม่มีความเห็น')],['ส่งทั้งหมด (รวมซ้ำ)',all.length]]
     .map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
   const types=['นักเรียน','ครู/บุคลากร'];
-  $('byType').innerHTML='<table><tr><th>กลุ่ม</th><th>A</th><th>B</th><th>ไม่มีความเห็น</th></tr>'+types.map(t=>'<tr><td>'+t+'</td>'+['A','B','ไม่มีความเห็น'].map(ch=>'<td>'+c(o=>o.type===t&&o.choice===ch)+'</td>').join('')+'</tr>').join('')+'</table>';
+  $('byType').innerHTML='<table><tr><th>กลุ่ม</th><th>A</th><th>B</th><th>C</th><th>ไม่มีความเห็น</th></tr>'+types.map(t=>'<tr><td>'+t+'</td>'+['A','B','C','ไม่มีความเห็น'].map(ch=>'<td>'+c(o=>o.type===t&&o.choice===ch)+'</td>').join('')+'</tr>').join('')+'</table>';
   const cnt={};L.forEach(o=>(o.places||'').split(' | ').filter(Boolean).forEach(p=>cnt[p]=(cnt[p]||0)+1));
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=top.length?top[0][1]:1;
   $('plc').innerHTML=top.length?top.map(([p,n])=>'<div style="margin:4px 0"><span class="bar" style="width:'+Math.max(6,n/mx*220)+'px"></span> <b>'+n+'</b> '+esc(p)+'</div>').join(''):'ยังไม่มีข้อมูล';
