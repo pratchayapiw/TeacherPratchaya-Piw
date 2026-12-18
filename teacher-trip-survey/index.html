@@ -55,7 +55,6 @@ th{background:#f1e8f7}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:
 <div class="card">
   <h2>ส่วนที่ 1 ข้อมูลผู้เดินทาง</h2>
   <label class="q req">ชื่อ–สกุล (ภาษาไทย)</label><input type="text" id="name" maxlength="100">
-  <label class="q">ชื่อ–สกุล ภาษาอังกฤษ (ตามหนังสือเดินทาง ถ้ามี)</label><input type="text" id="en" maxlength="100">
   <label class="q req">ตำแหน่ง</label>
   <select id="pos"><option value="">— เลือก —</option><option>ผู้บริหารสถานศึกษา</option><option>ครู</option><option>ครูผู้ช่วย</option><option>พนักงานราชการ</option><option>ครูอัตราจ้าง</option><option>ครูชาวต่างชาติ</option><option>บุคลากรทางการศึกษา/เจ้าหน้าที่</option><option>อื่น ๆ</option></select>
   <label class="q req">กลุ่มสาระการเรียนรู้/งานที่สังกัด</label>
@@ -153,7 +152,7 @@ function upd(){
   $('disBlock').classList.toggle('hide',rv('dis')!=='มี');
 }
 document.addEventListener('change',upd); upd();
-function p1(){return {name:$('name').value.trim(),en:$('en').value.trim(),pos:$('pos').value,dept:$('dept').value,sex:rv('sex'),tel:$('tel').value.trim()}}
+function p1(){return {name:$('name').value.trim(),pos:$('pos').value,dept:$('dept').value,sex:rv('sex'),tel:$('tel').value.trim()}}
 function step(n){$('page1').classList.toggle('hide',n!==1);$('page2').classList.toggle('hide',n!==2);
   $('st1').classList.toggle('on',n===1);$('st2').classList.toggle('on',n===2);scrollTo(0,0)}
 $('next').onclick=()=>{const d=p1();let e='';
@@ -178,7 +177,7 @@ $('send').onclick=()=>{
   rpc('tt_submit',{d}).then(()=>{$('formView').classList.add('hide');$('doneView').classList.remove('hide');scrollTo(0,0)})
     .catch(x=>{$('err').textContent=x.message;$('send').disabled=false;$('send').textContent='ส่งข้อมูล'});
 };
-const FIELDS=[['at','เวลา'],['name','ชื่อ-สกุล'],['en','ชื่ออังกฤษ'],['pos','ตำแหน่ง'],['dept','กลุ่มสาระ/งาน'],['sex','เพศ'],['tel','โทรศัพท์'],
+const FIELDS=[['at','เวลา'],['name','ชื่อ-สกุล'],['pos','ตำแหน่ง'],['dept','กลุ่มสาระ/งาน'],['sex','เพศ'],['tel','โทรศัพท์'],
   ['pp','หนังสือเดินทาง'],['ppexp','หมดอายุ'],['food','อาหาร'],['foodx','แพ้/ไม่ทาน'],['dis','โรคประจำตัว'],['disx','รายละเอียดโรค/ยา'],['ack','รับทราบออกค่าใช้จ่ายเอง'],['note','หมายเหตุ']];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const tbl=(cols,rows)=>'<tr><th>#</th>'+cols.map(c=>'<th>'+esc(c[1])+'</th>').join('')+'</tr>'+rows.map((o,n)=>'<tr><td>'+(n+1)+'</td>'+cols.map(c=>'<td>'+esc(c[0]==='at'?new Date(o.at).toLocaleString('th-TH'):(o[c[0]]||''))+'</td>').join('')+'</tr>').join('');
