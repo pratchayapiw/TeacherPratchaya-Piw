@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<title>โหวตโปรแกรมทัศนศึกษา กวางโจว–เซินเจิ้น · โรงเรียนวรราชาทินัดดามาตุวิทยา</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#0f4c48;--a:#c8452c;--b:#2f7ea1;--bg:#f4f8f7;--line:#d6e0de}
+*{box-sizing:border-box}body{margin:0;font-family:Sarabun,sans-serif;background:var(--bg);color:#222;font-size:17px}
+.wrap{max-width:760px;margin:auto;padding:16px}
+header{background:var(--c);color:#fff;padding:18px 16px;border-radius:12px}
+header h1{margin:0;font-size:22px}header p{margin:6px 0 0;opacity:.95}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--c)}
+label.q{display:block;font-weight:600;margin:14px 0 6px}.req::after{content:" *";color:var(--a)}
+input[type=text],textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:8px;font:inherit}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt label{border:1px solid #bbb;border-radius:20px;padding:6px 12px;cursor:pointer;background:#fff}
+.opt input{margin-right:6px}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.prog{grid-template-columns:1fr}}
+.pc{border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:block;font-weight:400}
+.pc h3{margin:0 0 6px;font-size:18px}.pc.A h3{color:var(--a)}.pc.B h3{color:var(--b)}
+.pc ul{margin:6px 0 0;padding-left:18px;font-size:15px}.pc input{transform:scale(1.3);margin-right:8px}
+.pc:has(input:checked).A{border-color:var(--a);background:#fdf1ee}.pc:has(input:checked).B{border-color:var(--b);background:#eef6fa}
+.places label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:pointer}
+.tag{font-size:12px;border-radius:8px;padding:1px 6px;color:#fff;white-space:nowrap}.tA{background:var(--a)}.tB{background:var(--b)}.tAB{background:#666}
+.note{background:#fff7e6;border-left:4px solid #e0a100;padding:10px 12px;border-radius:6px;font-size:15px}
+button{background:var(--c);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+button:disabled{opacity:.5}.hide{display:none}.err{color:var(--a);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+th{background:#eaf1ef}.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--c)}.scroll{overflow-x:auto}
+.bar{height:16px;border-radius:8px;background:var(--c);display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>โหวตโปรแกรมทัศนศึกษา กวางโจว–เซินเจิ้น</h1>
+  <p>โรงเรียนวรราชาทินัดดามาตุวิทยา · สำหรับนักเรียนและครูที่มีสิทธิ์ร่วมเดินทาง · 4 วัน 2 คืน (บินคืนแรก)</p>
+</header>
+
+<div id="formView">
+<div class="card note">
+  <b>ก่อนโหวต</b><br>
+  1. ทั้งสองโปรแกรมเป็น<b>โปรแกรมทัวร์ตัวอย่างจากตลาด ใช้เทียบเส้นทางและราคา</b> ยังไม่ใช่การเลือกบริษัทผู้ให้บริการ<br>
+  2. ผลโหวตใช้ประกอบการกำหนดเส้นทางและขอบเขตงาน โรงเรียนจะจัดหาผู้ให้บริการตามระเบียบอีกครั้ง<br>
+  3. โหวตได้คนละ 1 ครั้ง ถ้าส่งซ้ำ ระบบจะนับคำตอบล่าสุดของชื่อเดียวกัน
+</div>
+
+<div class="card">
+  <h2>ข้อมูลผู้โหวต</h2>
+  <label class="q req">ผู้โหวตเป็น</label>
+  <div class="opt"><label><input type="radio" name="type" value="นักเรียน">นักเรียน</label><label><input type="radio" name="type" value="ครู/บุคลากร">ครู/บุคลากร</label></div>
+  <label class="q req">ชื่อ–สกุล</label><input type="text" id="name" maxlength="100">
+  <label class="q req" id="posL">ชั้น/ห้อง</label><input type="text" id="pos" maxlength="60" placeholder="เช่น ม.2/3">
+</div>
+
+<div class="card">
+  <h2>1) เลือกโปรแกรมที่อยากไป (เลือก 1)</h2>
+  <div class="prog">
+    <label class="pc A"><input type="radio" name="choice" value="A"><h3>โปรแกรม A</h3>
+      <div>ราคาตลาด 9,888–12,888 บาท/คน · ต่ำสุด 23–26 มี.ค. 70</div>
+      <ul><li>เซินเจิ้น: OH Bay, ร้านหนังสือจงซูเก๋อ, หมู่บ้านฮากกา, ศาลเจ้ากวนอู, ตงเหมิน</li>
+      <li>MOCAPE, สถานี Shenzhen Eye, <b>Talent Park, ชมโดรนส่งอาหาร</b>, ฝูเทียน CBD</li>
+      <li>กวางโจว: จัตุรัสฮัวเฉิง, หอคอยกวางโจว, <b>วัดต้าโฝ</b>, ถนนปักกิ่ง</li>
+      <li>มีแวะร้านรัฐบาล 2 ร้าน (หยก, สมุนไพร)</li></ul></label>
+    <label class="pc B"><input type="radio" name="choice" value="B"><h3>โปรแกรม B</h3>
+      <div>ราคาตลาด 10,999–12,999 บาท/คน</div>
+      <ul><li>เซินเจิ้น: MOCAPE, OH Bay + ชิงช้าสวรรค์, ร้านหนังสือจงซูเก๋อ, <b>Window of the World</b></li>
+      <li>หมู่บ้านฮากกากานเคิง, ศาลเจ้ากวนอู, สถานี Shenzhen Eye, COCO Park</li>
+      <li>กวางโจว: ตงเหมิน, จัตุรัสฮัวเฉิง, หอคอยกวางโจว, ถนนปักกิ่ง</li>
+      <li>รายการร้านช้อปและค่าทิปในไฟล์อ่านไม่ชัด รอยืนยัน</li></ul></label>
+  </div>
+  <div class="opt" style="margin-top:8px"><label><input type="radio" name="choice" value="ไม่มีความเห็น">ไม่มีความเห็น / ได้ทั้งสองแบบ</label></div>
+</div>
+
+<div class="card">
+  <h2>2) สถานที่ที่อยากไปมากที่สุด (เลือกได้ไม่เกิน 5)</h2>
+  <div class="places" id="places"></div>
+  <p id="cnt" style="font-size:14px;opacity:.7"></p>
+</div>
+
+<div class="card">
+  <label class="q">เหตุผลที่เลือก (ถ้ามี)</label><textarea id="reason" rows="2" maxlength="600"></textarea>
+  <label class="q">ข้อเสนอแนะอื่น ๆ</label><textarea id="note" rows="2" maxlength="600"></textarea>
+  <p id="err" class="err"></p>
+  <button id="send">ส่งผลโหวต</button>
+</div>
+</div>
+
+<div id="doneView" class="card hide">
+  <h2>ส่งผลโหวตเรียบร้อยแล้ว ขอบคุณค่ะ/ครับ</h2>
+  <button onclick="location.reload()">โหวตอีกครั้ง (ผู้โหวตคนถัดไป)</button>
+</div>
+
+<div id="loginView" class="card hide">
+  <h2>หน้าสรุปผลโหวต (สำหรับผู้รับผิดชอบ)</h2>
+  <label class="q">รหัสผู้ดูแล</label><input type="text" id="pw" autocomplete="off">
+  <p id="lerr" class="err"></p><button id="login">เข้าสู่หน้าสรุปผล</button>
+</div>
+<div id="sumView" class="hide">
+  <div class="card"><h2>สรุปผลโหวต (นับคำตอบล่าสุดต่อชื่อ)</h2>
+    <div class="stat" id="stat"></div>
+    <div id="byType" style="margin-top:12px"></div>
+    <p><button id="csv" style="width:auto">ดาวน์โหลด CSV</button></p>
+  </div>
+  <div class="card"><h2>สถานที่ยอดนิยม</h2><div id="plc"></div></div>
+  <div class="card scroll"><table id="tbl"></table></div>
+</div>
+<p style="text-align:center;font-size:13px;opacity:.6"><a href="?admin" style="color:inherit">สำหรับผู้รับผิดชอบ</a></p>
+</div>
+
+<script>
+const SB='https://rwvgunkkcrddijkxguej.supabase.co',SK='sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q';
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(); if(!r.ok){let m='ส่งไม่สำเร็จ กรุณาลองใหม่';try{m=JSON.parse(t).message||m}catch(e){} throw new Error(m)} return t?JSON.parse(t):null}
+const $=id=>document.getElementById(id);
+const rv=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||'';
+const PLACES=[
+ ['OH Bay และชิงช้าสวรรค์ Bay Glory','AB'],['ร้านหนังสือจงซูเก๋อ (Zhongshuge)','AB'],['MOCAPE พิพิธภัณฑ์ศิลปะร่วมสมัยและผังเมือง','AB'],
+ ['หมู่บ้านโบราณฮากกา (กานเคิง)','AB'],['ศาลเจ้ากวนอู','AB'],['ถนนคนเดินตงเหมิน','AB'],['สถานีรถไฟใต้ดิน Shenzhen Eye','AB'],
+ ['สวน Shenzhen Talent Park','A'],['ชมการส่งอาหารด้วยโดรน','A'],['ย่านธุรกิจฝูเทียน (Futian CBD)','A'],['COCO Park','AB'],
+ ['Window of the World (สวนจำลองสถานที่สำคัญของโลก)','B'],['จัตุรัสฮัวเฉิงและหอคอยกวางโจว','AB'],['วัดต้าโฝ','A'],['ถนนคนเดินปักกิ่ง','AB']];
+$('places').innerHTML=PLACES.map((p,i)=>'<label><input type="checkbox" value="'+p[0]+'"><span>'+p[0]+' <span class="tag t'+p[1]+'">'+(p[1]==='AB'?'A และ B':'เฉพาะ '+p[1])+'</span></span></label>').join('');
+function upd(){const t=rv('type');$('posL').textContent=t==='ครู/บุคลากร'?'ตำแหน่ง/กลุ่มสาระ':'ชั้น/ห้อง';
+  const ch=[...document.querySelectorAll('#places input')],n=ch.filter(x=>x.checked).length;
+  ch.forEach(x=>x.disabled=!x.checked&&n>=5);$('cnt').textContent='เลือกแล้ว '+n+'/5';}
+document.addEventListener('change',upd);upd();
+$('send').onclick=()=>{
+  const d={type:rv('type'),name:$('name').value.trim(),pos:$('pos').value.trim(),choice:rv('choice'),
+    places:[...document.querySelectorAll('#places input:checked')].map(x=>x.value).join(' | '),reason:$('reason').value.trim(),note:$('note').value.trim()};
+  let e='';if(!d.type)e='กรุณาเลือกว่าเป็นนักเรียนหรือครู';else if(!d.name||!d.pos)e='กรุณากรอกชื่อและชั้น/ตำแหน่ง';else if(!d.choice)e='กรุณาเลือกโปรแกรม';
+  $('err').textContent=e;if(e)return;$('send').disabled=true;$('send').textContent='กำลังส่ง...';
+  rpc('tv_submit',{d}).then(()=>{$('formView').classList.add('hide');$('doneView').classList.remove('hide');scrollTo(0,0)})
+   .catch(x=>{$('err').textContent=x.message;$('send').disabled=false;$('send').textContent='ส่งผลโหวต'});
+};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function showSum(all){
+  $('formView').classList.add('hide');$('loginView').classList.add('hide');$('sumView').classList.remove('hide');
+  const key=o=>(o.name||'').replace(/\s+/g,'')+'|'+(o.pos||'').replace(/\s+/g,'');
+  const m=new Map();all.forEach(o=>m.set(key(o),o));const L=[...m.values()];
+  const c=f=>L.filter(f).length;
+  $('stat').innerHTML=[['ผู้โหวต (ไม่ซ้ำ)',L.length],['โปรแกรม A',c(o=>o.choice==='A')],['โปรแกรม B',c(o=>o.choice==='B')],['ไม่มีความเห็น',c(o=>o.choice==='ไม่มีความเห็น')],['ส่งทั้งหมด (รวมซ้ำ)',all.length]]
+    .map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
+  const types=['นักเรียน','ครู/บุคลากร'];
+  $('byType').innerHTML='<table><tr><th>กลุ่ม</th><th>A</th><th>B</th><th>ไม่มีความเห็น</th></tr>'+types.map(t=>'<tr><td>'+t+'</td>'+['A','B','ไม่มีความเห็น'].map(ch=>'<td>'+c(o=>o.type===t&&o.choice===ch)+'</td>').join('')+'</tr>').join('')+'</table>';
+  const cnt={};L.forEach(o=>(o.places||'').split(' | ').filter(Boolean).forEach(p=>cnt[p]=(cnt[p]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=top.length?top[0][1]:1;
+  $('plc').innerHTML=top.length?top.map(([p,n])=>'<div style="margin:4px 0"><span class="bar" style="width:'+Math.max(6,n/mx*220)+'px"></span> <b>'+n+'</b> '+esc(p)+'</div>').join(''):'ยังไม่มีข้อมูล';
+  const F=[['at','เวลา'],['type','กลุ่ม'],['name','ชื่อ-สกุล'],['pos','ชั้น/ตำแหน่ง'],['choice','โปรแกรม'],['places','สถานที่ที่อยากไป'],['reason','เหตุผล'],['note','ข้อเสนอแนะ']];
+  const H=F.map(f=>f[1]),R=L.map(o=>F.map(f=>f[0]==='at'?new Date(o.at).toLocaleString('th-TH'):(o[f[0]]||'')));
+  $('tbl').innerHTML='<tr>'+H.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+R.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+  $('csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const b=new Blob(['\ufeff'+[H].concat(R).map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='trip-vote.csv';a.click()};
+}
+if(location.search.includes('admin')){
+  $('formView').classList.add('hide');$('loginView').classList.remove('hide');
+  const go=()=>{const p=$('pw').value.trim();$('lerr').textContent='';rpc('tv_get_all',{p}).then(l=>{sessionStorage.setItem('tvp',p);showSum(l||[])}).catch(x=>$('lerr').textContent=x.message)};
+  $('login').onclick=go;$('pw').onkeydown=e=>{if(e.key==='Enter')go()};const s=sessionStorage.getItem('tvp');if(s){$('pw').value=s;go()}
+}
+</script>
+</body>
+</html>
