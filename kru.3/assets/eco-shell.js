@@ -8,7 +8,7 @@
   var page = b.getAttribute('data-page') || '';
   var sub = b.getAttribute('data-sub') || 'งานประเมินครูชำนาญการพิเศษ · ส่ง 19 พ.ค. 2570';
   var size = b.getAttribute('data-hero') || (page === 'home' ? 'big' : 'mid');
-  var BELL = 4; /* เรื่องที่รอครูเลือก (หน้าหลักอัปเดตตัวเลขเองจากรายการจริง) */
+  var BELL = 6; /* เรื่องที่รอครูเลือก (หน้าหลักอัปเดตตัวเลขเองจากรายการจริง) */
   var home = page === 'home';
   function h(k) { return home && k.charAt(0) === '#' ? k : base + k; }
   var MENU = [

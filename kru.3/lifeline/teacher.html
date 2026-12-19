@@ -301,7 +301,7 @@ $('#imgov').onclick=()=>$('#imgov').classList.remove('show');
 function svgBars(S){const ks=[1,2,3,4,5,6,7,8],mx=Math.max(1,...ks.map(k=>S.cpc[k]));const W0=700,row=22,H=ks.length*row+6;
   return `<svg viewBox="0 0 ${W0} ${H}" width="100%" style="max-height:200px">${ks.map((k,i)=>{const w=(S.cpc[k]/mx)*250;const y=i*row+3;
    return `<text x="0" y="${y+15}" font-size="12.5" fill="#333">${CPL[k]}. ${SKILL[k]}</text><rect x="370" y="${y+3}" width="${Math.max(1,w)}" height="15" rx="3" fill="${ZC[CP_ZONE[k]]}"/><text x="${376+w}" y="${y+15}" font-size="12" fill="#333">${S.cpc[k]} (${pct(S.cpc[k],S.n)}%)</text>`}).join('')}</svg>`}
-function renderRep(){const S=stats(ROWS),n=S.n;const prof=store.get('prof',{teacher:'นายปรัชญา ทรงบรรพต',school:'โรงเรียนวรราชาทินัดดามาตุวิทยา',area:'สพม.ปทุมธานี'});
+function renderRep(){const S=stats(ROWS),n=S.n;const prof=store.get('prof',{teacher:'นางสาวปรัชญา ทรงบรรพต',school:'โรงเรียนวรราชาทินัดดามาตุวิทยา',area:'สพม.ปทุมธานี'});if(prof.teacher==='นายปรัชญา ทรงบรรพต'){prof.teacher='นางสาวปรัชญา ทรงบรรพต';store.set('prof',prof)}
   const tools=`<div class="rtools"><button class="btn k" id="pr">🖨️ พิมพ์ / บันทึกเป็น PDF</button><button class="btn" id="ed">✏️ แก้ชื่อครู/โรงเรียน</button></div>`;
   if(!n){$('#p-rep').innerHTML=tools+`<div class="empty">ยังไม่มีข้อมูลในขอบเขตนี้ · เลือกห้องและช่วงเวลาด้านบน</div>`;bindRep(prof);return}
   const G=S.G;const improved=G.filter(g=>g.n>=2&&g.best<g.first.zone).length,multi=G.filter(g=>g.n>=2).length;
