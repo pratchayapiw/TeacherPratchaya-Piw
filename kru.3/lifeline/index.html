@@ -310,7 +310,7 @@ const PIN={1:[26.2,83.8],2:[26.2,86.3],3:[26.2,90.6],4:[50.5,83.2],5:[50.5,85.7]
 const TEAMS=[['ocean','Ocean Savers'],['forest','Forest Guardians'],['wind','Air Defenders'],['recycle','Recycle Rangers'],['solar','Solar Squad'],['grow','Wildlife Watch'],['water','Water Warriors'],['earth','Earth Keepers']];
 const ICF={ocean:'ic-ocean',forest:'ic-forest',wind:'ic-city',recycle:'ic-recycle',solar:'ic-energy',grow:'ic-plant',water:'ic-water',earth:'ic-life',energy:'ic-energy'};
 const tic=(k,c='gi')=>`<img class="${c}" src="img/gh/${ICF[k]||'ic-life'}.webp" alt="">`;
-const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222'];
+const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222222'];
 const ZMSG=['เยี่ยมมาก ฮีโร่! ประโยคถูกต้อง เต่าปลอดภัยแล้ว 🐢✨','กริยาติดเชื้อ! อ่านคำใบ้ในโซนสีเหลือง แล้วช่วยกันแก้ประโยค','มิติเวลาบิดเบี้ยว! อ่านคำใบ้ในโซนสีแดง แล้วช่วยกันแก้ประโยค','สะพานขาด! อ่านคำใบ้ในโซนสีดำ แล้วช่วยกันแก้ประโยค'];
 const SBX=(()=>{try{return window.supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q')}catch(e){return null}})();
 let room=store.get('room',''),team=store.get('team','');
