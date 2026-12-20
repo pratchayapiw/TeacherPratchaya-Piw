@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลแบบทดสอบ K1 ก่อน–หลังเรียน · หน้าครู</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--g:#2f7d4f;--g2:#e7f4ec;--ink:#20372a;--mut:#647a6c;--line:#d5e6db;--red:#c0392b;--amb:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;color:var(--ink);background:#f4f9f5;font-size:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+h1{font-family:'Kanit',sans-serif;font-weight:600;font-size:1.35rem;margin:0;color:#1f5c37}
+h2{font-family:'Kanit',sans-serif;font-weight:500;font-size:1.08rem;margin:0 0 10px;color:#1f5c37}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+input,select,button{font:inherit}
+input,select{padding:9px 11px;border:1.5px solid var(--line);border-radius:10px}
+.btn{padding:9px 16px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn.lite{background:var(--g2);color:#1f5c37}.btn.red{background:#fbe8e6;color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi div{background:var(--g2);border-radius:12px;padding:12px}
+.kpi b{display:block;font:600 1.6rem 'Kanit',sans-serif;color:#1f5c37}
+.kpi span{font-size:.85rem;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:7px 8px;border-bottom:1px solid #e8efe9;text-align:center}
+th{background:#f0f7f2;font-weight:600;position:sticky;top:0}
+td.l,th.l{text-align:left}
+.pass{color:#1f6b3c;font-weight:700}.fail{color:var(--red);font-weight:700}
+.up{color:#1f6b3c}.down{color:var(--red)}
+.tbl{overflow:auto;max-height:560px}
+.ibar{height:10px;background:#e8efe9;border-radius:6px;overflow:hidden;min-width:80px}.ibar i{display:block;height:100%;background:var(--g)}
+.ibar.lo i{background:var(--red)}.ibar.mid i{background:var(--amb)}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.8rem;background:#fff3dc;color:var(--amb);font-weight:600}
+.links{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.links .qr{text-align:center;font-size:.85rem}
+.qrbox{background:#fff;padding:8px;border:1px solid var(--line);border-radius:10px;display:inline-block}
+.hide{display:none}
+.note{font-size:.85rem;color:var(--mut)}
+@media print{.noprint{display:none}.card{border:0;padding:6px 0}.tbl{max-height:none;overflow:visible}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 ผลแบบทดสอบ K1 ก่อนเรียน–หลังเรียน</h1>
+  <div class="sub">อ31208 · First Conditional VS. Second Conditional (+ Unless / If I were you) · เกณฑ์ผ่าน 7/10 · เป้าหมายร้อยละ 70 ของห้อง</div>
+
+  <div class="card noprint" id="login">
+    <h2>เข้าสู่หน้าครู</h2>
+    <div class="bar"><input id="pin" type="password" inputmode="numeric" placeholder="PIN ครู (ชุดเดียวกับ Lifeline)"><button class="btn" id="go">เข้าสู่ระบบ</button><span id="le" class="fail"></span></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card noprint">
+      <h2>ลิงก์ให้นักเรียน</h2>
+      <div class="links">
+        <div class="qr"><div class="qrbox" id="qrPre"></div><div>ก่อนเรียน</div></div>
+        <div class="qr"><div class="qrbox" id="qrPost"></div><div>หลังเรียน</div></div>
+        <div class="note" style="flex:1;min-width:240px">
+          <p id="lnk"></p>
+          <p>นักเรียนกรอกเลขที่ ชื่อเล่น และทีม (ไม่ต้องใช้ชื่อจริง) ถ้าส่งซ้ำ ระบบใช้ครั้งล่าสุด · คะแนนตรวจจากฐานข้อมูล นักเรียนเห็นเฉพาะคะแนนของตนและข้อถูก/ผิด ไม่เห็นเฉลย</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="bar noprint" style="margin-bottom:12px">
+        <label>ห้อง <select id="room"><option>ม.4/4</option><option>ม.4/1</option><option>ม.4/2</option><option>ม.4/3</option><option>ม.4/5</option><option>ม.4/6</option></select></label>
+        <label>จำนวนนักเรียนในห้อง <input id="n" type="number" value="35" style="width:80px"></label>
+        <button class="btn lite" id="reload">รีเฟรช</button>
+        <label><input type="checkbox" id="auto" checked> อัปเดตอัตโนมัติทุก 10 วินาที</label>
+        <button class="btn lite" id="csv">ดาวน์โหลด CSV</button>
+        <button class="btn lite" onclick="print()">พิมพ์</button>
+      </div>
+      <div class="kpi" id="kpi"></div>
+      <p class="note" id="upd"></p>
+    </div>
+
+    <div class="card">
+      <h2>วิเคราะห์รายข้อ (ร้อยละที่ตอบถูก)</h2>
+      <div class="tbl"><table id="items"></table></div>
+      <p class="note">ข้อ 1–7 เลือกรูปกริยา/คำเชื่อม · ข้อ 8–10 ระบุหน้าที่ (Predict · Imagine · Advise) · สีแดง = ตอบถูกต่ำกว่าร้อยละ 50 ควรสอนซ่อม</p>
+    </div>
+
+    <div class="card">
+      <h2>รายทีม <span class="tag">เกณฑ์ Full Track เป็นข้อสมมติ รอครูยืนยัน</span></h2>
+      <div class="tbl"><table id="teams"></table></div>
+      <p class="note">แนะนำ Full Track เมื่อคะแนนก่อนเรียนเฉลี่ยของทีมต่ำกว่า 7/10 · อีกเงื่อนไขในแผน (กลุ่มอ่อน ≥ 2 คน) ครูดูจากชีตผลลัพธ์ เพราะหน้านี้ไม่มีข้อมูลกลุ่มเก่ง/กลาง/อ่อน</p>
+    </div>
+
+    <div class="card">
+      <h2>รายบุคคล</h2>
+      <div class="tbl"><table id="ppl"></table></div>
+    </div>
+
+    <div class="card noprint">
+      <h2>ล้างข้อมูล</h2>
+      <p class="note">ใช้ก่อนสอนจริงเพื่อล้างข้อมูลทดสอบ ข้อมูลจะถูกซ่อน (ไม่ลบถาวร)</p>
+      <div class="bar"><button class="btn red" data-r="pre">ล้างผลก่อนเรียนของห้องนี้</button><button class="btn red" data-r="post">ล้างผลหลังเรียนของห้องนี้</button><span id="re" class="note"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SB=supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ITEMS={pre:['rains','had','save','were','will','recycled','If','Imagine','Advise','Predict'],post:['sort','were','turn','cycled','will','had','Unless','Imagine','Advise','Predict']};
+let PIN='',ROWS=[],timer=null;
+const base=location.href.replace(/teacher\.html.*$/,'');
+function pct(a,b){return b?Math.round(a*1000/b)/10:0}
+function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*100)/100:null}
+
+$('#go').onclick=login;$('#pin').onkeydown=e=>{if(e.key==='Enter')login()};
+async function login(){
+  PIN=$('#pin').value.trim();
+  const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});
+  if(error){$('#le').textContent=/bad_pin/.test(error.message)?'PIN ไม่ถูกต้อง':'เชื่อมต่อไม่ได้';return;}
+  try{sessionStorage.setItem('k1pin',PIN)}catch(e){}
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');
+  $('#lnk').innerHTML=`ก่อนเรียน: <a href="${base}?f=pre" target="_blank">${base}?f=pre</a><br>หลังเรียน: <a href="${base}?f=post" target="_blank">${base}?f=post</a>`;
+  new QRCode($('#qrPre'),{text:base+'?f=pre',width:132,height:132});
+  new QRCode($('#qrPost'),{text:base+'?f=post',width:132,height:132});
+  ROWS=data||[];render();setAuto();
+}
+try{const p=sessionStorage.getItem('k1pin');if(p){$('#pin').value=p;login();}}catch(e){}
+async function load(){const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});if(!error){ROWS=data||[];render();}}
+function setAuto(){clearInterval(timer);if($('#auto').checked)timer=setInterval(load,10000);}
+$('#auto').onchange=setAuto;$('#reload').onclick=load;$('#room').onchange=render;$('#n').oninput=render;
+
+function latest(form){ // latest per student number
+  const m={};ROWS.filter(r=>r.form===form&&r.room===$('#room').value).forEach(r=>{m[r.no]=r});return m;
+}
+function render(){
+  const pre=latest('pre'),post=latest('post'),N=+$('#n').value||35;
+  const P=Object.values(pre),Q=Object.values(post);
+  const both=Object.keys(post).filter(k=>pre[k]);
+  const k=(arr,f)=>arr.filter(f).length;
+  $('#kpi').innerHTML=[
+    [P.length+' / '+N,'ทำก่อนเรียนแล้ว'],
+    [avg(P.map(r=>r.score))??'–','เฉลี่ยก่อนเรียน (เต็ม 10)'],
+    [Q.length+' / '+N,'ทำหลังเรียนแล้ว'],
+    [avg(Q.map(r=>r.score))??'–','เฉลี่ยหลังเรียน (เต็ม 10)'],
+    [Q.length?k(Q,r=>r.score>=7)+' คน':'–','ผ่านเกณฑ์ 7/10 หลังเรียน'],
+    [Q.length?pct(k(Q,r=>r.score>=7),N)+'%':'–','ร้อยละผ่าน (เทียบทั้งห้อง · เป้า 70)'],
+    [both.length?'+'+avg(both.map(n=>post[n].score-pre[n].score)):'–','พัฒนาการเฉลี่ย (คนที่ทำทั้ง 2 ครั้ง)']
+  ].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('#upd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH');
+
+  // items
+  let h='<tr><th>ข้อ</th><th class="l">เฉลยก่อนเรียน</th><th>ก่อนเรียน</th><th class="l">เฉลยหลังเรียน</th><th>หลังเรียน</th></tr>';
+  for(let i=0;i<10;i++){
+    const c=(arr)=>{if(!arr.length)return'–';const p=pct(k(arr,r=>r.item_ok&&r.item_ok[i]),arr.length);return `<div class="ibar ${p<50?'lo':p<70?'mid':''}"><i style="width:${p}%"></i></div>${p}%`};
+    h+=`<tr><td>${i+1}</td><td class="l">${ITEMS.pre[i]}</td><td>${c(P)}</td><td class="l">${ITEMS.post[i]}</td><td>${c(Q)}</td></tr>`;
+  }
+  $('#items').innerHTML=h;
+
+  // teams
+  const teams={};[...P,...Q].forEach(r=>{if(r.team)teams[r.team]=teams[r.team]||{pre:[],post:[]};});
+  P.forEach(r=>r.team&&teams[r.team].pre.push(r.score));Q.forEach(r=>r.team&&teams[r.team].post.push(r.score));
+  let t='<tr><th>ทีม</th><th>ทำก่อนเรียน</th><th>เฉลี่ยก่อนเรียน</th><th>ข้อเสนอ</th><th>ทำหลังเรียน</th><th>เฉลี่ยหลังเรียน</th></tr>';
+  Object.keys(teams).sort((a,b)=>a-b).forEach(x=>{const a=avg(teams[x].pre),b=avg(teams[x].post);
+    t+=`<tr><td>${x}</td><td>${teams[x].pre.length}</td><td>${a??'–'}</td><td>${a==null?'–':a<7?'<b class="fail">Full Track</b>':'Fast Track'}</td><td>${teams[x].post.length}</td><td>${b??'–'}</td></tr>`;});
+  const noTeam=P.filter(r=>!r.team).length;
+  $('#teams').innerHTML=t+(noTeam?`<tr><td colspan="6" class="note">ยังไม่ระบุทีม ${noTeam} คน (ก่อนเรียน)</td></tr>`:'');
+
+  // people
+  const nos=[...new Set([...Object.keys(pre),...Object.keys(post)].map(Number))].sort((a,b)=>a-b);
+  let p='<tr><th>เลขที่</th><th class="l">ชื่อเล่น</th><th>ทีม</th><th>ก่อนเรียน</th><th>หลังเรียน</th><th>ผลต่าง</th><th>ผล K1</th><th class="l">ข้อที่ผิด (หลังเรียน หรือก่อนเรียน)</th></tr>';
+  nos.forEach(n=>{const a=pre[n],b=post[n],r=b||a;const d=a&&b?b.score-a.score:null;
+    const wrong=r&&r.item_ok?r.item_ok.map((o,i)=>o?null:i+1).filter(Boolean).join(', '):'';
+    p+=`<tr><td>${n}</td><td class="l">${esc(r.nick)}</td><td>${r.team??''}</td><td>${a?a.score:'–'}</td><td>${b?b.score:'–'}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+d}</td><td>${b?(b.score>=7?'<span class="pass">ผ่าน</span>':'<span class="fail">ไม่ผ่าน</span>'):''}</td><td class="l">${wrong}</td></tr>`;});
+  $('#ppl').innerHTML=p;
+}
+
+$('#csv').onclick=()=>{
+  const pre=latest('pre'),post=latest('post');
+  const nos=[...new Set([...Object.keys(pre),...Object.keys(post)].map(Number))].sort((a,b)=>a-b);
+  const head=['room','no','nick','team','pre','post','gain','pass_post'].concat([...Array(10)].map((_,i)=>'pre_q'+(i+1)),[...Array(10)].map((_,i)=>'post_q'+(i+1)));
+  const lines=[head.join(',')];
+  nos.forEach(n=>{const a=pre[n],b=post[n],r=b||a;
+    lines.push([r.room,n,'"'+String(r.nick).replace(/"/g,'""')+'"',r.team??'',a?a.score:'',b?b.score:'',a&&b?b.score-a.score:'',b?(b.score>=7?1:0):'']
+      .concat([...Array(10)].map((_,i)=>a?(a.item_ok[i]?1:0):''),[...Array(10)].map((_,i)=>b?(b.item_ok[i]?1:0):'')).join(','));});
+  const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'});
+  const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='K1-'+$('#room').value.replace('/','-')+'.csv';el.click();
+};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{
+  const f=b.dataset.r;if(!confirm('ล้างผล'+(f==='pre'?'ก่อนเรียน':'หลังเรียน')+'ของห้อง '+$('#room').value+' ?'))return;
+  const {data,error}=await SB.rpc('eh_test_reset',{p_pin:PIN,p_form:f,p_room:$('#room').value});
+  $('#re').textContent=error?'ล้างไม่สำเร็จ':'ซ่อนแล้ว '+data+' รายการ';load();
+});
+</script>
+</body>
+</html>
