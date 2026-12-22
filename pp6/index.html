@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบยื่นคำร้องขอ ปพ.6 (ต้นแบบ)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#f1f5f9;color:#0f172a;font:16px/1.6 Sarabun,sans-serif}
+h1,h2{font-family:Kanit,sans-serif;margin:0}
+header{background:#172554;color:#fff;padding:20px}
+main,.wrap{max-width:1000px;margin:auto}
+main{padding:20px}
+.warn{background:#fef3c7;color:#78350f;padding:10px 20px;text-align:center;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,input,select{font:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;padding:0 18px}
+nav button{background:transparent;border-color:#bfdbfe}
+nav button[aria-pressed=true]{background:#fff;color:#172554}
+input,select{width:100%;box-sizing:border-box;border:1px solid #94a3b8;padding:8px 12px;background:#fff}
+label{display:block;font-weight:600}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps span{flex:1 1 130px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.steps span.done{background:#dbeafe;font-weight:600}
+.back{background:#fff;color:#991b1b;border-color:#991b1b}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="warn">ต้นแบบสำหรับสาธิตเท่านั้น ห้ามกรอกข้อมูลจริงของนักเรียน ข้อมูลจะหายเมื่อรีเฟรชหน้า</div>
+<header><div class="wrap">
+  <h1>ระบบยื่นคำร้องขอ ปพ.6</h1>
+  <div>โรงเรียนวรราชาทินัดดามาตุวิทยา</div>
+  <nav>
+    <button type="button" data-tab="form">ยื่นคำร้อง</button>
+    <button type="button" data-tab="track">ติดตามสถานะ</button>
+    <button type="button" data-tab="staff">งานทะเบียน (สาธิต)</button>
+  </nav>
+</div></header>
+<main>
+  <form id="form" class="card">
+    <h2>ยื่นคำร้องใหม่</h2>
+    <div class="grid">
+      <label>เลขประจำตัวนักเรียน<input name="sid" required inputmode="numeric"></label>
+      <label>ชื่อ–นามสกุล<input name="name" required></label>
+      <label>ระดับชั้น / ห้อง<input name="room" required placeholder="เช่น ม.1/1"></label>
+      <label>ปีการศึกษา<select name="year"><option>2569</option><option>2568</option><option>2567</option></select></label>
+      <label>ภาคเรียน<select name="term"><option>ภาคเรียนที่ 1</option><option>ภาคเรียนที่ 2</option><option>ทั้งปีการศึกษา</option></select></label>
+      <label>จำนวนฉบับ<select name="copies"><option>1</option><option>2</option><option>3</option></select></label>
+      <label>เหตุผลที่ขอ<select name="reason" required><option value="">เลือกเหตุผล</option><option>สมัครเรียนต่อ</option><option>สมัครขอทุนการศึกษา</option><option>ย้ายสถานศึกษา</option><option>ฉบับเดิมสูญหาย</option><option>ฉบับเดิมชำรุด</option><option>อื่น ๆ</option></select></label>
+      <label>เบอร์โทรผู้ปกครอง<input name="phone" required inputmode="tel"></label>
+    </div>
+    <button>ส่งคำร้อง</button>
+  </form>
+  <section id="track" hidden>
+    <div class="card"><label>เลขคำร้อง<input id="query" placeholder="เช่น PP6-0001"></label></div>
+    <div id="result"></div>
+  </section>
+  <section id="staff" hidden></section>
+</main>
+<script>
+const names=['ยื่นคำร้อง','ตรวจสอบ','จัดพิมพ์','เสนอลงนาม','พร้อมรับ','รับแล้ว'];
+const status=['รอตรวจสอบ','กำลังตรวจสอบ','กำลังจัดพิมพ์','รอลงนาม','พร้อมรับเอกสาร','รับแล้ว'];
+const actions=['รับเรื่อง','ตรวจผ่าน','พิมพ์แล้ว','ลงนามแล้ว','ส่งมอบแล้ว'];
+const list=[{id:'PP6-0001',name:'ด.ช.ตัวอย่าง หนึ่ง',room:'ม.1/1',reason:'สมัครขอทุนการศึกษา',step:2}];
+const $=s=>document.querySelector(s);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const label=r=>r.step<0?'ส่งกลับแก้ไข':status[r.step];
+function card(r){const c=el('div','','card');c.append(el('h2',r.id+' · '+label(r)),el('p',r.name+' · '+r.room+' · '+r.reason));return c}
+function render(){
+  const found=list.find(r=>r.id===$('#query').value.trim().toUpperCase());
+  const out=$('#result');out.replaceChildren();
+  if(found){const c=card(found),s=el('div','','steps');names.forEach((n,i)=>s.append(el('span',n,i<=found.step?'done':'')));c.append(s);out.append(c)}
+  else if($('#query').value)out.append(el('div','ไม่พบคำร้องเลขนี้','card'));
+  const staff=$('#staff');staff.replaceChildren();
+  list.forEach(r=>{const c=card(r);
+    const add=(text,step,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=()=>{r.step=step;render()};c.append(b,' ')};
+    if(r.step>=0&&r.step<5)add(actions[r.step],r.step+1);
+    if(r.step===0||r.step===1)add('ส่งกลับแก้ไข',-1,'back');
+    staff.append(c)});
+}
+function show(tab){['form','track','staff'].forEach(t=>$('#'+t).hidden=t!==tab);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$('#query').oninput=render;
+$('#form').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const id='PP6-'+String(list.length+1).padStart(4,'0');list.push({...d,id,step:0});e.target.reset();$('#query').value=id;show('track')};
+show('form');
+</script>
+</body>
+</html>
