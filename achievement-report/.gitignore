@@ -1,0 +1,10 @@
+# ไม่เก็บข้อมูลผลการเรียนหรือรายงานไว้ใน repository
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+*.docx
+.DS_Store
+node_modules/
+*สำรอง*.json
