@@ -86,10 +86,21 @@
     const c = info?.criteria?.[kind], s = E.critStatus(info, kind, year);
     if (c?.levels?.length) {
       table(`เกณฑ์ระดับคุณภาพ ${E.KIND[kind].name}`, ['ระดับ (ต่ำไปสูง)', 'คำอธิบายหรือตัวบ่งชี้', 'คะแนนหรือเงื่อนไข'], c.levels.map(l => [l.name, l.desc || '–', l.cond || '–']), [2.4, 6, 3], { left: [0, 1, 2] });
-      note(`${c.scope === 'national' ? 'ข้อกำหนดระดับชาติ' : 'เกณฑ์ที่สถานศึกษากำหนด'} ที่มา ${c.source || 'ยังไม่ระบุ'} เริ่มใช้ ${c.effective || 'ยังไม่ระบุ'} ตรวจสอบเมื่อ ${thDate(c.checked) || 'ยังไม่ยืนยัน'}`);
+      note(`${E.SCOPE[c.scope] || E.SCOPE.school} ที่มา ${c.source || 'ยังไม่ระบุ'} เริ่มใช้ ${c.effective || 'ยังไม่ระบุ'} ตรวจสอบเมื่อ ${thDate(c.checked) || 'ยังไม่ยืนยัน'}`);
     }
     if (s.miss.length) p(`สถานะเกณฑ์: PENDING ยังขาด${s.miss.join(', ')} ชื่อระดับในตารางผลเป็นไปตามไฟล์ของโรงเรียน ยังไม่ใช่เกณฑ์ที่ยืนยันแล้ว`);
     for (const w of s.warn) p('ข้อควรตรวจสอบ: ' + w);
+    guideBlocks(kind, arguments[1]);
+  }
+  // แนวทางของ สพฐ. แสดงแยกจากเกณฑ์ของโรงเรียนเสมอ
+  function guideBlocks(kind, { info, levels, table, p, note }) {
+    const g = E.GUIDE[kind]; if (!g) return;
+    table(`แนวทางของ สพฐ. ระดับคุณภาพ ${E.KIND[kind].name} (ใช้อ้างอิง)`, ['ระดับ (ต่ำไปสูง)', 'ความหมาย', 'ช่วงคะแนนตัวอย่าง'], g.levels.map(l => [l.name, l.desc, l.cond]), [2.4, 6.4, 2.6], { left: [0, 1, 2] });
+    const gi = g.items.filter((_, i) => levels.some(l => i ? l > 3 : l < 4));
+    table('แนวทางของ สพฐ. ตัวชี้วัด 5 ข้อ', ['ระดับชั้น', 'ข้อ', 'ตัวชี้วัด'], gi.flatMap(([n, a]) => a.map((t, i) => [i ? '' : n, i + 1, t])), [1.8, .9, 8.7], { left: [0, 2] });
+    note(`ที่มา ${g.source} ${g.pages}`); g.notes.forEach(note);
+    const c = E.critNames(info, kind), d = E.evalsOf(info, kind)[0]?.levels, t = (n, v) => v?.length ? `ชื่อระดับใน${n} (${v.join(' ')}) ${E.guideSame(kind, v) ? 'ตรงกับ' : 'ไม่ตรงกับ'}แนวทางของ สพฐ.` : '';
+    const m = [t('ไฟล์ผลประเมิน', d), t('เกณฑ์ที่ตั้งไว้', c)].filter(Boolean); if (m.length) p(m.join(' ') + (m.some(x => /ไม่ตรง/.test(x)) ? ' รายงานไม่จับคู่ระดับให้เอง โรงเรียนต้องยืนยันว่าใช้ชุดใด' : ''));
   }
   function evalBlocks(kind, ctx) {
     const { info, year, levels, table, p, note, img, h3 } = ctx, ev = E.evalsOf(info, kind).filter(e => Object.keys(e.rows).some(l => levels.includes(+l))), K = E.KIND[kind];
@@ -157,7 +168,7 @@
         [...w0, ...st.map(() => 1.3), ...UP.map(() => 1.5), 1.7, 1.5], { sum: 2, small: 1, left: w0.map((_, i) => i), top: [['', k], ['ระดับผลการเรียน', st.length + 8], ['', 2]] });
     };
 
-    const ctx = { q, info, infos, all, sets, year, levels, terms, table, p, note, img, h3, big: true }, meta = (keys, base) => B.push(metaBlock(ctx, keys, base)), GBASE = 'จำนวนรายการผลการเรียนของแต่ละตาราง (ไม่ใช่จำนวนนักเรียน)';
+    const ALL = [1, 2, 3, 4, 5, 6], wait = (head, text) => { B.push({ t: 'h3', text: head }); p('สถานะ PENDING: ' + text); }, ctx = { q, info, infos, all, sets, year, levels, terms, table, p, note, img, h3, big: true }, meta = (keys, base) => B.push(metaBlock(ctx, keys, base)), GBASE = 'จำนวนรายการผลการเรียนของแต่ละตาราง (ไม่ใช่จำนวนนักเรียน)';
 
     B.push({ t: 'front', text: 'คำนำ' });
     (book.preface || `รายงานผลสัมฤทธิ์ทางการเรียน ปีการศึกษา ${year} นี้ เป็นการจัดทำข้อมูล สถิติ ผลสัมฤทธิ์ทางการเรียนของนักเรียนจำแนกตามระดับชั้นและกลุ่มสาระการเรียนรู้ ขอบเขต ${scope} มีเนื้อหาประกอบไปด้วย 4 ส่วน ดังนี้\nส่วนที่ 1 ส่วนนำ\nส่วนที่ 2 โครงสร้างหลักสูตร\nส่วนที่ 3 ผลสัมฤทธิ์ทางการเรียนและคุณภาพผู้เรียน\nส่วนที่ 4 การตรวจสอบข้อมูลและวิธีคำนวณ\nเพื่อเป็นข้อมูลในการประชาสัมพันธ์ และการพัฒนาผู้เรียนให้เป็นไปตามมาตรฐานการเรียนรู้ในหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง พ.ศ. 2560) ต่อไป`).split(/\n+/).forEach(x => x.trim() && p(x.trim()));
@@ -171,7 +182,7 @@
 
     part('ส่วนที่ 2 โครงสร้างหลักสูตรสถานศึกษา');
     const n0 = B.length; prose(book.intro2 || root.Intro?.part2); if (B[n0]) B[n0].brk = true;
-    R = 2; const cu = (info?.curriculum || []).filter(c => levels.includes(c.level)), cn = levels.map(l => [l, new Set(cs.filter(c => c.level === l).map(c => c.code)).size]), ct = cn.reduce((s, x) => s + x[1], 0);
+    R = 2; const cu = info?.curriculum || [], cn = levels.map(l => [l, new Set(cs.filter(c => c.level === l).map(c => c.code)).size]), ct = cn.reduce((s, x) => s + x[1], 0);
     h2('รายวิชาที่เปิดสอนจำแนกตามระดับชั้น'); meta(['cur'], 'จำนวนรหัสวิชาที่มีผลการเรียนในไฟล์ นับรหัสละหนึ่งครั้งต่อชั้น');
     table(`จำนวนรายวิชาที่มีผลการเรียน ปีการศึกษา ${year}`, ['ระดับชั้น', 'จำนวนรายวิชา', 'ร้อยละ'], [...cn.map(([l, n]) => [full + l, nf(n), pct(n, ct)]), ['รวม', nf(ct), '100']], [5, 3, 3], { sum: 1, left: [0] });
     let lastL = 0;
@@ -182,24 +193,26 @@
       table(`โครงสร้างหลักสูตร ${LV(c.level)}${c.plan ? ' แผนการเรียน ' + c.plan : ''}`, ['รหัสวิชา', 'รายวิชาพื้นฐาน', 'นก.', 'คาบ', 'ชม.', 'รหัสวิชา', 'รายวิชาพื้นฐาน', 'นก.', 'คาบ', 'ชม.'], c.rows.map(([a, b]) => [...half(a), ...half(b)]), [1.6, 5.2, .9, .9, .9, 1.6, 5.2, .9, .9, .9], { small: 1, fit: 1, left: [0, 1, 5, 6], top: [['ภาคเรียนที่ 1', 5], ['ภาคเรียนที่ 2', 5]] });
     }
     if (cu.length) note(`ที่มาของตารางโครงสร้างหลักสูตร: ${info.curriculumSource || 'กรอกในแอป'} นก. = หน่วยกิต ชม. = ชั่วโมง`);
-    else p('ยังไม่มีตารางโครงสร้างหลักสูตรของปีการศึกษานี้ อัปโหลดไฟล์โครงสร้างหลักสูตร (.docx หรือ .xlsx) ในหน้าข้อมูลเพื่อเติมส่วนนี้');
+    ALL.filter(l => !cu.some(c => c.level === l)).forEach((l, i) => { h2('โครงสร้างหลักสูตร ' + full + l, !i); p(`สถานะ PENDING: ยังไม่มีตารางโครงสร้างหลักสูตรของชั้นนี้ ปีการศึกษา ${year}`); });
 
     R = 0; part('ส่วนที่ 3 ผลสัมฤทธิ์ทางการเรียนและคุณภาพผู้เรียน'); R = 3;
     sec(`3.1 ผลสัมฤทธิ์ทางการเรียนของนักเรียน ปีการศึกษา ${year}`); meta(['grade'], GBASE); note('ผลแยกตามแผนการเรียน: PENDING ไฟล์ผลการเรียนไม่ได้แยกแผนการเรียน');
-    const groups = [['ระดับชั้นมัธยมศึกษาตอนต้น', c => c.level < 4], ['ระดับชั้นมัธยมศึกษาตอนปลาย', c => c.level > 3], ['ระดับชั้นมัธยมศึกษา', () => true]].filter(([, f]) => gr.some(f));
-    if (groups.length === 2) groups.pop();
+    const groups = [['ระดับชั้นมัธยมศึกษาตอนต้น', c => c.level < 4], ['ระดับชั้นมัธยมศึกษาตอนปลาย', c => c.level > 3], ['ระดับชั้นมัธยมศึกษา', () => true]], noG = groups.slice(0, 2).filter(([, f]) => !gr.some(f)); if (noG.length) groups.pop();
     for (const [n, f] of groups) {
+      if (!gr.some(f)) { wait(n, 'ยังไม่มีผลการเรียนของระดับนี้'); continue; }
       const list = areas.map(a => ({ n: [AREA[a]], a, cs: gr.filter(c => c.area === a && f(c)) })).filter(x => x.cs.length);
       h3(n); grades(`ผลสัมฤทธิ์ทางการเรียน${n} ปีการศึกษา ${year} จำแนกตามกลุ่มสาระการเรียนรู้`, ['กลุ่มสาระการเรียนรู้'], list, [4.6], true);
       note('รวม คือจำนวนรายการผลการเรียนทุกรายวิชาและทุกภาคเรียน นักเรียนหนึ่งคนนับมากกว่าหนึ่งครั้ง จึงไม่ใช่จำนวนนักเรียน');
       img(chart(list.map(x => [AREA[x.a], E.sumOf(x.cs).mean])), `ค่าเฉลี่ยผลการเรียน${n} จำแนกตามกลุ่มสาระการเรียนรู้`);
     }
     R = 4; sec(`3.2 สถิติผลการเรียนรายวิชา ปีการศึกษา ${year}`); meta(['grade'], 'จำนวนผู้เรียนของรายวิชาและภาคเรียนนั้น');
-    for (const l of levels) for (const t of terms) {
-      const v = gr.filter(c => c.level === l && c.term === t).sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area) || (a.code < b.code ? -1 : 1)); if (!v.length) continue;
+    const late = [];
+    for (const l of ALL) for (const t of [1, 2]) {
+      const v = gr.filter(c => c.level === l && c.term === t).sort((a, b) => AREA_ORDER.indexOf(a.area) - AREA_ORDER.indexOf(b.area) || (a.code < b.code ? -1 : 1)); if (!v.length) { late.push([l, t]); continue; }
       h3(`${full}${l} ภาคเรียนที่ ${t}`); grades(`สถิติผลการเรียนรายวิชา ${LV(l)} ภาคเรียนที่ ${t} ปีการศึกษา ${year}`, ['รหัส', 'รายวิชา'], v.map(c => ({ n: [c.code, c.name], cs: [c] })), [1.9, 5]);
       img(columns(v.map(c => [c.code, c.mean])), `ค่าเฉลี่ยผลการเรียนรายวิชา ${LV(l)} ภาคเรียนที่ ${t}`);
     }
+    if (late.length) { h3('ชั้นและภาคเรียนที่ยังไม่มีข้อมูล', false); table(`ผลการเรียนรายวิชาที่ยังไม่มีข้อมูล ปีการศึกษา ${year}`, ['ระดับชั้น', 'ภาคเรียน', 'สถานะ'], ALL.map(l => [l, late.filter(x => x[0] === l).map(x => x[1])]).filter(x => x[1].length).map(([l, t]) => [full + l, t.join(' และ '), 'PENDING']), [5, 3, 3], { left: [0] }); }
     R = 5; sec(`3.3 สถิติผลการเรียนกลุ่มสาระการเรียนรู้ ปีการศึกษา ${year}`); meta(['grade'], GBASE);
     for (const a of areas) {
       const list = levels.flatMap(l => terms.map(t => ({ n: [`${full}${l} (${t})`], k: `${LV(l)} (${t})`, cs: gr.filter(c => c.area === a && c.level === l && c.term === t) }))).filter(x => x.cs.length);
@@ -247,8 +260,11 @@
     p('วันอ้างอิงของจำนวนนักเรียน: ' + terms.map(t => `ภาคเรียนที่ ${t} ${info?.refDate?.[t] ? 'ณ วันที่ ' + thDate(info.refDate[t]) : 'PENDING ยังไม่ระบุ'}`).join(' '));
     R = 0; h2('4.2 วิธีคำนวณ');
     B.push({ t: 'ul', items: ['ค่าเฉลี่ย = ผลรวมของ (ระดับผลการเรียน × จำนวนผู้เรียนในระดับนั้น) ÷ จำนวนผู้มีผล 0–4 ไม่รวม ร มส ขส และ มผ', ...(terms.length === 2 ? [TERM_RULE] : []), 'ร้อยละในตารางระดับผลการเรียน = จำนวนในช่องนั้น ÷ จำนวนรายการทั้งหมดของตาราง × 100', 'กิจกรรมพัฒนาผู้เรียนที่ตัดสินเป็น ผ/มผ ไม่นำมารวมในค่าเฉลี่ย', 'ค่าเฉลี่ยในเล่มคำนวณใหม่จากจำนวนผู้เรียนทุกช่อง คำนวณจากค่าจริงก่อนแล้วจึงปัดเป็นทศนิยมสองตำแหน่ง'] });
-    h2('4.3 การตรวจสอบก่อนออกรายงาน'); qaBlock(ctx);
-    h2('4.4 รายการที่ต้องตรวจสอบ');
+    h2('4.3 การตรวจสอบก่อนออกรายงาน', true); qaBlock(ctx);
+    const has = x => x ? 'มีข้อมูล' : 'PENDING', ek = k => l => has(E.evalsOf(info, k).some(e => e.rows[l]));
+    table(`ความครบถ้วนของข้อมูลรายชั้น ปีการศึกษา ${year}`, ['ระดับชั้น', 'โครงสร้าง หลักสูตร', 'ผลการเรียน ภาค 1', 'ผลการเรียน ภาค 2', 'คุณลักษณะ', 'สมรรถนะ', 'อ่าน คิด เขียน'], ALL.map(l => [LV(l), has(cu.some(c => c.level === l)), ...[1, 2].map(t => has(gr.some(c => c.level === l && c.term === t))), ...['attr', 'comp', 'read'].map(k => ek(k)(l))]), [1.6, 2, 2, 2, 2, 2, 2], { small: 1, left: [0] });
+    note('“มีข้อมูล” หมายถึงมีข้อมูลอย่างน้อยหนึ่งรายการ ไม่ได้แปลว่าผ่านการตรวจสอบแล้ว');
+    h2('4.4 รายการที่ต้องตรวจสอบ', true);
     const cnt = v => iss.filter(i => i.sev === v).length, ir = issueRows(iss);
     p(`การตรวจสอบอัตโนมัติพบ ${iss.length} รายการ แบ่งเป็นระดับ 1 ร้ายแรง ${cnt(1)} รายการ ระดับ 2 ควรตรวจสอบ ${cnt(2)} รายการ และระดับ 3 การนำเสนอ ${cnt(3)} รายการ ตัวเลขต้นฉบับทั้งหมดคงไว้ตามเดิม ไม่มีการแก้ไข`);
     if (ir.merged) note('รายการผลรวมไม่เท่ากับยอดผู้เรียนรวมไว้แถวเดียวต่อหนึ่งตาราง');
@@ -407,6 +423,7 @@
         }];
       }
     })[x.t]());
+    const end = [content[content.length - 1]].flat().pop(); if (end?.table) end.margin = [0, 0, 0, 0];   // ระยะท้ายตารางสุดท้ายเคยดันให้เกิดหน้าว่าง
     const doc = {
       pageSize: 'A4', pageMargins: [56.7, 62, 56.7, 56], content, info: { title: `${b.title} ปีการศึกษา ${b.year}` }, defaultStyle: { font: 'S', fontSize: 12, lineHeight: 1.18 },
       styles: { h1: { fontSize: 18, bold: true, margin: [0, 0, 0, 12] }, h2: { fontSize: 14, bold: true, margin: [0, 10, 0, 6] }, p: { margin: [0, 0, 0, 8] }, note: { fontSize: 10, color: '#444444', margin: [0, 0, 0, 8] }, cap: { bold: true, fontSize: 11, margin: [0, 6, 0, 4] } },

@@ -171,10 +171,11 @@
   // ตารางรูปเล่มของโรงเรียน: หัว "ชั้นมัธยมศึกษาปีที่ n" / "ภาคเรียนที่ t ปีการศึกษา yyyy" แล้วเป็นตารางระดับผลการเรียน
   function readBlocks(rows, sheet, add) {
     for (let r = 0; r < rows.length; r++) for (let c = 0; c < (rows[r] || []).length; c++) {
-      const lv = /^ชั้นมัธยมศึกษาปีที่\s*([1-6])$/.exec(arab(rows[r][c]));
+      const cap = arab(rows[r][c]), one = /กลุ่มสาระ/.test(cap) ? null : /(?:มัธยมศึกษาปีที่|(?:^|\s|รายวิชา)ม\.)\s*([1-6])\s*ภาคเรียนที่\s*([12])\s*ปีการศึกษา\s*(\d{4})$/.exec(cap);   // ชั้น ภาคเรียน และปี อยู่บรรทัดเดียวกันก็ได้
+      const lv = one || /^ชั้นมัธยมศึกษาปีที่\s*([1-6])$/.exec(cap);
       if (!lv) continue;
-      let tm = null, h = -1, k;
-      for (k = r + 1; k <= r + 4 && k < rows.length; k++) if ((tm = /ภาคเรียนที่\s*([12])\s*ปีการศึกษา\s*(\d{4})/.exec(arab((rows[k] || [])[c])))) break;
+      let tm = one && [0, one[2], one[3]], h = -1, k = r;
+      if (!tm) for (k = r + 1; k <= r + 4 && k < rows.length; k++) if ((tm = /ภาคเรียนที่\s*([12])\s*ปีการศึกษา\s*(\d{4})/.exec(arab((rows[k] || [])[c])))) break;
       if (!tm) continue;
       const m = { g: Array(8).fill(-1), s: Array(5).fill(-1) };
       let end = c + 20;
@@ -189,18 +190,20 @@
       }
       if (h < 0) continue;
       const last = Math.max(...m.g, ...m.s), first = Math.min(...m.g, ...m.s.filter(x => x >= 0));
+      // ช่องยอดผู้เรียนและค่าเฉลี่ย: ใช้ชื่อหัวคอลัมน์ก่อน ถ้าไม่มีจึงใช้สองช่องถัดจากระดับผลการเรียนแบบเล่มโรงเรียน
+      const col = (re, d) => { for (const q of [h, h - 1]) { const i = (rows[q] || []).findIndex((x, i) => i >= c && i < end && re.test(txt(x))); if (i >= 0) return i; } return d; }, tc = col(/^(จำนวน)?(ผู้เรียน|นักเรียน)$/, last + 1), mc = col(/^(ค่า)?เฉลี่ย$/, last + 2);
       const set = add(+tm[2], +tm[1], +lv[1], sheet, 'courses');
       if (set.rows.length) continue;
       for (let q = h + 1; q < rows.length; q++) {
         const R = rows[q] || [], a = txt(R[c]), v = i => i < 0 ? 0 : num(R[i]) || 0;
         if (/^รวม/.test(a)) {
-          set.foot = { row: q + 1, g: m.g.map(v), total: num(R[last + 1]), mean: num(R[last + 2]) };
+          set.foot = { row: q + 1, g: m.g.map(v), total: num(R[tc]), mean: num(R[mc]) };
           const p = rows[q + 1] || [];
           if (/^ร้อยละ/.test(txt(p[c]))) set.foot.pct = m.g.map(i => num(p[i]) || 0);
           break;
         }
         if (/^(สถิติ|ชั้นมัธยม)/.test(a)) break;
-        if (!a) continue;
+        if (!a || m.g.every((x, i) => num(R[x]) === GP[i])) continue;   // แถวหัวที่พิมพ์ซ้ำเมื่อขึ้นหน้าใหม่
         let code = a, nm = first - c > 1 ? txt(R[c + 1]) : '';
         const j = /^([ก-ฮA-Z]\d{4,5})\s*(\D.*)$/.exec(a);
         if (j) { code = j[1]; nm = j[2]; }
@@ -211,8 +214,8 @@
           return x || 0;
         };
         const g = m.g.map(get), s = m.s.map(get);
-        if (!g.some(Boolean) && num(R[last + 1]) == null) continue;
-        set.rows.push([code, nm, null, null, typeOf(code), areaOf(code), num(R[last + 1]), ...g, ...s, q + 1, num(R[last + 2])]);
+        if (!g.some(Boolean) && num(R[tc]) == null) continue;
+        set.rows.push([code, nm, null, null, typeOf(code), areaOf(code), num(R[tc]), ...g, ...s, q + 1, num(R[mc])]);
       }
     }
   }
@@ -230,6 +233,7 @@
       else if (y) { lock = false; title = line.replace(/^\d+\s+/, '').replace(/\s*จำแนกตามระดับชั้น.*/, '').replace(/\s*ปีการศึกษา\s*\d{4}/, '').replace(/^สรุป/, ''); year = +y[1]; cols = cur = null; }
       const c = {}; R.forEach((v, i) => { const t = txt(v).replace(/\s*\(\d\)$/, ''); if (RANK[t] != null && c[t] == null) c[t] = i; });
       if (c['ดี'] != null && Object.keys(c).length >= 3) { cols = c; names = c['ผ่าน'] != null && c['ดีเยี่ยม'] != null ? LEVELS : Object.keys(c).sort((a, b) => RANK[a] - RANK[b]); return; }
+      if (cols && !y && (/^(ตาราง|ภาพ)ที่\s*\d/.test(line) || R.some(v => /^(รหัส|รหัสวิชา|กลุ่มสาระ|ผู้เรียน|รายการผล|ผลการเรียน|เฉลี่ย|ค่าเฉลี่ย|เป้าหมาย)/.test(txt(v))))) { cols = cur = null; year = 0; return; }   // เริ่มตารางอื่นแล้ว
       if (!cols || !year) return;
       const i0 = R.findIndex(v => txt(v) !== ''), lv = i0 >= 0 && /^ม\.?\s*([1-6])$/.exec(arab(R[i0]));
       if (!lv) return;
@@ -263,12 +267,20 @@
   }
   // เนื้อหา Word (word/document.xml) เป็นแถวแบบเดียวกับชีต Excel
   function docxRows(xml) {
-    const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', kids = (n, t) => [...n.childNodes].filter(x => x.localName === t && x.namespaceURI === W), rows = [];
+    const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', kids = (n, t) => [...n.childNodes].filter(x => x.localName === t && x.namespaceURI === W), blocks = [];
     const text = n => [...n.getElementsByTagNameNS(W, 'p')].map(p => [...p.getElementsByTagNameNS(W, '*')].map(x => x.localName === 't' ? x.textContent : x.localName === 'tab' && x.parentNode.localName === 'r' || x.localName === 'br' ? ' ' : '').join('')).join(' ');
     for (const el of xml.getElementsByTagNameNS(W, 'body')[0].childNodes) {
-      if (el.localName === 'p') { const t = txt([...el.getElementsByTagNameNS(W, 't')].map(x => x.textContent).join('')); if (t) rows.push([t]); }
-      if (el.localName !== 'tbl') continue;
-      const tb = kids(el, 'tr').map(tr => kids(tr, 'tc').map(tc => txt(text(tc)))), w = Math.max(...tb.map(r => r.length));
+      if (el.localName === 'p') blocks.push([...el.getElementsByTagNameNS(W, 't')].map(x => x.textContent).join(''));
+      else if (el.localName === 'tbl') blocks.push(kids(el, 'tr').map(tr => kids(tr, 'tc').map(text)));
+    }
+    return wordRows(blocks);
+  }
+  // blocks: ข้อความหนึ่งย่อหน้า หรือตาราง [[ช่อง]] ใช้ร่วมกันทั้ง .docx .doc .odt .rtf .pptx
+  function wordRows(blocks) {
+    const rows = [];
+    for (const x of blocks) {
+      if (typeof x === 'string') { const t = txt(x); if (t) rows.push([t]); continue; }
+      const tb = x.map(r => r.map(txt)), w = Math.max(...tb.map(r => r.length));
       // ตารางระดับผลการเรียน: แถวหัว รวม และร้อยละ ผสานช่องรหัสกับชื่อวิชา จึงเติมช่องว่างให้ตัวเลขตรงคอลัมน์กับแถวรายวิชา
       const grade = tb.some(r => r.filter(x => x !== '' && GP.includes(num(x))).length >= 8 && r.filter(x => num(x) > 4).length === 0 && r.includes('1.5') && r.includes('3.5'));
       rows.push(...tb.map(r => grade && r.length < w && r.length > w - 3 ? [r[0], ...Array(w - r.length).fill(''), ...r.slice(1)] : r), []);
@@ -499,6 +511,22 @@
     return { common, a, b, pairs };
   }
 
-  const API = { GP, GL, SL, F, AREA, AREA_ORDER, parse, courses, group, sumOf, graded, rooms, headcount, termDiff, enrollFromEvals, docxRows, check, compare, KIND, LEVELS, TERMS, QHEAD, QEND, STATUS, SEV, SECT, itemName, evalTitle, evalKey, evalsOf, evalAt, goodAt, statOf, evalStat, rowN, critNames, critStatus, missing, quality, personal, agg, key, txt, num, f2, nf, rowSum, isAct };
+  // แนวทางของ สพฐ. ใช้อ้างอิงเท่านั้น ไม่นำไปตัดสินผลหรือแทนเกณฑ์ของโรงเรียนเอง หน้า = เลขหน้าที่พิมพ์ในเล่ม
+  const GUIDE = { read: {
+    source: 'แนวทางการพัฒนาและประเมินการอ่าน คิดวิเคราะห์ และเขียน ตามหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 สำนักวิชาการและมาตรฐานการศึกษา สพฐ.',
+    pages: 'หน้า 5, 9, 229–231',
+    levels: [
+      { name: 'ไม่ผ่าน', desc: 'ไม่มีผลงานที่แสดงถึงความสามารถในการอ่าน คิดวิเคราะห์ และเขียน หรือถ้ามีผลงาน ผลงานนั้นยังมีข้อบกพร่องที่ต้องได้รับการปรับปรุงแก้ไขหลายประการ', cond: '0–49 คะแนน' },
+      { name: 'ผ่าน', desc: 'มีผลงานที่แสดงถึงความสามารถในการอ่าน คิดวิเคราะห์ และเขียน ที่มีข้อบกพร่องบางประการ', cond: '50–64 คะแนน' },
+      { name: 'ดี', desc: 'มีผลงานที่แสดงถึงความสามารถในการอ่าน คิดวิเคราะห์ และเขียน ที่มีคุณภาพเป็นที่ยอมรับ', cond: '65–79 คะแนน' },
+      { name: 'ดีเยี่ยม', desc: 'มีผลงานที่แสดงถึงความสามารถในการอ่าน คิดวิเคราะห์ และเขียน ที่มีคุณภาพดีเลิศอยู่เสมอ', cond: '80–100 คะแนน' }],
+    notes: ['ความหมายของระดับอยู่หน้า 9 ช่วงคะแนนอยู่หน้า 231 เป็นตัวอย่างที่คู่มือเสนอว่า “อาจกำหนด” เมื่อใช้แบบทดสอบ ไม่ใช่ข้อบังคับ', 'ระดับมัธยมศึกษาใช้ผลการประเมินในภาคเรียนที่ 2 พิจารณาการเลื่อนชั้น (หน้า 229)'],
+    items: [['ม.1–3', ['สามารถคัดสรรสื่อที่ต้องการอ่านเพื่อหาข้อมูลสารสนเทศได้ตามวัตถุประสงค์ สามารถสร้างความเข้าใจและประยุกต์ใช้ความรู้จากการอ่าน', 'สามารถจับประเด็นสำคัญและประเด็นสนับสนุน โต้แย้ง', 'สามารถวิเคราะห์ วิจารณ์ ความสมเหตุสมผล ความน่าเชื่อถือ ลำดับความและความเป็นไปได้ของเรื่องที่อ่าน', 'สามารถสรุปคุณค่า แนวคิด แง่คิดที่ได้จากการอ่าน', 'สามารถสรุป อภิปราย ขยายความ แสดงความคิดเห็น โต้แย้ง สนับสนุน โน้มน้าว โดยการเขียนสื่อสารในรูปแบบต่าง ๆ เช่น ผังความคิด เป็นต้น']],
+      ['ม.4–6', ['สามารถอ่านเพื่อการศึกษาค้นคว้า เพิ่มพูนความรู้ ประสบการณ์ และการประยุกต์ใช้ในชีวิตประจำวัน', 'สามารถจับประเด็นสำคัญ ลำดับเหตุการณ์จากการอ่านสื่อที่มีความซับซ้อน', 'สามารถวิเคราะห์สิ่งที่ผู้เขียนต้องการสื่อสารกับผู้อ่าน และสามารถวิพากษ์ ให้ข้อเสนอแนะในแง่มุมต่าง ๆ', 'สามารถประเมินความน่าเชื่อถือ คุณค่า แนวคิดที่ได้จากสิ่งที่อ่านอย่างหลากหลาย', 'สามารถเขียนแสดงความคิดเห็น โต้แย้ง สรุป โดยมีข้อมูลอธิบายสนับสนุนอย่างเพียงพอและสมเหตุสมผล']]],
+  } };
+  const SCOPE = { school: 'เกณฑ์ที่สถานศึกษากำหนด', guide: 'เกณฑ์ที่สถานศึกษานำมาจากแนวทางของ สพฐ.', national: 'ข้อกำหนดระดับชาติ' };
+  // ชื่อระดับของชุดหนึ่งตรงกับแนวทางของ สพฐ. หรือไม่ (null = ไม่มีให้เทียบ)
+  const guideSame = (kind, names) => !GUIDE[kind] || !names?.length ? null : GUIDE[kind].levels.map(l => l.name).join() === names.join();
+  const API = { GUIDE, SCOPE, guideSame, GP, GL, SL, F, AREA, AREA_ORDER, parse, courses, group, sumOf, graded, rooms, headcount, termDiff, enrollFromEvals, docxRows, wordRows, check, compare, KIND, LEVELS, TERMS, QHEAD, QEND, STATUS, SEV, SECT, itemName, evalTitle, evalKey, evalsOf, evalAt, goodAt, statOf, evalStat, rowN, critNames, critStatus, missing, quality, personal, agg, key, txt, arab, num, f2, nf, rowSum, isAct };
   if (typeof module !== 'undefined') module.exports = API; else root.E = API;
 })(typeof window !== 'undefined' ? window : globalThis);
