@@ -272,6 +272,7 @@ section.closing .eyebrow { align-self: flex-start; }
 #ui:hover,body.touch #ui{opacity:1}
 #ui button{border:0;border-radius:12px;padding:8px 14px;font-family:Kanit,sans-serif;font-size:16px;background:rgba(255,255,255,.9);cursor:pointer}
 #ui span{color:#fff;font-size:16px;min-width:70px;text-align:center}
+#ui a{border-radius:12px;padding:8px 12px;font-size:16px;background:rgba(255,255,255,.9);text-decoration:none}
 #notes{position:fixed;left:0;right:0;bottom:56px;max-height:34vh;overflow:auto;background:rgba(255,255,255,.96);font-family:Sarabun,sans-serif;font-size:17px;line-height:1.6;padding:12px 18px;display:none;z-index:8;box-shadow:0 -6px 20px rgba(0,0,0,.3)}
 #notes.show{display:block}
 @media print{.fragment{opacity:1!important;transform:none!important}html,body{overflow:visible;background:#fff;height:auto}#ui,#notes{display:none!important}#stage{position:static;display:block}#deck{transform:none!important;width:auto;height:auto}
@@ -283,8 +284,8 @@ section.closing .eyebrow { align-self: flex-start; }
 <p class="eyebrow rise" style="--i:1">นวัตกรรมการจัดการเรียนรู้</p>
 <h1 class="rise" style="--i:2">Eco Hero Planet Rescue</h1>
 <p class="lead rise" style="--i:3">การพัฒนาทักษะการเขียนประโยคเงื่อนไข First &amp; Second Conditional<br>ด้วยรูปแบบ 5E ร่วมกับ Guided Discovery · อ31208 ไวยากรณ์น่ารู้ 2 · ชั้นมัธยมศึกษาปีที่ 4</p>
-<div class="namecard rise" style="--i:5"><p class="name">[นาง/นางสาว] ปรัชญา ทรงบรรพต</p><p class="small">ครู วิทยฐานะครูชำนาญการ · โรงเรียนวรราชาทินัดดามาตุวิทยา · สพม.ปทุมธานี</p></div>
-<aside>กราบเรียนคณะกรรมการผู้ประเมินทุกท่านค่ะ ดิฉัน [นาง/นางสาว] ปรัชญา ทรงบรรพต ตำแหน่งครู วิทยฐานะครูชำนาญการ โรงเรียนวรราชาทินัดดามาตุวิทยา สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี ก่อนเริ่ม ดิฉันขอเล่าถึงนักเรียนคนหนึ่ง [ชื่อเล่น] เคยส่งใบงานเปล่า เพราะกลัวเขียนผิด แต่ในคาบนี้ [ชื่อเล่น] เขียนประโยคความหวังของตนเองบน Eco Hero Tree ได้ถูกต้อง การเปลี่ยนแปลงนี้คือสิ่งที่ดิฉันอยากนำเสนอ ผ่านนวัตกรรม Eco Hero Planet Rescue สำหรับรายวิชา อ31208 ไวยากรณ์น่ารู้ 2 ชั้นมัธยมศึกษาปีที่ 4 ค่ะ [ใช้เรื่องจริงของนักเรียน]</aside>
+<div class="namecard rise" style="--i:5"><p class="name">นางสาวปรัชญา ทรงบรรพต</p><p class="small">ครู วิทยฐานะครูชำนาญการ · โรงเรียนวรราชาทินัดดามาตุวิทยา · สพม.ปทุมธานี</p></div>
+<aside>กราบเรียนคณะกรรมการผู้ประเมินทุกท่านค่ะ ดิฉัน นางสาวปรัชญา ทรงบรรพต ตำแหน่งครู วิทยฐานะครูชำนาญการ โรงเรียนวรราชาทินัดดามาตุวิทยา สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาปทุมธานี ก่อนเริ่ม ดิฉันขอเล่าถึงนักเรียนคนหนึ่ง [ชื่อเล่น] เคยส่งใบงานเปล่า เพราะกลัวเขียนผิด แต่ในคาบนี้ [ชื่อเล่น] เขียนประโยคความหวังของตนเองบน Eco Hero Tree ได้ถูกต้อง การเปลี่ยนแปลงนี้คือสิ่งที่ดิฉันอยากนำเสนอ ผ่านนวัตกรรม Eco Hero Planet Rescue สำหรับรายวิชา อ31208 ไวยากรณ์น่ารู้ 2 ชั้นมัธยมศึกษาปีที่ 4 ค่ะ [ใช้เรื่องจริงของนักเรียน]</aside>
 </section>
 
 <section data-n="2" id="problem" class="paper" data-transition="fade">
@@ -582,7 +583,7 @@ section.closing .eyebrow { align-self: flex-start; }
 
 </div></div>
 <div id="notes"></div>
-<div id="ui"><button id="pv">◀</button><span id="pg"></span><button id="nx">▶</button><button id="nt">📝 บทพูด</button><button id="fs">⛶</button></div>
+<div id="ui"><a id="hm" href="../" title="กลับหน้าหลัก">🏠</a><button id="pv">◀</button><span id="pg"></span><button id="nx">▶</button><button id="nt">📝 บทพูด</button><button id="fs">⛶</button></div>
 <script>
 const S=[...document.querySelectorAll('#deck>section:not([hidden])')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('deck').style.transform=`scale(${k})`}

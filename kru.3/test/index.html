@@ -44,7 +44,8 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 .hide{display:none}
 </style>
 </head>
-<body>
+<body data-shell="mini" data-home-pos="bl">
+<script src="../assets/eco-shell.js"></script>
 <div class="wrap">
   <h1>🌍 แบบทดสอบ First &amp; Second Conditional</h1>
   <div class="sub">อ31208 ไวยากรณ์น่ารู้ 2 · Eco Hero Planet Rescue · 10 ข้อ 10 คะแนน · ทำด้วยตนเอง ไม่ใช้การ์ดหรือ Sentence Mat</div>
@@ -134,7 +135,7 @@ $('#start').onclick=()=>{
   if(!(no>=1&&no<=60)) return $('#e1').textContent='ใส่เลขที่ 1–60';
   if(!nick) return $('#e1').textContent='ใส่ชื่อเล่น';
   ls.set('k1_me',{room:$('#room').value,no,nick,team:$('#team').value});
-  build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');
+  build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');
   t0=Date.now(); scrollTo(0,0);
 };
 
@@ -161,7 +162,7 @@ $('#send').onclick=async()=>{
   const me=ls.get('k1_me');$('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
   const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_room:me.room,p_no:+me.no,p_nick:me.nick,p_team:me.team?+me.team:null,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(error){$('#e2').textContent='ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
-  $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);
+  $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
   $('#who').textContent=`แบบทดสอบ${T[form].name} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
   $('#score').textContent=data.score+' / 10';
   $('#items').innerHTML=data.item_ok.map((ok,i)=>`<div class="${ok?'ok':'no'}">${i+1} ${ok?'✓':'✗'}</div>`).join('');

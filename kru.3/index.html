@@ -3,37 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eco Hero Planet Rescue · งานประเมินครูชำนาญการพิเศษ</title>
+<title>Eco Hero Planet Rescue · สื่อและผลงานครูปรัชญา</title>
 <meta property="og:image" content="https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/assets/eco-banner-og.jpg">
-<meta name="description" content="ศูนย์รวมไฟล์และงานสำหรับยื่นประเมินวิทยฐานะครูชำนาญการพิเศษผ่านระบบ DPA · ส่งภายใน 19 พฤษภาคม 2570">
+<meta name="description" content="แผนการสอน สื่อ นวัตกรรม และเครื่องมือวัดผล เรื่อง First vs Second Conditional (ม.4) ของครูปรัชญา ทรงบรรพต สำหรับการประเมินครูชำนาญการพิเศษ">
 <link rel="icon" href="assets/icons/seedling.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/eco-theme.css">
 <style>
 /* ---------- page layout ---------- */
-.app{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1320px;margin:0 auto;padding:16px 16px 40px}
-.side{position:sticky;top:84px;align-self:start;background:linear-gradient(170deg,#2c8a4b,#1d6b3a 70%,#185c32);border-radius:24px;padding:14px 10px;color:#fff;box-shadow:0 14px 34px rgba(24,92,50,.28),inset 0 1px 0 rgba(255,255,255,.25)}
-.side a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Kanit';font-size:15.5px;padding:8px 10px;border-radius:14px;margin:2px 0;transition:background .2s}
-.side a img{width:30px;height:30px;flex:none}
-.side a:hover{background:rgba(255,255,255,.14)}
-.side a.on{background:rgba(255,255,255,.92);color:#1d6b3a;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-.side .badge{margin-left:auto;background:#ffb547;color:#5a3500;border-radius:10px;font-size:12.5px;padding:0 7px;font-family:'Kanit'}
-.side hr{border:none;border-top:1px solid rgba(255,255,255,.22);margin:8px 6px}
-.side small{display:block;font-size:12.5px;opacity:.85;padding:4px 10px 2px;line-height:1.5}
+.app{max-width:1180px;margin:0 auto;padding:14px 16px 40px}
+.split{display:flex;align-items:center;gap:12px;margin:38px 2px 0;font-family:'Kanit';color:#5b7263;font-size:14.5px}
+.split:before,.split:after{content:'';flex:1;height:1px;background:#cfe3d4}
+.all{display:inline-block;margin-top:8px;font-family:'Kanit';font-size:14.5px;color:#1f7a3c}
+.ins .cr span{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 main{min-width:0}
 section{scroll-margin-top:90px}
 
 /* icon tiles */
-.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:16px 0}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:12px 6px 10px;text-align:center;font-family:'Kanit';font-size:14px;line-height:1.25;transition:transform .2s,box-shadow .2s}
-.tile:hover{transform:translateY(-4px)}
-.tile .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--tint,#e8f6ec);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(60,120,90,.12)}
-.tile .ic img{width:42px;height:42px}
-.tile em{font-style:normal;font-size:12px;color:var(--muted);font-family:'Sarabun'}
 
 /* top cards */
-.row3{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.row3{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,.85fr);gap:14px}
 .challenge{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
 .challenge>img{width:74px;height:74px;flex:none}
 .challenge h3,.card h3{font-family:'Kanit';font-weight:600;color:#1f6f3a;margin:0 0 6px;font-size:19px}
@@ -80,21 +70,6 @@ section{scroll-margin-top:90px}
 .note{font-size:13.5px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
 
 /* phases */
-.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.ph{padding:14px 14px 10px}
-.ph .top{display:flex;align-items:center;gap:8px}
-.ph .top img{width:34px;height:34px}
-.ph h4{font-family:'Kanit';font-size:16px;margin:0;color:#21452f;line-height:1.3}
-.ph .when{font-size:12.5px;color:var(--muted)}
-.ph .mini{height:7px;border-radius:9px;background:#e4efe6;margin:8px 0;overflow:hidden}.ph .mini i{display:block;height:100%;background:#47a85e;width:0;transition:width 1s}
-.ph ul{list-style:none;margin:0;padding:0}
-.ph li{display:flex;gap:7px;font-size:13.8px;line-height:1.45;padding:6px 0;border-top:1px dashed #d6e7da}
-.ph li .m{flex:none;width:18px;height:18px;border-radius:6px;border:2px solid #9bd0a5;margin-top:2px;display:grid;place-items:center;font-size:12px;color:#fff;background:#fff}
-.ph li.ok .m{background:#3d9b57;border-color:#3d9b57}
-.ph li.ok span{color:var(--muted);text-decoration:line-through}
-.ph li small{display:block;color:var(--muted);font-size:12.5px}
-.ph li a{color:#1f7a3c}
-.ph.video{background:linear-gradient(160deg,rgba(255,236,236,.85),rgba(255,255,255,.6))}
 
 /* checklists */
 .ck{list-style:none;margin:6px 0 0;padding:0}
@@ -129,7 +104,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
 .live{font-size:12.5px;color:var(--muted);margin-top:6px}
 
 @media (max-width:1100px){
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .row3 .challenge{grid-column:1/-1}
   .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -140,10 +114,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
   .side{display:none}
 }
 @media (max-width:640px){
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .tile{font-size:12.5px;padding:8px 2px}
-  .tile .ic{width:48px;height:48px;border-radius:15px}.tile .ic img{width:34px;height:34px}
-  .tile em{display:none}
   .row3,.grid2,.grid3,.phases,.opts{grid-template-columns:minmax(0,1fr)}
   .challenge>img{display:none}
   .who{font-size:13.5px}
@@ -155,192 +125,150 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
 
 
 <div class="app">
-  <aside class="side" aria-label="เมนูหลัก">
-    <a href="#home" class="on"><img src="assets/icons/house.png" alt="">หน้าแรก</a>
-    <a href="#dpa"><img src="assets/icons/outbox.png" alt="">ไฟล์ส่ง DPA</a>
-    <a href="#plan"><img src="assets/icons/calendar.png" alt="">งานตามช่วงเวลา</a>
-    <a href="#docs"><img src="assets/icons/idcard.png" alt="">เอกสารก่อนยื่น</a>
-    <a href="#inst"><img src="assets/icons/clipboard.png" alt="">เครื่องมือวัดผล</a>
-    <a href="#media"><img src="assets/icons/dice.png" alt="">สื่อและนวัตกรรม</a>
-    <a href="#decide"><img src="assets/icons/scale.png" alt="">เรื่องที่ต้องเลือก<span class="badge" id="sideN">0</span></a>
-    <hr>
-    <a href="todo.html"><img src="assets/icons/check.png" alt="">To-do (ติ๊กงาน)</a>
-    <a href="../"><img src="assets/icons/key.png" alt="">Teacher Dashboard</a>
-    <small>ส่งผลงานภายใน<br><b>19 พฤษภาคม 2570</b></small>
-  </aside>
-
   <main>
     <section id="home">
-      <p class="who"><b>First Conditional VS. Second Conditional (+ Unless / If I were you)</b><br>นางสาวปรัชญา ทรงบรรพต · อ31208 ไวยากรณ์น่ารู้ 2 · ม.4/4 · โรงเรียนวรราชาทินัดดามาตุวิทยา สพม.ปทุมธานี</p>
-
-      <div class="tiles">
-        <a class="tile glass" href="#dpa" style="--tint:#e6f5ea"><span class="ic"><img src="assets/icons/plan.png" alt=""></span>แผนการสอน<em>ด้านที่ 1</em></a>
-        <a class="tile glass" href="#dpa" style="--tint:#ffe9ec"><span class="ic"><img src="assets/icons/clapper.png" alt=""></span>คลิปการสอน<em>≤ 60 นาที</em></a>
-        <a class="tile glass" href="#dpa" style="--tint:#fff5d6"><span class="ic"><img src="assets/icons/bulb.png" alt=""></span>คลิปแรงบันดาลใจ<em>≤ 10 นาที</em></a>
-        <a class="tile glass" href="#dpa" style="--tint:#fff0d9"><span class="ic"><img src="assets/icons/trophy.png" alt=""></span>ผลงานผู้เรียน<em>ด้านที่ 2</em></a>
-        <a class="tile glass" href="#inst" style="--tint:#e8f0ff"><span class="ic"><img src="assets/icons/clipboard.png" alt=""></span>เครื่องมือวัดผล<em>10 ชิ้น</em></a>
-        <a class="tile glass" href="#media" style="--tint:#f1e9ff"><span class="ic"><img src="assets/icons/dice.png" alt=""></span>สื่อและนวัตกรรม<em>ใช้ในคาบ</em></a>
-        <a class="tile glass" href="#docs" style="--tint:#e3f6f8"><span class="ic"><img src="assets/icons/idcard.png" alt=""></span>เอกสารก่อนยื่น<em>ที่โรงเรียน</em></a>
-        <a class="tile glass" href="todo.html" style="--tint:#e3f6e8"><span class="ic"><img src="assets/icons/check.png" alt=""></span>To-do<em>ติ๊กงาน</em></a>
-      </div>
-
+      <p class="who"><b>First Conditional VS. Second Conditional (+ Unless / If I were you)</b><br>แผนการสอน สื่อ และเครื่องมือวัดผล แบบ 5E ร่วมกับ Guided Discovery · อ31208 ไวยากรณ์น่ารู้ 2 · ม.4 · นางสาวปรัชญา ทรงบรรพต</p>
       <div class="row3">
+        <div class="glass quick">
+          <h3><img src="assets/icons/rocket.png" alt="">เริ่มที่นี่</h3>
+          <div class="qgrid">
+            <a href="docs/M4-plan1-PA.pdf" target="_blank" rel="noopener"><img src="assets/icons/plan.png" alt="">แผนการสอน</a>
+            <a href="eco-heroes/"><img src="assets/icons/videocam.png" alt="">สไลด์สอน</a>
+            <a href="lifeline/"><img src="assets/icons/turtle.png" alt="">Lifeline</a>
+            <a href="docs/planet-rescue-rules-m4.html"><img src="assets/icons/dice.png" alt="">กติกาเกม</a>
+            <a href="test/"><img src="assets/icons/pen.png" alt="">แบบทดสอบ</a>
+            <a href="docs/references.html"><img src="assets/icons/bookmark.png" alt="">อ้างอิง</a>
+          </div>
+        </div>
         <div class="glass challenge">
           <img src="assets/icons/trophy.png" alt="">
           <div style="flex:1;min-width:0">
-            <h3>Green Hero Challenge · ความคืบหน้า</h3>
+            <h3>ความคืบหน้างานประเมิน</h3>
             <div class="pbar" aria-label="ความคืบหน้างานทั้งหมด"><i id="pfill"></i><b id="ppct">0%</b></div>
             <div style="font-size:13px;color:var(--muted)" id="pnote"></div>
             <ul class="next" id="nextList"></ul>
+            <a class="all" href="todo.html">ดูงานทั้งหมดใน To-do →</a>
           </div>
         </div>
         <div class="glass count">
           <img src="assets/icons/hourglass.png" alt="">
-          <div><div style="font-family:'Kanit';color:#2e6b44">นับถอยหลังวันส่ง DPA</div><div class="big" id="days">—<small>วัน</small></div><div style="font-size:13.5px;color:var(--muted)">ถึง 19 พฤษภาคม 2570</div></div>
-        </div>
-        <div class="glass quick">
-          <h3><img src="assets/icons/rocket.png" alt="">Quick Access</h3>
-          <div class="qgrid">
-            <a href="docs/M4-plan1-PA.pdf" target="_blank" rel="noopener"><img src="assets/icons/page.png" alt="">แผน PDF</a>
-            <a href="eco-heroes/" target="_blank" rel="noopener"><img src="assets/icons/videocam.png" alt="">สไลด์สอน</a>
-            <a href="docs/M4-world-eco-report-proposal-frame.pdf" target="_blank" rel="noopener"><img src="assets/icons/memo.png" alt="">ใบงาน</a>
-            <a href="planet-rescue/" target="_blank" rel="noopener"><img src="assets/icons/dice.png" alt="">เกม</a>
-            <a href="lifeline/" target="_blank" rel="noopener"><img src="assets/icons/turtle.png" alt="">Lifeline</a>
-            <a href="docs/references.html" target="_blank" rel="noopener"><img src="assets/icons/chart.png" alt="">อ้างอิง</a>
-          </div>
+          <div><div style="font-family:'Kanit';color:#2e6b44">ส่งเข้าระบบ DPA ในอีก</div><div class="big" id="days">—<small>วัน</small></div><div style="font-size:13.5px;color:var(--muted)">19 พฤษภาคม 2570</div></div>
         </div>
       </div>
-      <div class="live" id="live"></div>
-    </section>
-
-    <section id="dpa">
-      <div class="sec-h"><img src="assets/icons/outbox.png" alt=""><div><h2>ไฟล์ที่ต้องอัปโหลดในระบบ DPA</h2><p>เรียงตามที่ ว 9/2564 กำหนด · สถานะของครูอยู่ใต้แต่ละไฟล์</p></div></div>
-      <div class="grp">ด้านที่ 1 · ทักษะการจัดการเรียนรู้</div>
-      <div class="grid3" id="dpa1"></div>
-      <div class="grp">ด้านที่ 2 · ผลลัพธ์การเรียนรู้ของผู้เรียน และหลักฐานประกอบคำขอ</div>
-      <div class="grid2" id="dpa2"></div>
-      <p class="note">ข้อกำหนดตาม ว 9/2564 และหนังสือ ก.ค.ศ. ว 15/2565 · ก่อนอัปโหลดให้ตรวจข้อกำหนดในระบบ DPA จริงอีกครั้ง</p>
-    </section>
-
-    <section id="plan">
-      <div class="sec-h"><img src="assets/icons/calendar.png" alt=""><div><h2>งานสำคัญตามช่วงเวลา</h2><p>ดึงสถานะจากหน้า To-do · ติ๊กงานที่เสร็จได้ที่หน้า To-do (เข้าสู่ระบบโหมดครู)</p></div></div>
-      <div class="phases" id="phases"></div>
-      <div class="grp" style="margin-top:18px">ชิ้นงานหลักที่เสร็จแล้ว</div>
-      <div class="glass card"><ul class="ck" id="coreList"></ul></div>
-    </section>
-
-    <section id="docs">
-      <div class="sec-h"><img src="assets/icons/idcard.png" alt=""><div><h2>เอกสารก่อนยื่นประเมิน</h2><p>ยื่นต่อสถานศึกษา ภาคเรียนละ 1 ครั้ง · ผู้อำนวยการตรวจและรับรองคุณสมบัติก่อนนำเข้า DPA</p></div></div>
-      <div class="grid2">
-        <div class="glass card" style="--tint:#e6f5ea"><div class="hd"><span class="ic"><img src="assets/icons/gradcap.png" alt=""></span><div><h4>คุณสมบัติที่ต้องผ่าน (ครูตรวจเอง)</h4></div></div>
-          <ul class="ck">
-            <li><span>เป็นครู <b>วิทยฐานะชำนาญการไม่น้อยกว่า 4 ปีติดต่อกัน</b> นับถึงวันยื่น (เงื่อนไขลดเหลือ 3 ปีตาม ว 4/2564)</span></li>
-            <li><span>มีผลการพัฒนางานตามข้อตกลง (PA) <b>ย้อนหลัง 3 รอบ</b> ภาระงานครบ และผลแต่ละรอบ <b>ไม่ต่ำกว่าร้อยละ 70</b></span></li>
-            <li><span>ไม่มีปัญหาวินัยหรือจรรยาบรรณ ย้อนหลัง 4 ปี</span></li>
-          </ul></div>
-        <div class="glass card" style="--tint:#fff5d6"><div class="hd"><span class="ic"><img src="assets/icons/folder.png" alt=""></span><div><h4>เอกสารยื่นที่โรงเรียน</h4></div></div>
-          <ul class="ck">
-            <li><span><b>บันทึกข้อความ</b>ขอยื่นคำขอเลื่อนวิทยฐานะ ถึงผู้อำนวยการ — <i>ร่างไว้แล้ว รอเติมตำแหน่งเลขที่ เงินเดือน วันที่ได้วิทยฐานะ และปีงบ PA 3 รอบ</i></span></li>
-            <li><span><b>แบบคำขอมีวิทยฐานะหรือเลื่อนวิทยฐานะ ตำแหน่งครู</b> (คู่มือ ว 9/2564 หน้า 115–125)</span></li>
-            <li><span><b>ข้อตกลง PA 1/ส</b> และผลการประเมิน 3 รอบ · หลักฐานดำรงวิทยฐานะชำนาญการไม่น้อยกว่า 4 ปี</span></li>
-            <li><span>สำเนาหลักฐานรวม PDF ไฟล์เดียว (บางเขตขอ): บัตรประชาชน · ปริญญาบัตรและ Transcript · ใบอนุญาตประกอบวิชาชีพครู · หลักฐานเปลี่ยนชื่อ (ถ้ามี)</span></li>
-            <li><span>กรณีลดระยะเวลา: หลักฐานวุฒิหรือผล CEFR และ ก.พ.7</span></li>
-          </ul></div>
-      </div>
-      <p class="note">แบบ PA 4 เป็นแบบที่กรรมการ 3 ท่านใช้ให้คะแนนด้านที่ 1–2 ครูไม่ต้องกรอกส่ง แต่บันทึกหลังสอนในแผนชุดที่ 1 เขียนตามแบบนี้แล้ว · เกณฑ์ผ่าน: ด้านที่ 1 และด้านที่ 2 ได้ไม่ต่ำกว่าร้อยละ 70 ของคะแนนแต่ละด้าน จากกรรมการอย่างน้อย 2 ใน 3 ท่าน · ถามงานบุคคลว่าต้องส่งเอกสารล่วงหน้ากี่วัน</p>
-    </section>
-
-    <section id="inst">
-      <div class="sec-h"><img src="assets/icons/clipboard.png" alt=""><div><h2>เครื่องมือวัดและประเมินผล</h2><p>ทุกชิ้นอยู่ในภาคผนวกแผนชุดที่ 1 และแบบ IOC</p></div></div>
-      <div class="grid3" id="instGrid"></div>
     </section>
 
     <section id="media">
-      <div class="sec-h"><img src="assets/icons/dice.png" alt=""><div><h2>สื่อและนวัตกรรมที่ใช้ในคาบ</h2><p>เกมกระดาน Eco Hero Planet Rescue · Eco-Crisis Lifeline · Sentence Mat</p></div></div>
-      <div class="grid3" id="mediaGrid"></div>
+      <div class="sec-h"><img src="assets/icons/dice.png" alt=""><div><h2>สื่อและเอกสาร</h2><p>เปิดดูและใช้ได้ทุกชิ้น</p></div></div>
+      <div id="mediaGrid"></div>
+    </section>
+
+    <section id="inst">
+      <div class="sec-h"><img src="assets/icons/clipboard.png" alt=""><div><h2>เครื่องมือวัดผล</h2><p>รหัสจุดประสงค์ · เกณฑ์ผ่าน · ไฟล์</p></div></div>
+      <div class="grid3" id="instGrid"></div>
+    </section>
+
+    <div class="split">ส่วนของเจ้าของงาน · การยื่นประเมิน</div>
+
+    <section id="dpa">
+      <div class="sec-h"><img src="assets/icons/outbox.png" alt=""><div><h2>ไฟล์ส่งระบบ DPA</h2><p>ตาม ว 9/2564 และ ว 15/2565 · ตรวจข้อกำหนดในระบบจริงก่อนอัปโหลด</p></div></div>
+      <div class="grp">ด้านที่ 1 · ทักษะการจัดการเรียนรู้</div>
+      <div class="grid3" id="dpa1"></div>
+      <div class="grp">ด้านที่ 2 · ผลลัพธ์การเรียนรู้ของผู้เรียน</div>
+      <div class="grid2" id="dpa2"></div>
+    </section>
+
+<section id="docs">
+      <div class="sec-h"><img src="assets/icons/idcard.png" alt=""><div><h2>เอกสารยื่นที่โรงเรียน</h2><p>ยื่นภาคเรียนละ 1 ครั้ง · ผู้อำนวยการรับรองก่อนนำเข้า DPA</p></div></div>
+      <div class="grid2">
+        <div class="glass card" style="--tint:#e6f5ea"><div class="hd"><span class="ic"><img src="assets/icons/gradcap.png" alt=""></span><div><h4>คุณสมบัติ</h4><span class="chip c-done">ครูยืนยันแล้ว 22 ธ.ค. 69</span></div></div>
+          <ul class="ck">
+            <li><span>วิทยฐานะชำนาญการ <b>ไม่น้อยกว่า 4 ปี</b> นับถึงวันยื่น</span></li>
+            <li><span>ผล PA <b>ย้อนหลัง 3 รอบ</b> ภาระงานครบ แต่ละรอบ <b>ไม่ต่ำกว่าร้อยละ 70</b></span></li>
+            <li><span>ไม่ถูกลงโทษทางวินัยหนักกว่าภาคทัณฑ์ ย้อนหลัง 4 ปี</span></li>
+          </ul></div>
+        <div class="glass card" style="--tint:#fff5d6"><div class="hd"><span class="ic"><img src="assets/icons/folder.png" alt=""></span><div><h4>เอกสารที่ต้องยื่น</h4><span class="chip c-now">ร่างแล้ว · รอเติมข้อมูล</span></div></div>
+          <ul class="ck">
+            <li><span><b>บันทึกข้อความ</b>ขอยื่นคำขอ ถึงผู้อำนวยการ</span></li>
+            <li><span><b>แบบคำขอเลื่อนวิทยฐานะ</b> (คู่มือ ว 9/2564 หน้า 115–125)</span></li>
+            <li><span><b>PA 1/ส</b> และผลการประเมิน 3 รอบ</span></li>
+            <li><span>สำเนา ก.ค.ศ.16 · คำสั่งชำนาญการ · วุฒิ · ใบอนุญาตประกอบวิชาชีพครู</span></li>
+          </ul></div>
+      </div>
+      <p class="note">ร่างบันทึกข้อความและแบบคำขออยู่ในเอกสารส่วนตัวของครู (ไม่เผยแพร่) · รายการสุดท้ายให้ยึดตามงานบุคคล</p>
     </section>
 
     <section id="decide">
-      <div class="sec-h"><img src="assets/icons/scale.png" alt=""><div><h2>เรื่องที่ข้อมูลไม่ตรงกัน รอครูเลือก</h2><p>กรอบสีเขียวคือทางที่แนะนำ · ตอบในแชตได้เลย ฉันจะแก้ทุกไฟล์ให้ตรง</p></div></div>
+      <div class="sec-h"><img src="assets/icons/scale.png" alt=""><div><h2>เรื่องที่รอครูเลือก</h2><p>กรอบเขียว = ทางที่แนะนำ</p></div></div>
       <div class="grid2" id="decGrid"></div>
       <details class="glass card arch">
-        <summary>🗑️ ไฟล์ที่ตัดออกจากเมนู (ยังเปิดดูได้ แต่ไม่ใช้ส่ง)</summary>
+        <summary>🗑️ ไฟล์เก่า (ไม่ใช้ส่ง)</summary>
         <ul id="archList"></ul>
       </details>
     </section>
-
-    <footer class="eco-foot">ภาพประกอบโดยครูปรัชญา · ไอคอน Fluent Emoji (Microsoft, MIT License) · ข้อมูลงานเก็บในฐานข้อมูล Teacher Dashboard</footer>
   </main>
 </div>
 
 <script src="../supabase-config.js"></script>
 <script>
 (function(){
-var DEADLINE='2027-05-19';
 var B='https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/';
+var CORE_DONE=11; /* ชิ้นงานหลักที่เสร็จแล้ว (แผน 2 ชุด สไลด์ เกม Lifeline Sentence Mat ใบงาน เครื่องมือ แบบสอบถาม ชีตผล คลังอ้างอิง) */
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function rel(u){return (u||'').indexOf(B)===0?u.slice(B.length)||'./':(u||'');}
 function th(s){if(!s)return'';var m=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],p=s.split('-');return (+p[2])+' '+m[+p[1]-1]+' '+String(+p[0]+543).slice(2);}
 function ico(n){return 'assets/icons/'+n+'.png';}
-function A(href,txt,lite){return href?'<a class="btn'+(lite?' lite':'')+'" href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(txt)+'</a>':'';}
+/* ไฟล์ (pdf/docx) และเว็บนอกเปิดแท็บใหม่ · หน้าในระบบเปิดแท็บเดิม กดกลับหน้าหลักได้จากทุกหน้า */
+function ext(h){return /\.(pdf|docx)$|^https?:/.test(h);}
+function A(b){return '<a class="btn'+(b[2]?' lite':'')+'" href="'+esc(b[0])+'"'+(ext(b[0])?' target="_blank" rel="noopener"':'')+'>'+esc(b[1])+'</a>';}
+function card(x){return '<div class="glass card" style="--tint:'+x.tint+'"><div class="hd"><span class="ic"><img src="'+ico(x.ic)+'" alt=""></span><div><h4>'+esc(x.t)+'</h4>'+(x.st?'<span class="chip '+x.st[0]+'">'+esc(x.st[1])+'</span>':'')+'</div></div><p>'+esc(x.d)+'</p><div class="btns">'+(x.b||[]).map(A).join('')+'</div></div>';}
 
-/* ---------- ชิ้นงานหลักที่เสร็จแล้ว (นับในช่วงเตรียม) ---------- */
-var CORE=[
- ['แผนชุดที่ 1 ฉบับส่งประเมิน ครบ 11 หัวข้อ + บันทึกผลตามแบบ PA 4','docs/M4-plan1-PA.pdf'],
- ['แผนชุดที่ 2 ฉบับครูเตรียมสอน บทพูดไทย–อังกฤษ','docs/M4-plan2-teacher-script.pdf'],
- ['สไลด์สอน 24 หน้า (ชุดเดิมของครู + Bonus Rule: Unless & If I were you)','eco-heroes/'],
- ['เกมกระดาน Eco Hero Planet Rescue + M.4 Mission Pack (การ์ด Action หน้า V.1 ชมพู · หลัง V.2 แดง)','docs/M4-mission-pack.pdf'],
- ['Eco-Crisis Lifeline 4 โซน ตรวจประโยค unless ได้','lifeline/'],
- ['Sentence Mat + การ์ดสี 3 แถว (ภาพในแผนชุดที่ 1)','docs/M4-plan1-PA.pdf'],
- ['World Eco Report + Proposal Frame (Fast / Full Track)','docs/M4-world-eco-report-proposal-frame.pdf'],
- ['เครื่องมือวัดผล K1 P1 P3 A1 + แบบ IOC ผู้เชี่ยวชาญ 3 ท่าน (ยังขาดแผ่น Record Sheet ของ P2 และแบบบันทึก A2)','docs/M4-IOC.docx'],
- ['แบบประเมินความพึงพอใจ 20 ข้อ (ออนไลน์ + ฉบับพิมพ์)','survey/'],
- ['ชีตผลลัพธ์ ม.4/4 และการจัดทีมคละ 7 ทีม (เก่ง 8 · กลาง 18 · อ่อน 9) — มีชื่อจริง ไม่เผยแพร่',''],
- ['คลังอ้างอิง APA 7 + แหล่งตัวเลขจริงของ 6 มิชชัน','docs/references.html']
+/* ---------- สื่อและเอกสาร ---------- */
+var MEDIA=[
+ ['แผนการจัดการเรียนรู้',[
+  {ic:'plan',tint:'#e6f5ea',t:'แผนชุดที่ 1 · ฉบับส่งประเมิน',d:'ครบ 11 หัวข้อ พร้อมเครื่องมือวัดผลในภาคผนวก',b:[['docs/M4-plan1-PA.pdf','PDF'],['docs/M4-plan1-PA.docx','Word',1]]},
+  {ic:'mic',tint:'#e8f0ff',t:'แผนชุดที่ 2 · บทพูดครู',d:'เตรียม · ทำ · พูด (ไทย–อังกฤษ) ทุกขั้น',b:[['docs/M4-plan2-teacher-script.pdf','PDF'],['docs/M4-plan2-teacher-script.docx','Word',1]]},
+  {ic:'bookmark',tint:'#fff0d9',t:'เอกสารอ้างอิงและงานวิจัย',d:'APA 7 · แหล่งข้อมูลของ 6 มิชชัน',b:[['docs/references.html','เปิดดู']]}
+ ]],
+ ['สื่อและนวัตกรรมในคาบ',[
+  {ic:'videocam',tint:'#e8f0ff',t:'สไลด์สอน Eco-Heroes',d:'24 หน้า ตามลำดับ 5E',b:[['eco-heroes/','เปิดสไลด์'],['handouts/Eco-Heroes-student-handout.pdf','ใบความรู้ PDF',1]]},
+  {ic:'dice',tint:'#f1e9ff',t:'① เกมกระดาน Eco Hero Planet Rescue',d:'การ์ดมิชชันปัญหาโลก 6 ใบ · การ์ด Action 12 ใบ · Check Card',b:[['docs/M4-mission-pack.pdf','Mission Pack'],['docs/planet-rescue-rules-m4.html','กติกา',1],['planet-rescue/','เกมออนไลน์ (ฝึกเสริม)',1]]},
+  {ic:'turtle',tint:'#e3f6e8',t:'② Eco-Crisis Lifeline',d:'ตรวจประโยคทันที 4 โซน Safe · Warning · Critical · Crisis',b:[['lifeline/','นักเรียน'],['lifeline/teacher.html','ครู',1]]},
+  {ic:'puzzle',tint:'#fff6dc',t:'③ Sentence Mat + การ์ดสี',d:'3 แถว First · Second · Advice · ภาพและวิธีใช้อยู่ในแผนชุดที่ 1',b:[['docs/M4-plan1-PA.pdf','ดูในแผน',1]]},
+  {ic:'globe',tint:'#e3f2fb',t:'World Eco Report + Proposal Frame',d:'ใบงาน Function Sort และแบบจดหมายถึงผู้นำโลก',b:[['docs/M4-world-eco-report-proposal-frame.pdf','PDF']]},
+  {ic:'sparkles',tint:'#eef0f2',t:'สื่อเสริมนอกคาบ: Sentence Race',d:'เกมเรียงประโยคออนไลน์ · ไม่อยู่ในแผน',b:[['https://pratchayapiw.github.io/eco-hero-sentence-speedy/','เปิดเกม',1]]}
+ ]]
 ];
+document.getElementById('mediaGrid').innerHTML=MEDIA.map(function(g){return '<div class="grp">'+esc(g[0])+'</div><div class="grid3">'+g[1].map(card).join('')+'</div>';}).join('');
+
+/* ---------- เครื่องมือวัดผล: [รหัส, ชื่อ, รายละเอียด, เกณฑ์ผ่าน, ปุ่ม] ---------- */
+var PLAN='docs/M4-plan1-PA.pdf';
+var INST=[
+ ['K1','แบบทดสอบก่อน–หลังเรียน','10 ข้อ ออนไลน์ ตรวจอัตโนมัติ','≥ 7/10',[['test/?f=pre','ก่อนเรียน'],['test/?f=post','หลังเรียน'],['test/teacher.html','ผล (ครู)']]],
+ ['P1','3-2-1 Exit Ticket','เขียนเอง 3 ประโยค ประโยคละ 2 คะแนน','≥ 4/6',[[PLAN,'ในแผน']]],
+ ['P2','Record Sheet + Check Card','ตรวจ 5 ข้อ × 2 มิชชัน (ทีม) · ยังไม่มีแผ่น Record Sheet','≥ 7/10',[['docs/M4-mission-pack.pdf','Check Card']]],
+ ['P3','Green Proposal','จดหมายถึงผู้นำโลก 4 ประเด็น × 3 ระดับ (ทีม)','≥ 9/12',[[PLAN,'ในแผน']]],
+ ['A1','สังเกตการทำงานทีม','4 ข้อ × 3 ระดับ','≥ 9/12',[[PLAN,'ในแผน']]],
+ ['A2','บันทึก Green Choice','2 สัปดาห์ (10 วันเรียน) · ยังไม่มีแบบบันทึก','≥ 8/10 วัน',[[PLAN,'เกณฑ์ในแผน']]],
+ ['สมรรถนะ','สมรรถนะสำคัญ','5 ข้อ × 3 ระดับ','≥ 9/15',[[PLAN,'ในแผน']]],
+ ['คุณลักษณะ','คุณลักษณะอันพึงประสงค์','4 ข้อ × 3 ระดับ','≥ 7/12',[[PLAN,'ในแผน']]],
+ ['พึงพอใจ','แบบประเมินความพึงพอใจ','20 ข้อ · ไม่ใช้ตัดสินผล','—',[['survey/','ออนไลน์'],['survey/#teacher','ผล (ครู)'],['forms/satisfaction-form-m4.pdf','ฉบับพิมพ์']]],
+ ['IOC','แบบตรวจคุณภาพเครื่องมือ','ผู้เชี่ยวชาญ 3 ท่าน','≥ 0.50',[['docs/M4-IOC.docx','Word']]]
+];
+document.getElementById('instGrid').innerHTML=INST.map(function(x){return '<div class="glass ins"><span class="code">'+esc(x[0])+'</span><h4>'+esc(x[1])+'</h4><p>'+esc(x[2])+'</p><div class="cr"><b>'+esc(x[3])+'</b><span>'+x[4].map(function(b){return '<a href="'+b[0]+'"'+(ext(b[0])?' target="_blank" rel="noopener"':'')+'>'+esc(b[1])+'</a>';}).join('')+'</span></div></div>';}).join('');
 
 /* ---------- ไฟล์ส่ง DPA ---------- */
 var DPA1=[
- {ic:'plan',tint:'#e6f5ea',t:'แผนการจัดการเรียนรู้',d:'PDF 1 ไฟล์ แผนที่สอนจริงตามคลิป + บันทึกหลังสอนผลจริง · ผู้บริหารลงนาม',st:['c-now','ร่างครบ · รอผลจริงและลายเซ็น'],b:[['docs/M4-plan1-PA.pdf','PDF'],['docs/M4-plan1-PA.docx','Word',1]]},
- {ic:'clapper',tint:'#ffe9ec',t:'คลิปบันทึกการสอนตามแผน',d:'mp4 1 ไฟล์ ตามคาบจริงไม่เกิน 60 นาที · กล้องตัวเดียว (ซูม/แพนได้ ห้ามเดินกล้องตาม) · ถ่ายต่อเนื่อง ไม่มีส่วนนำ ไม่มีดนตรี ไม่ตัดต่อ · ห้อง ม.4/4',st:['c-later','ยังไม่ถ่าย · ภายใน ม.ค. 2570'],b:[['docs/M4-plan2-teacher-script.pdf','บทพูดชุดที่ 2'],['eco-heroes/','สไลด์สอน',1]]},
- {ic:'bulb',tint:'#fff5d6',t:'คลิปสภาพปัญหา ที่มา และแรงบันดาลใจ',d:'mp4 ไม่เกิน 10 นาที · ครูปรากฏตัวและบรรยายเอง ใช้สไลด์และแทรกภาพได้ · ห้ามส่วนนำ ดนตรี เสียงพิเศษ ตัวอักษรซ้อน · ใช้ผลจริงเท่านั้น',st:['c-now','มีสไลด์และโน้ตผู้บรรยายแล้ว · รอผลจริง'],b:[['inspiration/','สไลด์คลิป']]}
+ {ic:'plan',tint:'#e6f5ea',t:'แผนการจัดการเรียนรู้',d:'PDF 1 ไฟล์ · แผนที่สอนจริง + บันทึกหลังสอน · ผู้บริหารลงนามหลังวันสอน',st:['c-now','ร่างครบ · รอผลจริงและลายเซ็น'],b:[['docs/M4-plan1-PA.pdf','PDF']]},
+ {ic:'clapper',tint:'#ffe9ec',t:'คลิปการสอน',d:'mp4 ไม่เกิน 60 นาที · กล้องตัวเดียว ถ่ายต่อเนื่อง · ไม่ตัดต่อ ไม่มีส่วนนำ ดนตรี ตัวอักษร',st:['c-later','ถ่ายภายใน ม.ค. 2570'],b:[['docs/M4-plan2-teacher-script.pdf','บทพูด']]},
+ {ic:'bulb',tint:'#fff5d6',t:'คลิปสภาพปัญหาและแรงบันดาลใจ',d:'mp4 ไม่เกิน 10 นาที · ครูบรรยายเอง · ไม่มีดนตรีหรือตัวอักษรซ้อน · ใช้ผลจริง',st:['c-now','มีสไลด์และโน้ตแล้ว · รอผลจริง'],b:[['inspiration/','สไลด์คลิป']]}
 ];
 var DPA2=[
- {ic:'trophy',tint:'#fff0d9',t:'ผลลัพธ์การเรียนรู้ของผู้เรียน',d:'ไม่เกิน 3 ไฟล์: วีดิทัศน์ 1 ไฟล์ไม่เกิน 10 นาที (ตัดต่อและใส่คำบรรยายได้) · PDF ไม่เกิน 10 หน้า · ภาพไม่เกิน 10 หน้า A4 หน้าละไม่เกิน 6 ภาพพร้อมคำอธิบาย · ผลงานจริงอย่างน้อยร้อยละ 75 ของกลุ่มเป้าหมาย มีทั้งกลุ่มเก่ง กลาง อ่อน',st:['c-later','ทำหลังสอน · ภายใน ก.พ. 2570'],b:[['#inst','ดูเครื่องมือที่ใช้เก็บผล',1]]},
- {ic:'card',tint:'#e8f0ff',t:'ผลการพัฒนางานตามข้อตกลง (PA) ย้อนหลัง 3 รอบ',d:'ใช้ประกอบคำขอ · ครูมีอยู่แล้วจากการประเมินแต่ละปี',st:['c-now','ครูรวบรวม'],b:[]}
+ {ic:'trophy',tint:'#fff0d9',t:'ผลงานผู้เรียน',d:'ไม่เกิน 3 ไฟล์: วีดิทัศน์ ≤ 10 นาที · PDF ≤ 10 หน้า · ภาพ ≤ 10 หน้า หน้าละ ≤ 6 ภาพ · ผลงานจริง ≥ ร้อยละ 75 ของห้อง (27 จาก 35 คน)',st:['c-later','ทำหลังสอน · ก.พ. 2570'],b:[]},
+ {ic:'card',tint:'#e8f0ff',t:'ผล PA ย้อนหลัง 3 รอบ',d:'แนบประกอบคำขอ',st:['c-done','ครูมีครบ'],b:[]}
 ];
+document.getElementById('dpa1').innerHTML=DPA1.map(card).join('');
+document.getElementById('dpa2').innerHTML=DPA2.map(card).join('');
 
-/* ---------- เครื่องมือวัดผล ---------- */
-var INST=[
- ['K1','แบบทดสอบก่อน–หลังเรียน (ออนไลน์)','10 ข้อ เลือกรูปกริยา/คำเชื่อม (ข้อ 1–7) และระบุหน้าที่ (ข้อ 8–10) · ข้อสอบคู่ขนาน · ตรวจคะแนนอัตโนมัติ · หน้าครู test/teacher.html','≥ 7/10','test/'],
- ['P1','3-2-1 Exit Ticket','เขียนประโยคเองบนโน้ตเหลือง 2 + เขียว 1 ประโยค ประโยคละ 2 คะแนน','≥ 4/6','docs/M4-plan1-PA.pdf'],
- ['P2','Record Sheet + Check Card','ตรวจ 5 ข้อ Match · Comma · Type · Sense · Function × 2 มิชชัน (ทีม) · มี Check Card แล้ว ยังไม่มีแผ่น Record Sheet สำหรับพิมพ์','≥ 7/10','docs/M4-mission-pack.pdf'],
- ['P3','แบบประเมิน Green Proposal','4 ประเด็น × 3 ระดับ จดหมายเปิดผนึกถึงผู้นำโลก (ทีม) · เกณฑ์อยู่ในภาคผนวก ข ของแผน','≥ 9/12','docs/M4-plan1-PA.pdf'],
- ['A1','แบบสังเกตการทำงานทีม','4 ข้อ × 3 ระดับ ทำงานตามบทบาท รับฟังเหตุผล','≥ 9/12','docs/M4-plan1-PA.pdf'],
- ['A2','แบบบันทึก Green Choice','ปฏิบัติต่อเนื่อง 2 สัปดาห์ (10 วันเรียน) · ยังไม่มีแบบบันทึกสำหรับพิมพ์ ในแผนมีเฉพาะเกณฑ์','≥ 8/10 วัน','docs/M4-plan1-PA.pdf'],
- ['สมรรถนะ','แบบประเมินสมรรถนะสำคัญ','5 ข้อ × 3 ระดับ','≥ 9/15','docs/M4-plan1-PA.pdf'],
- ['คุณลักษณะ','แบบประเมินคุณลักษณะอันพึงประสงค์','4 ข้อ × 3 ระดับ','≥ 7/12','docs/M4-plan1-PA.pdf'],
- ['พึงพอใจ','แบบประเมินความพึงพอใจ','20 ข้อ ใช้ประกอบตัวชี้วัดที่ 4 · ไม่ตัดสินผล','—','survey/'],
- ['IOC','แบบตรวจคุณภาพเครื่องมือ','ผู้เชี่ยวชาญ 3 ท่าน','IOC ≥ 0.50','docs/M4-IOC.docx']
-];
-
-/* ---------- สื่อ ---------- */
-var MEDIA=[
- {ic:'videocam',tint:'#e8f0ff',t:'สไลด์สอน Eco-Heroes',d:'24 หน้าตามลำดับ 5E · Explain Step 1–6 + Bonus Rule',b:[['eco-heroes/','เปิดสไลด์']]},
- {ic:'pen',tint:'#fff6dc',t:'แบบทดสอบ K1 ก่อน–หลังเรียน (ออนไลน์)',d:'10 ข้อ ข้อสอบคู่ขนาน ตรวจคะแนนอัตโนมัติ · หน้าครูดูผลรายข้อ รายทีม (เสนอ Full Track) รายบุคคล และดาวน์โหลด CSV',b:[['test/?f=pre','ก่อนเรียน'],['test/?f=post','หลังเรียน'],['test/teacher.html','หน้าครู',1]]},
- {ic:'turtle',tint:'#e3f6e8',t:'Eco-Crisis Lifeline',d:'ตรวจประโยคทันที 4 โซน Safe · Warning · Critical · Crisis',b:[['lifeline/','หน้านักเรียน'],['lifeline/teacher.html','หน้าครู',1]]},
- {ic:'dice',tint:'#f1e9ff',t:'เกม Eco Hero Planet Rescue (ดิจิทัล)',d:'กระดานเกมออนไลน์ การ์ด Action พลิกหน้า V.1 ชมพู / หลัง V.2 แดง · สื่อฝึกเสริม: ยังเป็นมิชชันชุดเดิม ไม่มี unless / If I were you และไม่ใช้ในคลิป',b:[['planet-rescue/','เปิดเกม']]},
- {ic:'puzzle',tint:'#e6f5ea',t:'M.4 Mission Pack',d:'การ์ดมิชชันปัญหาโลก 6 ใบ · การ์ด Action 12 ใบ · Check Card · พิมพ์ตัด',b:[['docs/M4-mission-pack.pdf','PDF']]},
- {ic:'globe',tint:'#e3f2fb',t:'World Eco Report + Proposal Frame',d:'ใบงาน Function Sort และแบบฟอร์มจดหมายถึงผู้นำโลก',b:[['docs/M4-world-eco-report-proposal-frame.pdf','PDF']]},
- {ic:'books',tint:'#fff0d9',t:'ใบความรู้นักเรียน',d:'สไลด์ 24 หน้าแบบเว้นช่องให้เติมเอง พร้อมช่องบันทึก · สร้างใหม่ 19 ธ.ค. ตรงสไลด์ล่าสุด (Bonus Rule · Eco Hero Tree)',b:[['handouts/Eco-Heroes-student-handout.pdf','PDF']]},
- {ic:'survey',tint:'#eef0f2',t:'แบบประเมินความพึงพอใจ',d:'ออนไลน์ + ฉบับพิมพ์ · ไม่ใช้ตัดสินผล',b:[['survey/','ออนไลน์'],['survey/#teacher','สรุปผล (ครู)',1],['forms/satisfaction-form-m4.pdf','ฉบับพิมพ์',1]]},
- {ic:'bulb',tint:'#fff5d6',t:'สไลด์คลิปแรงบันดาลใจ',d:'25 หน้า พร้อมโน้ตผู้บรรยาย · เติมผลจริงก่อนอัด',b:[['inspiration/','เปิดสไลด์']]},
- {ic:'bookmark',tint:'#e6f5ea',t:'คลังอ้างอิงและงานวิจัย',d:'APA 7 · ยืนยันแล้ว / ตำรามาตรฐาน / รอตรวจ 4 รายการ',b:[['docs/references.html','เปิดคลัง']]},
- {ic:'card',tint:'#e6f5ea',t:'กติกาเกม ฉบับ ม.4',d:'มิชชันปัญหาโลก 6 ใบ · การ์ด Action V.1 ชมพู / V.2 แดง · Check Card 5 ข้อ · 5 บทบาท · 2 มิชชัน 12 นาที',b:[['docs/planet-rescue-rules-m4.html','อ่านกติกา'],['docs/planet-rescue-rules-m4.pdf','PDF',1],['docs/planet-rescue-rules-m4.docx','Word',1]]},
- {ic:'sparkles',tint:'#f1e9ff',t:'สื่อเสริม: Eco Hero Sentence Race',d:'เกมเรียงประโยคออนไลน์ ฝึกนอกคาบ · ไม่อยู่ในแผน ไม่ต้องส่ง',b:[['https://pratchayapiw.github.io/eco-hero-sentence-speedy/','เปิดเกม',1]]}
-];
-
-/* ---------- เรื่องที่ต้องเลือก ---------- */
+/* ---------- เรื่องที่รอครูเลือก ---------- */
 var DEC=[
  ['สคริปต์คลิปแรงบันดาลใจ (มี 3 ฉบับ)',['สไลด์ inspiration + โน้ตผู้บรรยาย','ฉบับ ม.4 ล่าสุด · แก้กลุ่ม 8/18/9 แล้ว'],['สคริปต์ 18 พ.ย. / บทพูดสภาพปัญหา 17 พ.ย.','ยังเป็น ม.3 · บทพูดฉบับหลังใช้ "กระผมนาย…ครับ"'],0,'ถ้าอยากได้สคริปต์ฉบับพิมพ์ ฉันทำฉบับ ม.4 จากโน้ตสไลด์ให้ได้'],
  ['ชุดเอกสาร IOC',['M4-IOC.docx + หนังสือเชิญจากชุดเก่า','แก้ติดตามผลเป็น 2 สัปดาห์ และตัดผลประเมินจำลองออก'],['ชุดเอกสาร IOC 11 ธ.ค. ทั้งชุด','ติดตามผล 4 สัปดาห์ · มีผลประเมินจำลองของผู้เชี่ยวชาญ (ห้ามส่ง)'],0,''],
@@ -357,66 +285,44 @@ var ARCH=[
  ['ชุดเอกสาร IOC 11 ธ.ค.','docs/ioc-documents.html','มีผลประเมินจำลองของผู้เชี่ยวชาญและติดตามผล 4 สัปดาห์ · ใช้ M4-IOC.docx แทน'],
  ['ต้นฉบับแบบสอบถาม (เว็บ/Word)','docs/satisfaction-form-source.html','ซ้ำกับฉบับพิมพ์ PDF'],
  ['กติกาเกมฉบับ ม.3','docs/planet-rescue-rules.html','การ์ด Disaster · Game Record · 3 รอบ · ใช้ฉบับ ม.4 แทน'],
- ['หน้า DPA เดิม','dpa/','รวมเข้าหน้านี้แล้ว (ลิงก์เดิมพามาหน้านี้)']
 ];
-
-/* ---------- งาน (ค่าเริ่มต้น ถ้าเชื่อมฐานข้อมูลไม่ได้) ---------- */
-var SEED=[{"id": "t03", "due": "2026-12-20", "stage": "now", "t": "ใส่ข้อความประเด็นท้าทายจริงจากข้อตกลง PA ที่ยื่นแล้ว และตรวจแผนชุดที่ 1–2 ให้ตรงกัน", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.pdf", "phase": "ธ.ค. 2569", "done": false}, {"id": "t05", "due": "2026-12-22", "stage": "now", "t": "ให้นักเรียน ม.4/4 ทำแบบทดสอบก่อนเรียนออนไลน์ (test/?f=pre) แล้วกรอกคะแนนในชีตผลลัพธ์ และกำหนดทีม Full Track จากหน้าครู", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/test/teacher.html", "phase": "ธ.ค. 2569", "done": false}, {"id": "t22", "due": "2026-12-25", "stage": "now", "t": "ตรวจคุณสมบัติกับงานบุคคล: วันที่ได้วิทยฐานะชำนาญการ (ครบ 4 ปีภายในวันยื่น) · ผล PA 3 รอบผ่านทุกรอบ · ภาระงานครบ · ถามว่าต้องส่งเอกสารล่วงหน้ากี่วัน", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#docs", "phase": "ธ.ค. 2569", "done": false}, {"id": "t06", "due": "2026-12-28", "stage": "now", "t": "ตรวจตัวเลขบนการ์ดมิชชันกับแหล่งและปี แล้วพิมพ์สื่อในคาบ: Mission Pack 7 ชุด (เคลือบ) · World Eco Report + Proposal Frame · โน้ต 3-2-1 สามสี · แบบทดสอบหลังเรียน · ใบภารกิจต่อยอดพร้อม QR", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-mission-pack.pdf", "phase": "ธ.ค. 2569", "done": false}, {"id": "t08", "due": "2026-12-28", "stage": "now", "t": "ทำแผนชุดที่ 1 ให้ครบก่อนสอน: เติมอ้างอิง 4 รายการที่รอตรวจ · ใส่แนวคิดและบรรณานุกรม 12–18 รายการ · ตรวจภาพ Sentence Mat", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/references.html", "phase": "ธ.ค. 2569", "done": false}, {"id": "t10", "due": "2026-12-31", "stage": "now", "t": "ส่ง IOC ให้ผู้เชี่ยวชาญ 3 ท่าน รวบรวมผลและคำนวณ IOC (ผ่าน ≥ 0.50)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-IOC.docx", "phase": "ธ.ค. 2569", "done": false}, {"id": "t01", "due": "2027-01-08", "stage": "now", "t": "เตรียมระบบออนไลน์ก่อนสอน: ทดสอบ Lifeline กับประโยค unless · เปลี่ยน PIN ค่าเริ่มต้น · ตั้งคีย์ Gemini · ล้างข้อมูลทดสอบ", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/lifeline/teacher.html", "phase": "ม.ค. 2570", "done": false}, {"id": "t11", "due": "2027-01-10", "stage": "now", "t": "ซ้อมสอนเต็ม 1 รอบ จับเวลาตาม 5/7/8/22/8 นาที ตรวจมุมกล้อง เสียง และแสง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan2-teacher-script.pdf", "phase": "ม.ค. 2570", "done": false}, {"id": "t12", "due": "2027-01-31", "stage": "video", "t": "ถ่ายคลิปการสอน ม.4/4 กล้องตัวเดียว ถ่ายต่อเนื่อง ไม่มีส่วนนำ ไม่มีดนตรี ไม่ตัดต่อ (ต้องเห็นครบ 5 ขั้น ตัวเลื่อนเต่า การวงดาว และ 3-2-1)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/eco-heroes/", "phase": "ม.ค. 2570", "done": false}, {"id": "t13", "due": "2027-02-14", "stage": "after", "t": "สอบ K1 หลังเรียนต้นคาบถัดไป · กรอกคะแนนจริง · ติดตาม A2 และงานต่อยอด 2 สัปดาห์", "link": "", "phase": "ก.พ. 2570", "done": false}, {"id": "t14", "due": "2027-02-28", "stage": "after", "t": "สแกนผลงานจริง 3 ระดับ (Record Sheet · Proposal · 3-2-1) แล้วทำไฟล์ด้านที่ 2 ไม่เกิน 3 ไฟล์ จากผลงานอย่างน้อยร้อยละ 75 ของห้อง", "link": "", "phase": "ก.พ. 2570", "done": false}, {"id": "t15", "due": "2027-02-28", "stage": "after", "t": "แก้แผนชุดที่ 1 หลังสอน: แทนข้อมูลจำลองทุกจุดด้วยผลจริง และแก้นาทีในบันทึกแบบ PA 4 ให้ตรงคลิปจริง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.docx", "phase": "ก.พ. 2570", "done": false}, {"id": "t16", "due": "2027-03-15", "stage": "after", "t": "อัดคลิปสภาพปัญหาและแรงบันดาลใจ ไม่เกิน 10 นาที ครูปรากฏตัวและบรรยายเอง ใช้สไลด์และภาพได้ ห้ามส่วนนำ ดนตรี เสียงพิเศษ ตัวอักษรซ้อน · ใช้ผลจริง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/inspiration/", "phase": "มี.ค. 2570", "done": false}, {"id": "t19", "due": "2027-03-31", "stage": "submit", "t": "เสนอแผนชุดที่ 1 ให้รองผู้อำนวยการและผู้อำนวยการลงนาม แล้วสแกนเป็น PDF ไฟล์เดียว", "link": "", "phase": "มี.ค. 2570", "done": false}, {"id": "t20", "due": "2027-04-30", "stage": "submit", "t": "กรอกแบบคำขอเลื่อนวิทยฐานะ (คู่มือ ว 9/2564 หน้า 115–125) · เติมบันทึกข้อความที่ร่างไว้ · รวมข้อตกลง PA 1/ส และผล 3 รอบ · สำเนาวุฒิ ใบอนุญาตฯ · เสนอผ่านงานบุคคลให้ผู้อำนวยการรับรอง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#docs", "phase": "เม.ย. 2570", "done": false}, {"id": "t21", "due": "2027-05-19", "stage": "submit", "t": "ยื่นคำขอต่อสถานศึกษาเพื่อนำเข้าระบบ DPA (ตรวจข้อกำหนดไฟล์ในระบบ DPA จริงก่อนอัปโหลด)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#dpa", "phase": "พ.ค. 2570", "done": false}];
-
-/* ---------- render static ---------- */
-function card(x){return '<div class="glass card" style="--tint:'+x.tint+'"><div class="hd"><span class="ic"><img src="'+ico(x.ic)+'" alt=""></span><div><h4>'+esc(x.t)+'</h4>'+(x.st?'<span class="chip '+x.st[0]+'">'+esc(x.st[1])+'</span>':'')+'</div></div><p>'+esc(x.d)+'</p><div class="btns">'+(x.b||[]).map(function(b){return A(b[0],b[1],b[2]);}).join('')+'</div></div>';}
-document.getElementById('dpa1').innerHTML=DPA1.map(card).join('');
-document.getElementById('dpa2').innerHTML=DPA2.map(card).join('');
-document.getElementById('mediaGrid').innerHTML=MEDIA.map(card).join('');
-document.getElementById('instGrid').innerHTML=INST.map(function(x){return '<div class="glass ins"><span class="code">'+esc(x[0])+'</span><h4>'+esc(x[1])+'</h4><p>'+esc(x[2])+'</p><div class="cr"><b>'+esc(x[3])+'</b><a href="'+x[4]+'" target="_blank" rel="noopener">เปิดดู ↗</a></div></div>';}).join('');
-document.getElementById('coreList').innerHTML=CORE.map(function(c){return '<li><span>'+esc(c[0])+(c[1]?' · <a href="'+c[1]+'" target="_blank" rel="noopener" style="color:#1f7a3c">เปิด ↗</a>':'')+'</span></li>';}).join('');
 document.getElementById('decGrid').innerHTML=DEC.map(function(d,i){function o(x,k){return '<div class="opt'+(d[3]===k?' rec':'')+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}return '<div class="glass dec"><h4><span class="n">'+(i+1)+'</span>'+esc(d[0])+'</h4><div class="opts">'+o(d[1],0)+o(d[2],1)+'</div>'+(d[4]?'<div class="why">'+esc(d[4])+'</div>':'')+'</div>';}).join('');
-document.getElementById('archList').innerHTML=ARCH.map(function(a){return '<li><a href="'+a[1]+'" target="_blank" rel="noopener">'+esc(a[0])+'</a> — '+esc(a[2])+'</li>';}).join('');
-document.getElementById('bellN').textContent=DEC.length;document.getElementById('sideN').textContent=DEC.length;
+document.getElementById('archList').innerHTML=ARCH.map(function(a){return '<li><a href="'+a[1]+'">'+esc(a[0])+'</a> — '+esc(a[2])+'</li>';}).join('');
+document.getElementById('bellN').textContent=DEC.length;
 
-/* countdown (เวลาไทย) */
+/* ---------- นับถอยหลัง (เวลาไทย) ---------- */
 (function(){var now=new Date(),bk=new Date(now.getTime()+(now.getTimezoneOffset()+420)*60000);var t=new Date(bk.getFullYear(),bk.getMonth(),bk.getDate());var d=Math.round((new Date(2027,4,19)-t)/86400000);document.getElementById('days').innerHTML=(d>=0?d:0)+'<small>วัน</small>';})();
 
-/* ---------- render todos ---------- */
-var PH=[
- {k:'now',ic:'seedling',t:'1 · เตรียมก่อนถ่ายคลิป',w:'ธ.ค. 2569 – ม.ค. 2570',wt:40},
- {k:'video',ic:'clapper',t:'2 · ถ่ายคลิปการสอน',w:'ภายใน ม.ค. 2570',wt:25,cls:'video'},
- {k:'after',ic:'chart',t:'3 · เก็บผลจริงหลังสอน',w:'ก.พ. – มี.ค. 2570',wt:25},
- {k:'submit',ic:'outbox',t:'4 · ลงนาม รวมไฟล์ ยื่น DPA',w:'เม.ย. – 19 พ.ค. 2570',wt:10}
-];
-function render(todos,when){
-  var by={now:[],video:[],after:[],submit:[]};
+/* ---------- ความคืบหน้า: อ่านจาก To-do (ข้อมูลเดียวกับหน้า todo.html) ---------- */
+var SEED=[{"id": "t03", "due": "2026-12-20", "stage": "now", "t": "ใส่ข้อความประเด็นท้าทายจริงจากข้อตกลง PA ที่ยื่นแล้ว และตรวจแผนชุดที่ 1–2 ให้ตรงกัน", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.pdf", "phase": "ธ.ค. 2569", "done": false}, {"id": "t05", "due": "2026-12-22", "stage": "now", "t": "ให้นักเรียน ม.4/4 ทำแบบทดสอบก่อนเรียนออนไลน์ (test/?f=pre) แล้วกรอกคะแนนในชีตผลลัพธ์ และกำหนดทีม Full Track จากหน้าครู", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/test/teacher.html", "phase": "ธ.ค. 2569", "done": false}, {"id": "t22", "due": "2026-12-25", "stage": "now", "t": "ตรวจคุณสมบัติกับงานบุคคล: วันที่ได้วิทยฐานะชำนาญการ (ครบ 4 ปีภายในวันยื่น) · ผล PA 3 รอบผ่านทุกรอบ · ภาระงานครบ · ถามว่าต้องส่งเอกสารล่วงหน้ากี่วัน", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#docs", "phase": "ธ.ค. 2569", "done": true}, {"id": "t06", "due": "2026-12-28", "stage": "now", "t": "ตรวจตัวเลขบนการ์ดมิชชันกับแหล่งและปี แล้วพิมพ์สื่อในคาบ: Mission Pack 7 ชุด (เคลือบ) · World Eco Report + Proposal Frame · โน้ต 3-2-1 สามสี · แบบทดสอบหลังเรียน · ใบภารกิจต่อยอดพร้อม QR", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-mission-pack.pdf", "phase": "ธ.ค. 2569", "done": false}, {"id": "t08", "due": "2026-12-28", "stage": "now", "t": "ทำแผนชุดที่ 1 ให้ครบก่อนสอน: เติมอ้างอิง 4 รายการที่รอตรวจ · ใส่แนวคิดและบรรณานุกรม 12–18 รายการ · ตรวจภาพ Sentence Mat", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/references.html", "phase": "ธ.ค. 2569", "done": false}, {"id": "t10", "due": "2026-12-31", "stage": "now", "t": "ส่ง IOC ให้ผู้เชี่ยวชาญ 3 ท่าน รวบรวมผลและคำนวณ IOC (ผ่าน ≥ 0.50)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-IOC.docx", "phase": "ธ.ค. 2569", "done": false}, {"id": "t01", "due": "2027-01-08", "stage": "now", "t": "เตรียมระบบออนไลน์ก่อนสอน: ทดสอบ Lifeline กับประโยค unless · เปลี่ยน PIN ค่าเริ่มต้น · ตั้งคีย์ Gemini · ล้างข้อมูลทดสอบ", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/lifeline/teacher.html", "phase": "ม.ค. 2570", "done": false}, {"id": "t11", "due": "2027-01-10", "stage": "now", "t": "ซ้อมสอนเต็ม 1 รอบ จับเวลาตาม 5/7/8/22/8 นาที ตรวจมุมกล้อง เสียง และแสง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan2-teacher-script.pdf", "phase": "ม.ค. 2570", "done": false}, {"id": "t12", "due": "2027-01-31", "stage": "video", "t": "ถ่ายคลิปการสอน ม.4/4 กล้องตัวเดียว ถ่ายต่อเนื่อง ไม่มีส่วนนำ ไม่มีดนตรี ไม่ตัดต่อ (ต้องเห็นครบ 5 ขั้น ตัวเลื่อนเต่า การวงดาว และ 3-2-1)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/eco-heroes/", "phase": "ม.ค. 2570", "done": false}, {"id": "t13", "due": "2027-02-14", "stage": "after", "t": "สอบ K1 หลังเรียนต้นคาบถัดไป · กรอกคะแนนจริง · ติดตาม A2 และงานต่อยอด 2 สัปดาห์", "link": "", "phase": "ก.พ. 2570", "done": false}, {"id": "t14", "due": "2027-02-28", "stage": "after", "t": "สแกนผลงานจริง 3 ระดับ (Record Sheet · Proposal · 3-2-1) แล้วทำไฟล์ด้านที่ 2 ไม่เกิน 3 ไฟล์ จากผลงานอย่างน้อยร้อยละ 75 ของห้อง", "link": "", "phase": "ก.พ. 2570", "done": false}, {"id": "t15", "due": "2027-02-28", "stage": "after", "t": "แก้แผนชุดที่ 1 หลังสอน: แทนข้อมูลจำลองทุกจุดด้วยผลจริง และแก้นาทีในบันทึกแบบ PA 4 ให้ตรงคลิปจริง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/docs/M4-plan1-PA.docx", "phase": "ก.พ. 2570", "done": false}, {"id": "t16", "due": "2027-03-15", "stage": "after", "t": "อัดคลิปสภาพปัญหาและแรงบันดาลใจ ไม่เกิน 10 นาที ครูปรากฏตัวและบรรยายเอง ใช้สไลด์และภาพได้ ห้ามส่วนนำ ดนตรี เสียงพิเศษ ตัวอักษรซ้อน · ใช้ผลจริง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/inspiration/", "phase": "มี.ค. 2570", "done": false}, {"id": "t19", "due": "2027-03-31", "stage": "submit", "t": "เสนอแผนชุดที่ 1 ให้รองผู้อำนวยการและผู้อำนวยการลงนาม แล้วสแกนเป็น PDF ไฟล์เดียว", "link": "", "phase": "มี.ค. 2570", "done": false}, {"id": "t20", "due": "2027-04-30", "stage": "submit", "t": "กรอกแบบคำขอเลื่อนวิทยฐานะ (คู่มือ ว 9/2564 หน้า 115–125) · เติมบันทึกข้อความที่ร่างไว้ · รวมข้อตกลง PA 1/ส และผล 3 รอบ · สำเนาวุฒิ ใบอนุญาตฯ · เสนอผ่านงานบุคคลให้ผู้อำนวยการรับรอง", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#docs", "phase": "เม.ย. 2570", "done": false}, {"id": "t21", "due": "2027-05-19", "stage": "submit", "t": "ยื่นคำขอต่อสถานศึกษาเพื่อนำเข้าระบบ DPA (ตรวจข้อกำหนดไฟล์ในระบบ DPA จริงก่อนอัปโหลด)", "link": "https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/#dpa", "phase": "พ.ค. 2570", "done": false}];
+var WT={now:40,video:25,after:25,submit:10};
+function progress(todos){
+  var by={now:[],video:[],after:[],submit:[]},total=0;
   todos.forEach(function(t){(by[t.stage]||by.now).push(t);});
-  var total=0,html='';
-  PH.forEach(function(p){
-    var L=by[p.k].sort(function(a,b){return (a.due||'')<(b.due||'')?-1:1;});
-    var done=L.filter(function(t){return t.done;}).length;
-    var num=done,den=L.length;
-    if(p.k==='now'){num+=CORE.length*3;den+=CORE.length*3;}
-    var r=den?num/den:0; total+=r*p.wt;
-    html+='<div class="glass ph '+(p.cls||'')+'"><div class="top"><img src="'+ico(p.ic)+'" alt=""><div><h4>'+p.t+'</h4><div class="when">'+p.w+' · เสร็จ '+Math.round(r*100)+'%</div></div></div><div class="mini"><i data-w="'+Math.round(r*100)+'"></i></div><ul>'+L.map(function(t){return '<li class="'+(t.done?'ok':'')+'"><span class="m">'+(t.done?'✓':'')+'</span><span>'+esc(t.t)+'<small>'+(t.due?'กำหนด '+th(t.due):'')+(t.link?' · <a href="'+esc(rel(t.link))+'" target="_blank" rel="noopener">เปิด ↗</a>':'')+'</small></span></li>';}).join('')+'</ul></div>';
+  Object.keys(WT).forEach(function(k){
+    var num=by[k].filter(function(t){return t.done;}).length,den=by[k].length;
+    if(k==='now'){num+=CORE_DONE*3;den+=CORE_DONE*3;}
+    total+=(den?num/den:0)*WT[k];
   });
-  document.getElementById('phases').innerHTML=html;
   var pct=Math.round(total);
-  document.getElementById('ppct').textContent=pct+'%';
   var undone=todos.filter(function(t){return !t.done;}).sort(function(a,b){return (a.due||'')<(b.due||'')?-1:1;});
-  document.getElementById('pnote').textContent='ชิ้นงานหลักเสร็จ '+CORE.length+' ชิ้น · งานใน To-do เสร็จ '+(todos.length-undone.length)+' จาก '+todos.length+' ข้อ';
+  document.getElementById('ppct').textContent=pct+'%';
+  document.getElementById('pnote').textContent='ชิ้นงานหลักเสร็จ '+CORE_DONE+' ชิ้น · To-do เสร็จ '+(todos.length-undone.length)+'/'+todos.length+' · งานถัดไป:';
   document.getElementById('nextList').innerHTML=undone.slice(0,3).map(function(t){return '<li><span><small style="color:#2a8047;font-family:Kanit">'+th(t.due)+'</small> · '+esc(t.t)+'</span></li>';}).join('')||'<li>ทุกงานเสร็จแล้ว 🎉</li>';
-  setTimeout(function(){document.getElementById('pfill').style.width=pct+'%';[].forEach.call(document.querySelectorAll('.ph .mini i'),function(i){i.style.width=i.getAttribute('data-w')+'%';});},150);
-  document.getElementById('live').textContent=when?'สถานะงานล่าสุดจากหน้า To-do · อัปเดต '+new Date(when).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'แสดงสถานะที่บันทึกไว้ในหน้า (เชื่อมฐานข้อมูลไม่ได้ในขณะนี้)';
+  setTimeout(function(){document.getElementById('pfill').style.width=pct+'%';},150);
 }
-render(SEED,null);
+progress(SEED);
 try{
   var cfg=window.TP_SUPABASE_CONFIG;
-  fetch(cfg.url+'/rest/v1/hub_pages?id=eq.pa-todo&select=data,updated_at',{headers:{apikey:cfg.anonKey}})
+  fetch(cfg.url+'/rest/v1/hub_pages?id=eq.pa-todo&select=data',{headers:{apikey:cfg.anonKey}})
    .then(function(r){return r.ok?r.json():null;})
-   .then(function(j){if(j&&j[0]&&j[0].data&&j[0].data.todos)render(j[0].data.todos,j[0].updated_at);})
+   .then(function(j){if(j&&j[0]&&j[0].data&&j[0].data.todos)progress(j[0].data.todos);})
    .catch(function(){});
 }catch(e){}
 
-/* active menu */
-var links=[].slice.call(document.querySelectorAll('.side a[href^="#"],.pills a[href^="#"],.chips a[href^="#"]'));
-var secs=['home','dpa','plan','docs','inst','media','decide'].map(function(id){return document.getElementById(id);});
+/* ---------- ไฮไลต์เมนูตามส่วนที่กำลังอ่าน ---------- */
+var links=[].slice.call(document.querySelectorAll('.pills a[href^="#"],.chips a[href^="#"]'));
+var secs=['home','media','inst','dpa','docs'].map(function(id){return document.getElementById(id);});
 function spy(){var y=window.scrollY+140,cur='home';secs.forEach(function(s){if(s&&s.offsetTop<=y)cur=s.id;});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});}
 window.addEventListener('scroll',spy,{passive:true});spy();
 })();

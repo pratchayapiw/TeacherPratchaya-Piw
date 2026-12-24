@@ -59,8 +59,17 @@ a{color:var(--green)}
 .eco-hero .tag{margin-top:8px;font-family:'Fredoka','Kanit',sans-serif;font-weight:600;color:#2a7a3f;font-size:clamp(11px,1.05vw,15px);text-shadow:0 0 10px #fff}
 .eco-hero.mid .tag{display:none}
 
+/* ---------- แบนเนอร์เล็กของหน้าย่อย: ปุ่มกลับหน้าหลัก + ชื่อหน้า ---------- */
+.eco-hero.slim{border-radius:22px;border-width:2px}
+.eco-hero.slim>img{height:clamp(76px,8vw,104px);filter:saturate(1.05)}
+.eco-hero.slim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.72) 38%,rgba(255,255,255,.08) 78%)}
+.eco-hero .crumb{position:absolute;z-index:1;left:16px;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;min-width:0}
+.eco-hero .crumb a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:#1f6f3a;font-family:'Kanit',sans-serif;font-size:14.5px;background:#fff;border:1px solid #cfe6d4;border-radius:999px;padding:5px 14px 5px 7px;box-shadow:0 3px 10px rgba(40,110,70,.14)}
+.eco-hero .crumb a img{width:24px;height:24px}
+.eco-hero .crumb b{font-family:'Kanit',sans-serif;font-weight:600;font-size:clamp(17px,2.2vw,26px);color:#1f6f3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px #fff}
+
 /* ---------- ส่วนท้าย ---------- */
-.eco-foot{text-align:center;color:var(--muted);font-size:12.5px;margin:34px 16px 14px}
+.eco-foot{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9;margin:34px 16px 14px}
 .eco-foot a{color:#1f6f3a}
 
 /* ---------- ป้ายไฟล์เก่า ---------- */
