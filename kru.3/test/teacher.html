@@ -63,14 +63,14 @@ td.l,th.l{text-align:left}
         <div class="qr"><div class="qrbox" id="qrPost"></div><div>หลังเรียน</div></div>
         <div class="note" style="flex:1;min-width:240px">
           <p id="lnk"></p>
-          <p>นักเรียนกรอกเลขที่ ชื่อเล่น และทีม (ไม่ต้องใช้ชื่อจริง) ถ้าส่งซ้ำ ระบบใช้ครั้งล่าสุด · คะแนนตรวจจากฐานข้อมูล นักเรียนเห็นเฉพาะคะแนนของตนและข้อถูก/ผิด ไม่เห็นเฉลย</p>
+          <p>นักเรียนกรอกชื่อ–นามสกุล (อังกฤษ) ชั้น ห้อง เลขที่ และทีม · หน้านี้และไฟล์ CSV มีชื่อจริง ห้ามเผยแพร่หรือให้ติดในคลิป ถ้าส่งซ้ำ ระบบใช้ครั้งล่าสุด · คะแนนตรวจจากฐานข้อมูล นักเรียนเห็นเฉพาะคะแนนของตนและข้อถูก/ผิด ไม่เห็นเฉลย</p>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="bar noprint" style="margin-bottom:12px">
-        <label>ห้อง <select id="room"><option>ม.4/4</option><option>ม.4/1</option><option>ม.4/2</option><option>ม.4/3</option><option>ม.4/5</option><option>ม.4/6</option></select></label>
+        <label>ห้อง <select id="room"><option>ม.4/1</option><option>ม.4/2</option><option>ม.4/3</option><option selected>ม.4/4</option><option>ม.4/5</option><option>ม.4/6</option><option>ม.5/1</option><option>ม.5/2</option><option>ม.5/3</option><option>ม.5/4</option><option>ม.5/5</option><option>ม.5/6</option><option>ม.6/1</option><option>ม.6/2</option><option>ม.6/3</option><option>ม.6/4</option><option>ม.6/5</option><option>ม.6/6</option></select></label>
         <label>จำนวนนักเรียนในห้อง <input id="n" type="number" value="35" style="width:80px"></label>
         <button class="btn lite" id="reload">รีเฟรช</button>
         <label><input type="checkbox" id="auto" checked> อัปเดตอัตโนมัติทุก 10 วินาที</label>
@@ -172,7 +172,7 @@ function render(){
 
   // people
   const nos=[...new Set([...Object.keys(pre),...Object.keys(post)].map(Number))].sort((a,b)=>a-b);
-  let p='<tr><th>เลขที่</th><th class="l">ชื่อเล่น</th><th>ทีม</th><th>ก่อนเรียน</th><th>หลังเรียน</th><th>ผลต่าง</th><th>ผล K1</th><th class="l">ข้อที่ผิด (หลังเรียน หรือก่อนเรียน)</th></tr>';
+  let p='<tr><th>เลขที่</th><th class="l">ชื่อ–นามสกุล</th><th>ทีม</th><th>ก่อนเรียน</th><th>หลังเรียน</th><th>ผลต่าง</th><th>ผล K1</th><th class="l">ข้อที่ผิด (หลังเรียน หรือก่อนเรียน)</th></tr>';
   nos.forEach(n=>{const a=pre[n],b=post[n],r=b||a;const d=a&&b?b.score-a.score:null;
     const wrong=r&&r.item_ok?r.item_ok.map((o,i)=>o?null:i+1).filter(Boolean).join(', '):'';
     p+=`<tr><td>${n}</td><td class="l">${esc(r.nick)}</td><td>${r.team??''}</td><td>${a?a.score:'–'}</td><td>${b?b.score:'–'}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+d}</td><td>${b?(b.score>=PASS?'<span class="pass">ผ่าน</span>':'<span class="fail">ไม่ผ่าน</span>'):''}</td><td class="l">${wrong}</td></tr>`;});
@@ -182,7 +182,7 @@ function render(){
 $('#csv').onclick=()=>{
   const pre=latest('pre'),post=latest('post');
   const nos=[...new Set([...Object.keys(pre),...Object.keys(post)].map(Number))].sort((a,b)=>a-b);
-  const head=['room','no','nick','team','pre','post','gain','pass_post'].concat([...Array(NQ)].map((_,i)=>'pre_q'+(i+1)),[...Array(NQ)].map((_,i)=>'post_q'+(i+1)));
+  const head=['room','no','name','team','pre','post','gain','pass_post'].concat([...Array(NQ)].map((_,i)=>'pre_q'+(i+1)),[...Array(NQ)].map((_,i)=>'post_q'+(i+1)));
   const lines=[head.join(',')];
   nos.forEach(n=>{const a=pre[n],b=post[n],r=b||a;
     lines.push([r.room,n,'"'+String(r.nick).replace(/"/g,'""')+'"',r.team??'',a?a.score:'',b?b.score:'',a&&b?b.score-a.score:'',b?(b.score>=PASS?1:0):'']

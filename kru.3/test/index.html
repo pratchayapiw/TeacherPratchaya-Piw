@@ -58,11 +58,15 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
       <button type="button" data-f="post">หลังเรียน</button>
     </div>
     <div class="row">
-      <div><label for="room">ห้อง</label><select id="room"><option>ม.4/4</option><option>ม.4/1</option><option>ม.4/2</option><option>ม.4/3</option><option>ม.4/5</option><option>ม.4/6</option></select></div>
-      <div><label for="no">เลขที่</label><input id="no" type="number" inputmode="numeric" min="1" max="60" placeholder="เช่น 12"></div>
+      <div><label for="fname">ชื่อ (First name)</label><input id="fname" maxlength="35" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
+      <div><label for="lname">นามสกุล (Last name)</label><input id="lname" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
     </div>
     <div class="row">
-      <div><label for="nick">ชื่อเล่น</label><input id="nick" maxlength="30" placeholder="ไม่ต้องใส่ชื่อจริง"></div>
+      <div><label for="grade">ชั้น</label><select id="grade"><option value="">เลือกชั้น</option><option>ม.4</option><option>ม.5</option><option>ม.6</option></select></div>
+      <div><label for="sec">ห้อง</label><select id="sec"><option value="">เลือกห้อง</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="no">เลขที่</label><input id="no" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
       <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     </div>
     <div class="err" id="e1"></div>
@@ -139,7 +143,6 @@ const T={
   ['If the weather is good on Saturday, we will clean the beach.']]}
 };
 const $=s=>document.querySelector(s);
-const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let form=new URLSearchParams(location.search).get('f'); if(!T[form]) form=null;
 let ans=Array(NQ).fill(null), t0=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -147,14 +150,26 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function pickForm(f){form=f;document.querySelectorAll('.forms button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
 document.querySelectorAll('.forms button').forEach(b=>b.onclick=()=>pickForm(b.dataset.f));
 if(form) pickForm(form);
-const me=ls.get('k1_me'); if(me){$('#room').value=me.room||'ม.4/4';$('#no').value=me.no||'';$('#nick').value=me.nick||'';$('#team').value=me.team||'';}
+let me=null;
+try{localStorage.removeItem('k1_me')}catch(e){}
+// ชื่อ–นามสกุล: รับเฉพาะภาษาอังกฤษ / เลขที่: รับเฉพาะตัวเลข
+['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{
+  const v=e.target.value.replace(/[’‘]/g,"'"), c=v.replace(/[^A-Za-z .'-]/g,'');
+  if(c!==e.target.value) e.target.value=c;
+  $('#e1').textContent=c!==v?'พิมพ์ชื่อ–นามสกุลเป็นภาษาอังกฤษเท่านั้น':'';
+}));
+$('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 
 $('#start').onclick=()=>{
-  const no=+$('#no').value, nick=$('#nick').value.trim();
-  if(!form) return $('#e1').textContent='เลือกแบบทดสอบก่อนเรียนหรือหลังเรียนก่อน';
-  if(!(no>=1&&no<=60)) return $('#e1').textContent='ใส่เลขที่ 1–60';
-  if(!nick) return $('#e1').textContent='ใส่ชื่อเล่น';
-  ls.set('k1_me',{room:$('#room').value,no,nick,team:$('#team').value});
+  const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
+  const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
+  const say=t=>$('#e1').textContent=t;
+  if(!form) return say('เลือกแบบทดสอบก่อนเรียนหรือหลังเรียนก่อน');
+  if(!/^[A-Za-z]/.test(fname)) return say('พิมพ์ชื่อเป็นภาษาอังกฤษ');
+  if(!/^[A-Za-z.'-]/.test(lname)) return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
+  if(!grade||!sec) return say('เลือกชั้นและห้อง');
+  if(!(no>=1&&no<=60)) return say('พิมพ์เลขที่ 1–60');
+  me={room:grade+'/'+sec,no,nick:fname+' '+lname,team:$('#team').value};
   build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');
   t0=Date.now(); scrollTo(0,0);
 };
@@ -179,7 +194,7 @@ function build(){
 
 $('#send').onclick=async()=>{
   if(ans.some(a=>!a)) return;
-  const me=ls.get('k1_me');$('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
+  $('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
   const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_room:me.room,p_no:+me.no,p_nick:me.nick,p_team:me.team?+me.team:null,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(error){$('#e2').textContent='ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
   $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
