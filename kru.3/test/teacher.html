@@ -77,6 +77,7 @@ td.l,th.l{text-align:left}
         <button class="btn lite" id="csv">ดาวน์โหลด CSV</button>
         <button class="btn lite" onclick="print()">พิมพ์</button>
       </div>
+      <div class="bar noprint" style="margin-bottom:12px"><b id="gateTxt">กำลังตรวจสถานะ…</b><button class="btn" id="gateBtn" disabled>เปิดสอบหลังเรียน</button></div>
       <div class="kpi" id="kpi"></div>
       <p class="note" id="upd"></p>
     </div>
@@ -127,12 +128,20 @@ async function login(){
   $('#lnk').innerHTML=`ก่อนเรียน: <a href="${base}?f=pre" target="_blank">${base}?f=pre</a><br>หลังเรียน: <a href="${base}?f=post" target="_blank">${base}?f=post</a>`;
   new QRCode($('#qrPre'),{text:base+'?f=pre',width:132,height:132});
   new QRCode($('#qrPost'),{text:base+'?f=post',width:132,height:132});
-  ROWS=data||[];render();setAuto();
+  ROWS=data||[];render();setAuto();gate();
 }
 try{const p=sessionStorage.getItem('k1pin');if(p){$('#pin').value=p;login();}}catch(e){}
-async function load(){const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});if(!error){ROWS=data||[];render();}}
+async function load(){gate();const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});if(!error){ROWS=data||[];render();}}
 function setAuto(){clearInterval(timer);if($('#auto').checked)timer=setInterval(load,10000);}
-$('#auto').onchange=setAuto;$('#reload').onclick=load;$('#room').onchange=render;$('#n').oninput=render;
+let gateOpen=false;
+async function gate(){const room=$('#room').value;const {data,error}=await SB.rpc('eh_test_status',{p_room:room,p_no:0});if(room!==$('#room').value)return;
+  if(error){$('#gateTxt').textContent='ตรวจสถานะสอบหลังเรียนไม่สำเร็จ';$('#gateBtn').disabled=true;return;}
+  gateOpen=data.post_open;$('#gateTxt').textContent='สอบหลังเรียน '+room+' : '+(gateOpen?'🟢 เปิดอยู่':'🔒 ปิดอยู่');
+  $('#gateBtn').textContent=gateOpen?'ปิดสอบหลังเรียน':'เปิดสอบหลังเรียน';$('#gateBtn').disabled=false;}
+$('#gateBtn').onclick=async()=>{const room=$('#room').value;if(!confirm((gateOpen?'ปิด':'เปิด')+'แบบทดสอบหลังเรียนของห้อง '+room+' ?'))return;
+  $('#gateBtn').disabled=true;const {error}=await SB.rpc('eh_test_gate_set',{p_pin:PIN,p_room:room,p_open:!gateOpen});
+  if(error)alert('บันทึกไม่สำเร็จ ลองใหม่');gate();};
+$('#auto').onchange=setAuto;$('#reload').onclick=load;$('#room').onchange=()=>{render();gate();};$('#n').oninput=render;
 
 function latest(form){ // latest per student number
   const m={};ROWS.filter(r=>r.form===form&&r.room===$('#room').value).forEach(r=>{m[r.no]=r});return m;

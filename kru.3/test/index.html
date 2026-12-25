@@ -69,6 +69,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
       <div><label for="no">เลขที่</label><input id="no" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
       <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     </div>
+    <p class="hint">หลังเรียน: ต้องทำก่อนเรียนแล้ว (ชั้น ห้อง เลขที่ เดียวกัน) และรอครูเปิดสอบ</p>
     <div class="err" id="e1"></div>
     <button class="btn" id="start">เริ่มทำแบบทดสอบ</button>
   </div>
@@ -160,7 +161,8 @@ try{localStorage.removeItem('k1_me')}catch(e){}
 }));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 
-$('#start').onclick=()=>{
+const BLOCK={pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง'};
+$('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
   const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
   const say=t=>$('#e1').textContent=t;
@@ -170,6 +172,15 @@ $('#start').onclick=()=>{
   if(!grade||!sec) return say('เลือกชั้นและห้อง');
   if(!(no>=1&&no<=60)) return say('พิมพ์เลขที่ 1–60');
   me={room:grade+'/'+sec,no,nick:fname+' '+lname,team:$('#team').value};
+  if(form==='post'){
+    say('กำลังตรวจสอบ…');$('#start').disabled=true;
+    const {data,error}=await SB.rpc('eh_test_status',{p_room:me.room,p_no:me.no});
+    $('#start').disabled=false;
+    if(error) return say('ตรวจสอบไม่สำเร็จ ลองกดอีกครั้ง หรือแจ้งครู');
+    if(!data.has_pre) return say(BLOCK.pre_missing);
+    if(!data.post_open) return say(BLOCK.post_closed);
+    say('');
+  }
   build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');
   t0=Date.now(); scrollTo(0,0);
 };
@@ -196,7 +207,7 @@ $('#send').onclick=async()=>{
   if(ans.some(a=>!a)) return;
   $('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
   const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_room:me.room,p_no:+me.no,p_nick:me.nick,p_team:me.team?+me.team:null,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
-  if(error){$('#e2').textContent='ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
+  if(error){$('#e2').textContent=BLOCK[error.message]||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
   $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
   $('#who').textContent=`แบบทดสอบ${T[form].name} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
   $('#score').textContent=data.score+' / '+NQ;
