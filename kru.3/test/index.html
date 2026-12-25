@@ -26,7 +26,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 .q{font-size:1.05rem;line-height:1.55}
 .qn{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--g2);color:#1f5c37;font-weight:700;margin-right:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.opts button{flex:1 1 30%;min-width:96px;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;font:600 1rem 'Sarabun',sans-serif;color:var(--ink);cursor:pointer}
+.opts button{flex:1 1 22%;min-width:84px;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;font:600 1rem 'Sarabun',sans-serif;color:var(--ink);cursor:pointer}
 .opts button.on{border-color:var(--g);background:var(--g2)}
 .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--g);text-align:center;color:#1f5c37;font-weight:700}
 .sec{font-family:'Kanit',sans-serif;font-weight:500;color:#1f5c37;margin:22px 4px 4px}
@@ -48,7 +48,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 <script src="../assets/eco-shell.js"></script>
 <div class="wrap">
   <h1>🌍 แบบทดสอบ First &amp; Second Conditional</h1>
-  <div class="sub">อ31208 ไวยากรณ์น่ารู้ 2 · Eco Hero Planet Rescue · 10 ข้อ 10 คะแนน · ทำด้วยตนเอง ไม่ใช้การ์ดหรือ Sentence Mat</div>
+  <div class="sub">อ31208 ไวยากรณ์น่ารู้ 2 · Eco Hero Planet Rescue · 20 ข้อ 20 คะแนน · ใช้เวลาประมาณ 15 นาที · ทำด้วยตนเอง ไม่ใช้การ์ดหรือ Sentence Mat</div>
 
   <!-- step 1 -->
   <div id="s1" class="card">
@@ -71,10 +71,10 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 
   <!-- step 2 -->
   <div id="s2" class="hide">
-    <div class="sec">ตอนที่ 1 · ข้อ 1–7 เลือกคำที่ถูกต้อง</div>
+    <div class="sec">ตอนที่ 1 · ข้อ 1–14 เลือกคำที่ถูกต้อง</div>
     <div id="part1"></div>
-    <div class="sec">ตอนที่ 2 · ข้อ 8–10 ประโยคนี้ทำหน้าที่อะไร</div>
-    <div class="hint" style="margin:0 4px">Predict = คาดการณ์สิ่งที่เกิดขึ้นได้จริง · Imagine = จินตนาการสิ่งที่ไม่จริงตอนนี้ · Advise = ให้คำแนะนำ</div>
+    <div class="sec">ตอนที่ 2 · ข้อ 15–20 ประโยคนี้ทำหน้าที่อะไร</div>
+    <div class="hint" style="margin:0 4px">Predict = คาดการณ์สิ่งที่เกิดขึ้นได้จริง · Imagine = จินตนาการสิ่งที่ไม่จริงตอนนี้ · Advise = ให้คำแนะนำ · Warn = เตือนด้วย unless</div>
     <div id="part2"></div>
     <div class="err" id="e2"></div>
   </div>
@@ -89,11 +89,11 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
   </div>
 </div>
 
-<div class="bar hide" id="bar"><div class="in"><span id="cnt">0/10</span><div class="prog"><i id="pg"></i></div><button class="btn" id="send" disabled>ส่งคำตอบ</button></div></div>
+<div class="bar hide" id="bar"><div class="in"><span id="cnt">0/20</span><div class="prog"><i id="pg"></i></div><button class="btn" id="send" disabled>ส่งคำตอบ</button></div></div>
 
 <script>
 const SB=supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
-const FN=['Predict','Imagine','Advise'];
+const FN=['Predict','Imagine','Advise','Warn'];const NQ=20,N1=14,PASS=14;
 const T={
  pre:{name:'ก่อนเรียน',q:[
   ['If it','tomorrow, we will stay inside.',['rains','will rain']],
@@ -103,9 +103,19 @@ const T={
   ['If we turn off the fans, we','save energy.',['will','would']],
   ['If everyone','paper, we would save many trees.',['recycles','recycled']],
   ['','you bring a bag, you will not need plastic ones.',['If','Unless']],
+  ['If people stopped cutting down trees, the forests','grow back.',['will','would']],
+  ['We will have cleaner air if more people','the bus.',['take','took']],
+  ['If I were you, I','buy so many plastic bottles.',["won't","wouldn't"]],
+  ["If we don't act now, the ice",'melt faster.',['will','would']],
+  ['If she had more time, she would','a tree every week.',['plant','planted']],
+  ['Unless factories','their smoke, the air will get worse.',['reduce','reduced']],
+  ['The sea','be cleaner if nobody threw rubbish into it.',['will','would']],
   ['If shops used paper bags, we would throw away less plastic.'],
   ['If I were you, I would bring a lunch box.'],
-  ['If we sort paper today, the truck will collect it tomorrow.']]},
+  ['If we sort paper today, the truck will collect it tomorrow.'],
+  ['Unless we protect the forests, many animals will lose their homes.'],
+  ['If I had a magic wand, I would clean all the oceans.'],
+  ['If it is sunny tomorrow, we will plant trees in the park.']]},
  post:{name:'หลังเรียน',q:[
   ['If we','our rubbish, the oceans will be cleaner.',['sort','will sort']],
   ['If I','a world leader, I would protect the forests.',['am','were']],
@@ -114,14 +124,24 @@ const T={
   ['If we use both sides of the paper, we','save trees.',['will','would']],
   ['If every country','clean energy, we would burn less coal.',['has','had']],
   ['','we stop using plastic bottles, the sea will stay dirty.',['If','Unless']],
+  ['If people stopped wasting food, the bins','be emptier.',['will','would']],
+  ['We will save energy if more people','off their computers.',['turn','turned']],
+  ['If I were you, I','throw away that old phone.',["won't","wouldn't"]],
+  ["If we don't plant trees now, the city",'get hotter.',['will','would']],
+  ['If he had a garden, he would','his own vegetables.',['grow','grew']],
+  ['Unless we','less plastic, the oceans will fill with rubbish.',['use','used']],
+  ['The air','be cleaner if nobody burned rubbish.',['will','would']],
   ['If every city had more trees, the air would be cooler.'],
   ['If I were you, I would turn off the fan before leaving.'],
-  ['If it rains tomorrow, we will collect rainwater for the garden.']]}
+  ['If it rains tomorrow, we will collect rainwater for the garden.'],
+  ['Unless we save energy, the planet will get hotter.'],
+  ['If I had a time machine, I would stop the first plastic factory.'],
+  ['If the weather is good on Saturday, we will clean the beach.']]}
 };
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let form=new URLSearchParams(location.search).get('f'); if(!T[form]) form=null;
-let ans=Array(10).fill(null), t0=0;
+let ans=Array(NQ).fill(null), t0=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function pickForm(f){form=f;document.querySelectorAll('.forms button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
@@ -142,7 +162,7 @@ $('#start').onclick=()=>{
 function build(){
   const q=T[form].q; let h1='',h2='';
   q.forEach((it,i)=>{
-    if(i<7){
+    if(i<N1){
       h1+=`<div class="card"><div class="q"><span class="qn">${i+1}</span>${esc(it[0])} <span class="blank" id="b${i}">______</span> ${esc(it[1])}</div><div class="opts" data-i="${i}">${it[2].map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
     }else{
       h2+=`<div class="card"><div class="q"><span class="qn">${i+1}</span>${esc(it[0])}</div><div class="opts" data-i="${i}">${FN.map(o=>`<button type="button" data-v="${o}">${o}</button>`).join('')}</div></div>`;
@@ -153,7 +173,7 @@ function build(){
     const b=e.target.closest('button');if(!b)return;const i=+box.dataset.i;ans[i]=b.dataset.v;
     box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     const bl=document.getElementById('b'+i); if(bl) bl.textContent=ans[i];
-    const n=ans.filter(Boolean).length;$('#cnt').textContent=n+'/10';$('#pg').style.width=n*10+'%';$('#send').disabled=n<10;
+    const n=ans.filter(Boolean).length;$('#cnt').textContent=n+'/'+NQ;$('#pg').style.width=n*100/NQ+'%';$('#send').disabled=n<NQ;
   });
 }
 
@@ -164,10 +184,10 @@ $('#send').onclick=async()=>{
   if(error){$('#e2').textContent='ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
   $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
   $('#who').textContent=`แบบทดสอบ${T[form].name} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
-  $('#score').textContent=data.score+' / 10';
+  $('#score').textContent=data.score+' / '+NQ;
   $('#items').innerHTML=data.item_ok.map((ok,i)=>`<div class="${ok?'ok':'no'}">${i+1} ${ok?'✓':'✗'}</div>`).join('');
   if(form==='pre'){$('#msg').textContent='ขอบคุณที่ตั้งใจทำ คะแนนนี้ใช้ดูพื้นฐาน ไม่นำไปตัดสินผล';$('#note').textContent='ข้อที่ได้ ✗ คือสิ่งที่เราจะค้นพบด้วยกันในคาบนี้';}
-  else{$('#msg').textContent=data.score>=7?'🌱 ผ่านเกณฑ์ (7 คะแนนขึ้นไป) เก่งมาก Eco Hero!':'ยังไม่ถึงเกณฑ์ 7 คะแนน ไม่เป็นไร ครูจะช่วยทบทวนข้อที่ได้ ✗';$('#note').textContent='ฝึกต่อได้ที่ Eco-Crisis Lifeline ฉบับเว็บ';}
+  else{$('#msg').textContent=data.score>=PASS?'🌱 ผ่านเกณฑ์ (14 คะแนนขึ้นไป) เก่งมาก Eco Hero!':'ยังไม่ถึงเกณฑ์ 14 คะแนน ไม่เป็นไร ครูจะช่วยทบทวนข้อที่ได้ ✗';$('#note').textContent='ฝึกต่อได้ที่ Eco-Crisis Lifeline ฉบับเว็บ';}
 };
 </script>
 </body>
