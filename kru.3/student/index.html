@@ -129,7 +129,7 @@ async function status(){
   if(!SB||!me)return;
   let s=null;try{const r=await SB.rpc('eh_test_status',{p_room:me.room,p_no:me.no});s=r.error?null:r.data}catch(e){}
   if(!s){chip('#sPre','ตรวจสถานะไม่ได้');chip('#sPost','ตรวจสถานะไม่ได้');return;}
-  chip('#sPre',s.has_pre?'✓ ทำแล้ว':'ยังไม่ได้ทำ',s.has_pre?'ok':'wait');
+  chip('#sPre',s.has_pre?'✓ ทำแล้ว':s.pre_open===false?'ครูปิดอยู่':'ยังไม่ได้ทำ',s.has_pre?'ok':s.pre_open===false?'':'wait');
   const u=s.post_used||0;
   chip('#sPost',u?'✓ ทำแล้ว '+u+' ครั้ง'+(u<MAXP?' · สอบซ่อมได้อีก '+(MAXP-u):' · ครบสิทธิ์แล้ว'):!s.has_pre?'ทำก่อนเรียนก่อน':s.post_open?'ครูเปิดสอบแล้ว':'รอครูเปิดสอบ',u?'ok':s.has_pre&&s.post_open?'wait':'');
   done(u>0);

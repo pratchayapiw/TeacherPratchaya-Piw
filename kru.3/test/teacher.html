@@ -77,7 +77,11 @@ td.l,th.l{text-align:left}
         <button class="btn lite" id="csv">ดาวน์โหลด CSV</button>
         <button class="btn lite" onclick="print()">พิมพ์</button>
       </div>
-      <div class="bar noprint" style="margin-bottom:12px"><b id="gateTxt">กำลังตรวจสถานะ…</b><button class="btn" id="gateBtn" disabled>เปิดสอบหลังเรียน</button></div>
+      <div class="noprint" style="margin-bottom:12px">
+        <div class="bar"><b id="gT_pre" style="min-width:210px">ก่อนเรียน: กำลังตรวจ…</b><button class="btn" id="gB_pre" disabled>…</button></div>
+        <div class="bar" style="margin-top:6px"><b id="gT_post" style="min-width:210px">หลังเรียน: กำลังตรวจ…</b><button class="btn" id="gB_post" disabled>…</button></div>
+        <p class="note" style="margin:6px 0 0">เปิด/ปิดแยกรายห้อง · เริ่มต้น: ก่อนเรียนเปิด หลังเรียนปิด · ปิดแล้วนักเรียนเริ่มทำและส่งคำตอบไม่ได้</p>
+      </div>
       <div class="kpi" id="kpi"></div>
       <p class="note" id="upd"></p>
     </div>
@@ -138,14 +142,15 @@ async function login(){
 try{const p=sessionStorage.getItem('k1pin');if(p){$('#pin').value=p;login();}}catch(e){}
 async function load(){gate();const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});if(!error){ROWS=data||[];render();}}
 function setAuto(){clearInterval(timer);if($('#auto').checked)timer=setInterval(load,10000);}
-let gateOpen=false;
+const GATE={pre:true,post:false},GN={pre:'ก่อนเรียน',post:'หลังเรียน'};
 async function gate(){const room=$('#room').value;const {data,error}=await SB.rpc('eh_test_status',{p_room:room,p_no:0});if(room!==$('#room').value)return;
-  if(error){$('#gateTxt').textContent='ตรวจสถานะสอบหลังเรียนไม่สำเร็จ';$('#gateBtn').disabled=true;return;}
-  gateOpen=data.post_open;$('#gateTxt').textContent='สอบหลังเรียน '+room+' : '+(gateOpen?'🟢 เปิดอยู่':'🔒 ปิดอยู่');
-  $('#gateBtn').textContent=gateOpen?'ปิดสอบหลังเรียน':'เปิดสอบหลังเรียน';$('#gateBtn').disabled=false;}
-$('#gateBtn').onclick=async()=>{const room=$('#room').value;if(!confirm((gateOpen?'ปิด':'เปิด')+'แบบทดสอบหลังเรียนของห้อง '+room+' ?'))return;
-  $('#gateBtn').disabled=true;const {error}=await SB.rpc('eh_test_gate_set',{p_pin:PIN,p_room:room,p_open:!gateOpen});
-  if(error)alert('บันทึกไม่สำเร็จ ลองใหม่');gate();};
+  ['pre','post'].forEach(f=>{const T=$('#gT_'+f),B=$('#gB_'+f);
+    if(error){T.textContent=GN[f]+': ตรวจสถานะไม่สำเร็จ';B.disabled=true;return;}
+    GATE[f]=f==='pre'?data.pre_open!==false:!!data.post_open;
+    T.textContent='สอบ'+GN[f]+' '+room+' : '+(GATE[f]?'🟢 เปิดอยู่':'🔒 ปิดอยู่');B.textContent=(GATE[f]?'ปิด':'เปิด')+'สอบ'+GN[f];B.disabled=false;});}
+['pre','post'].forEach(f=>{$('#gB_'+f).onclick=async()=>{const room=$('#room').value;if(!confirm((GATE[f]?'ปิด':'เปิด')+'แบบทดสอบ'+GN[f]+'ของห้อง '+room+' ?'))return;
+  $('#gB_'+f).disabled=true;const {error}=await SB.rpc('eh_test_gate_form',{p_pin:PIN,p_room:room,p_form:f,p_open:!GATE[f]});
+  if(error)alert('บันทึกไม่สำเร็จ ลองใหม่');gate();};});
 $('#auto').onchange=setAuto;$('#reload').onclick=load;$('#room').onchange=()=>{render();gate();};$('#n').oninput=render;
 
 function latest(form){ // latest per student number

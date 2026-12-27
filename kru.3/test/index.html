@@ -204,7 +204,7 @@ if(ME&&ME.sid&&ME.room){
   const m=$('#meLine');m.textContent='👤 '+ME.name+' · '+ME.sid+' · '+ME.room+' เลขที่ '+ME.no+' ';
   const a=document.createElement('a');a.style.color="#1f6f3a";a.href="../student/";a.textContent='ไม่ใช่ฉัน';m.appendChild(a);m.classList.remove('hide');
 }
-const BLOCK={bad_code:'การเข้าระบบหมดอายุ กลับหน้าหลักนักเรียน ออกจากระบบแล้วเข้าใหม่',pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
+const BLOCK={pre_closed:'ครูปิดแบบทดสอบก่อนเรียนแล้ว',bad_code:'การเข้าระบบหมดอายุ กลับหน้าหลักนักเรียน ออกจากระบบแล้วเข้าใหม่',pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
 $('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
   const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
@@ -215,14 +215,17 @@ $('#start').onclick=async()=>{
   if(!grade||!sec) return say('เลือกชั้นและห้อง');
   if(!(no>=1&&no<=60)) return say('พิมพ์เลขที่ 1–60');
   me={room:grade+'/'+sec,no,fname,lname,nick:fname+' '+lname,team:$('#team').value};
-  if(form==='post'){
+  {
     say('กำลังตรวจสอบ…');$('#start').disabled=true;
     const {data,error}=await SB.rpc('eh_test_status',{p_room:me.room,p_no:me.no});
     $('#start').disabled=false;
     if(error) return say('ตรวจสอบไม่สำเร็จ ลองกดอีกครั้ง หรือแจ้งครู');
-    if(!data.has_pre) return say(BLOCK.pre_missing);
-    if(!data.post_open) return say(BLOCK.post_closed);
-    if(data.post_used>=MAXP) return say(BLOCK.post_limit);
+    if(form==='pre'&&data.pre_open===false) return say(BLOCK.pre_closed);
+    if(form==='post'){
+      if(!data.has_pre) return say(BLOCK.pre_missing);
+      if(!data.post_open) return say(BLOCK.post_closed);
+      if(data.post_used>=MAXP) return say(BLOCK.post_limit);
+    }
     say('');
   }
   // เครื่องที่ใช้ร่วมกัน: คนใหม่เริ่มทำ ให้ซ่อนแบบฝึกของคนก่อน
