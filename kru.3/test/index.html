@@ -27,6 +27,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 .qn{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--g2);color:#1f5c37;font-weight:700;margin-right:6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .opts button{flex:1 1 22%;min-width:84px;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:#fff;font:600 1rem 'Sarabun',sans-serif;color:var(--ink);cursor:pointer}
+.opts.two{display:grid;grid-template-columns:1fr 1fr}
 .opts button.on{border-color:var(--g);background:var(--g2)}
 .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--g);text-align:center;color:#1f5c37;font-weight:700}
 .sec{font-family:'Kanit',sans-serif;font-weight:500;color:#1f5c37;margin:22px 4px 4px}
@@ -101,50 +102,53 @@ const SB=supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_pu
 const FN=['Predict','Imagine','Advise','Warn'];const NQ=20,N1=14,PASS=14;
 const T={
  pre:{name:'ก่อนเรียน',q:[
-  ['If it','tomorrow, we will stay inside.',['rains','will rain']],
-  ['If I','a bike, I would cycle to work.',['have','had']],
-  ['Unless we','water, the tank will be empty.',['save',"don't save"]],
-  ['If I','the president, I would plant more trees.',['am','were']],
-  ['If we turn off the fans, we','save energy.',['will','would']],
-  ['If everyone','paper, we would save many trees.',['recycles','recycled']],
-  ['','you bring a bag, you will not need plastic ones.',['If','Unless']],
-  ['If people stopped cutting down trees, the forests','grow back.',['will','would']],
-  ['We will have cleaner air if more people','the bus.',['take','took']],
-  ['If I were you, I','buy so many plastic bottles.',["won't","wouldn't"]],
-  ["If we don't act now, the ice",'melt faster.',['will','would']],
-  ['If she had more time, she would','a tree every week.',['plant','planted']],
-  ['Unless factories','their smoke, the air will get worse.',['reduce','reduced']],
-  ['The sea','be cleaner if nobody threw rubbish into it.',['will','would']],
-  ['If shops used paper bags, we would throw away less plastic.'],
-  ['If I were you, I would bring a lunch box.'],
-  ['If we sort paper today, the truck will collect it tomorrow.'],
-  ['Unless we protect the forests, many animals will lose their homes.'],
-  ['If I had a magic wand, I would clean all the oceans.'],
-  ['If it is sunny tomorrow, we will plant trees in the park.']]},
+  ["If it", "tomorrow, we will stay inside.", ["rained", "rains", "will rain", "would rain"]],
+  ["If I", "a bike, I would cycle to work.", ["had", "have", "will have", "would have"]],
+  ["Unless we", "water, the tank will be empty.", ["don't save", "save", "saved", "will save"]],
+  ["If I", "the president, I would plant more trees.", ["am", "were", "will be", "would be"]],
+  ["If we turn off the fans, we", "energy.", ["saved", "will save", "will saved", "would save"]],
+  ["If everyone", "paper, we would save many trees.", ["recycled", "recycles", "will recycle", "would recycle"]],
+  ["", "you bring a bag, you will not need plastic ones.", ["If", "If not", "Unless", "Unless not"]],
+  ["If people stopped cutting down trees, the forests", "back.", ["will grew", "will grow", "would grew", "would grow"]],
+  ["We will have cleaner air if more people", "the bus.", ["take", "took", "will take", "would take"]],
+  ["If I were you, I", "so many plastic bottles.", ["don't buy", "won't buy", "wouldn't bought", "wouldn't buy"]],
+  ["If we don't act now, the ice", "faster.", ["melted", "will melt", "will melted", "would melt"]],
+  ["If she had more time, she", "a tree every week.", ["plants", "will plant", "would plant", "would planted"]],
+  ["Unless factories", "their smoke, the air will get worse.", ["don't reduce", "reduce", "reduced", "will reduce"]],
+  ["The sea", "cleaner if nobody threw rubbish into it.", ["will be", "will is", "would be", "would is"]],
+  ["If shops used paper bags, we would throw away less plastic."],
+  ["If I were you, I would bring a lunch box."],
+  ["If we sort paper today, the truck will collect it tomorrow."],
+  ["Unless we protect the forests, many animals will lose their homes."],
+  ["If I had a magic wand, I would clean all the oceans."],
+  ["If it is sunny tomorrow, we will plant trees in the park."]]},
  post:{name:'หลังเรียน',q:[
-  ['If we','our rubbish, the oceans will be cleaner.',['sort','will sort']],
-  ['If I','a world leader, I would protect the forests.',['am','were']],
-  ['Unless you','off the lights, we will waste energy.',['turn',"don't turn"]],
-  ['If more people','to work, the air would be cleaner.',['cycle','cycled']],
-  ['If we use both sides of the paper, we','save trees.',['will','would']],
-  ['If every country','clean energy, we would burn less coal.',['has','had']],
-  ['','we stop using plastic bottles, the sea will stay dirty.',['If','Unless']],
-  ['If people stopped wasting food, the bins','be emptier.',['will','would']],
-  ['We will save energy if more people','off their computers.',['turn','turned']],
-  ['If I were you, I','throw away that old phone.',["won't","wouldn't"]],
-  ["If we don't plant trees now, the city",'get hotter.',['will','would']],
-  ['If he had a garden, he would','his own vegetables.',['grow','grew']],
-  ['Unless we','less plastic, the oceans will fill with rubbish.',['use','used']],
-  ['The air','be cleaner if nobody burned rubbish.',['will','would']],
-  ['If every city had more trees, the air would be cooler.'],
-  ['If I were you, I would turn off the fan before leaving.'],
-  ['If it rains tomorrow, we will collect rainwater for the garden.'],
-  ['Unless we save energy, the planet will get hotter.'],
-  ['If I had a time machine, I would stop the first plastic factory.'],
-  ['If the weather is good on Saturday, we will clean the beach.']]}
+  ["If we", "our rubbish, the oceans will be cleaner.", ["sort", "sorted", "will sort", "would sort"]],
+  ["If I", "a world leader, I would protect the forests.", ["am", "were", "will be", "would be"]],
+  ["Unless you", "off the lights, we will waste energy.", ["don't turn", "turn", "turned", "will turn"]],
+  ["If more people", "to work, the air would be cleaner.", ["cycle", "cycled", "will cycle", "would cycle"]],
+  ["If we use both sides of the paper, we", "trees.", ["saved", "will save", "will saved", "would save"]],
+  ["If every country", "clean energy, we would burn less coal.", ["had", "has", "will have", "would have"]],
+  ["", "we stop using plastic bottles, the sea will stay dirty.", ["If", "If not", "Unless", "Unless not"]],
+  ["If people stopped wasting food, the bins", "emptier.", ["will are", "will be", "would are", "would be"]],
+  ["We will save energy if more people", "off their computers.", ["turn", "turned", "will turn", "would turn"]],
+  ["If I were you, I", "away that old phone.", ["don't throw", "won't throw", "wouldn't threw", "wouldn't throw"]],
+  ["If we don't plant trees now, the city", "hotter.", ["got", "will get", "will got", "would get"]],
+  ["If he had a garden, he", "his own vegetables.", ["grows", "will grow", "would grew", "would grow"]],
+  ["Unless we", "less plastic, the oceans will fill with rubbish.", ["don't use", "use", "used", "will use"]],
+  ["The air", "cleaner if nobody burned rubbish.", ["will be", "will is", "would be", "would is"]],
+  ["If every city had more trees, the air would be cooler."],
+  ["If I were you, I would turn off the fan before leaving."],
+  ["If it rains tomorrow, we will collect rainwater for the garden."],
+  ["Unless we save energy, the planet will get hotter."],
+  ["If I had a time machine, I would stop the first plastic factory."],
+  ["If the weather is good on Saturday, we will clean the beach."]]}
 };
 const $=s=>document.querySelector(s);
 let form=new URLSearchParams(location.search).get('f'); if(!T[form]) form=null;
+// สลับทุกครั้งที่เข้าทำ: ORD[ลำดับที่เห็น] = เลขข้อในต้นฉบับ (คำตอบส่งตามเลขข้อต้นฉบับเสมอ)
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let ORD=[];
 let ans=Array(NQ).fill(null), t0=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -187,11 +191,14 @@ $('#start').onclick=async()=>{
 
 function build(){
   const q=T[form].q; let h1='',h2='';
-  q.forEach((it,i)=>{
+  const idx=[...Array(NQ).keys()]; ORD=[...shuf(idx.slice(0,N1)),...shuf(idx.slice(N1))]; ans=Array(NQ).fill(null);
+  const btns=o=>shuf(o).map(x=>`<button type="button" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+  ORD.forEach((i,k)=>{
+    const it=q[i];
     if(i<N1){
-      h1+=`<div class="card"><div class="q"><span class="qn">${i+1}</span>${esc(it[0])} <span class="blank" id="b${i}">______</span> ${esc(it[1])}</div><div class="opts" data-i="${i}">${it[2].map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+      h1+=`<div class="card"><div class="q"><span class="qn">${k+1}</span>${esc(it[0])} <span class="blank" id="b${i}">______</span> ${esc(it[1])}</div><div class="opts two" data-i="${i}">${btns(it[2])}</div></div>`;
     }else{
-      h2+=`<div class="card"><div class="q"><span class="qn">${i+1}</span>${esc(it[0])}</div><div class="opts" data-i="${i}">${FN.map(o=>`<button type="button" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+      h2+=`<div class="card"><div class="q"><span class="qn">${k+1}</span>${esc(it[0])}</div><div class="opts two" data-i="${i}">${btns(FN)}</div></div>`;
     }
   });
   $('#part1').innerHTML=h1;$('#part2').innerHTML=h2;
@@ -211,7 +218,7 @@ $('#send').onclick=async()=>{
   $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
   $('#who').textContent=`แบบทดสอบ${T[form].name} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
   $('#score').textContent=data.score+' / '+NQ;
-  $('#items').innerHTML=data.item_ok.map((ok,i)=>`<div class="${ok?'ok':'no'}">${i+1} ${ok?'✓':'✗'}</div>`).join('');
+  $('#items').innerHTML=ORD.map((i,k)=>{const ok=data.item_ok[i];return `<div class="${ok?'ok':'no'}">${k+1} ${ok?'✓':'✗'}</div>`;}).join('');
   if(form==='pre'){$('#msg').textContent='ขอบคุณที่ตั้งใจทำ คะแนนนี้ใช้ดูพื้นฐาน ไม่นำไปตัดสินผล';$('#note').textContent='ข้อที่ได้ ✗ คือสิ่งที่เราจะค้นพบด้วยกันในคาบนี้';}
   else{$('#msg').textContent=data.score>=PASS?'🌱 ผ่านเกณฑ์ (14 คะแนนขึ้นไป) เก่งมาก Eco Hero!':'ยังไม่ถึงเกณฑ์ 14 คะแนน ไม่เป็นไร ครูจะช่วยทบทวนข้อที่ได้ ✗';$('#note').textContent='ฝึกต่อได้ที่ Eco-Crisis Lifeline ฉบับเว็บ';}
 };
