@@ -63,7 +63,7 @@ td.l,th.l{text-align:left}
         <div class="qr"><div class="qrbox" id="qrPost"></div><div>หลังเรียน</div></div>
         <div class="note" style="flex:1;min-width:240px">
           <p id="lnk"></p>
-          <p>นักเรียนกรอกชื่อ–นามสกุล (อังกฤษ) ชั้น ห้อง เลขที่ และทีม · หน้านี้และไฟล์ CSV มีชื่อจริง ห้ามเผยแพร่หรือให้ติดในคลิป ก่อนเรียนถ้าส่งซ้ำใช้ครั้งล่าสุด · หลังเรียนใช้ครั้งแรกวิเคราะห์ผล และครั้งที่ดีที่สุดตัดสินหลังสอบซ่อม · คะแนนตรวจจากฐานข้อมูล นักเรียนเห็นเฉพาะคะแนนของตนและข้อถูก/ผิด ไม่เห็นเฉลย</p>
+          <p>นักเรียนกรอกชื่อ–นามสกุล (อังกฤษ) ชั้น ห้อง เลขที่ และทีม · หน้านี้และไฟล์ CSV มีชื่อจริง ห้ามเผยแพร่หรือให้ติดในคลิป ก่อนเรียนถ้าส่งซ้ำใช้ครั้งล่าสุด · หลังเรียนใช้ครั้งแรกวิเคราะห์ผล และครั้งที่ดีที่สุดตัดสินหลังสอบซ่อม · สอบซ่อมได้ไม่เกิน 2 ครั้ง (ระบบล็อกให้) · คะแนนตรวจจากฐานข้อมูล นักเรียนเห็นเฉพาะคะแนนของตนและข้อถูก/ผิด ไม่เห็นเฉลย</p>
         </div>
       </div>
     </div>
@@ -97,6 +97,7 @@ td.l,th.l{text-align:left}
     <div class="card">
       <h2>รายบุคคล</h2>
       <div class="tbl"><table id="ppl"></table></div>
+      <p class="note">“ลบครั้งล่าสุด” ใช้เมื่อเน็ตหลุด หรือมีคนใส่เลขที่ผิด นักเรียนจะได้สิทธิ์สอบคืน 1 ครั้ง</p>
     </div>
 
     <div class="card noprint">
@@ -187,10 +188,10 @@ function render(){
 
   // people
   const nos=[...new Set([...Object.keys(pre),...Object.keys(post)].map(Number))].sort((a,b)=>a-b);
-  let p='<tr><th>เลขที่</th><th class="l">ชื่อ–นามสกุล</th><th>ทีม</th><th>ก่อนเรียน</th><th>หลังเรียน<br>ครั้งแรก</th><th>ผลต่าง</th><th>สอบซ่อม<br>ดีที่สุด</th><th>ผล K1</th><th class="l">ข้อที่ผิด (หลังเรียน หรือก่อนเรียน)</th></tr>';
+  let p='<tr><th>เลขที่</th><th class="l">ชื่อ–นามสกุล</th><th>ทีม</th><th>ก่อนเรียน</th><th>หลังเรียน<br>ครั้งแรก</th><th>ผลต่าง</th><th>สอบซ่อม<br>ดีที่สุด</th><th>ผล K1</th><th class="l">ข้อที่ผิด (หลังเรียน หรือก่อนเรียน)</th><th class="noprint">คืนสิทธิ์</th></tr>';
   nos.forEach(n=>{const a=pre[n],b=post[n],r=b||a;const d=a&&b?b.score-a.score:null;
     const wrong=r&&r.item_ok?r.item_ok.map((o,i)=>o?null:i+1).filter(Boolean).join(', '):'';
-    p+=`<tr><td>${n}</td><td class="l">${esc(r.nick)}</td><td>${r.team??''}</td><td>${a?a.score:'–'}</td><td>${b?b.score:'–'}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+d}</td><td>${b&&all[n].n>1?all[n].best.score+' ('+(all[n].n-1)+' ครั้ง)':''}</td><td>${b?(b.score>=PASS?'<span class="pass">ผ่าน</span>':all[n].best.score>=PASS?'<span class="pass">ผ่าน (ซ่อม)</span>':'<span class="fail">ไม่ผ่าน</span>'):''}</td><td class="l">${wrong}</td></tr>`;});
+    p+=`<tr><td>${n}</td><td class="l">${esc(r.nick)}</td><td>${r.team??''}</td><td>${a?a.score:'–'}</td><td>${b?b.score:'–'}</td><td class="${d>0?'up':d<0?'down':''}">${d==null?'':(d>0?'+':'')+d}</td><td>${b&&all[n].n>1?all[n].best.score+' (ซ่อม '+(all[n].n-1)+'/2)':''}</td><td>${b?(b.score>=PASS?'<span class="pass">ผ่าน</span>':all[n].best.score>=PASS?'<span class="pass">ผ่าน (ซ่อม)</span>':'<span class="fail">ไม่ผ่าน</span>'):''}</td><td class="l">${wrong}</td><td class="noprint">${b?`<button class="btn lite" data-undo="${n}">ลบครั้งล่าสุด</button>`:''}</td></tr>`;});
   $('#ppl').innerHTML=p;
 }
 
@@ -205,6 +206,9 @@ $('#csv').onclick=()=>{
   const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'});
   const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download='K1-'+$('#room').value.replace('/','-')+'.csv';el.click();
 };
+$('#ppl').onclick=async e=>{const t=e.target.closest('[data-undo]');if(!t)return;const room=$('#room').value,n=+t.dataset.undo;
+  if(!confirm('ลบผลหลังเรียนครั้งล่าสุดของ '+room+' เลขที่ '+n+' ?'))return;
+  const {error}=await SB.rpc('eh_test_undo_last',{p_pin:PIN,p_room:room,p_no:n});if(error)alert('ลบไม่สำเร็จ ลองใหม่');load();};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{
   const f=b.dataset.r;if(!confirm('ล้างผล'+(f==='pre'?'ก่อนเรียน':'หลังเรียน')+'ของห้อง '+$('#room').value+' ?'))return;
   const {data,error}=await SB.rpc('eh_test_reset',{p_pin:PIN,p_form:f,p_room:$('#room').value});

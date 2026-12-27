@@ -83,7 +83,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;pad
       <div><label for="no">เลขที่</label><input id="no" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
       <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     </div>
-    <p class="hint">หลังเรียน: ต้องทำก่อนเรียนแล้ว (ชั้น ห้อง เลขที่ เดียวกัน) และรอครูเปิดสอบ</p>
+    <p class="hint">หลังเรียน: ต้องทำก่อนเรียนแล้ว (ชั้น ห้อง เลขที่ เดียวกัน) และรอครูเปิดสอบ · สอบซ่อมได้ไม่เกิน 2 ครั้ง</p>
     <div class="err" id="e1"></div>
     <button class="btn" id="start">เริ่มทำแบบทดสอบ</button>
   </div>
@@ -116,7 +116,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;pad
       <h2 id="pT"></h2>
       <a class="btn" href="../lifeline/?from=test">🐢 ฝึกเขียนประโยค · Eco-Crisis Lifeline</a>
       <a class="btn alt" href="../planet-rescue/?from=test">🎲 เล่นเกม · Eco Hero Planet Rescue</a>
-      <p class="hint">ฝึกเสร็จแล้วกดปุ่ม “แบบทดสอบหลังเรียน” ในหน้านั้นเพื่อกลับมาสอบ</p>
+      <p class="hint" id="pH">ฝึกเสร็จแล้วกดปุ่ม “แบบทดสอบหลังเรียน” ในหน้านั้นเพื่อกลับมาสอบ</p>
     </div>
     <button type="button" class="btn lite" data-home>← กลับหน้าแรกแบบทดสอบ</button>
   </div>
@@ -126,7 +126,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;pad
 
 <script>
 const SB=supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
-const FN=['Predict','Imagine','Advise','Warn'];const NQ=20,N1=14,PASS=14;
+const FN=['Predict','Imagine','Advise','Warn'];const NQ=20,N1=14,PASS=14,MAXP=3;
 const T={
  pre:{name:'ก่อนเรียน',q:[
   ["If it", "tomorrow, we will stay inside.", ["rained", "rains", "will rain", "would rain"]],
@@ -193,7 +193,7 @@ try{localStorage.removeItem('k1_me')}catch(e){}
 }));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 
-const BLOCK={pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง'};
+const BLOCK={pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
 $('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
   const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
@@ -211,6 +211,7 @@ $('#start').onclick=async()=>{
     if(error) return say('ตรวจสอบไม่สำเร็จ ลองกดอีกครั้ง หรือแจ้งครู');
     if(!data.has_pre) return say(BLOCK.pre_missing);
     if(!data.post_open) return say(BLOCK.post_closed);
+    if(data.post_used>=MAXP) return say(BLOCK.post_limit);
     say('');
   }
   build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');
@@ -264,9 +265,9 @@ const TIP={
 const TK=['cf','cs','un','cs','rf','cs','cn','rs','cf','rs','rf','rs','un','rs','fn','fn','fn','fn','fn','fn'];
 
 function showResult(data){
-  const ok=data.item_ok, post=form==='post', pass=data.score>=PASS, again=post&&data.attempt>1;
+  const ok=data.item_ok, post=form==='post', pass=data.score>=PASS, again=post&&data.attempt>1, left=post?Math.max(0,MAXP-data.attempt):0;
   $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');document.body.classList.remove('eco-nohome');scrollTo(0,0);
-  $('#who').textContent=`แบบทดสอบ${T[form].name}${again?' · ครั้งที่ '+data.attempt:''} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
+  $('#who').textContent=`แบบทดสอบ${T[form].name}${again?' · สอบซ่อมครั้งที่ '+(data.attempt-1):''} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
   $('#score').textContent=data.score+' / '+NQ;
   $('#items').innerHTML=ORD.map((i,k)=>`<div class="${ok[i]?'ok':'no'}">${k+1} ${ok[i]?'✓':'✗'}</div>`).join('');
   const m=$('#msg');m.className='msg '+(!post?'':pass?'win':'try');
@@ -274,7 +275,7 @@ function showResult(data){
   else if(pass&&again&&!data.passed_before) m.innerHTML='<b>🎉 ยินดีด้วย! สอบซ่อมผ่านแล้ว</b>ความพยายามของเธอเห็นผลแล้ว Well done, Eco Hero!';
   else if(pass) m.innerHTML='<b>🎉 ยินดีด้วย! สอบผ่านแล้ว</b>ได้ตั้งแต่ 14 คะแนนขึ้นไป Well done, Eco Hero!';
   else if(data.passed_before) m.innerHTML='<b>รอบนี้ยังไม่ถึง 14 คะแนน</b>แต่เธอเคยสอบผ่านแล้ว ผลที่ผ่านยังอยู่';
-  else m.innerHTML=`<b>ยังไม่ผ่าน ขาดอีก ${PASS-data.score} คะแนน</b>ฝึกเรื่องที่ยังพลาด แล้วกลับมาสอบซ่อมได้`;
+  else m.innerHTML=`<b>ยังไม่ผ่าน ขาดอีก ${PASS-data.score} คะแนน</b>${left?`ฝึกเรื่องที่ยังพลาด แล้วกลับมาสอบซ่อมได้อีก ${left} ครั้ง`:'ใช้สิทธิ์สอบซ่อมครบแล้ว ฝึกต่อได้ และติดต่อครูเพื่อรับการช่วยเหลือ'}`;
   if(post&&pass) party();
   // รายทักษะ
   const sk=SK.map(([n,d,ix])=>{const r=ix.filter(i=>ok[i]).length;return {n,d,r,t:ix.length,p:Math.round(r*100/ix.length)};});
@@ -289,7 +290,9 @@ function showResult(data){
     const line=i<N1?`${esc(it[0])} <s>${esc(ans[i])}</s> ${esc(it[1])}`:`${esc(it[0])}<br>คำตอบของเธอ: <s>${esc(ans[i])}</s>`;
     return `<li><b>ข้อ ${k+1}</b> ${line}${post?`<div class="tip">💡 ${TIP[TK[i]]}</div>`:''}</li>`;}).join('');
   $('#practice').classList.toggle('hide',!post);
-  $('#pT').textContent=pass?'อยากเก่งขึ้นอีก ฝึกต่อได้':'ฝึกก่อนสอบซ่อม';
+  $('#pT').textContent=pass?'อยากเก่งขึ้นอีก ฝึกต่อได้':left?'ฝึกก่อนสอบซ่อม':'ฝึกต่อได้ที่นี่';
+  $('#pH').classList.toggle('hide',!left);
+  document.querySelectorAll('#practice a.btn').forEach(a=>{a.href=a.href.split('?')[0]+(left?'?from=test':'');});
   if(post) keep.set(me);
 }
 function party(){
