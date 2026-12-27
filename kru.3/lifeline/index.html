@@ -327,6 +327,8 @@ function gate(){
   ok();
 }
 function ok(){$('#enter').disabled=!(room&&team)}
+/* ประโยคที่ส่งมาจากเกม Planet Rescue (?s=…) ใส่ในช่องพิมพ์ให้ Guardian ตรวจ */
+try{const ps=new URLSearchParams(location.search).get('s');if(ps)$('#sent').value=ps.slice(0,300);}catch(e){}
 $('#practice').checked=store.get('practice',false);$('#practice').onchange=e=>store.set('practice',e.target.checked);
 $('#enter').onclick=()=>{store.set('room',room);store.set('team',team);enter()};
 $('#change').onclick=()=>{$('#main').classList.add('hidden');$('#gate').classList.remove('hidden');gate();scrollTo(0,0)};

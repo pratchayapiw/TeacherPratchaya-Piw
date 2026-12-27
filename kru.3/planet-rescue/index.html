@@ -925,12 +925,12 @@ function panelHTML(){
     <div class="typebar"><button class="t1 ${tp===1?"on":""}" data-type="1">🔵 Type 1 · Real</button><button class="t2 ${tp===2?"on":""}" data-type="2">🟣 Type 2 · Imagine</button></div>
     <div class="formula">${tp===1?`🟡 <code>If we</code> + 🔴 <code>recycle</code> + 🟢 <code>plastic waste</code>, 🔵 <code>we will</code> + 🔴 <code>protect</code> + 🟢 <code>the ocean</code>.<div class="muted" style="font-size:.85rem;margin-top:4px">ประธานเอกพจน์ (he / she / my school / everyone) → Action Keeper ต้องเติม -s เอง</div>`:`🟡 <code>If people</code> + 🟣 <code>used</code> <span class="muted">(พลิกการ์ด Action)</span> + 🟢 <code>solar energy</code>, 🟣 <code>we would</code> <span class="muted">(พลิกการ์ด Result)</span> + 🔴 <code>save</code> + 🟢 <code>endangered animals</code>.<div class="muted" style="font-size:.85rem;margin-top:4px">การ์ด Action ที่ตามหลัง would ห้ามพลิก ใช้ V.1 เสมอ</div>`}</div>
     <div><label class="label" for="sent">ประโยคของทีม (Writer พิมพ์หลังทีมพูดออกเสียงแล้ว)</label><input id="sent" autocomplete="off" placeholder="${tp===1?"If we plant trees, we will protect the soil.":"If people used solar energy, we would save endangered animals."}" value="${esc(S.cur.sentence)}"></div>
-    <ul class="hints" id="hints">${hintSentence(S.cur.sentence,tp).map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join("")}</ul>
+    <p class="muted" style="margin:0;font-size:.9rem">ระบบไม่ตรวจระหว่างแต่งประโยค ทีมช่วยกันคิด แล้วส่งให้ Guardian ตรวจ</p>
     <div class="row"><button id="lifeline">🆘 Help, hero! ${S.vetFree?"(ฟรี)":"(จ่าย 1 Resource)"}</button><button id="teach" ${S.cur.lifelines.some(l=>!l.free&&!l.refunded)?"":"disabled"}>🎓 Teach-back สำเร็จ (คืน Resource)</button></div>
-    <div class="row"><a href="${LIFELINE_URL}" target="_blank" rel="noopener">🐢 ตรวจละเอียดใน Eco-Crisis Lifeline ↗</a><button class="btn-sm" id="copy">คัดลอกประโยค</button></div>
     <button class="btn-main" id="toCheck">ส่งให้ Guardian ตรวจ →</button></div>`}
   if(st===4){const tp=S.cur.type;const all=S.cur.checks.every(Boolean);
     h+=`<h2>ขั้นที่ 4 · Guardian ตรวจ</h2><div class="stack"><div class="sentence-show">${esc(S.cur.sentence)||'<span class="muted">ยังไม่ได้พิมพ์ประโยค</span>'} <span class="pill" style="background:${tp===1?"var(--t1)":"var(--t2)"}">Type ${tp}</span></div>
+    <div class="card" style="background:var(--surface-2)"><b>🛡️ Guardian ตรวจด้วย Eco-Crisis Lifeline</b><div class="muted" style="font-size:.9rem;margin:4px 0 8px">1) กดปุ่มเปิด Lifeline ประโยคของทีมจะถูกส่งไปให้ &nbsp;2) ดูว่าเต่าอยู่โซนไหน &nbsp;3) กลับมาหน้านี้ ติ๊กข้อที่ผ่าน แล้วบันทึกผล</div><a class="btn-main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="${LIFELINE_URL}?s=${encodeURIComponent(S.cur.sentence||"")}" target="_blank" rel="noopener">🐢 เปิด Eco-Crisis Lifeline ตรวจประโยคนี้ ↗</a></div>
     <div class="checks">${CHECKS.map(([a,b],i)=>`<label><input type="checkbox" data-check="${i}" ${S.cur.checks[i]?"checked":""}><span><b>${a}</b><br><span class="muted" style="font-size:.88rem">${b}</span></span></label>`).join("")}</div>
     <div class="row"><button id="back3">← กลับไปแก้ประโยค</button><button class="btn-main" id="okBtn" ${all?"":"disabled"}>✅ ผ่าน · ภารกิจสำเร็จ</button><button class="btn-danger" id="failBtn">❌ ภารกิจไม่สำเร็จ</button></div>
     <p class="muted" style="margin:0;font-size:.88rem">ถ้ายังไม่ผ่าน ทีมแก้ได้ 1 ครั้งก่อนหมดเวลา</p></div>`}
@@ -1198,7 +1198,7 @@ function bindPlay(){
   document.querySelectorAll("[data-mission]").forEach(b=>b.onclick=()=>chooseMission(+b.dataset.mission));
   document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{S.cur.type=+b.dataset.type;render()});
   const sent=document.getElementById("sent");
-  if(sent){sent.oninput=()=>{S.cur.sentence=sent.value;document.getElementById("hints").innerHTML=hintSentence(sent.value,S.cur.type).map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join("")};}
+  if(sent){sent.oninput=()=>{S.cur.sentence=sent.value};}
   on("lifeline",useLifeline);on("teach",teachBack);
   on("copy",()=>{const v=S.cur.sentence;const done=()=>toast("คัดลอกแล้ว นำไปวางใน Eco-Crisis Lifeline ได้เลย");
     try{navigator.clipboard.writeText(v).then(done,()=>{sent&&sent.select();toast("กด Ctrl+C / ⌘C เพื่อคัดลอก")})}catch(e){sent&&sent.select();toast("กด Ctrl+C / ⌘C เพื่อคัดลอก")}});
