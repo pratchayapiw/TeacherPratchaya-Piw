@@ -488,7 +488,6 @@ function showRes(z,h,lv,txt,newMis){const r=$('#res');r.style.background=`linear
   else{body=`<p>ประโยคอยู่ใน ${ZN[z]} ZONE — ${ZONES[z].big}</p><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</div><small>${LVNEXT[lv]}</small>`;
     if(lv>=3)body+=`<div class="sent">${markSentence(txt,h)}</div>`;
     if(lv>=4)body+=`<div class="rule"><b>📘 กฎที่ต้องใช้</b><ul style="margin:4px 0 0;padding-left:18px">${[...h.entries()].map(([n,ms])=>`<li><b>จุดที่ ${CP_NO[n]}:</b> ${CPS[n]}<br><span style="opacity:.9">→ ${ms.join(' · ')}</span></li>`).join('')}</ul></div>`}
-  if(/(^|[^A-Za-z'])i(?![A-Za-z])/.test(txt))body+=`<small style="display:block;margin-top:8px">✏️ คำว่า <b>I</b> (ฉัน) ต้องเขียนตัวพิมพ์ใหญ่เสมอ แก้ i เป็น I ด้วย</small>`;
   r.innerHTML=`<div class="z">${ZONES[z].ic} ${ZN[z]} ZONE${z?`<span class="lv">${LVTXT[lv]}</span>`:''}</div>${body}`;r.classList.add('show')}
 
 /* ---------- evidence ---------- */

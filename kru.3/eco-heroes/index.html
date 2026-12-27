@@ -1197,6 +1197,7 @@ function analyze(raw){
   else if(!type&&!(ifWould&&!mWould))add(5,'ส่วนผลไม่มี will (Type 1) หรือ would (Type 2)');
   // misspelled V2 anywhere
   [...iw,...mw].forEach(w=>{if(BADV2[w])add(3,`${w} → ควรเป็น ${BADV2[w]}`)});
+  if(/(^|[^A-Za-z'])i(?![A-Za-z])/.test(s))add(3,'i → ต้องเขียนเป็น I (ตัวพิมพ์ใหญ่เสมอ)');
   // subject / verb in if-clause
   let si=1;if(DET.includes(iw[0]))si=2;
   const subj=iw.slice(0,si).join(' ');const sj=subj==='i'?'I':subj; /* แสดงสรรพนาม I เป็นตัวพิมพ์ใหญ่เสมอ */let verb=iw[si]||'';
