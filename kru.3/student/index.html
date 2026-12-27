@@ -15,15 +15,17 @@ h2{font:500 1.12rem Kanit,sans-serif;margin:22px 4px 8px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
 [hidden]{display:none!important}
 /* เข้าระบบ */
-#login{max-width:560px;margin:14px auto 0;padding:20px}
-#login h2{margin:0 0 4px;font-size:1.25rem}
-#login p{margin:0 0 6px;line-height:1.6;color:#3f5547}
+.auth{max-width:560px;margin:14px auto 0;padding:20px}
+.auth h2{margin:0 0 4px;font-size:1.25rem}
+.auth p{margin:0 0 6px;line-height:1.6;color:#3f5547}
+.auth .hint{font-size:.93rem;margin-top:8px}
 .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
 label{display:block;font-weight:600;margin:10px 0 4px}
 input,select{width:100%;font:inherit;min-height:48px;padding:9px 12px;border:1.5px solid #cfe3d5;border-radius:12px;background:#fff}
 input:focus,select:focus{outline:none;border-color:#2a8047}
 .btn{display:block;width:100%;min-height:52px;margin-top:16px;border:0;color:#fff;font:600 1.08rem Kanit,sans-serif;cursor:pointer}
-#e{min-height:1.6em;margin:8px 0 0!important;color:#b3372a}
+.auth .e{min-height:1.6em;margin:8px 0 0;color:#b3372a}
+.btn.lite{background:#fff!important;color:#1f6f3a;border:2px solid #2a8047;margin-top:10px}
 /* เข้าระบบแล้ว */
 #who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin-top:10px}
 #who div{flex:1;min-width:200px;line-height:1.5}#who b{display:block;font:500 1.12rem Kanit,sans-serif;color:#1f6f3a}
@@ -43,9 +45,22 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
 <script src="../assets/eco-shell.js"></script>
 <main class="wrap">
   <!-- ยังไม่เข้าระบบ -->
-  <form class="card" id="login" hidden novalidate>
+  <form class="card auth" id="login" hidden novalidate>
     <h2>เข้าระบบนักเรียน</h2>
-    <p>กรอกครั้งเดียว ใช้ได้ทั้งแบบทดสอบ แบบฝึก เกม และแบบสอบถาม</p>
+    <p>เข้าครั้งเดียว ใช้ได้ทั้งแบบทดสอบ แบบฝึก เกม และแบบสอบถาม</p>
+    <label for="sid">รหัสประจำตัวนักเรียน (5 หลัก)</label><input id="sid" inputmode="numeric" maxlength="5" autocomplete="username" placeholder="เช่น 12345">
+    <label for="pw">รหัสผ่าน</label><input id="pw" type="password" maxlength="60" autocomplete="current-password">
+    <p class="hint">เข้าครั้งแรก ใช้รหัสผ่านที่ครูแจ้ง แล้วตั้งรหัสผ่านของตัวเอง</p>
+    <p class="e" id="e" role="alert"></p>
+    <button class="btn">เข้าระบบ</button>
+  </form>
+
+  <!-- เข้าครั้งแรก: ตั้งรหัสผ่านของตัวเอง -->
+  <form class="card auth" id="reg" hidden novalidate>
+    <h2>ตั้งรหัสผ่านของตัวเอง</h2>
+    <p>รหัสประจำตัว <b id="rsid"></b> เข้าใช้ครั้งแรก ตั้งรหัสผ่านใหม่และกรอกข้อมูลครั้งเดียว</p>
+    <label for="np">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input id="np" type="password" maxlength="60" autocomplete="new-password">
+    <label for="np2">พิมพ์รหัสผ่านใหม่อีกครั้ง</label><input id="np2" type="password" maxlength="60" autocomplete="new-password">
     <div class="row">
       <div><label for="fname">ชื่อ (First name)</label><input id="fname" maxlength="35" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
       <div><label for="lname">นามสกุล (Last name)</label><input id="lname" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
@@ -58,8 +73,10 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
       <div><label for="no">เลขที่</label><input id="no" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
       <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     </div>
-    <p id="e" role="alert"></p>
-    <button class="btn">เข้าระบบ</button>
+    <p class="hint">จำรหัสผ่านใหม่ไว้ ครั้งต่อไปใช้รหัสนี้ ถ้าลืมให้แจ้งครู</p>
+    <p class="e" id="e2" role="alert"></p>
+    <button class="btn">บันทึกและเข้าระบบ</button>
+    <button type="button" class="btn lite" id="back">← ย้อนกลับ</button>
   </form>
 
   <!-- เข้าระบบแล้ว -->
@@ -98,12 +115,13 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';return /^(test|lifeline|planet-rescue|survey)\/[^:\\]*$/.test(n)&&!n.includes('..')?n:'';})();
 const done=on=>{store.set('eh_done',on?{room:me.room,no:me.no}:null);dispatchEvent(new Event('eh-done'));$('#open').hidden=!on;$('#lock').hidden=on;};
 const chip=(id,t,c)=>{const e=$(id);e.textContent=t;e.className=c||'';};
-let me=store.get('eh_me');
+let me=store.get('eh_me'); if(me&&!(me.sid&&me.token)) me=null;   // ข้อมูลเข้าระบบแบบเก่า (ไม่มีรหัส) ใช้ไม่ได้แล้ว
+let regSid='';
 
 function show(){
-  $('#login').hidden=!!me;$('#home').hidden=!me;
+  $('#login').hidden=!!me||!!regSid;$('#reg').hidden=!!me||!regSid;$('#home').hidden=!me;
   if(!me){done(false);return;}
-  $('#nm').textContent=me.fname+' '+me.lname;$('#cls').textContent=me.room+' เลขที่ '+me.no+(me.team?' · ทีม '+me.team:'');
+  $('#nm').textContent=me.name;$('#cls').textContent='รหัส '+me.sid+' · '+me.room+' เลขที่ '+me.no+(me.team?' · ทีม '+me.team:'');
   const d=store.get('eh_done');$('#open').hidden=!d;$('#lock').hidden=!!d;
   status();
 }
@@ -116,22 +134,49 @@ async function status(){
   chip('#sPost',u?'✓ ทำแล้ว '+u+' ครั้ง'+(u<MAXP?' · สอบซ่อมได้อีก '+(MAXP-u):' · ครบสิทธิ์แล้ว'):!s.has_pre?'ทำก่อนเรียนก่อน':s.post_open?'ครูเปิดสอบแล้ว':'รอครูเปิดสอบ',u?'ok':s.has_pre&&s.post_open?'wait':'');
   done(u>0);
 }
-['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value.replace(/[’‘]/g,"'"),c=v.replace(/[^A-Za-z .'-]/g,'');if(c!==e.target.value)e.target.value=c;$('#e').textContent=c!==v?'พิมพ์ชื่อ–นามสกุลเป็นภาษาอังกฤษเท่านั้น':'';}));
+function enter(d){
+  me={sid:d.sid,token:d.token,name:d.name,room:d.room,no:d.no,team:d.team||''};store.set('eh_me',me);store.set('eh_done',null);regSid='';
+  $('#login').reset();$('#reg').reset();
+  if(next)return location.replace('../'+next);
+  show();scrollTo(0,0);
+}
+const busy=(f,on)=>{f.querySelector('.btn').disabled=on;};
+const call=async(fn,args)=>{if(!SB)return null;try{const r=await SB.rpc(fn,args);return r.error?null:r.data}catch(e){return null}};
+const WHY={bad:'รหัสประจำตัวหรือรหัสผ่านไม่ถูกต้อง',locked:'ใส่รหัสผิดหลายครั้ง รอ 5 นาทีแล้วลองใหม่',format:'ตรวจข้อมูลอีกครั้ง (รหัสประจำตัว 5 หลัก · ชื่อ–นามสกุลภาษาอังกฤษ)',
+  weak:'รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว และห้ามใช้รหัสเริ่มต้น',exists:'รหัสประจำตัวนี้ตั้งรหัสผ่านแล้ว ย้อนกลับแล้วเข้าด้วยรหัสผ่านของตัวเอง',taken:'ชั้น ห้อง เลขที่นี้มีคนลงทะเบียนแล้ว ตรวจอีกครั้ง หรือแจ้งครู'};
+
+$('#sid').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
+$('#login').onsubmit=async e=>{e.preventDefault();
+  const sid=$('#sid').value.trim(),pw=$('#pw').value,say=t=>$('#e').textContent=t;
+  if(!/^\d{5}$/.test(sid))return say('พิมพ์รหัสประจำตัวนักเรียน 5 หลัก');
+  if(!pw)return say('พิมพ์รหัสผ่าน');
+  say('');busy(e.target,true);const d=await call('eh_student_login',{p_sid:sid,p_pass:pw});busy(e.target,false);
+  if(!d)return say('เชื่อมต่อไม่ได้ ลองอีกครั้ง');
+  if(!d.ok)return say(WHY[d.reason]||WHY.bad);
+  if(d.first){regSid=sid;$('#rsid').textContent=sid;$('#pw').value='';show();scrollTo(0,0);$('#np').focus();return;}
+  enter(d);
+};
+['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value.replace(/[’‘]/g,"'"),c=v.replace(/[^A-Za-z .'-]/g,'');if(c!==e.target.value)e.target.value=c;$('#e2').textContent=c!==v?'พิมพ์ชื่อ–นามสกุลเป็นภาษาอังกฤษเท่านั้น':'';}));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
-$('#login').onsubmit=e=>{e.preventDefault();
-  const tidy=id=>$(id).value.trim().replace(/\s+/g,' '),say=t=>$('#e').textContent=t;
-  const fname=tidy('#fname'),lname=tidy('#lname'),grade=$('#grade').value,sec=$('#sec').value,no=+$('#no').value;
+$('#back').onclick=()=>{regSid='';show();};
+$('#reg').onsubmit=async e=>{e.preventDefault();
+  const tidy=id=>$(id).value.trim().replace(/\s+/g,' '),say=t=>$('#e2').textContent=t;
+  const np=$('#np').value,fname=tidy('#fname'),lname=tidy('#lname'),grade=$('#grade').value,sec=$('#sec').value,no=+$('#no').value;
+  if(np.length<6||np==='wnm12345')return say(WHY.weak);
+  if(np!==$('#np2').value)return say('รหัสผ่านใหม่สองช่องไม่ตรงกัน');
   if(!/^[A-Za-z]/.test(fname))return say('พิมพ์ชื่อเป็นภาษาอังกฤษ');
   if(!/^[A-Za-z.'-]/.test(lname))return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
   if(!grade||!sec)return say('เลือกชั้นและห้อง');
   if(!(no>=1&&no<=60))return say('พิมพ์เลขที่ 1–60');
-  me={fname,lname,room:grade+'/'+sec,no,team:$('#team').value};store.set('eh_me',me);store.set('eh_done',null);
-  if(next)return location.replace('../'+next);
-  show();scrollTo(0,0);
+  say('');busy(e.target,true);
+  const d=await call('eh_student_register',{p_sid:regSid,p_pass:np,p_name:fname+' '+lname,p_room:grade+'/'+sec,p_no:no,p_team:$('#team').value?+$('#team').value:null});busy(e.target,false);
+  if(!d)return say('เชื่อมต่อไม่ได้ ลองอีกครั้ง');
+  if(!d.ok)return say(WHY[d.reason]||'บันทึกไม่ได้ ลองอีกครั้ง');
+  enter(d);
 };
-$('#out').onclick=()=>{if(!confirm('ออกจากระบบ? (ผลสอบที่ส่งแล้วยังอยู่)'))return;me=null;store.set('eh_me',null);try{sessionStorage.removeItem('k1_again')}catch(e){}$('#login').reset();show();scrollTo(0,0);};
+$('#out').onclick=()=>{if(!confirm('ออกจากระบบ? (ผลสอบที่ส่งแล้วยังอยู่)'))return;me=null;store.set('eh_me',null);try{sessionStorage.removeItem('k1_again')}catch(e){}show();scrollTo(0,0);};
 show();
-addEventListener('pageshow',e=>{if(e.persisted){me=store.get('eh_me');show();}});
+addEventListener('pageshow',e=>{if(e.persisted){me=store.get('eh_me');if(me&&!(me.sid&&me.token))me=null;show();}});
 </script>
 </body>
 </html>

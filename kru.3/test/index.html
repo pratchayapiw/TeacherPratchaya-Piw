@@ -187,7 +187,7 @@ if(form) pickForm(form);
 let me=null;
 // เข้าระบบครั้งเดียวที่หน้าหลักนักเรียน (eh_me) · ยังไม่เข้าระบบ = พาไปเข้าระบบแล้วกลับมาหน้านี้
 const ME=(()=>{try{return JSON.parse(localStorage.getItem('eh_me'))}catch(e){return null}})();
-if(!ME||!ME.room||!ME.no) location.replace('../student/?next='+encodeURIComponent('test/'+location.search));
+if(!ME||!ME.sid||!ME.token||!ME.room) location.replace('../student/?next='+encodeURIComponent('test/'+location.search));
 const keep={get(){try{return JSON.parse(sessionStorage.getItem('k1_again'))}catch(e){return null}},set(v){try{sessionStorage.setItem('k1_again',JSON.stringify(v))}catch(e){}},clear(){try{sessionStorage.removeItem('k1_again')}catch(e){}}};
 try{localStorage.removeItem('k1_me')}catch(e){}
 // ชื่อ–นามสกุล: รับเฉพาะภาษาอังกฤษ / เลขที่: รับเฉพาะตัวเลข
@@ -198,13 +198,13 @@ try{localStorage.removeItem('k1_me')}catch(e){}
 }));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 
-if(ME&&ME.room){
-  const [g,r]=ME.room.split('/');$('#fname').value=ME.fname;$('#lname').value=ME.lname;$('#grade').value=g;$('#sec').value=r;$('#no').value=ME.no;$('#team').value=ME.team||'';
+if(ME&&ME.sid&&ME.room){
+  const [g,r]=ME.room.split('/'),sp=String(ME.name).split(' ');$('#fname').value=sp[0];$('#lname').value=sp.slice(1).join(' ');$('#grade').value=g;$('#sec').value=r;$('#no').value=ME.no;$('#team').value=ME.team||'';
   document.querySelectorAll('#s1 .row').forEach(x=>x.classList.add('hide'));
-  const m=$('#meLine');m.textContent='👤 '+ME.fname+' '+ME.lname+' · '+ME.room+' เลขที่ '+ME.no+' ';
+  const m=$('#meLine');m.textContent='👤 '+ME.name+' · '+ME.sid+' · '+ME.room+' เลขที่ '+ME.no+' ';
   const a=document.createElement('a');a.style.color="#1f6f3a";a.href="../student/";a.textContent='ไม่ใช่ฉัน';m.appendChild(a);m.classList.remove('hide');
 }
-const BLOCK={pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
+const BLOCK={bad_code:'การเข้าระบบหมดอายุ กลับหน้าหลักนักเรียน ออกจากระบบแล้วเข้าใหม่',pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
 $('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
   const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
@@ -255,7 +255,7 @@ function build(){
 $('#send').onclick=async()=>{
   if(ans.some(a=>!a)) return;
   $('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
-  const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_room:me.room,p_no:+me.no,p_nick:me.nick,p_team:me.team?+me.team:null,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
+  const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_sid:ME.sid,p_token:ME.token,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(error){$('#e2').textContent=BLOCK[error.message]||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
   showResult(data);
 };
@@ -319,11 +319,7 @@ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{
   if(!$('#s2').classList.contains('hide')&&!confirm('กลับหน้าแรกแบบทดสอบ? คำตอบที่ทำไว้จะไม่ถูกบันทึก')) return;
   keep.clear();location.href=location.pathname;
 });
-if(new URLSearchParams(location.search).get('again')){
-  const k=keep.get();
-  if(k){const sp=k.nick.split(' ');$('#lname').value=k.lname||sp.slice(1).join(' ');$('#fname').value=k.fname||sp[0];const [g,r]=k.room.split('/');$('#grade').value=g;$('#sec').value=r;$('#no').value=k.no;$('#team').value=k.team||'';
-    $('#hello').textContent='ฝึกมาแล้ว พร้อมสอบอีกครั้ง! ตรวจชื่อและเลขที่ แล้วกดเริ่มทำแบบทดสอบ';$('#hello').classList.remove('hide');}
-}
+if(new URLSearchParams(location.search).get('again')&&keep.get()){$('#hello').textContent='ฝึกมาแล้ว พร้อมสอบอีกครั้ง! กดเริ่มทำแบบทดสอบ';$('#hello').classList.remove('hide');}
 </script>
 </body>
 </html>
