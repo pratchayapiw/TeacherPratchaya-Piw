@@ -24,8 +24,8 @@
 .ea-hero a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;background:#fff;border:1px solid #cfe6d4;color:#1f6f3a;font-size:14.5px;text-decoration:none;box-sizing:border-box}
 .ea-hero a img{width:24px;height:24px}
 .ea-hero b{font-weight:600;font-size:clamp(17px,2.4vw,26px);line-height:1.25;color:#1f6f3a;text-shadow:0 0 10px #fff}
-.ea-foot{max-width:900px;margin:26px auto 14px;padding:0 60px;text-align:center;font:13px/1.9 Sarabun,sans-serif;color:#4c6153}
-.ea-foot a{color:#1f6f3a}
+.ea-foot{max-width:900px;margin:26px auto 14px;padding:0 16px 46px;text-align:center;font:13px/1.9 Sarabun,sans-serif;color:#4c6153}
+.ea-foot span{display:inline-block}
 @media(max-width:860px){
   .ea-top{flex-wrap:wrap;justify-content:space-between;padding:7px 12px}
   .ea-nav{order:3;flex:1 0 100%;margin:0}
@@ -41,3 +41,11 @@ body.ea-bg h1,body.ea-bg h2{color:#1f6f3a}
 body.ea-bg .btn:not(.lite):not(.alt):not(.red){background:linear-gradient(180deg,#3d9b57,#2a8047);box-shadow:none}
 body.ea-bg .btn:not(.lite):not(.alt):not(.red):disabled{background:#a9c5b3}
 body.ea-bg .btn{border-radius:999px}
+
+/* ปุ่มหน้าหลักนักเรียน / หน้าหลักครู ท้ายทุกหน้า */
+.eco-homes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 14px}
+.eco-homes a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;min-width:190px;padding:0 20px 0 14px;border-radius:999px;box-sizing:border-box;font:500 16.5px Kanit,Sarabun,sans-serif;text-decoration:none!important;color:#fff!important;background:linear-gradient(180deg,#3d9b57,#2a8047);box-shadow:0 6px 16px rgba(30,100,50,.25)}
+.eco-homes a.t{background:#fff;color:#1f6f3a!important;border:2px solid #2a8047}
+.eco-homes img{width:26px;height:26px}
+.eco-homes a:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
+@media print{.eco-homes{display:none}}

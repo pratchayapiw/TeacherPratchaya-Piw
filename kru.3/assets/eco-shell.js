@@ -14,6 +14,10 @@
   var base = me.src.replace(/assets\/eco-shell\.js.*$/, '');
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
+  /* ปุ่มหน้าหลักสองบทบาท ท้ายทุกหน้า */
+  var homes = '<div class="eco-homes"><a href="' + base + 'student/"><img src="' + icon('gradcap') + '" alt="">หน้าหลักนักเรียน</a><a class="t" href="' + base + '"><img src="' + icon('key') + '" alt="">หน้าหลักครู</a></div>';
+  /* แบบฝึก เกม แบบสอบถาม อยู่ในเมนูนักเรียนเมื่อส่งหลังเรียนแล้ว 1 ครั้ง (test/ บันทึก eh_done) · เปิดจากลิงก์/QR ตรงยังได้ */
+  var done = function () { try { return !!localStorage.getItem('eh_done'); } catch (e) { return false; } };
 
   /* ---------- โหมดแอป: นักเรียน / ครู ---------- */
   var fromTest = /[?&]from=test(&|$)/.test(location.search);
@@ -24,11 +28,11 @@
     document.head.appendChild(css);
     var own = b.getAttribute('data-own') === '1', key = b.getAttribute('data-key') || '', title = b.getAttribute('data-sub') || '';
     var MENUS = {
-      student: { home: 'student/', label: 'นักเรียน', other: ['', 'สำหรับครู', 'key'], items: [
-        ['home', 'หน้าหลัก', 'house', 'student/'], ['test', 'แบบทดสอบ', 'memo', 'test/'], ['lifeline', 'Lifeline', 'turtle', 'lifeline/'],
+      student: { home: 'student/', label: 'นักเรียน', other: ['', 'หน้าหลักครู', 'key'], items: [
+        ['home', 'หน้าหลักนักเรียน', 'house', 'student/'], ['test', 'แบบทดสอบ', 'memo', 'test/'], ['lifeline', 'Lifeline', 'turtle', 'lifeline/'],
         ['game', 'เกม', 'dice', 'planet-rescue/'], ['survey', 'แบบสอบถาม', 'survey', 'survey/']] },
-      teacher: { home: '', label: 'หน้าครู', other: ['student/', 'หน้านักเรียน', 'gradcap'], items: [
-        ['home', 'หน้าหลัก', 'house', ''], ['test', 'ผลแบบทดสอบ', 'chart', 'test/teacher.html'], ['lifeline', 'ผล Lifeline', 'turtle', 'lifeline/teacher.html'],
+      teacher: { home: '', label: 'หน้าครู', other: ['student/', 'หน้าหลักนักเรียน', 'gradcap'], items: [
+        ['home', 'หน้าหลักครู', 'house', ''], ['test', 'ผลแบบทดสอบ', 'chart', 'test/teacher.html'], ['lifeline', 'ผล Lifeline', 'turtle', 'lifeline/teacher.html'],
         ['survey', 'ผลแบบสอบถาม', 'survey', 'survey/#teacher'], ['slides', 'สไลด์สอน', 'videocam', 'eco-heroes/'], ['todo', 'To-do', 'check', 'todo.html']] }
     };
     var drawApp = function () {
@@ -37,20 +41,21 @@
       var a = function (x, on) { return '<a' + (on ? ' class="on" aria-current="page"' : '') + ' href="' + base + x[3] + '"><img src="' + icon(x[2]) + '" alt="">' + x[1] + '</a>'; };
       b.insertAdjacentHTML('afterbegin',
         '<header class="ea-top"><a class="ea-brand" href="' + base + m.home + '"><img src="' + icon('seedling') + '" alt=""><span><b>Eco Hero</b><small>' + m.label + '</small></span></a>' +
-        '<nav class="ea-nav" aria-label="เมนู' + m.label + '">' + m.items.map(function (x) { return a(x, x[0] === key); }).join('') + '</nav>' +
+        '<nav class="ea-nav" aria-label="เมนู' + m.label + '">' + m.items.filter(function (x) { return m !== MENUS.student || done() || x[0] === key || !/^(lifeline|game|survey)$/.test(x[0]); }).map(function (x) { return a(x, x[0] === key); }).join('') + '</nav>' +
         '<a class="ea-role" href="' + base + m.other[0] + '"><img src="' + icon(m.other[2]) + '" alt="">' + m.other[1] + '</a></header>' +
-        (own ? '' : '<div class="ea-hero"><img src="' + base + 'assets/eco-banner-s.jpg" alt=""><div>' + (key === 'home' ? '' : '<a href="' + base + m.home + '"><img src="' + icon('house') + '" alt="">หน้าหลัก</a>') + '<b>' + (location.hash === '#teacher' ? 'ผล' : '') + title + '</b></div></div>'));
+        (own ? '' : '<div class="ea-hero"><img src="' + base + 'assets/eco-banner-s.jpg" alt=""><div>' + (key === 'home' ? '' : '<a href="' + base + m.home + '"><img src="' + icon('house') + '" alt="">' + m.items[0][1] + '</a>') + '<b>' + (location.hash === '#teacher' ? 'ผล' : '') + title + '</b></div></div>'));
       var nv = document.querySelector('.ea-nav'), cur = nv.querySelector('.on');
       if (cur) nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - 60;
       var f = document.querySelector('.eco-home'); if (f) f.href = base + m.home;
     };
     if (!own) { b.classList.add('ea-bg'); b.insertAdjacentHTML('afterbegin', '<div class="ea-bgd"></div>'); }
     drawApp();
+    addEventListener('eh-done', drawApp);
     css.addEventListener('load', drawApp);
     addEventListener('hashchange', function () { drawApp(); if (location.hash === '#teacher') scrollTo(0, 0); });
     addEventListener('load', function () { if (location.hash === '#teacher') setTimeout(function () { scrollTo(0, 0); }, 60); });
     document.addEventListener('DOMContentLoaded', function () {
-      b.insertAdjacentHTML('beforeend', '<footer class="ea-foot"><a href="' + base + 'student/">หน้าหลักนักเรียน</a> · <a href="' + base + '">หน้าหลักครู</a><br>ครูปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา</footer>');
+      b.insertAdjacentHTML('beforeend', '<footer class="ea-foot">' + homes + '<span>ครูปรัชญา ทรงบรรพต</span> · <span>โรงเรียนวรราชาทินัดดามาตุวิทยา</span></footer>');
     });
   }
 
@@ -82,13 +87,13 @@
   var BELL = 6; /* จำนวนเรื่องที่รอครูเลือก (หน้าหลักนับจากรายการจริง) */
   function h(k) { return home && k.charAt(0) === '#' ? k : base + k; }
   var MENU = [
-    ['home', 'หน้าหลัก', 'house', home ? '#home' : ''],
+    ['home', 'หน้าหลักครู', 'house', home ? '#home' : ''],
     ['media', 'สื่อและเอกสาร', 'dice', '#media'],
     ['inst', 'เครื่องมือวัดผล', 'clipboard', '#inst'],
     ['dpa', 'ไฟล์ส่ง DPA', 'outbox', '#dpa'],
     ['docs', 'เอกสารยื่น', 'idcard', '#docs'],
     ['todo', 'To-do', 'check', 'todo.html'],
-    ['student', 'หน้านักเรียน', 'gradcap', 'student/']
+    ['student', 'หน้าหลักนักเรียน', 'gradcap', 'student/']
   ];
   function nav() {
     return MENU.map(function (m) {
@@ -101,7 +106,7 @@
       '<div class="ribbon">' + (sub || 'สื่อและผลงานประเมินครูชำนาญการพิเศษ') + '</div>' +
       '<div class="tag">Learn English · Think Green · Act for a Better Planet</div></div></div>'
     : '<div class="eco-hero slim"><img src="' + base + 'assets/eco-banner-s.jpg" alt="">' +
-      '<div class="crumb"><a href="' + base + '"><img src="' + icon('house') + '" alt="">หน้าหลัก</a><b>' + sub + '</b></div></div>';
+      '<div class="crumb"><a href="' + base + '"><img src="' + icon('house') + '" alt="">หน้าหลักครู</a><b>' + sub + '</b></div></div>';
   b.insertAdjacentHTML('afterbegin',
     '<header class="eco-top">' +
       '<a class="brand" href="' + base + '" title="หน้าหลัก"><img src="' + icon('seedling') + '" alt=""><span><b>Eco Hero</b><small>Planet Rescue</small></span></a>' +
@@ -115,6 +120,6 @@
   b.classList.add('eco-shell');
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('.eco-foot'), function (f) { f.remove(); });
-    b.insertAdjacentHTML('beforeend', '<footer class="eco-foot"><a href="' + base + '">หน้าหลัก</a> · <a href="' + base + 'todo.html">To-do</a> · <a href="' + base + '../">Dashboard ครูปรัชญา</a><br>นางสาวปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา · ไอคอน Fluent Emoji (Microsoft, MIT)</footer>');
+    b.insertAdjacentHTML('beforeend', '<footer class="eco-foot">' + homes + '<a href="' + base + 'todo.html">To-do</a> · <a href="' + base + '../">Dashboard ครูปรัชญา</a><br>นางสาวปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา · ไอคอน Fluent Emoji (Microsoft, MIT)</footer>');
   });
 })();

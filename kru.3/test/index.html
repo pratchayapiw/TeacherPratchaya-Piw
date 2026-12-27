@@ -116,6 +116,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;pad
       <h2 id="pT"></h2>
       <a class="btn" href="../lifeline/?from=test">🐢 ฝึกเขียนประโยค · Eco-Crisis Lifeline</a>
       <a class="btn alt" href="../planet-rescue/?from=test">🎲 เล่นเกม · Eco Hero Planet Rescue</a>
+      <a class="btn lite" href="../survey/">📋 แบบสอบถามความพึงพอใจ</a>
       <p class="hint" id="pH">ฝึกเสร็จแล้วกดปุ่ม “แบบทดสอบหลังเรียน” ในหน้านั้นเพื่อกลับมาสอบ</p>
     </div>
     <button type="button" class="btn lite" data-home>← กลับหน้าแรกแบบทดสอบ</button>
@@ -214,6 +215,8 @@ $('#start').onclick=async()=>{
     if(data.post_used>=MAXP) return say(BLOCK.post_limit);
     say('');
   }
+  // เครื่องที่ใช้ร่วมกัน: คนใหม่เริ่มทำ ให้ซ่อนแบบฝึกของคนก่อน
+  try{const d=JSON.parse(localStorage.getItem('eh_done')||'null');if(d&&(d.room!==me.room||+d.no!==me.no)){localStorage.removeItem('eh_done');dispatchEvent(new Event('eh-done'));}}catch(e){}
   build(); $('#s1').classList.add('hide'); $('#s2').classList.remove('hide'); $('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');
   t0=Date.now(); scrollTo(0,0);
 };
@@ -292,8 +295,8 @@ function showResult(data){
   $('#practice').classList.toggle('hide',!post);
   $('#pT').textContent=pass?'อยากเก่งขึ้นอีก ฝึกต่อได้':left?'ฝึกก่อนสอบซ่อม':'ฝึกต่อได้ที่นี่';
   $('#pH').classList.toggle('hide',!left);
-  document.querySelectorAll('#practice a.btn').forEach(a=>{a.href=a.href.split('?')[0]+(left?'?from=test':'');});
-  if(post) keep.set(me);
+  document.querySelectorAll('#practice a.btn:not(.lite)').forEach(a=>{a.href=a.href.split('?')[0]+(left?'?from=test':'');});
+  if(post){keep.set(me);try{localStorage.setItem('eh_done',JSON.stringify({room:me.room,no:me.no}))}catch(e){}dispatchEvent(new Event('eh-done'));}
 }
 function party(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;

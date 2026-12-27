@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>หน้าหลักนักเรียน · Eco Hero Planet Rescue</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-size:17px}
@@ -12,6 +13,12 @@ h1{font:600 clamp(1.35rem,3.4vw,1.8rem)/1.3 Kanit,sans-serif;margin:6px 4px 2px}
 .lead{margin:0 4px 6px;line-height:1.6;color:#3f5547}
 h2{font:500 1.12rem Kanit,sans-serif;margin:22px 4px 8px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+[hidden]{display:none!important}
+.lock{padding:16px}.lock p{margin:0;line-height:1.6}.lock p b{display:block;font:500 1.1rem Kanit,sans-serif;color:#1f6f3a}
+.lock summary{cursor:pointer;padding:12px 0 6px;color:#1f6f3a;font-weight:600}
+.lock form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.lock label{font-weight:600}
+.lock select,.lock input{display:block;font:inherit;min-height:46px;width:88px;padding:8px 10px;border:1.5px solid #cfe3d5;border-radius:12px;background:#fff;margin-top:3px}
+.lock .btn{font:600 1rem Kanit,sans-serif;min-height:46px;padding:0 20px;border:0;color:#fff;cursor:pointer}#e{min-height:1.6em;margin-top:6px!important;color:#b3372a}
 a.card{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;color:#21352a;min-height:92px;transition:transform .15s}
 a.card:hover{transform:translateY(-2px)}a.card:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 a.card img{width:52px;height:52px;flex:none}
@@ -31,18 +38,48 @@ a.card span span{display:block;font-size:.95rem;line-height:1.5;color:#4c6153}
     <a class="card" href="../test/?f=pre"><img src="../assets/icons/memo.png" alt=""><span><b>แบบทดสอบก่อนเรียน</b><span>20 ข้อ ประมาณ 15 นาที ไม่นำไปตัดสินผล</span></span></a>
   </div>
 
-  <h2>2. ฝึกและทบทวน</h2>
+  <h2>2. ทบทวน</h2>
   <div class="g">
-    <a class="card" href="../lifeline/"><img src="../assets/icons/turtle.png" alt=""><span><b>Eco-Crisis Lifeline</b><span>เขียนประโยคแล้วตรวจว่าอยู่โซนไหน</span></span></a>
-    <a class="card" href="../planet-rescue/"><img src="../assets/icons/dice.png" alt=""><span><b>เกม Eco Hero Planet Rescue</b><span>ต่อประโยคช่วยโลก เล่นเป็นทีม</span></span></a>
     <a class="card" href="../handouts/Eco-Heroes-student-handout.pdf" target="_blank" rel="noopener"><img src="../assets/icons/books.png" alt=""><span><b>ใบความรู้ (PDF)</b><span>ใช้ทบทวนหลังเรียน</span></span></a>
   </div>
 
   <h2>3. หลังเรียน</h2>
   <div class="g">
     <a class="card" href="../test/?f=post"><img src="../assets/icons/target.png" alt=""><span><b>แบบทดสอบหลังเรียน</b><span>ทำได้เมื่อทำก่อนเรียนแล้ว และครูเปิดสอบ</span></span></a>
+  </div>
+
+  <h2>4. ฝึกต่อและประเมิน</h2>
+  <div class="card lock" id="lock">
+    <p><b>🔒 แบบฝึก เกม และแบบสอบถาม</b>จะแสดงเมื่อทำแบบทดสอบหลังเรียนแล้ว 1 ครั้ง</p>
+    <details><summary>ทำหลังเรียนแล้ว แต่ใช้เครื่องอื่น</summary>
+      <form id="f">
+        <label>ชั้น <select id="g"><option>ม.4</option><option>ม.5</option><option>ม.6</option></select></label>
+        <label>ห้อง <select id="r"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>เลขที่ <input id="n" inputmode="numeric" maxlength="2" autocomplete="off"></label>
+        <button class="btn">ตรวจสอบ</button>
+      </form>
+      <p id="e" role="status"></p>
+    </details>
+  </div>
+  <div class="g" id="open" hidden>
+    <a class="card" href="../lifeline/?from=test"><img src="../assets/icons/turtle.png" alt=""><span><b>Eco-Crisis Lifeline</b><span>เขียนประโยคแล้วตรวจว่าอยู่โซนไหน</span></span></a>
+    <a class="card" href="../planet-rescue/?from=test"><img src="../assets/icons/dice.png" alt=""><span><b>เกม Eco Hero Planet Rescue</b><span>ต่อประโยคช่วยโลก เล่นเป็นทีม</span></span></a>
     <a class="card" href="../survey/"><img src="../assets/icons/survey.png" alt=""><span><b>แบบสอบถามความพึงพอใจ</b><span>20 ข้อ ไม่ต้องใส่ชื่อ</span></span></a>
   </div>
 </main>
+<script>
+const SB=window.supabase&&supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
+const $=s=>document.querySelector(s);
+const get=()=>{try{return JSON.parse(localStorage.getItem('eh_done'))}catch(e){return null}};
+const set=v=>{try{v?localStorage.setItem('eh_done',JSON.stringify(v)):localStorage.removeItem('eh_done')}catch(e){}dispatchEvent(new Event('eh-done'));show(!!v)};
+const show=on=>{$('#open').hidden=!on;$('#lock').hidden=on};
+const check=async(room,no)=>{if(!SB)return null;try{const {data,error}=await SB.rpc('eh_test_status',{p_room:room,p_no:no});return error?null:data.post_used>0}catch(e){return null}};
+async function sync(){const d=get();show(!!d);if(d&&await check(d.room,d.no)===false)set(null);} // ครูล้างผลแล้ว = กลับไปซ่อน
+sync();addEventListener('pageshow',e=>{if(e.persisted)sync()});
+$('#f').onsubmit=async e=>{e.preventDefault();const room=$('#g').value+'/'+$('#r').value,no=+$('#n').value;
+  if(!(no>=1&&no<=60))return $('#e').textContent='พิมพ์เลขที่ 1–60';
+  $('#e').textContent='กำลังตรวจสอบ…';const ok=await check(room,no);
+  if(ok)set({room,no});else $('#e').textContent=ok===null?'เชื่อมต่อไม่ได้ ลองอีกครั้ง':'ยังไม่พบผลหลังเรียนของเลขที่นี้';};
+</script>
 </body>
 </html>

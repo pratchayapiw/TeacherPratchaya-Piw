@@ -115,3 +115,11 @@ body.eco-doc th{background:#e4f4e8}
   html,body{background:#fff!important}
   body.eco-doc .doc{background:#fff!important;border:none!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
+
+/* ปุ่มหน้าหลักนักเรียน / หน้าหลักครู ท้ายทุกหน้า */
+.eco-homes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 14px}
+.eco-homes a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;min-width:190px;padding:0 20px 0 14px;border-radius:999px;box-sizing:border-box;font:500 16.5px Kanit,Sarabun,sans-serif;text-decoration:none!important;color:#fff!important;background:linear-gradient(180deg,#3d9b57,#2a8047);box-shadow:0 6px 16px rgba(30,100,50,.25)}
+.eco-homes a.t{background:#fff;color:#1f6f3a!important;border:2px solid #2a8047}
+.eco-homes img{width:26px;height:26px}
+.eco-homes a:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
+@media print{.eco-homes{display:none}}
