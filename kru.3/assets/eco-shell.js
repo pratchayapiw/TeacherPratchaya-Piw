@@ -3,7 +3,11 @@
 
    1) หน้าเอกสาร/หน้าหลัก (โครงเต็ม): <body data-page="home|todo|doc" data-sub="ชื่อหน้า">
       ได้เมนูบน · แบนเนอร์ (หน้าหลักใหญ่ หน้าอื่นเล็กพร้อมปุ่มกลับ) · ส่วนท้าย
-   2) หน้าแอป/สื่อ (สไลด์ เกม Lifeline แบบทดสอบ แบบสอบถาม): <body data-shell="mini" data-home-pos="bl|br|tl|tr">
+   2) หน้าแอป (แบบทดสอบ Lifeline เกม แบบสอบถาม หน้าหลักนักเรียน):
+      <body data-shell="app" data-role="student|teacher" data-key="test|lifeline|game|survey|home" data-sub="ชื่อหน้า">
+      ได้เมนูตามบทบาท (นักเรียน: หน้าหลัก = student/ · ครู: หน้าหลัก = kru.3/) + แบนเนอร์ + พื้นหลังกลาง (eco-app.css)
+      data-own="1" = ใช้พื้นหลังและภาพหัวของแอปเอง ได้เฉพาะเมนูและปุ่มบ้าน · URL ลงท้าย #teacher = เมนูครู
+   3) สื่อที่ไม่ใส่เมนู (แบบพิมพ์): <body data-shell="mini" data-home-pos="bl|br|tl|tr">
       ได้ปุ่มกลับหน้าหลักปุ่มเดียว ไม่แตะหน้าตาของสื่อ · ซ่อนเมื่อ body มี class eco-nohome เต็มจอ หรือพิมพ์ */
 (function () {
   var me = document.currentScript;
@@ -11,8 +15,47 @@
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
 
+  /* ---------- โหมดแอป: นักเรียน / ครู ---------- */
+  var fromTest = /[?&]from=test(&|$)/.test(location.search);
+  var shellMode = b.getAttribute('data-shell');
+  if (shellMode === 'app') {
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = base + 'assets/eco-app.css';
+    document.head.appendChild(css);
+    var own = b.getAttribute('data-own') === '1', key = b.getAttribute('data-key') || '', title = b.getAttribute('data-sub') || '';
+    var MENUS = {
+      student: { home: 'student/', label: 'นักเรียน', other: ['', 'สำหรับครู', 'key'], items: [
+        ['home', 'หน้าหลัก', 'house', 'student/'], ['test', 'แบบทดสอบ', 'memo', 'test/'], ['lifeline', 'Lifeline', 'turtle', 'lifeline/'],
+        ['game', 'เกม', 'dice', 'planet-rescue/'], ['survey', 'แบบสอบถาม', 'survey', 'survey/']] },
+      teacher: { home: '', label: 'หน้าครู', other: ['student/', 'หน้านักเรียน', 'gradcap'], items: [
+        ['home', 'หน้าหลัก', 'house', ''], ['test', 'ผลแบบทดสอบ', 'chart', 'test/teacher.html'], ['lifeline', 'ผล Lifeline', 'turtle', 'lifeline/teacher.html'],
+        ['survey', 'ผลแบบสอบถาม', 'survey', 'survey/#teacher'], ['slides', 'สไลด์สอน', 'videocam', 'eco-heroes/'], ['todo', 'To-do', 'check', 'todo.html']] }
+    };
+    var drawApp = function () {
+      [].forEach.call(document.querySelectorAll('.ea-top,.ea-hero'), function (x) { x.remove(); });
+      var m = MENUS[location.hash === '#teacher' ? 'teacher' : (b.getAttribute('data-role') || 'student')];
+      var a = function (x, on) { return '<a' + (on ? ' class="on" aria-current="page"' : '') + ' href="' + base + x[3] + '"><img src="' + icon(x[2]) + '" alt="">' + x[1] + '</a>'; };
+      b.insertAdjacentHTML('afterbegin',
+        '<header class="ea-top"><a class="ea-brand" href="' + base + m.home + '"><img src="' + icon('seedling') + '" alt=""><span><b>Eco Hero</b><small>' + m.label + '</small></span></a>' +
+        '<nav class="ea-nav" aria-label="เมนู' + m.label + '">' + m.items.map(function (x) { return a(x, x[0] === key); }).join('') + '</nav>' +
+        '<a class="ea-role" href="' + base + m.other[0] + '"><img src="' + icon(m.other[2]) + '" alt="">' + m.other[1] + '</a></header>' +
+        (own ? '' : '<div class="ea-hero"><img src="' + base + 'assets/eco-banner-s.jpg" alt=""><div>' + (key === 'home' ? '' : '<a href="' + base + m.home + '"><img src="' + icon('house') + '" alt="">หน้าหลัก</a>') + '<b>' + (location.hash === '#teacher' ? 'ผล' : '') + title + '</b></div></div>'));
+      var nv = document.querySelector('.ea-nav'), cur = nv.querySelector('.on');
+      if (cur) nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - 60;
+      var f = document.querySelector('.eco-home'); if (f) f.href = base + m.home;
+    };
+    if (!own) { b.classList.add('ea-bg'); b.insertAdjacentHTML('afterbegin', '<div class="ea-bgd"></div>'); }
+    drawApp();
+    css.addEventListener('load', drawApp);
+    addEventListener('hashchange', function () { drawApp(); if (location.hash === '#teacher') scrollTo(0, 0); });
+    addEventListener('load', function () { if (location.hash === '#teacher') setTimeout(function () { scrollTo(0, 0); }, 60); });
+    document.addEventListener('DOMContentLoaded', function () {
+      b.insertAdjacentHTML('beforeend', '<footer class="ea-foot"><a href="' + base + 'student/">หน้าหลักนักเรียน</a> · <a href="' + base + '">หน้าหลักครู</a><br>ครูปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา</footer>');
+    });
+  }
+
   /* ---------- โหมดปุ่มเดียว ---------- */
-  if (b.getAttribute('data-shell') === 'mini') {
+  if (shellMode === 'mini' || shellMode === 'app') {
     var pos = b.getAttribute('data-home-pos') || 'bl';
     var st = document.createElement('style');
     st.textContent = '.eco-home{position:fixed;z-index:90;' + (pos.charAt(0) === 't' ? 'top:10px;' : 'bottom:10px;') + (pos.charAt(1) === 'r' ? 'right:10px;' : 'left:10px;') +
@@ -22,9 +65,10 @@
       '@media(max-width:600px){.eco-home span{display:none}.eco-home{padding:0 7px}}' +
       'body.eco-nohome .eco-home,:fullscreen .eco-home{display:none}@media print{.eco-home{display:none}}';
     document.head.appendChild(st);
-    b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + base + '" title="กลับหน้าหลัก Eco Hero Planet Rescue"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
+    var hm = shellMode === 'app' ? base + (location.hash !== '#teacher' && b.getAttribute('data-role') !== 'teacher' ? 'student/' : '') : base;
+    if (key !== 'home') b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + hm + '" title="กลับหน้าหลัก"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
     // มาจากหน้าผลแบบทดสอบ (?from=test): แสดงปุ่มกลับไปสอบหลังเรียน · เปิดหน้าปกติจะไม่มีปุ่มนี้
-    if (/[?&]from=test(&|$)/.test(location.search)) {
+    if (fromTest) {
       st.textContent += 'body{padding-bottom:70px!important}.eco-post{position:fixed;z-index:90;bottom:10px;right:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2f7d4f;color:#fff!important;font:600 15px Kanit,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(20,60,35,.35)}:fullscreen .eco-post{display:none}@media print{.eco-post{display:none}}';
       b.insertAdjacentHTML('beforeend', '<a class="eco-post" href="' + base + 'test/?f=post&again=1">📝 แบบทดสอบหลังเรียน</a>');
     }
@@ -43,7 +87,8 @@
     ['inst', 'เครื่องมือวัดผล', 'clipboard', '#inst'],
     ['dpa', 'ไฟล์ส่ง DPA', 'outbox', '#dpa'],
     ['docs', 'เอกสารยื่น', 'idcard', '#docs'],
-    ['todo', 'To-do', 'check', 'todo.html']
+    ['todo', 'To-do', 'check', 'todo.html'],
+    ['student', 'หน้านักเรียน', 'gradcap', 'student/']
   ];
   function nav() {
     return MENU.map(function (m) {
