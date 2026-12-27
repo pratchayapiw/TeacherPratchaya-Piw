@@ -1089,6 +1089,15 @@ function bCheck(){
     if(b.attempts>=2&&!b.penal){b.penal=true;changeCrisis(1,"ตรวจไม่ผ่าน 2 ครั้ง")}}
   render();
 }
+/* Level 1–2: ระบบไม่ตรวจและไม่อธิบายเอง · ทีมส่งให้ Guardian ตรวจด้วย Eco-Crisis Lifeline แล้ว Guardian บันทึกผล */
+function bSend(){const b=S.b;if(!b.slots.every(Boolean))return;b.res=null;b.bstep=2;render()}
+function bGuard(ok){
+  const b=S.b;b.attempts++;b.res=null;
+  if(ok&&b.mat!==b.req){ok=false;toast(b.req===1?"ภารกิจนี้เป็นแผนที่ทำได้จริง ลองพลิกแผ่นดูอีกครั้ง":"ภารกิจนี้ให้สมมติว่าเป็นฮีโร่ ลองพลิกแผ่นดูอีกครั้ง")}
+  if(ok){beep("ok");b.bstep=3;stopTimer();log(`ประโยคผ่าน: ${sentenceNow()}`)}
+  else{beep("bad");b.bstep=1;if(b.attempts>=2&&!b.penal){b.penal=true;changeCrisis(1,"ตรวจไม่ผ่าน 2 ครั้ง")}}
+  render();
+}
 function slotLabel(i,T){return (T===1?["If + Subject","V.1 / V.s","Noun","Subject + will","V.1","Noun"]:["If + Subject","V.2 / were","Noun","Subject + would","V.1","Noun"])[i]}
 function slotColor(i,T){return T===1?["var(--cY)","var(--cPink)","var(--cG)","var(--cLB)","var(--cPink)","var(--cG)"][i]:["var(--cY)","var(--cRed)","var(--cG)","var(--cDB)","var(--cPink)","var(--cG)"][i]}
 function bFinish(sense){
@@ -1106,9 +1115,10 @@ function bNext(){if(S.round>=S.maxRounds){endGame(true);return}S.round++;startBR
 function instrHTML(){
   const b=S.b;
   if(b.bstep===1&&!b.disaster)return `<div class="instr">🎴 ใครก็ได้ กดเปิดการ์ด Disaster</div>`;
+  if(b.bstep===2)return `<div class="instr">🛡️ Guardian: เปิด Eco-Crisis Lifeline ตรวจประโยค แล้วบันทึกผล</div>`;
   if(b.bstep===3)return b.done?`<div class="instr">✍️ <span class="who">${esc(S.players[rolesNow().find(r=>r.role===4).p])}</span> เขียนประโยคลง Game Record แล้วกดรอบถัดไป</div>`:`<div class="instr">🌱 <span class="who">${esc(S.players[rolesNow().find(r=>r.role===(S.players.length===4?0:2)).p])}</span> Eco Keeper: ประโยคนี้มีความหมายไหม?</div>`;
   const i=b.slots.findIndex(s=>!s);
-  if(i<0)return `<div class="instr">🗣️ ทุกคนอ่านประโยคพร้อมกัน แล้ว <span class="who">${esc(S.players[rolesNow().find(r=>r.role===4).p])}</span> กดตรวจ</div>`;
+  if(i<0)return `<div class="instr">🗣️ ทุกคนอ่านประโยคพร้อมกัน แล้ว <span class="who">${esc(S.players[rolesNow().find(r=>r.role===4).p])}</span> กดส่งให้ Guardian ตรวจ</div>`;
   let role=SLOT_ROLE[i];if(S.players.length===4&&role===2)role=0;
   const who=rolesNow().find(r=>r.role===role);const R=ROLES[SLOT_ROLE[i]];
   return `<div class="instr"><span class="dot" style="background:${R.c};width:16px;height:16px"></span><span class="who">${esc(S.players[who.p])}</span> ${R.n}: หาการ์ด ${catName(SLOT_CAT[i])} ใส่ช่อง “${slotLabel(i,b.mat)}”</div>`;
@@ -1134,7 +1144,7 @@ function matHTML(){
     if(s&&s[0]==="bad")inner+=`<div class="msg">${esc(s[1])}</div>`;
     return `<div class="slot ${s?s[0]:""} ${b.sel===i?"sel":""}" style="--sc:${slotColor(i,T)}" data-slot="${i}"><span class="tg">${catName(SLOT_CAT[i])}</span>${inner}</div>`};
   return `<div style="--matc:${T===1?"var(--cLB)":"var(--cDB)"}" class="stack">
-  <div class="matbar"><h3>SENTENCE MAT · TYPE ${T}</h3><button id="matflip" ${b.bstep===3?"disabled":""}>↻ พลิกแผ่นเป็น Type ${T===1?2:1}</button></div>
+  <div class="matbar"><h3>SENTENCE MAT · TYPE ${T}</h3><button id="matflip" ${b.bstep>=2?"disabled":""}>↻ พลิกแผ่นเป็น Type ${T===1?2:1}</button></div>
   <div class="mat"><div class="side" style="background:var(--matc)">IF-CLAUSE</div>${slot(0)}${slot(1)}${slot(2)}<div class="pun">,</div>
   <div class="side" style="background:var(--matc)">MAIN CLAUSE</div>${slot(3)}${slot(4)}${slot(5)}<div class="pun">.</div></div></div>`;
 }
@@ -1146,8 +1156,9 @@ function builderHTML(){
     main=`<div class="card stack"><div class="task"><div class="label">ภารกิจรอบนี้ · ${ZONES[m.z].icon} ${m.n}</div><div style="font-size:1.05rem;font-weight:700">${b.req===1?"🛠️ วางแผนที่ทำได้จริง (Real plan) เพื่อ "+esc(m.goal):"✨ สมมติว่าทีมเป็นฮีโร่ (Imagine you are a hero) แล้วจะช่วย "+esc(m.goal)+" อย่างไร"}</div>
     ${S.level===1?`<div class="muted" style="margin-top:4px">ประโยคตัวอย่าง: <b>${esc((b.req===2?MODEL2:MODEL1)[m.z])}</b> · เปลี่ยนการ์ดอย่างน้อย 2 ใบให้เป็นประโยคของทีม</div>`:""}</div>
     ${instrHTML()}${matHTML()}
-    ${b.bstep<3?`<div class="sentence-show">${esc(sentenceNow())}</div><div class="row"><button class="btn-main" id="bcheck" ${b.slots.every(Boolean)?"":"disabled"}>🛡️ Guardian ตรวจประโยค</button><a href="${LIFELINE_URL}" target="_blank" rel="noopener">🐢 Eco-Crisis Lifeline ↗</a><span class="muted">ตรวจแล้ว ${b.attempts} ครั้ง</span></div>
-    <div class="hand"><div class="label">การ์ดของทีม · แตะการ์ดเพื่อวางลงช่อง · กด ↻ เพื่อพลิกด้าน · แตะการ์ดในช่องเพื่อเอาออก</div>${["C","R","A","E"].map(c=>`<div class="grp">${b.hand.filter(id=>id[0]===c&&!b.slots.includes(id)).map(id=>wcardHTML(id,false)).join("")}</div>`).join("")}</div>`
+    ${b.bstep<3?`<div class="sentence-show">${esc(sentenceNow())}</div><div class="row">${b.bstep===2?"":`<button class="btn-main" id="bcheck" ${b.slots.every(Boolean)?"":"disabled"}>ส่งให้ Guardian ตรวจ →</button>`}<span class="muted">ส่งตรวจแล้ว ${b.attempts} ครั้ง</span></div>
+    ${b.bstep===2?`<div class="card" style="background:var(--surface-2)"><b>🛡️ Guardian ตรวจด้วย Eco-Crisis Lifeline</b><div class="muted" style="font-size:.9rem;margin:4px 0 8px">1) กดปุ่มเปิด Lifeline ประโยคของทีมจะถูกส่งไปให้ &nbsp;2) ดูว่าเต่าอยู่โซนไหน &nbsp;3) กลับมาหน้านี้ แล้วบันทึกผล</div><a class="btn-main" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="${LIFELINE_URL}?s=${encodeURIComponent(sentenceNow())}" target="_blank" rel="noopener">🐢 เปิด Eco-Crisis Lifeline ตรวจประโยคนี้ ↗</a><div class="row" style="margin-top:10px"><button class="btn-main" id="bpass">✅ SAFE · ประโยคผ่าน</button><button id="bfail">❌ ยังไม่ SAFE · กลับไปแก้</button></div></div>`:""}
+    <div class="hand" ${b.bstep===2?'style="display:none"':""}><div class="label">การ์ดของทีม · แตะการ์ดเพื่อวางลงช่อง · กด ↻ เพื่อพลิกด้าน · แตะการ์ดในช่องเพื่อเอาออก</div>${["C","R","A","E"].map(c=>`<div class="grp">${b.hand.filter(id=>id[0]===c&&!b.slots.includes(id)).map(id=>wcardHTML(id,false)).join("")}</div>`).join("")}</div>`
     :`<div class="sentence-show" style="border-color:var(--ok)">✅ ${esc(sentenceNow())}</div>${b.done?`<div class="row"><button class="btn-main" id="bnext">${S.round>=S.maxRounds?"🏁 จบเกม ดูผล":"รอบถัดไป →"}</button></div>`:`<div class="row"><button class="btn-main" id="bsense1">🌱 มีความหมาย · ภารกิจสำเร็จ</button><button id="bsense0">ยังไม่มีความหมาย</button></div>`}`}
     </div>`;
   }
@@ -1163,11 +1174,11 @@ function bindBuilder(){
   on("pause",()=>{if(S.running){stopTimer()}else{S.running=true;runTimer()}render()});
   on("bflip",()=>{bFlip();render()});
   on("matflip",()=>{S.b.mat=S.b.mat===1?2:1;S.b.res=null;S.b.conj="base";render()});
-  on("bcheck",bCheck);on("bsense1",()=>bFinish(true));on("bsense0",()=>{S.b.bstep=1;S.b.res=null;toast("เปลี่ยนการ์ด Environment หรือ Action ให้ประโยคมีความหมาย แล้วตรวจใหม่");runTimerResume();render()});on("bnext",bNext);
+  on("bcheck",bSend);on("bpass",()=>bGuard(true));on("bfail",()=>bGuard(false));on("bsense1",()=>bFinish(true));on("bsense0",()=>{S.b.bstep=1;S.b.res=null;toast("เปลี่ยนการ์ด Environment หรือ Action ให้ประโยคมีความหมาย แล้วตรวจใหม่");runTimerResume();render()});on("bnext",bNext);
   document.querySelectorAll("[data-pl]").forEach(el=>{el.onclick=e=>{if(e.target.closest("[data-fl]"))return;placeCard(el.dataset.pl)};el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();placeCard(el.dataset.pl)}}});
   document.querySelectorAll("[data-fl]").forEach(x=>x.onclick=e=>{e.stopPropagation();flipCard(x.dataset.fl)});
   document.querySelectorAll("[data-conj]").forEach(x=>x.onclick=e=>{e.stopPropagation();S.b.conj=x.dataset.conj;S.b.res=null;render()});
-  document.querySelectorAll("[data-slot]").forEach(x=>x.onclick=e=>{if(e.target.closest("button"))return;if(S.b.bstep===3)return;unplace(+x.dataset.slot)});
+  document.querySelectorAll("[data-slot]").forEach(x=>x.onclick=e=>{if(e.target.closest("button"))return;if(S.b.bstep>=2)return;unplace(+x.dataset.slot)});
 }
 function runTimerResume(){if(S.timeLeft>0){S.running=true;runTimer()}}
 
