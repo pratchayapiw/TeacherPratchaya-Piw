@@ -187,7 +187,10 @@ if(form) pickForm(form);
 let me=null;
 // เข้าระบบครั้งเดียวที่หน้าหลักนักเรียน (eh_me) · ยังไม่เข้าระบบ = พาไปเข้าระบบแล้วกลับมาหน้านี้
 const ME=(()=>{try{return JSON.parse(localStorage.getItem('eh_me'))}catch(e){return null}})();
-if(!ME||!ME.sid||!ME.token||!ME.room) location.replace('../student/?next='+encodeURIComponent('test/'+location.search));
+// ครูที่ผ่านประตู PIN ในแท็บนี้แล้ว เข้าแบบทดสอบได้เลย (โหมดครู: ทดลองทำ ไม่บันทึกผล ไม่ต้องรอเปิดสอบ)
+const TPIN=(()=>{try{return sessionStorage.getItem('eh_t')==='1'?sessionStorage.getItem('k1pin'):null}catch(e){return null}})();
+const STU=!!(ME&&ME.sid&&ME.token&&ME.room), TMODE=!STU&&!!TPIN;
+if(!STU&&!TMODE) location.replace('../student/?next='+encodeURIComponent('test/'+location.search));
 const keep={get(){try{return JSON.parse(sessionStorage.getItem('k1_again'))}catch(e){return null}},set(v){try{sessionStorage.setItem('k1_again',JSON.stringify(v))}catch(e){}},clear(){try{sessionStorage.removeItem('k1_again')}catch(e){}}};
 try{localStorage.removeItem('k1_me')}catch(e){}
 // ชื่อ–นามสกุล: รับเฉพาะภาษาอังกฤษ / เลขที่: รับเฉพาะตัวเลข
@@ -204,12 +207,17 @@ if(ME&&ME.sid&&ME.room){
   const m=$('#meLine');m.textContent='👤 '+ME.name+' · '+ME.sid+' · '+ME.room+' เลขที่ '+ME.no+' ';
   const a=document.createElement('a');a.style.color="#1f6f3a";a.href="../student/";a.textContent='ไม่ใช่ฉัน';m.appendChild(a);m.classList.remove('hide');
 }
+if(TMODE){
+  document.querySelectorAll('#s1 .row').forEach(x=>x.classList.add('hide'));
+  const m=$('#meLine');m.textContent='👩‍🏫 โหมดครู · ทดลองทำได้ทั้งสองฉบับ ไม่บันทึกผล ไม่ต้องรอเปิดสอบ';m.classList.remove('hide');
+}
 const BLOCK={pre_closed:'ครูปิดแบบทดสอบก่อนเรียนแล้ว',bad_code:'การเข้าระบบหมดอายุ กลับหน้าหลักนักเรียน ออกจากระบบแล้วเข้าใหม่',pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
 $('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');
   const fname=tidy('#fname'), lname=tidy('#lname'), grade=$('#grade').value, sec=$('#sec').value, no=+$('#no').value;
   const say=t=>$('#e1').textContent=t;
   if(!form) return say('เลือกแบบทดสอบก่อนเรียนหรือหลังเรียนก่อน');
+  if(TMODE){me={room:'โหมดครู',no:0,nick:'ทดลองทำ',team:''};say('');build();$('#s1').classList.add('hide');$('#s2').classList.remove('hide');$('#bar').classList.remove('hide');document.body.classList.add('eco-nohome');t0=Date.now();scrollTo(0,0);return;}
   if(!/^[A-Za-z]/.test(fname)) return say('พิมพ์ชื่อเป็นภาษาอังกฤษ');
   if(!/^[A-Za-z.'-]/.test(lname)) return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
   if(!grade||!sec) return say('เลือกชั้นและห้อง');
@@ -258,6 +266,11 @@ function build(){
 $('#send').onclick=async()=>{
   if(ans.some(a=>!a)) return;
   $('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
+  if(TMODE){ // ตรวจจากเฉลยที่โหลดด้วย PIN ครู ไม่ส่งเข้าฐานข้อมูล
+    const k=await SB.rpc('eh_test_keys',{p_pin:TPIN});
+    if(k.error||!k.data){$('#e2').textContent='โหลดเฉลยไม่ได้ กลับหน้าหลักครูแล้วใส่ PIN อีกครั้ง';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
+    const ok=ans.map((a,i)=>a===k.data[form][i]);showResult({score:ok.filter(Boolean).length,item_ok:ok,attempt:1,passed_before:false});return;
+  }
   const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_sid:ME.sid,p_token:ME.token,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(error){$('#e2').textContent=BLOCK[error.message]||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
   showResult(data);
@@ -309,7 +322,8 @@ function showResult(data){
   $('#pT').textContent=pass?'อยากเก่งขึ้นอีก ฝึกต่อได้':left?'ฝึกก่อนสอบซ่อม':'ฝึกต่อได้ที่นี่';
   $('#pH').classList.toggle('hide',!left);
   document.querySelectorAll('#practice a.btn:not(.lite)').forEach(a=>{a.href=a.href.split('?')[0]+(left?'?from=test':'');});
-  if(post){keep.set(me);try{localStorage.setItem('eh_done',JSON.stringify({room:me.room,no:me.no}))}catch(e){}dispatchEvent(new Event('eh-done'));}
+  if(TMODE)$('#who').textContent=`แบบทดสอบ${T[form].name} · โหมดครู (ทดลองทำ ไม่บันทึกผล)`;
+  if(post&&!TMODE){keep.set(me);try{localStorage.setItem('eh_done',JSON.stringify({room:me.room,no:me.no}))}catch(e){}dispatchEvent(new Event('eh-done'));}
 }
 function party(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
