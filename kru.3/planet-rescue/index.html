@@ -983,7 +983,7 @@ function endHTML(){
   <div class="sumgrid"><div class="chip"><span class="label">Mission ⭐</span><b>${S.stars}</b></div><div class="chip"><span class="label">Grammar</span><b>${S.grammar}</b></div><div class="chip"><span class="label">รวม</span><b>${total}</b></div><div class="chip"><span class="label">Crisis</span><b>${S.crisis}/5</b></div></div></div>
   <div class="card records"><div class="label" style="margin-bottom:6px">Game Record</div>${recordsHTML()}</div>
   <p class="muted" id="cloud" style="text-align:center;margin:0">${S.saved==="ok"?"☁️ บันทึกผลทีมขึ้นระบบออนไลน์แล้ว":S.saved==="fail"?"บันทึกผลออนไลน์ไม่สำเร็จ (ผลยังอยู่ในเครื่องนี้)":"กำลังบันทึกผลออนไลน์…"}</p>
-  <div class="row" style="justify-content:center"><button class="btn-main" id="again">🔄 เล่นใหม่</button></div></div>`;
+  <div class="row" style="justify-content:center"><button class="btn-main" id="again">🔄 เล่นใหม่</button><a class="btn-main" href="../test/?f=post&again=1" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">📝 แบบทดสอบหลังเรียน</a></div></div>`;
 }
 function playHTML(){
   return `<div class="top"><div class="brand"><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>ทีม ${esc(S.team)} · รอบ ${S.round}/${S.maxRounds} · ${S.round===S.maxRounds?"Type 2 · Hero round":"Type 1"}</p></div>

@@ -23,6 +23,11 @@
       'body.eco-nohome .eco-home,:fullscreen .eco-home{display:none}@media print{.eco-home{display:none}}';
     document.head.appendChild(st);
     b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + base + '" title="กลับหน้าหลัก Eco Hero Planet Rescue"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
+    // มาจากหน้าผลแบบทดสอบ (?from=test): แสดงปุ่มกลับไปสอบหลังเรียน · เปิดหน้าปกติจะไม่มีปุ่มนี้
+    if (/[?&]from=test(&|$)/.test(location.search)) {
+      st.textContent += 'body{padding-bottom:70px!important}.eco-post{position:fixed;z-index:90;bottom:10px;right:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2f7d4f;color:#fff!important;font:600 15px Kanit,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(20,60,35,.35)}:fullscreen .eco-post{display:none}@media print{.eco-post{display:none}}';
+      b.insertAdjacentHTML('beforeend', '<a class="eco-post" href="' + base + 'test/?f=post&again=1">📝 แบบทดสอบหลังเรียน</a>');
+    }
     return;
   }
 

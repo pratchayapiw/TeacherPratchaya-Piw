@@ -42,7 +42,19 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 .grid div{padding:10px 0;border-radius:10px;font-weight:700}
 .ok{background:#e3f4e8;color:#1f6b3c}.no{background:#fbe8e6;color:var(--warn)}
 .err{color:var(--warn);font-size:.92rem;margin-top:8px;min-height:1.2em}
-.hide{display:none}
+a.btn{text-decoration:none;text-align:center}.btn.alt{background:#2a6f97}.btn.lite{background:#fff;color:#1f5c37;border:2px solid var(--line)}
+.back{border:0;background:none;color:#1f5c37;font:600 .95rem 'Sarabun',sans-serif;padding:10px 4px;cursor:pointer}
+.msg{border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--g2)}.msg b{display:block;font:600 1.15rem 'Kanit',sans-serif;margin-bottom:2px}
+.msg.win{background:#e3f4e8;border:2px solid #7cc394}.msg.try{background:#fff5e2;border:2px solid #efcf8d}
+.ana{text-align:left}.ana .grid{text-align:center}.res h2{font:500 1.08rem 'Kanit',sans-serif;color:#1f5c37;margin:20px 0 6px}
+.sk{padding:7px 0;border-bottom:1px solid #edf4ef}.skb{display:flex;align-items:center;gap:10px;margin-top:4px}.skb span{font-weight:700;min-width:34px;text-align:right}
+.skb .prog{flex:1;height:10px;background:#e8efe9;border-radius:6px;overflow:hidden}.skb .prog i{display:block;height:100%;background:var(--g)}.skb .prog.mid i{background:#d99a1c}.skb .prog.lo i{background:var(--warn)}
+#sum{margin-top:10px;line-height:1.7}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;padding:10px 12px;background:var(--g2);border-radius:12px}
+#revL{list-style:none;padding:0;margin:6px 0}#revL li{padding:10px 2px;border-bottom:1px solid #edf4ef;line-height:1.55}#revL s{color:var(--warn);font-weight:700}
+.tip{font-size:.92rem;color:#5b4a12;background:#fff9e8;border-radius:10px;padding:7px 10px;margin-top:6px}
+.party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}.party i{position:absolute;top:-40px;font-style:normal;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+.hide{display:none!important}
 </style>
 </head>
 <body data-shell="mini" data-home-pos="bl">
@@ -53,6 +65,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 
   <!-- step 1 -->
   <div id="s1" class="card">
+    <div id="hello" class="msg win hide"></div>
     <label>เลือกแบบทดสอบ</label>
     <div class="forms">
       <button type="button" data-f="pre">ก่อนเรียน</button>
@@ -77,6 +90,7 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
 
   <!-- step 2 -->
   <div id="s2" class="hide">
+    <button type="button" class="back" data-home>← หน้าแรกแบบทดสอบ</button>
     <div class="sec">ตอนที่ 1 · ข้อ 1–14 เลือกคำที่ถูกต้อง</div>
     <div id="part1"></div>
     <div class="sec">ตอนที่ 2 · ข้อ 15–20 ประโยคนี้ทำหน้าที่อะไร</div>
@@ -89,9 +103,22 @@ input:focus,select:focus{outline:none;border-color:var(--g)}
   <div id="s3" class="hide card res">
     <div id="who" class="hint"></div>
     <div class="big" id="score"></div>
-    <div id="msg"></div>
-    <div class="grid" id="items"></div>
-    <p class="hint" id="note"></p>
+    <div id="msg" class="msg"></div>
+    <div class="ana">
+      <h2>วิเคราะห์ผลของเธอ</h2>
+      <div id="skills"></div>
+      <div id="sum"></div>
+      <h2>ผลรายข้อ</h2>
+      <div class="grid" id="items"></div>
+      <details id="rev"><summary id="revT"></summary><ol id="revL"></ol></details>
+    </div>
+    <div id="practice" class="hide">
+      <h2 id="pT"></h2>
+      <a class="btn" href="../lifeline/?from=test">🐢 ฝึกเขียนประโยค · Eco-Crisis Lifeline</a>
+      <a class="btn alt" href="../planet-rescue/?from=test">🎲 เล่นเกม · Eco Hero Planet Rescue</a>
+      <p class="hint">ฝึกเสร็จแล้วกดปุ่ม “แบบทดสอบหลังเรียน” ในหน้านั้นเพื่อกลับมาสอบ</p>
+    </div>
+    <button type="button" class="btn lite" data-home>← กลับหน้าแรกแบบทดสอบ</button>
   </div>
 </div>
 
@@ -156,6 +183,7 @@ function pickForm(f){form=f;document.querySelectorAll('.forms button').forEach(b
 document.querySelectorAll('.forms button').forEach(b=>b.onclick=()=>pickForm(b.dataset.f));
 if(form) pickForm(form);
 let me=null;
+const keep={get(){try{return JSON.parse(sessionStorage.getItem('k1_again'))}catch(e){return null}},set(v){try{sessionStorage.setItem('k1_again',JSON.stringify(v))}catch(e){}},clear(){try{sessionStorage.removeItem('k1_again')}catch(e){}}};
 try{localStorage.removeItem('k1_me')}catch(e){}
 // ชื่อ–นามสกุล: รับเฉพาะภาษาอังกฤษ / เลขที่: รับเฉพาะตัวเลข
 ['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{
@@ -175,7 +203,7 @@ $('#start').onclick=async()=>{
   if(!/^[A-Za-z.'-]/.test(lname)) return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
   if(!grade||!sec) return say('เลือกชั้นและห้อง');
   if(!(no>=1&&no<=60)) return say('พิมพ์เลขที่ 1–60');
-  me={room:grade+'/'+sec,no,nick:fname+' '+lname,team:$('#team').value};
+  me={room:grade+'/'+sec,no,fname,lname,nick:fname+' '+lname,team:$('#team').value};
   if(form==='post'){
     say('กำลังตรวจสอบ…');$('#start').disabled=true;
     const {data,error}=await SB.rpc('eh_test_status',{p_room:me.room,p_no:me.no});
@@ -215,13 +243,71 @@ $('#send').onclick=async()=>{
   $('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
   const {data,error}=await SB.rpc('eh_test_submit',{p_form:form,p_room:me.room,p_no:+me.no,p_nick:me.nick,p_team:me.team?+me.team:null,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(error){$('#e2').textContent=BLOCK[error.message]||'ส่งไม่สำเร็จ ลองกดส่งอีกครั้ง หรือแจ้งครู';$('#send').disabled=false;$('#send').textContent='ส่งคำตอบ';return;}
-  $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');scrollTo(0,0);document.body.classList.remove('eco-nohome');
-  $('#who').textContent=`แบบทดสอบ${T[form].name} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
-  $('#score').textContent=data.score+' / '+NQ;
-  $('#items').innerHTML=ORD.map((i,k)=>{const ok=data.item_ok[i];return `<div class="${ok?'ok':'no'}">${k+1} ${ok?'✓':'✗'}</div>`;}).join('');
-  if(form==='pre'){$('#msg').textContent='ขอบคุณที่ตั้งใจทำ คะแนนนี้ใช้ดูพื้นฐาน ไม่นำไปตัดสินผล';$('#note').textContent='ข้อที่ได้ ✗ คือสิ่งที่เราจะค้นพบด้วยกันในคาบนี้';}
-  else{$('#msg').textContent=data.score>=PASS?'🌱 ผ่านเกณฑ์ (14 คะแนนขึ้นไป) เก่งมาก Eco Hero!':'ยังไม่ถึงเกณฑ์ 14 คะแนน ไม่เป็นไร ครูจะช่วยทบทวนข้อที่ได้ ✗';$('#note').textContent='ฝึกต่อได้ที่ Eco-Crisis Lifeline ฉบับเว็บ';}
+  showResult(data);
 };
+
+/* ---------- ผลและการวิเคราะห์ ---------- */
+// กลุ่มทักษะ อ้างเลขข้อต้นฉบับ (เริ่มจาก 0) ใช้ได้ทั้งสองฉบับเพราะเป็นข้อสอบคู่ขนาน
+const SK=[
+ ['First Conditional','เรื่องที่เกิดขึ้นได้จริง',[0,4,8,10]],
+ ['Second Conditional','เรื่องสมมติ และ If I were you',[1,3,5,7,9,11,13]],
+ ['If / Unless','เลือกคำเชื่อมและใช้ unless',[2,6,12]],
+ ['หน้าที่ของประโยค','Predict · Imagine · Advise · Warn',[14,15,16,17,18,19]]];
+const TIP={
+ cf:'First Conditional: ส่วน if ใช้กริยาช่อง 1 ไม่ใส่ will',
+ rf:'First Conditional: ส่วนผลใช้ will + กริยาช่อง 1',
+ cs:'Second Conditional: ส่วน if ใช้กริยาช่อง 2 ไม่ใส่ would (verb to be ใช้ were)',
+ rs:"Second Conditional: ส่วนผลใช้ would / wouldn't + กริยาช่อง 1",
+ un:'unless = if … not อยู่แล้ว จึงไม่ใส่ not ซ้ำ และใช้กริยาช่อง 1',
+ cn:'ลองเปลี่ยน unless เป็น if … not แล้วอ่านอีกครั้งว่าความหมายสมเหตุสมผลไหม',
+ fn:'ดูรูปประโยค: If I were you = แนะนำ · Unless + ผลเสีย = เตือน · V.2 + would = จินตนาการ · V.1 + will = คาดการณ์'};
+const TK=['cf','cs','un','cs','rf','cs','cn','rs','cf','rs','rf','rs','un','rs','fn','fn','fn','fn','fn','fn'];
+
+function showResult(data){
+  const ok=data.item_ok, post=form==='post', pass=data.score>=PASS, again=post&&data.attempt>1;
+  $('#s2').classList.add('hide');$('#bar').classList.add('hide');$('#s3').classList.remove('hide');document.body.classList.remove('eco-nohome');scrollTo(0,0);
+  $('#who').textContent=`แบบทดสอบ${T[form].name}${again?' · ครั้งที่ '+data.attempt:''} · ${me.room} เลขที่ ${me.no} (${me.nick})`;
+  $('#score').textContent=data.score+' / '+NQ;
+  $('#items').innerHTML=ORD.map((i,k)=>`<div class="${ok[i]?'ok':'no'}">${k+1} ${ok[i]?'✓':'✗'}</div>`).join('');
+  const m=$('#msg');m.className='msg '+(!post?'':pass?'win':'try');
+  if(!post) m.innerHTML='<b>ขอบคุณที่ตั้งใจทำ</b>คะแนนนี้ใช้ดูพื้นฐาน ไม่นำไปตัดสินผล';
+  else if(pass&&again&&!data.passed_before) m.innerHTML='<b>🎉 ยินดีด้วย! สอบซ่อมผ่านแล้ว</b>ความพยายามของเธอเห็นผลแล้ว Well done, Eco Hero!';
+  else if(pass) m.innerHTML='<b>🎉 ยินดีด้วย! สอบผ่านแล้ว</b>ได้ตั้งแต่ 14 คะแนนขึ้นไป Well done, Eco Hero!';
+  else if(data.passed_before) m.innerHTML='<b>รอบนี้ยังไม่ถึง 14 คะแนน</b>แต่เธอเคยสอบผ่านแล้ว ผลที่ผ่านยังอยู่';
+  else m.innerHTML=`<b>ยังไม่ผ่าน ขาดอีก ${PASS-data.score} คะแนน</b>ฝึกเรื่องที่ยังพลาด แล้วกลับมาสอบซ่อมได้`;
+  if(post&&pass) party();
+  // รายทักษะ
+  const sk=SK.map(([n,d,ix])=>{const r=ix.filter(i=>ok[i]).length;return {n,d,r,t:ix.length,p:Math.round(r*100/ix.length)};});
+  $('#skills').innerHTML=sk.map(x=>`<div class="sk"><div><b>${x.n}</b> <span class="hint">${x.d}</span></div><div class="skb"><div class="prog ${x.p<50?'lo':x.p<70?'mid':''}"><i style="width:${x.p}%"></i></div><span>${x.r}/${x.t}</span></div></div>`).join('');
+  const weak=sk.filter(x=>x.p<70).sort((a,b)=>a.p-b.p), good=sk.filter(x=>x.p>=70);
+  $('#sum').innerHTML=(good.length?`<div>💪 ทำได้ดี: ${good.map(x=>x.n).join(' · ')}</div>`:'')+(weak.length?`<div>🎯 ${post?'ควรฝึกเพิ่ม':'จะได้เรียนรู้ในคาบ'}: ${weak.map(x=>x.n).join(' · ')}</div>`:'');
+  // ทบทวนข้อที่พลาด: ไม่บอกเฉลย · คำใบ้มีเฉพาะหลังเรียน (ก่อนเรียนให้ค้นพบกฎเองในคาบ)
+  const miss=ORD.map((i,k)=>[i,k]).filter(([i])=>!ok[i]);
+  $('#rev').classList.toggle('hide',!miss.length);
+  $('#revT').textContent=`ดูข้อที่พลาด ${miss.length} ข้อ`;
+  $('#revL').innerHTML=miss.map(([i,k])=>{const it=T[form].q[i];
+    const line=i<N1?`${esc(it[0])} <s>${esc(ans[i])}</s> ${esc(it[1])}`:`${esc(it[0])}<br>คำตอบของเธอ: <s>${esc(ans[i])}</s>`;
+    return `<li><b>ข้อ ${k+1}</b> ${line}${post?`<div class="tip">💡 ${TIP[TK[i]]}</div>`:''}</li>`;}).join('');
+  $('#practice').classList.toggle('hide',!post);
+  $('#pT').textContent=pass?'อยากเก่งขึ้นอีก ฝึกต่อได้':'ฝึกก่อนสอบซ่อม';
+  if(post) keep.set(me);
+}
+function party(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const w=document.createElement('div');w.className='party';w.setAttribute('aria-hidden','true');
+  w.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*.9).toFixed(2)}s;font-size:${16+Math.random()*14|0}px">${['🌱','🍃','🌍','⭐','🎉'][i%5]}</i>`).join('');
+  document.body.appendChild(w);setTimeout(()=>w.remove(),4500);
+}
+// จำผู้สอบไว้เฉพาะแท็บนี้ เพื่อกลับมาสอบซ่อมโดยไม่ต้องกรอกใหม่ · ล้างเมื่อกดกลับหน้าแรกแบบทดสอบ
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{
+  if(!$('#s2').classList.contains('hide')&&!confirm('กลับหน้าแรกแบบทดสอบ? คำตอบที่ทำไว้จะไม่ถูกบันทึก')) return;
+  keep.clear();location.href=location.pathname;
+});
+if(new URLSearchParams(location.search).get('again')){
+  const k=keep.get();
+  if(k){const sp=k.nick.split(' ');$('#lname').value=k.lname||sp.slice(1).join(' ');$('#fname').value=k.fname||sp[0];const [g,r]=k.room.split('/');$('#grade').value=g;$('#sec').value=r;$('#no').value=k.no;$('#team').value=k.team||'';
+    $('#hello').textContent='ฝึกมาแล้ว พร้อมสอบอีกครั้ง! ตรวจชื่อและเลขที่ แล้วกดเริ่มทำแบบทดสอบ';$('#hello').classList.remove('hide');}
+}
 </script>
 </body>
 </html>
