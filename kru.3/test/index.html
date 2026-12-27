@@ -66,6 +66,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:#1f5c37;pad
   <!-- step 1 -->
   <div id="s1" class="card">
     <div id="hello" class="msg win hide"></div>
+    <p id="meLine" class="msg hide"></p>
     <label>เลือกแบบทดสอบ</label>
     <div class="forms">
       <button type="button" data-f="pre">ก่อนเรียน</button>
@@ -184,6 +185,9 @@ function pickForm(f){form=f;document.querySelectorAll('.forms button').forEach(b
 document.querySelectorAll('.forms button').forEach(b=>b.onclick=()=>pickForm(b.dataset.f));
 if(form) pickForm(form);
 let me=null;
+// เข้าระบบครั้งเดียวที่หน้าหลักนักเรียน (eh_me) · ยังไม่เข้าระบบ = พาไปเข้าระบบแล้วกลับมาหน้านี้
+const ME=(()=>{try{return JSON.parse(localStorage.getItem('eh_me'))}catch(e){return null}})();
+if(!ME||!ME.room||!ME.no) location.replace('../student/?next='+encodeURIComponent('test/'+location.search));
 const keep={get(){try{return JSON.parse(sessionStorage.getItem('k1_again'))}catch(e){return null}},set(v){try{sessionStorage.setItem('k1_again',JSON.stringify(v))}catch(e){}},clear(){try{sessionStorage.removeItem('k1_again')}catch(e){}}};
 try{localStorage.removeItem('k1_me')}catch(e){}
 // ชื่อ–นามสกุล: รับเฉพาะภาษาอังกฤษ / เลขที่: รับเฉพาะตัวเลข
@@ -194,6 +198,12 @@ try{localStorage.removeItem('k1_me')}catch(e){}
 }));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 
+if(ME&&ME.room){
+  const [g,r]=ME.room.split('/');$('#fname').value=ME.fname;$('#lname').value=ME.lname;$('#grade').value=g;$('#sec').value=r;$('#no').value=ME.no;$('#team').value=ME.team||'';
+  document.querySelectorAll('#s1 .row').forEach(x=>x.classList.add('hide'));
+  const m=$('#meLine');m.textContent='👤 '+ME.fname+' '+ME.lname+' · '+ME.room+' เลขที่ '+ME.no+' ';
+  const a=document.createElement('a');a.style.color="#1f6f3a";a.href="../student/";a.textContent='ไม่ใช่ฉัน';m.appendChild(a);m.classList.remove('hide');
+}
 const BLOCK={pre_missing:'ยังไม่พบผลก่อนเรียนของเลขที่นี้ ต้องทำแบบทดสอบก่อนเรียนก่อน (หรือตรวจชั้น ห้อง เลขที่)',post_closed:'ครูยังไม่เปิดแบบทดสอบหลังเรียน รอครูแจ้งแล้วกดอีกครั้ง',post_limit:'ใช้สิทธิ์ครบแล้ว (สอบครั้งแรก 1 + สอบซ่อม 2) ติดต่อครู'};
 $('#start').onclick=async()=>{
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' ');

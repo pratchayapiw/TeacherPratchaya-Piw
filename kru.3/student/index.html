@@ -14,72 +14,124 @@ h1{font:600 clamp(1.35rem,3.4vw,1.8rem)/1.3 Kanit,sans-serif;margin:6px 4px 2px}
 h2{font:500 1.12rem Kanit,sans-serif;margin:22px 4px 8px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
 [hidden]{display:none!important}
-.lock{padding:16px}.lock p{margin:0;line-height:1.6}.lock p b{display:block;font:500 1.1rem Kanit,sans-serif;color:#1f6f3a}
-.lock summary{cursor:pointer;padding:12px 0 6px;color:#1f6f3a;font-weight:600}
-.lock form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.lock label{font-weight:600}
-.lock select,.lock input{display:block;font:inherit;min-height:46px;width:88px;padding:8px 10px;border:1.5px solid #cfe3d5;border-radius:12px;background:#fff;margin-top:3px}
-.lock .btn{font:600 1rem Kanit,sans-serif;min-height:46px;padding:0 20px;border:0;color:#fff;cursor:pointer}#e{min-height:1.6em;margin-top:6px!important;color:#b3372a}
+/* เข้าระบบ */
+#login{max-width:560px;margin:14px auto 0;padding:20px}
+#login h2{margin:0 0 4px;font-size:1.25rem}
+#login p{margin:0 0 6px;line-height:1.6;color:#3f5547}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:inherit;min-height:48px;padding:9px 12px;border:1.5px solid #cfe3d5;border-radius:12px;background:#fff}
+input:focus,select:focus{outline:none;border-color:#2a8047}
+.btn{display:block;width:100%;min-height:52px;margin-top:16px;border:0;color:#fff;font:600 1.08rem Kanit,sans-serif;cursor:pointer}
+#e{min-height:1.6em;margin:8px 0 0!important;color:#b3372a}
+/* เข้าระบบแล้ว */
+#who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin-top:10px}
+#who div{flex:1;min-width:200px;line-height:1.5}#who b{display:block;font:500 1.12rem Kanit,sans-serif;color:#1f6f3a}
+#out{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2a8047;background:#fff;color:#1f6f3a;font:500 1rem Kanit,sans-serif;cursor:pointer}
 a.card{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;color:#21352a;min-height:92px;transition:transform .15s}
-a.card:hover{transform:translateY(-2px)}a.card:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
+a.card:hover{transform:translateY(-2px)}a.card:focus-visible,#out:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 a.card img{width:52px;height:52px;flex:none}
 a.card b{display:block;font:500 1.1rem/1.35 Kanit,sans-serif;color:#1f6f3a}
 a.card span span{display:block;font-size:.95rem;line-height:1.5;color:#4c6153}
+a.card i{display:inline-block;font-style:normal;font-size:.88rem;font-weight:600;margin-top:4px;padding:2px 10px;border-radius:999px;background:#eef4ef;color:#4c6153}
+a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;color:#8a5a00}
+.lock{padding:16px;line-height:1.6}.lock b{display:block;font:500 1.1rem Kanit,sans-serif;color:#1f6f3a}
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
 </style>
 </head>
 <body data-shell="app" data-role="student" data-key="home" data-sub="หน้าหลักนักเรียน">
 <script src="../assets/eco-shell.js"></script>
 <main class="wrap">
-  <h1>First &amp; Second Conditional</h1>
-  <p class="lead">อ31208 ไวยากรณ์น่ารู้ 2 · ม.4 · ทำตามลำดับจากบนลงล่าง</p>
+  <!-- ยังไม่เข้าระบบ -->
+  <form class="card" id="login" hidden novalidate>
+    <h2>เข้าระบบนักเรียน</h2>
+    <p>กรอกครั้งเดียว ใช้ได้ทั้งแบบทดสอบ แบบฝึก เกม และแบบสอบถาม</p>
+    <div class="row">
+      <div><label for="fname">ชื่อ (First name)</label><input id="fname" maxlength="35" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
+      <div><label for="lname">นามสกุล (Last name)</label><input id="lname" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
+    </div>
+    <div class="row">
+      <div><label for="grade">ชั้น</label><select id="grade"><option value="">เลือกชั้น</option><option>ม.4</option><option>ม.5</option><option>ม.6</option></select></div>
+      <div><label for="sec">ห้อง</label><select id="sec"><option value="">เลือกห้อง</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="no">เลขที่</label><input id="no" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
+      <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+    </div>
+    <p id="e" role="alert"></p>
+    <button class="btn">เข้าระบบ</button>
+  </form>
 
-  <h2>1. ก่อนเรียน</h2>
-  <div class="g">
-    <a class="card" href="../test/?f=pre"><img src="../assets/icons/memo.png" alt=""><span><b>แบบทดสอบก่อนเรียน</b><span>20 ข้อ ประมาณ 15 นาที ไม่นำไปตัดสินผล</span></span></a>
-  </div>
+  <!-- เข้าระบบแล้ว -->
+  <div id="home" hidden>
+    <div class="card" id="who"><div><b id="nm"></b><span id="cls"></span></div><button type="button" id="out">ออกจากระบบ</button></div>
 
-  <h2>2. ทบทวน</h2>
-  <div class="g">
-    <a class="card" href="../handouts/Eco-Heroes-student-handout.pdf" target="_blank" rel="noopener"><img src="../assets/icons/books.png" alt=""><span><b>ใบความรู้ (PDF)</b><span>ใช้ทบทวนหลังเรียน</span></span></a>
-  </div>
+    <h2>1. ก่อนเรียน</h2>
+    <div class="g">
+      <a class="card" href="../test/?f=pre"><img src="../assets/icons/memo.png" alt=""><span><b>แบบทดสอบก่อนเรียน</b><span>20 ข้อ ประมาณ 15 นาที ไม่นำไปตัดสินผล</span><i id="sPre">กำลังตรวจสอบ…</i></span></a>
+    </div>
 
-  <h2>3. หลังเรียน</h2>
-  <div class="g">
-    <a class="card" href="../test/?f=post"><img src="../assets/icons/target.png" alt=""><span><b>แบบทดสอบหลังเรียน</b><span>ทำได้เมื่อทำก่อนเรียนแล้ว และครูเปิดสอบ</span></span></a>
-  </div>
+    <h2>2. ทบทวน</h2>
+    <div class="g">
+      <a class="card" href="../handouts/Eco-Heroes-student-handout.pdf" target="_blank" rel="noopener"><img src="../assets/icons/books.png" alt=""><span><b>ใบความรู้ (PDF)</b><span>ใช้ทบทวนหลังเรียน</span></span></a>
+    </div>
 
-  <h2>4. ฝึกต่อและประเมิน</h2>
-  <div class="card lock" id="lock">
-    <p><b>🔒 แบบฝึก เกม และแบบสอบถาม</b>จะแสดงเมื่อทำแบบทดสอบหลังเรียนแล้ว 1 ครั้ง</p>
-    <details><summary>ทำหลังเรียนแล้ว แต่ใช้เครื่องอื่น</summary>
-      <form id="f">
-        <label>ชั้น <select id="g"><option>ม.4</option><option>ม.5</option><option>ม.6</option></select></label>
-        <label>ห้อง <select id="r"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-        <label>เลขที่ <input id="n" inputmode="numeric" maxlength="2" autocomplete="off"></label>
-        <button class="btn">ตรวจสอบ</button>
-      </form>
-      <p id="e" role="status"></p>
-    </details>
-  </div>
-  <div class="g" id="open" hidden>
-    <a class="card" href="../lifeline/?from=test"><img src="../assets/icons/turtle.png" alt=""><span><b>Eco-Crisis Lifeline</b><span>เขียนประโยคแล้วตรวจว่าอยู่โซนไหน</span></span></a>
-    <a class="card" href="../planet-rescue/?from=test"><img src="../assets/icons/dice.png" alt=""><span><b>เกม Eco Hero Planet Rescue</b><span>ต่อประโยคช่วยโลก เล่นเป็นทีม</span></span></a>
-    <a class="card" href="../survey/"><img src="../assets/icons/survey.png" alt=""><span><b>แบบสอบถามความพึงพอใจ</b><span>20 ข้อ ไม่ต้องใส่ชื่อ</span></span></a>
+    <h2>3. หลังเรียน</h2>
+    <div class="g">
+      <a class="card" href="../test/?f=post"><img src="../assets/icons/target.png" alt=""><span><b>แบบทดสอบหลังเรียน</b><span>ทำได้เมื่อทำก่อนเรียนแล้ว และครูเปิดสอบ</span><i id="sPost">กำลังตรวจสอบ…</i></span></a>
+    </div>
+
+    <h2>4. ฝึกต่อและประเมิน</h2>
+    <div class="card lock" id="lock"><b>🔒 แบบฝึก เกม และแบบสอบถาม</b>จะแสดงเมื่อทำแบบทดสอบหลังเรียนแล้ว 1 ครั้ง</div>
+    <div class="g" id="open" hidden>
+      <a class="card" href="../lifeline/?from=test"><img src="../assets/icons/turtle.png" alt=""><span><b>Eco-Crisis Lifeline</b><span>เขียนประโยคแล้วตรวจว่าอยู่โซนไหน</span></span></a>
+      <a class="card" href="../planet-rescue/?from=test"><img src="../assets/icons/dice.png" alt=""><span><b>เกม Eco Hero Planet Rescue</b><span>ต่อประโยคช่วยโลก เล่นเป็นทีม</span></span></a>
+      <a class="card" href="../survey/"><img src="../assets/icons/survey.png" alt=""><span><b>แบบสอบถามความพึงพอใจ</b><span>20 ข้อ ไม่ต้องใส่ชื่อ</span></span></a>
+    </div>
   </div>
 </main>
 <script>
+/* เข้าระบบครั้งเดียว: เก็บชื่อ ชั้น ห้อง เลขที่ ไว้ในเครื่องนี้ (eh_me) · สถานะการสอบอ่านจากฐานข้อมูลทุกครั้งที่เปิดหน้า */
 const SB=window.supabase&&supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
-const $=s=>document.querySelector(s);
-const get=()=>{try{return JSON.parse(localStorage.getItem('eh_done'))}catch(e){return null}};
-const set=v=>{try{v?localStorage.setItem('eh_done',JSON.stringify(v)):localStorage.removeItem('eh_done')}catch(e){}dispatchEvent(new Event('eh-done'));show(!!v)};
-const show=on=>{$('#open').hidden=!on;$('#lock').hidden=on};
-const check=async(room,no)=>{if(!SB)return null;try{const {data,error}=await SB.rpc('eh_test_status',{p_room:room,p_no:no});return error?null:data.post_used>0}catch(e){return null}};
-async function sync(){const d=get();show(!!d);if(d&&await check(d.room,d.no)===false)set(null);} // ครูล้างผลแล้ว = กลับไปซ่อน
-sync();addEventListener('pageshow',e=>{if(e.persisted)sync()});
-$('#f').onsubmit=async e=>{e.preventDefault();const room=$('#g').value+'/'+$('#r').value,no=+$('#n').value;
-  if(!(no>=1&&no<=60))return $('#e').textContent='พิมพ์เลขที่ 1–60';
-  $('#e').textContent='กำลังตรวจสอบ…';const ok=await check(room,no);
-  if(ok)set({room,no});else $('#e').textContent=ok===null?'เชื่อมต่อไม่ได้ ลองอีกครั้ง':'ยังไม่พบผลหลังเรียนของเลขที่นี้';};
+const $=s=>document.querySelector(s), MAXP=3;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';return /^(test|lifeline|planet-rescue|survey)\/[^:\\]*$/.test(n)&&!n.includes('..')?n:'';})();
+const done=on=>{store.set('eh_done',on?{room:me.room,no:me.no}:null);dispatchEvent(new Event('eh-done'));$('#open').hidden=!on;$('#lock').hidden=on;};
+const chip=(id,t,c)=>{const e=$(id);e.textContent=t;e.className=c||'';};
+let me=store.get('eh_me');
+
+function show(){
+  $('#login').hidden=!!me;$('#home').hidden=!me;
+  if(!me){done(false);return;}
+  $('#nm').textContent=me.fname+' '+me.lname;$('#cls').textContent=me.room+' เลขที่ '+me.no+(me.team?' · ทีม '+me.team:'');
+  const d=store.get('eh_done');$('#open').hidden=!d;$('#lock').hidden=!!d;
+  status();
+}
+async function status(){
+  if(!SB||!me)return;
+  let s=null;try{const r=await SB.rpc('eh_test_status',{p_room:me.room,p_no:me.no});s=r.error?null:r.data}catch(e){}
+  if(!s){chip('#sPre','ตรวจสถานะไม่ได้');chip('#sPost','ตรวจสถานะไม่ได้');return;}
+  chip('#sPre',s.has_pre?'✓ ทำแล้ว':'ยังไม่ได้ทำ',s.has_pre?'ok':'wait');
+  const u=s.post_used||0;
+  chip('#sPost',u?'✓ ทำแล้ว '+u+' ครั้ง'+(u<MAXP?' · สอบซ่อมได้อีก '+(MAXP-u):' · ครบสิทธิ์แล้ว'):!s.has_pre?'ทำก่อนเรียนก่อน':s.post_open?'ครูเปิดสอบแล้ว':'รอครูเปิดสอบ',u?'ok':s.has_pre&&s.post_open?'wait':'');
+  done(u>0);
+}
+['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value.replace(/[’‘]/g,"'"),c=v.replace(/[^A-Za-z .'-]/g,'');if(c!==e.target.value)e.target.value=c;$('#e').textContent=c!==v?'พิมพ์ชื่อ–นามสกุลเป็นภาษาอังกฤษเท่านั้น':'';}));
+$('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
+$('#login').onsubmit=e=>{e.preventDefault();
+  const tidy=id=>$(id).value.trim().replace(/\s+/g,' '),say=t=>$('#e').textContent=t;
+  const fname=tidy('#fname'),lname=tidy('#lname'),grade=$('#grade').value,sec=$('#sec').value,no=+$('#no').value;
+  if(!/^[A-Za-z]/.test(fname))return say('พิมพ์ชื่อเป็นภาษาอังกฤษ');
+  if(!/^[A-Za-z.'-]/.test(lname))return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
+  if(!grade||!sec)return say('เลือกชั้นและห้อง');
+  if(!(no>=1&&no<=60))return say('พิมพ์เลขที่ 1–60');
+  me={fname,lname,room:grade+'/'+sec,no,team:$('#team').value};store.set('eh_me',me);store.set('eh_done',null);
+  if(next)return location.replace('../'+next);
+  show();scrollTo(0,0);
+};
+$('#out').onclick=()=>{if(!confirm('ออกจากระบบ? (ผลสอบที่ส่งแล้วยังอยู่)'))return;me=null;store.set('eh_me',null);try{sessionStorage.removeItem('k1_again')}catch(e){}$('#login').reset();show();scrollTo(0,0);};
+show();
+addEventListener('pageshow',e=>{if(e.persisted){me=store.get('eh_me');show();}});
 </script>
 </body>
 </html>
