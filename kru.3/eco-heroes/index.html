@@ -1199,19 +1199,19 @@ function analyze(raw){
   [...iw,...mw].forEach(w=>{if(BADV2[w])add(3,`${w} → ควรเป็น ${BADV2[w]}`)});
   // subject / verb in if-clause
   let si=1;if(DET.includes(iw[0]))si=2;
-  const subj=iw.slice(0,si).join(' ');let verb=iw[si]||'';
+  const subj=iw.slice(0,si).join(' ');const sj=subj==='i'?'I':subj; /* แสดงสรรพนาม I เป็นตัวพิมพ์ใหญ่เสมอ */let verb=iw[si]||'';
   const PLURAL=new Set('i you we they people children students kids friends families animals turtles fish humans'.split(' '));
   const plural=PLURAL.has(subj)||(si===2&&(/[^s]s$/.test(iw[1]||'')||['these','those','many','all','some'].includes(iw[0])))||PLURAL.has(iw[1]||'')&&si===2;
   const third=!plural&&(THIRD.has(subj)||(si===2&&!/s$/.test(iw[1]||'')&&!['these','those','many','all','some'].includes(iw[0])&&!['fish','sheep','people','children'].includes(iw[1])));
   if(!(ifWill||ifWould)&&verb&&!BADV2[verb]){
     if(type===1){
       if(verb==="didn't"||(isPast(verb)&&!['read','put','cut','let','set','hit','hurt','cost','shut'].includes(verb)))add(5,`Type 1 (will) แต่หลัง If ใช้ ${verb} (อดีต) — มิติเวลาไม่ตรงกัน`);
-      else if(third&&verb==="don't")add(1,`ประธาน ${subj} เป็นเอกพจน์ → doesn't`);
-      else if(third&&!/s$/.test(verb)&&!["doesn't",'can','must','was','were','had','did'].includes(verb))add(1,`ประธาน ${subj} เป็นเอกพจน์ → ${verb} ต้องเติม s/es`);
-      else if(plural&&verb==="doesn't")add(1,`ประธาน ${subj} → ใช้ don't`);
+      else if(third&&verb==="don't")add(1,`ประธาน ${sj} เป็นเอกพจน์ → doesn't`);
+      else if(third&&!/s$/.test(verb)&&!["doesn't",'can','must','was','were','had','did'].includes(verb))add(1,`ประธาน ${sj} เป็นเอกพจน์ → ${verb} ต้องเติม s/es`);
+      else if(plural&&verb==="doesn't")add(1,`ประธาน ${sj} → ใช้ don't`);
       else if(subj==='i'&&verb==='is')add(1,'ประธาน I → ใช้ am');
-      else if(plural&&subj!=='i'&&verb==='is')add(1,`ประธาน ${subj} → ใช้ are`);
-      else if(plural&&(verb==='has'||verb==='does'||(/[^s]s$/.test(verb)&&!/(us|is)$/.test(verb)&&verb.length>2)))add(1,`ประธาน ${subj} ไม่ใช่เอกพจน์บุรุษที่ 3 → ${verb} ห้ามเติม s/es`);
+      else if(plural&&subj!=='i'&&verb==='is')add(1,`ประธาน ${sj} → ใช้ are`);
+      else if(plural&&(verb==='has'||verb==='does'||(/[^s]s$/.test(verb)&&!/(us|is)$/.test(verb)&&verb.length>2)))add(1,`ประธาน ${sj} ไม่ใช่เอกพจน์บุรุษที่ 3 → ${verb} ห้ามเติม s/es`);
     }
     if(type===2){
       if(PRES.has(verb)||verb==="don't"||verb==="doesn't"||(!isPast(verb)&&verb!=="didn't"&&!/^(could|might)$/.test(verb)))add(5,`Type 2 (would) แต่หลัง If ใช้ ${verb} — ต้องเป็นช่อง 2 หรือ WERE`);
