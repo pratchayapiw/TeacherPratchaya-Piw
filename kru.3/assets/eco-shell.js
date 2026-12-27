@@ -114,8 +114,12 @@
     if (shellMode === 'mini') b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + hm + '" title="กลับหน้าหลัก"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
     // มาจากหน้าผลแบบทดสอบ (?from=test): แสดงปุ่มกลับไปสอบหลังเรียน · เปิดหน้าปกติจะไม่มีปุ่มนี้
     if (fromTest) {
-      st.textContent += 'body{padding-bottom:70px!important}.eco-post{position:fixed;z-index:90;bottom:10px;right:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2f7d4f;color:#fff!important;font:600 15px Kanit,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(20,60,35,.35)}:fullscreen .eco-post{display:none}@media print{.eco-post{display:none}}';
-      b.insertAdjacentHTML('beforeend', '<a class="eco-post" href="' + base + 'test/?f=post&again=1">📝 แบบทดสอบหลังเรียน</a>');
+      /* ปุ่มกลับไปสอบ: วางเป็นแถบในหน้า (ใต้เมนู และท้ายหน้า) ไม่ลอยทับปุ่มของแอป */
+      st.textContent += '.eco-post{display:flex;align-items:center;justify-content:center;gap:8px;max-width:520px;min-height:48px;margin:10px auto;padding:6px 18px;box-sizing:border-box;border-radius:999px;background:#2f7d4f;color:#fff!important;font:600 16px Kanit,Sarabun,sans-serif;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(20,60,35,.25)}.eco-post-w{padding:0 12px}body.eco-nohome .eco-post-w,:fullscreen .eco-post-w{display:none}@media print{.eco-post-w{display:none}}';
+      var postBtn = '<div class="eco-post-w"><a class="eco-post" href="' + base + 'test/?f=post&again=1">📝 ฝึกเสร็จแล้ว ไปแบบทดสอบหลังเรียน</a></div>';
+      var topEl = document.querySelector('.ea-hero') || document.querySelector('.ea-top');
+      if (topEl) topEl.insertAdjacentHTML('afterend', postBtn); else b.insertAdjacentHTML('afterbegin', postBtn);
+      document.addEventListener('DOMContentLoaded', function () { var f = document.querySelector('.ea-foot'); if (f) f.insertAdjacentHTML('beforebegin', postBtn); else b.insertAdjacentHTML('beforeend', postBtn); });
     }
     return;
   }

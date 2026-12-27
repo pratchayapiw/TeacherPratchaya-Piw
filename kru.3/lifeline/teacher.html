@@ -316,7 +316,7 @@ function renderRep(){const S=stats(ROWS),n=S.n;const prof=store.get('prof',{teac
   const d=new Date().toLocaleDateString('th-TH',{dateStyle:'long'});
   $('#p-rep').innerHTML=tools+`<div class="rep" id="repDoc">
    <h1>รายงานผลการใช้นวัตกรรม ECO-CRISIS LIFELINE</h1>
-   <div class="sub">แผนการจัดการเรียนรู้ “Eco-Heroes: Save the World with Conditionals” · ชั้นมัธยมศึกษาปีที่ 4 · ${esc(scopeLabel())}<br>${esc(prof.teacher)} · ${esc(prof.school)} · ${esc(prof.area)} · ข้อมูล ณ ${d}</div>
+   <div class="sub">แผนการจัดการเรียนรู้ “First Conditional VS. Second Conditional (+ Unless / If I were you) — Eco Hero Planet Rescue” · ชั้นมัธยมศึกษาปีที่ 4 · ${esc(scopeLabel())}<br>${esc(prof.teacher)} · ${esc(prof.school)} · ${esc(prof.area)} · ข้อมูล ณ ${d}</div>
    <div class="kp"><div><b>${G.length}</b><span>ทีม (คละเก่ง–กลาง–อ่อน)</span></div><div><b>${n}</b><span>ประโยคที่ตรวจ</span></div><div><b>${pct(S.reached.length,G.length)}%</b><span>ทีมที่ไปถึง SAFE</span></div><div><b>${S.meanAtt?S.meanAtt.toFixed(1):'–'}</b><span>ครั้งเฉลี่ยจนถึง SAFE</span></div><div><b>${S.fixes}</b><span>แก้ผิด→ถูกเอง</span></div></div>
    <h3>1. ระดับของประโยคที่ตรวจ</h3>
    <div class="zbar" style="height:24px">${S.zc.map((c,z)=>c?`<i style="width:${c/n*100}%;background:${ZC[z]};font-size:12px">${ZN[z]} ${pct(c,n)}%</i>`:'').join('')}</div>
