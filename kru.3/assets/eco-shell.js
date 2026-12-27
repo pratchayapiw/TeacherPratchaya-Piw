@@ -19,6 +19,46 @@
   /* แบบฝึก เกม แบบสอบถาม อยู่ในเมนูนักเรียนเมื่อส่งหลังเรียนแล้ว 1 ครั้ง (test/ บันทึก eh_done) · เปิดจากลิงก์/QR ตรงยังได้ */
   var done = function () { try { return !!localStorage.getItem('eh_done'); } catch (e) { return false; } };
 
+  /* ---------- ประตูครู: หน้าหลักครู หน้าเอกสาร และหน้าผลทุกหน้า ใส่ PIN ครูครั้งเดียวต่อแท็บ ----------
+     ตรวจ PIN กับฐานข้อมูล (eh_check_pin) · เป็นการกันระดับหน้าเว็บ ไม่ใช่การล็อกไฟล์ */
+  (function () {
+    var mode = b.getAttribute('data-shell');
+    if (mode === 'mini') return;
+    var root = document.documentElement, ok = function () { try { return sessionStorage.getItem('eh_t') === '1'; } catch (e) { return false; } };
+    var isT = function () { return !mode || b.getAttribute('data-role') === 'teacher' || location.hash === '#teacher'; };
+    var st = document.createElement('style');
+    st.textContent = 'html.eco-locked body>*:not(.eco-gate){display:none!important}.eco-gate{display:none}html.eco-locked .eco-gate{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:#eef8ea;font-family:Sarabun,sans-serif}' +
+      '.eco-gate form{width:min(100%,380px);background:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 12px 30px rgba(40,110,70,.16);text-align:center}.eco-gate h1{font:600 22px Kanit,sans-serif;color:#1f6f3a;margin:8px 0 4px}.eco-gate p{margin:0 0 14px;color:#4c6153;font-size:15.5px;line-height:1.6}' +
+      '.eco-gate input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;min-height:50px;border:2px solid #cfe3d5;border-radius:14px;padding:8px}.eco-gate input:focus{outline:none;border-color:#2a8047}' +
+      '.eco-gate button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:999px;background:#2a8047;color:#fff;font:600 17px Kanit,sans-serif;cursor:pointer}.eco-gate button:disabled{background:#a9c5b3}' +
+      '.eco-gate .e{min-height:1.5em;margin:8px 0 0;color:#b3372a}.eco-gate a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:6px;color:#1f6f3a;font:500 16px Kanit,sans-serif}';
+    document.head.appendChild(st);
+    b.insertAdjacentHTML('afterbegin', '<div class="eco-gate"><form><img src="' + icon('key') + '" alt="" width="48" height="48"><h1>สำหรับครู</h1><p>ใส่ PIN ครูเพื่อเข้าหน้านี้</p>' +
+      '<input type="password" inputmode="numeric" autocomplete="off" aria-label="PIN ครู" placeholder="PIN ครู"><button>เข้าสู่หน้าครู</button><p class="e" role="alert"></p>' +
+      '<a href="' + base + 'student/">← ไปหน้าหลักนักเรียน</a></form></div>');
+    var g = b.querySelector('.eco-gate'), inp = g.querySelector('input'), btn = g.querySelector('button'), err = g.querySelector('.e');
+    var sync = function () { var lock = isT() && !ok(); root.classList.toggle('eco-locked', lock); if (lock) setTimeout(function () { inp.focus(); }, 50); };
+    g.querySelector('form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var pin = inp.value.trim(); if (!pin) return;
+      btn.disabled = true; err.textContent = '';
+      fetch('https://rwvgunkkcrddijkxguej.supabase.co/rest/v1/rpc/eh_check_pin', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q' }, body: JSON.stringify({ p_pin: pin }) })
+        .then(function (r) { return r.json(); })
+        .then(function (yes) {
+          btn.disabled = false;
+          if (yes !== true) { err.textContent = 'PIN ไม่ถูกต้อง'; inp.select(); return; }
+          try { sessionStorage.setItem('eh_t', '1'); sessionStorage.setItem('k1pin', pin); } catch (e) {}
+          inp.value = ''; sync();
+          var p = document.getElementById('pin'); /* หน้าผลแบบทดสอบ: เข้าต่อให้เลย ไม่ต้องใส่ PIN ซ้ำ */
+          if (p && typeof window.login === 'function') { p.value = pin; window.login(); }
+        })
+        .catch(function () { btn.disabled = false; err.textContent = 'เชื่อมต่อไม่ได้ ลองอีกครั้ง'; });
+    });
+    sync();
+    addEventListener('hashchange', sync);
+    addEventListener('pageshow', sync);
+  })();
+
   /* ---------- โหมดแอป: นักเรียน / ครู ---------- */
   var fromTest = /[?&]from=test(&|$)/.test(location.search);
   var shellMode = b.getAttribute('data-shell');
@@ -71,7 +111,7 @@
       'body.eco-nohome .eco-home,:fullscreen .eco-home{display:none}@media print{.eco-home{display:none}}';
     document.head.appendChild(st);
     var hm = shellMode === 'app' ? base + (location.hash !== '#teacher' && b.getAttribute('data-role') !== 'teacher' ? 'student/' : '') : base;
-    if (key !== 'home') b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + hm + '" title="กลับหน้าหลัก"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
+    if (shellMode === 'mini') b.insertAdjacentHTML('beforeend', '<a class="eco-home" href="' + hm + '" title="กลับหน้าหลัก"><img src="' + icon('house') + '" alt=""><span>หน้าหลัก</span></a>');
     // มาจากหน้าผลแบบทดสอบ (?from=test): แสดงปุ่มกลับไปสอบหลังเรียน · เปิดหน้าปกติจะไม่มีปุ่มนี้
     if (fromTest) {
       st.textContent += 'body{padding-bottom:70px!important}.eco-post{position:fixed;z-index:90;bottom:10px;right:10px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2f7d4f;color:#fff!important;font:600 15px Kanit,Sarabun,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(20,60,35,.35)}:fullscreen .eco-post{display:none}@media print{.eco-post{display:none}}';

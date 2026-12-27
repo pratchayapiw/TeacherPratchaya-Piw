@@ -112,7 +112,7 @@ td.l,th.l{text-align:left}
 const SB=supabase.createClient('https://rwvgunkkcrddijkxguej.supabase.co','sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ITEMS={"pre": ["rains", "had", "save", "were", "will save", "recycled", "If", "would grow", "take", "wouldn't buy", "will melt", "would plant", "reduce", "would be", "Imagine", "Advise", "Predict", "Warn", "Imagine", "Predict"], "post": ["sort", "were", "turn", "cycled", "will save", "had", "Unless", "would be", "turn", "wouldn't throw", "will get", "would grow", "use", "would be", "Imagine", "Advise", "Predict", "Warn", "Imagine", "Predict"]};
+let ITEMS={pre:[],post:[]}; // เฉลยโหลดจากฐานข้อมูลหลังใส่ PIN ไม่เก็บในไฟล์สาธารณะ
 const NQ=20,PASS=14;
 let PIN='',ROWS=[],timer=null;
 const base=location.href.replace(/teacher\.html.*$/,'');
@@ -130,6 +130,7 @@ async function login(){
   new QRCode($('#qrPre'),{text:base+'?f=pre',width:132,height:132});
   new QRCode($('#qrPost'),{text:base+'?f=post',width:132,height:132});
   ROWS=data||[];render();setAuto();gate();
+  SB.rpc('eh_test_keys',{p_pin:PIN}).then(k=>{if(k.data){ITEMS=k.data;render();}});
 }
 try{const p=sessionStorage.getItem('k1pin');if(p){$('#pin').value=p;login();}}catch(e){}
 async function load(){gate();const {data,error}=await SB.rpc('eh_test_results',{p_pin:PIN,p_room:null});if(!error){ROWS=data||[];render();}}
@@ -173,7 +174,7 @@ function render(){
   let h='<tr><th>ข้อ</th><th class="l">เฉลยก่อนเรียน</th><th>ก่อนเรียน</th><th class="l">เฉลยหลังเรียน</th><th>หลังเรียน</th></tr>';
   for(let i=0;i<NQ;i++){
     const c=(arr)=>{if(!arr.length)return'–';const p=pct(k(arr,r=>r.item_ok&&r.item_ok[i]),arr.length);return `<div class="ibar ${p<50?'lo':p<70?'mid':''}"><i style="width:${p}%"></i></div>${p}%`};
-    h+=`<tr><td>${i+1}</td><td class="l">${ITEMS.pre[i]}</td><td>${c(P)}</td><td class="l">${ITEMS.post[i]}</td><td>${c(Q)}</td></tr>`;
+    h+=`<tr><td>${i+1}</td><td class="l">${ITEMS.pre[i]??''}</td><td>${c(P)}</td><td class="l">${ITEMS.post[i]??''}</td><td>${c(Q)}</td></tr>`;
   }
   $('#items').innerHTML=h;
 

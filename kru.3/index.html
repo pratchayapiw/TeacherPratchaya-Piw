@@ -200,10 +200,6 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
     <section id="decide">
       <div class="sec-h"><img src="assets/icons/scale.png" alt=""><div><h2>เรื่องที่รอครูเลือก</h2><p>กรอบเขียว = ทางที่แนะนำ</p></div></div>
       <div class="grid2" id="decGrid"></div>
-      <details class="glass card arch">
-        <summary>🗑️ ไฟล์เก่า (ไม่ใช้ส่ง)</summary>
-        <ul id="archList"></ul>
-      </details>
     </section>
   </main>
 </div>
@@ -278,16 +274,7 @@ var DEC=[
  ['World Eco Report ไม่มีประโยคหน้าที่ Advise',['เพิ่ม 1 ประโยค If I were you, I would … ในบทอ่าน','ตาราง Function Sort จะครบ 4 หน้าที่ตามแผน'],['คงบทอ่านเดิม','ช่อง Advise ในตารางจะว่าง และต้องแก้แผนให้ตรง'],0,'ตอนนี้ If I were a world leader, I would … เป็นหน้าที่ Imagine ไม่ใช่ Advise']
 ];
 
-var ARCH=[
- ['วิเคราะห์ชุดแผนตามเกณฑ์ PA (ฉบับ ม.3 เดิม)','docs/pa-analysis.html','เป็นของ ม.3'],
- ['บทพูดคลิปสภาพปัญหา 17 พ.ย.','docs/problem-speech.html','ยังเป็น ม.3 และใช้ "กระผมนาย…ครับ"'],
- ['สคริปต์คลิปแรงบันดาลใจ 18 พ.ย.','docs/inspiration-script.html','ยังเป็น ม.3 · ใช้สไลด์ inspiration แทน'],
- ['ชุดเอกสาร IOC 11 ธ.ค.','docs/ioc-documents.html','มีผลประเมินจำลองของผู้เชี่ยวชาญและติดตามผล 4 สัปดาห์ · ใช้ M4-IOC.docx แทน'],
- ['ต้นฉบับแบบสอบถาม (เว็บ/Word)','docs/satisfaction-form-source.html','ซ้ำกับฉบับพิมพ์ PDF'],
- ['กติกาเกมฉบับ ม.3','docs/planet-rescue-rules.html','การ์ด Disaster · Game Record · 3 รอบ · ใช้ฉบับ ม.4 แทน'],
-];
 document.getElementById('decGrid').innerHTML=DEC.map(function(d,i){function o(x,k){return '<div class="opt'+(d[3]===k?' rec':'')+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';}return '<div class="glass dec"><h4><span class="n">'+(i+1)+'</span>'+esc(d[0])+'</h4><div class="opts">'+o(d[1],0)+o(d[2],1)+'</div>'+(d[4]?'<div class="why">'+esc(d[4])+'</div>':'')+'</div>';}).join('');
-document.getElementById('archList').innerHTML=ARCH.map(function(a){return '<li><a href="'+a[1]+'">'+esc(a[0])+'</a> — '+esc(a[2])+'</li>';}).join('');
 document.getElementById('bellN').textContent=DEC.length;
 
 /* ---------- นับถอยหลัง (เวลาไทย) ---------- */
