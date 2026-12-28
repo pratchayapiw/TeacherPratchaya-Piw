@@ -675,7 +675,7 @@ const HEROES=[
  {id:"ranger",n:"Forest Ranger",i:"🌳",z:"forest",p:"เอา Warning Token ออก 1 อันจากโซนไหนก็ได้",w:"forest ranger"},
  {id:"diver",n:"Ocean Diver",i:"🌊",z:"ocean",p:"ยกเลิกผลของการ์ด Disaster ในรอบนี้",w:"ocean diver"},
  {id:"guardian",n:"River Guardian",i:"💧",z:"river",p:"เก็บการ์ดที่ทิ้งไปแล้วกลับมา 1 ใบ",w:"river guardian"},
- {id:"polar",n:"Polar Explorer",i:"❄️",z:"polar",p:"รอบนี้ Crisis Meter ไม่เพิ่ม",w:"polar explorer"},
+ {id:"polar",n:"Polar Explorer",i:"❄️",z:"polar",p:"รอบนี้ Disaster Meter ไม่เพิ่ม",w:"polar explorer"},
  {id:"engineer",n:"Green Engineer",i:"⚡",z:"city",p:"รับ Resource 1 ใบ เลือกประเภทได้",w:"green engineer"},
  {id:"vet",n:"Wildlife Vet",i:"🐾",z:"wild",p:"ใช้ Lifeline ครั้งถัดไปฟรี",w:"wildlife vet"}
 ];
@@ -713,15 +713,15 @@ function newGame(cfg){
      tokens:{forest:0,ocean:0,river:0,polar:0,wild:0,city:0},res:{leaf:2,water:2,energy:2,recycle:2,soil:2},stars:0,grammar:0,
      deck:shuffle(DISASTERS.map((_,i)=>i)),usedMissions:[],heroes,vetFree:false,records:[],log:[],
      cur:freshRound(),timeLeft:cfg.secs,running:false,result:null};
-  log(`ทีม ${cfg.team} เริ่มเกม Crisis Meter ที่ช่อง ${cfg.start}`);
+  log(`ทีม ${cfg.team} เริ่มเกม Disaster Meter ที่ช่อง ${cfg.start}`);
 }
 function freshRound(){return {disaster:null,mission:null,type:1,sentence:"",checks:CHECKS.map(()=>false),lifelines:[],delta:{crisis:0,res:{}},shield:false,timedOut:false,pendingDiscard:0,extraDisasters:0,hit:null}}
 function roleOf(playerIdx){const n=S.players.length;const r=(playerIdx+S.round-1)%n;return n===4?[0,1,3,4][r]:r}
 function rolesNow(){const n=S.players.length;const out=[];for(let p=0;p<n;p++){out.push({p,role:roleOf(p)})}return out.sort((a,b)=>a.role-b.role)}
 function changeCrisis(d,why){
-  if(d>0&&S.cur.shield){log(`Polar Explorer กัน Crisis +${d} (${why})`);return}
+  if(d>0&&S.cur.shield){log(`Polar Explorer กัน Disaster +${d} (${why})`);return}
   const before=S.crisis;S.crisis=Math.max(1,Math.min(S.crisisMax,S.crisis+d));const real=S.crisis-before;
-  if(real!==0){log(`Crisis ${real>0?"+":""}${real} (${why}) → ${S.crisis}`);if(why.startsWith("Disaster"))S.cur.delta.crisis+=real}
+  if(real!==0){log(`Disaster ${real>0?"+":""}${real} (${why}) → ${S.crisis}`);if(why.startsWith("Disaster"))S.cur.delta.crisis+=real}
   if(S.crisis>=S.crisisMax){endGame(false)}
 }
 function addRes(k,d){S.res[k]=Math.max(0,S.res[k]+d)}
@@ -776,11 +776,11 @@ function resolve(ok){
     beep("ok");S.stars+=m.star;S.grammar+=1;out.push(`⭐ +${m.star}`,"Grammar +1");
     for(const k in m.gain){addRes(k,m.gain[k]);out.push(`${RES[k].n} +${m.gain[k]}`)}
     if(S.tokens[m.z]>0){S.tokens[m.z]--;out.push(`เอา Warning Token ออกจาก ${ZONES[m.z].name}`)}
-    if(m.crisis){changeCrisis(m.crisis,"Mission");out.push("Crisis −1")}
+    if(m.crisis){changeCrisis(m.crisis,"Mission");out.push("Disaster −1")}
     log(`Mission สำเร็จ: ${m.n}`);
   }else{
     beep("bad");const f=m.fail;
-    if(f.crisis){changeCrisis(f.crisis,"Mission ไม่สำเร็จ");out.push(`Crisis +${f.crisis}`)}
+    if(f.crisis){changeCrisis(f.crisis,"Mission ไม่สำเร็จ");out.push(`Disaster +${f.crisis}`)}
     if(S.phase==="play"&&f.res&&totalRes()>0){S.cur.pendingDiscard+=f.res;out.push(`ทีมทิ้ง Resource ${f.res} ใบ`)}
     if(f.cards)out.push(f.cards);
     if(S.phase==="play"&&f.disaster){const d=flipDisaster(true);out.push(`เปิด Disaster เพิ่ม: ${d.n}`)}
@@ -795,7 +795,7 @@ function nextRound(){
   if(S.round>=S.maxRounds){endGame(true);return}
   S.round++;S.step=1;S.cur=freshRound();S.result=null;S.timeLeft=S.roundSecs;S.running=false;log("เริ่มรอบใหม่ ทุกคนหมุนหน้าที่ไปทางซ้าย");render();
 }
-function endGame(win){stopTimer();S.phase="end";S.win=win&&S.crisis<S.crisisMax;log(S.win?"ทีมกู้โลกสำเร็จ":"Crisis Meter ถึงช่อง 5 ทีมแพ้");beep(S.win?"hero":"bad");save();render();cloudSave()}
+function endGame(win){stopTimer();S.phase="end";S.win=win&&S.crisis<S.crisisMax;log(S.win?"ทีมกู้โลกสำเร็จ":"Disaster Meter ถึงช่อง 5 ทีมแพ้");beep(S.win?"hero":"bad");save();render();cloudSave()}
 /* ---- online results (Supabase · verify Evaluation · table ehpr_games) ---- */
 const SB_URL="https://rwvgunkkcrddijkxguej.supabase.co",SB_KEY="sb_publishable_pKnRXFNGNDERrv_2Odcszg_bP6GB5-Q";
 const sbH={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
@@ -809,7 +809,7 @@ let board=null;
 function loadBoard(){fetch(SB_URL+"/rest/v1/ehpr_games?select=team,level,win,stars,grammar,crisis,created_at&order=created_at.desc&limit=8",{headers:sbH})
   .then(r=>r.ok?r.json():[]).then(rows=>{board=rows;const el=document.getElementById("lb");if(el)el.innerHTML=boardRows()}).catch(()=>{})}
 function boardRows(){if(!board||!board.length)return `<p class="muted" style="margin:0">ยังไม่มีทีมบันทึกผล เล่นจบเกมแรกแล้วผลจะขึ้นที่นี่</p>`;
-  return `<div class="tbl"><table><thead><tr><th>ทีม</th><th>Level</th><th>ผล</th><th>⭐</th><th>Grammar</th><th>Crisis</th><th>เวลา</th></tr></thead><tbody>${board.map(g=>`<tr><td><b>${esc(g.team)}</b></td><td>${g.level}</td><td class="${g.win?"ok-t":"bad-t"}">${g.win?"🌍 กู้โลกสำเร็จ":"🥵 Crisis เต็ม"}</td><td>${g.stars}</td><td>${g.grammar}</td><td>${g.crisis}/5</td><td class="muted" style="font-size:.82rem">${new Date(g.created_at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}</td></tr>`).join("")}</tbody></table></div>`}
+  return `<div class="tbl"><table><thead><tr><th>ทีม</th><th>Level</th><th>ผล</th><th>⭐</th><th>Grammar</th><th>Disaster</th><th>เวลา</th></tr></thead><tbody>${board.map(g=>`<tr><td><b>${esc(g.team)}</b></td><td>${g.level}</td><td class="${g.win?"ok-t":"bad-t"}">${g.win?"🌍 กู้โลกสำเร็จ":"🥵 Disaster Meter เต็ม"}</td><td>${g.stars}</td><td>${g.grammar}</td><td>${g.crisis}/5</td><td class="muted" style="font-size:.82rem">${new Date(g.created_at).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}</td></tr>`).join("")}</tbody></table></div>`}
 
 /* hero wish */
 function checkWish(text,hero){
@@ -829,20 +829,20 @@ function heroPower(h){
     if(!S.cur.disaster){toast("ยังไม่ได้เปิด Disaster ในรอบนี้ พลังนี้ไม่มีผล")}
     else{changeCrisisRaw(-S.cur.delta.crisis);for(const k in S.cur.delta.res)addRes(k,S.cur.delta.res[k]);if(S.tokens[S.cur.disaster.z]>0&&S.cur.disaster.fx.token)S.tokens[S.cur.disaster.z]--;S.cur.pendingDiscard=0;S.cur.delta={crisis:0,res:{}};toast("ยกเลิกผลของ Disaster รอบนี้แล้ว (การ์ดที่ทิ้งไปให้เก็บคืน)")}
   }
-  if(H.id==="polar"){changeCrisisRaw(-S.cur.delta.crisis);S.cur.delta.crisis=0;S.cur.shield=true;toast("รอบนี้ Crisis Meter ไม่เพิ่ม ❄️")}
+  if(H.id==="polar"){changeCrisisRaw(-S.cur.delta.crisis);S.cur.delta.crisis=0;S.cur.shield=true;toast("รอบนี้ Disaster Meter ไม่เพิ่ม ❄️")}
   if(H.id==="guardian")toast("เก็บการ์ดที่ทิ้งไปแล้วกลับมา 1 ใบ 💧");
   if(H.id==="vet"){S.vetFree=true;toast("Lifeline ครั้งถัดไปฟรี 🐾")}
   if(H.id==="ranger"){pick="ranger"}
   if(H.id==="engineer"){pick="engineer"}
   render();
 }
-function changeCrisisRaw(d){S.crisis=Math.max(1,Math.min(S.crisisMax,S.crisis+d));if(d)log(`Crisis ${d>0?"+":""}${d} (Hero) → ${S.crisis}`)}
+function changeCrisisRaw(d){S.crisis=Math.max(1,Math.min(S.crisisMax,S.crisis+d));if(d)log(`Disaster ${d>0?"+":""}${d} (Hero) → ${S.crisis}`)}
 
 /* timer */
 function startTimer(){S.timeLeft=S.roundSecs;S.running=true;runTimer()}
 function runTimer(){clearInterval(tick);if(!S.running)return;tick=setInterval(()=>{if(!S||S.phase!=="play"||!S.running){clearInterval(tick);return}
   S.timeLeft--;if(S.timeLeft<=10&&S.timeLeft>0)beep("tick");
-  if(S.timeLeft<=0){S.timeLeft=0;S.running=false;clearInterval(tick);if(!S.cur.timedOut&&S.step<5){S.cur.timedOut=true;toast("หมดเวลา! Crisis +1");changeCrisis(1,"หมดเวลา")}render();return}
+  if(S.timeLeft<=0){S.timeLeft=0;S.running=false;clearInterval(tick);if(!S.cur.timedOut&&S.step<5){S.cur.timedOut=true;toast("หมดเวลา! Disaster +1");changeCrisis(1,"หมดเวลา")}render();return}
   const el=document.getElementById("tm");if(el){el.textContent=fmt(S.timeLeft);el.parentElement.classList.toggle("low",S.timeLeft<=30)}
   if(S.timeLeft%5===0)save()},1000)}
 function stopTimer(){S.running=false;clearInterval(tick)}
@@ -875,14 +875,14 @@ function hintSentence(s,type){
 }
 
 /* ---------- render ---------- */
-function meterHTML(){let h='<div class="meter" aria-label="Crisis Meter">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""}"><i>${i}</i></span>`;return h+"</div>"}
+function meterHTML(){let h='<div class="meter" aria-label="Disaster Meter">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""}"><i>${i}</i></span>`;return h+"</div>"}
 function boardSVG(){
-  /* wheel.png: the teacher's painted wheel, re-drawn as a perfect circle with six equal 60° zones */
+  /* wheel.webp: the teacher's painted wheel, re-drawn as a perfect circle with six equal 60° zones */
   const cx=380,cy=380,R=376;
   const EDGE={forest:[-150,-90],ocean:[-90,-30],river:[-30,30],polar:[30,90],wild:[90,150],city:[150,210]};
   const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
-  let s=`<svg viewBox="-14 -14 788 788" role="img" aria-label="กระดานเกม 6 โซน · Crisis ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.png" x="0" y="0" width="760" height="760"/>`;
+  let s=`<svg viewBox="-14 -14 788 788" role="img" aria-label="กระดานเกม 6 โซน · Disaster ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.webp" x="0" y="0" width="760" height="760"/>`;
   ZORDER.forEach(z=>{
     const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);
     const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`;
@@ -893,21 +893,21 @@ function boardSVG(){
   });
   s+=`<circle cx="${cx}" cy="${cy}" r="${R+4}" fill="none" stroke="#fff" stroke-width="6"/>`;
   const CC=["#2e9b4f","#8bbd2f","#e9b520","#ea7a1d","#d6372f"][S.crisis-1];
-  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="${CC}" stroke-width="10"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="44">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">CRISIS ${S.crisis}/5</text></g>`;
+  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="${CC}" stroke-width="10"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="44">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">DISASTER ${S.crisis}/5</text></g>`;
   return s+"</svg>";
 }
 function creditsHTML(){return ""}
 const STEP_IC=["alert","flag","build","check","trophy"];
 function stepsHTML(){return `<div class="steps">${STEP_NAMES.map((n,i)=>`<div class="${S.step===i+1?"now":S.step>i+1?"done":""}">${ic(STEP_IC[i])}<span>${n}</span></div>`).join("")}</div>`}
 function disasterCard(d,small){const z=ZONES[d.z];return `<div class="disaster gx" style="--fc:${z.color}"><div class="gart" style="background-image:url('cards/z-${d.z}.jpg')"><span class="gtab">DISASTER</span><i class="gbd">${z.icon}</i><h3 class="gtt">${d.n}</h3><span class="gzn">${z.name} · ${z.th}</span></div>
- <div class="body"><div><b>ผลในเกม:</b> ${S.mode==="builder"?`วาง Warning Token 1 อันที่ <b>${z.name}</b> · ทีมต้องกู้โซนนี้`:d.fx.token?`วาง Warning Token 1 อันที่ <b>${z.name}</b>`:d.fx.res?`ทีมทิ้ง Resource ${d.fx.res} ใบจากกองกลาง`:esc(d.fx.cards)}${S.challenge?" · Crisis +1":""}${d.sev&&S.mode!=="builder"?` · <span class="severe">⚠ SEVERE DISASTER Crisis +${d.sev}</span>`:""}</div>
+ <div class="body"><div><b>ผลในเกม:</b> ${S.mode==="builder"?`วาง Warning Token 1 อันที่ <b>${z.name}</b> · ทีมต้องกู้โซนนี้`:d.fx.token?`วาง Warning Token 1 อันที่ <b>${z.name}</b>`:d.fx.res?`ทีมทิ้ง Resource ${d.fx.res} ใบจากกองกลาง`:esc(d.fx.cards)}${S.challenge?" · Disaster +1":""}${d.sev&&S.mode!=="builder"?` · <span class="severe">⚠ SEVERE DISASTER Disaster +${d.sev}</span>`:""}</div>
  ${small?"":`<div class="trouble"><b>😈 TROUBLE!</b> คนพูดคนถัดไป: ${esc(d.t)}<div class="muted" style="font-size:.85rem">พูดตลกแค่ไหนก็ได้ แต่ประโยคต้องถูกไวยากรณ์</div></div>`}</div></div>`}
 function discardPicker(){if(S.cur.pendingDiscard<=0)return"";return `<div class="card" style="border-color:var(--warn)"><b>ทีมเลือกทิ้ง Resource อีก ${S.cur.pendingDiscard} ใบ</b><div class="row" style="margin-top:8px">${Object.keys(RES).map(k=>`<button class="btn-sm" data-discard="${k}" ${S.res[k]?"":"disabled"}>${RES[k].i} ${RES[k].n} (${S.res[k]})</button>`).join("")}</div></div>`}
 function missionCard(m,i){const z=ZONES[m.z];const used=S.usedMissions.includes(i);const aff=canAfford(m);
- const fail=[m.fail.crisis?`Crisis +${m.fail.crisis}`:"",m.fail.res?`ทิ้ง Resource ${m.fail.res}`:"",m.fail.disaster?"เปิด Disaster เพิ่ม 1 ใบ":"",m.fail.cards||""].filter(Boolean).join(" · ");
+ const fail=[m.fail.crisis?`Disaster +${m.fail.crisis}`:"",m.fail.res?`ทิ้ง Resource ${m.fail.res}`:"",m.fail.disaster?"เปิด Disaster เพิ่ม 1 ใบ":"",m.fail.cards||""].filter(Boolean).join(" · ");
  return `<button class="mission gx ${used?"used":""}" style="--fc:${z.color}" data-mission="${i}" ${used||!aff?"disabled":""}><div class="gart" style="background-image:url('cards/z-${m.z}.jpg')"><span class="gtab">MISSION</span><i class="gbd">${z.icon}</i><h3 class="gtt">${m.n}</h3><span class="gzn">${"⭐".repeat(m.star)}</span></div>
  <div class="mb"><div class="muted">solution to ${esc(m.goal)}</div>${m.cost?`<div>ใช้: ${Object.keys(m.cost).map(k=>RES[k].i+" "+RES[k].n).join(", ")}</div>`:""}
- <div class="ok-t">สำเร็จ: ⭐${m.star} · ${Object.entries(m.gain).map(([k,v])=>`+${v} ${RES[k].n}`).join(" ")}${m.crisis?" · Crisis −1":""}</div><div class="bad-t">ไม่สำเร็จ: ${fail}</div>${!aff&&!used?'<div class="bad-t">Resource ไม่พอ</div>':""}</div></button>`}
+ <div class="ok-t">สำเร็จ: ⭐${m.star} · ${Object.entries(m.gain).map(([k,v])=>`+${v} ${RES[k].n}`).join(" ")}${m.crisis?" · Disaster −1":""}</div><div class="bad-t">ไม่สำเร็จ: ${fail}</div>${!aff&&!used?'<div class="bad-t">Resource ไม่พอ</div>':""}</div></button>`}
 function rolesHTML(){return `<div class="roles">${rolesNow().map(({p,role})=>{const R=ROLES[role];const nm=S.players.length===4&&role===0?"Condition + Eco Keeper":R.n;return `<div class="role gx" style="--fc:${R.c}"><div class="gart" style="background-image:url('cards/${ROLE_ART[R.k]}.jpg')"><span class="gtab">ROLE · ${R.k}</span><h3 class="gtt">${nm}</h3></div><div class="pn">${esc(S.players[p])}</div><div class="muted" style="font-size:.8rem">${S.players.length===4&&role===0?"การ์ด If… + Environment":R.d}</div></div>`}).join("")}</div>`}
 
 function panelHTML(){
@@ -957,7 +957,7 @@ function recordsHTML(){if(!S.records.length)return `<p class="muted" style="marg
 
 function setupHTML(){
   const ex=["ต้น","ฝน","บอส","มิว","นัท"];
-  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.png')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
+  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.webp')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
   <div class="tiles"><div>${ic("book")}<span>Level 1<br><small>Copy &amp; Change</small></span></div><div>${ic("build")}<span>Level 2<br><small>Build</small></span></div><div>${ic("trophy")}<span>Level 3<br><small>Challenge</small></span></div><div>${ic("globe")}<span>6 โซน<br><small>กู้โลก</small></span></div></div></div>
   <div class="card stack"><div><div class="label" style="margin-bottom:6px">เลือกระดับ</div><div class="levels">
   <label><span><input type="radio" name="lvl" value="1"> <b>Level 1 · Copy &amp; Change</b></span><span class="muted" style="font-size:.88rem">มีประโยคตัวอย่าง วางการ์ด If กับ Result ไว้ให้แล้ว ทีมเติมส่วนที่เหลือบนแผ่นต่อประโยค</span></label>
@@ -966,28 +966,28 @@ function setupHTML(){
   <div><label class="label" for="team">ชื่อทีม</label><input id="team" value="Green Rangers"></div>
   <div><div class="label" style="margin-bottom:6px">ผู้เล่น 4–5 คน <span class="muted" style="text-transform:none;letter-spacing:0">(ชื่อตัวอย่าง แก้ได้ · เว้นช่องที่ 5 ว่างถ้าเล่น 4 คน)</span></div><div class="players">${ex.map((n,i)=>`<input id="p${i}" value="${n}" aria-label="ผู้เล่น ${i+1}">`).join("")}</div></div>
   <div class="row" style="align-items:flex-end"><div style="flex:1 1 160px"><label class="label" for="secs">เวลาต่อรอบ</label><select id="secs"><option value="180">3 นาที</option><option value="240" selected>4 นาที</option><option value="300">5 นาที</option></select></div>
-  <div style="flex:1 1 160px"><label class="label" for="start">Crisis Meter เริ่มที่</label><select id="start"><option value="1" selected>ช่อง 1</option><option value="2">ช่อง 2</option></select></div></div>
-  <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="chal" style="width:20px;height:20px;accent-color:var(--accent)"> <span><b>โหมดท้าทาย:</b> เปิด Disaster ทุกครั้ง Crisis +1 <span class="muted">(แนะนำสำหรับ Level 3)</span></span></label>
+  <div style="flex:1 1 160px"><label class="label" for="start">Disaster Meter เริ่มที่</label><select id="start"><option value="1" selected>ช่อง 1</option><option value="2">ช่อง 2</option></select></div></div>
+  <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="chal" style="width:20px;height:20px;accent-color:var(--accent)"> <span><b>โหมดท้าทาย:</b> เปิด Disaster ทุกครั้ง Disaster +1 <span class="muted">(แนะนำสำหรับ Level 3)</span></span></label>
   <button class="btn-main" id="start-btn" style="font-size:1.15rem;padding:.8em">🌍 เริ่มภารกิจกู้โลก</button></div>
   <div class="card records"><div class="label" style="margin-bottom:6px">🏆 ทีมฮีโร่ล่าสุด (ออนไลน์)</div><div id="lb">${boardRows()}</div></div>
   <div class="card"><div class="label">วิธีใช้</div><ol style="margin:6px 0 0;padding-left:20px">
-  <li>Level 1–2: ทีมแตะการ์ดคำวางลงแผ่นต่อประโยคบนจอ เลือกด้านการ์ดเอง ช่องที่ว่างหรือผิดจะบอกว่าขาดโครงสร้างส่วนไหน</li><li>Level 3: วางกระดานกับการ์ดจริงไว้บนโต๊ะ หน้าจอนี้ทำหน้าที่สุ่ม Disaster จับเวลา นับ Crisis Meter, Resource และคะแนน</li>
+  <li>Level 1–2: ทีมแตะการ์ดคำวางลงแผ่นต่อประโยคบนจอ เลือกด้านการ์ดเอง ช่องที่ว่างหรือผิดจะบอกว่าขาดโครงสร้างส่วนไหน</li><li>Level 3: วางกระดานกับการ์ดจริงไว้บนโต๊ะ หน้าจอนี้ทำหน้าที่สุ่ม Disaster จับเวลา นับ Disaster Meter, Resource และคะแนน</li>
   <li>แต่ละรอบ: เปิด Disaster → เลือก Mission → ทีมต่อการ์ดแล้วพูด → Guardian ตรวจ → สรุปรอบ</li>
   <li>รอบ 1–2 เป็น Type 1 รอบ 3 เป็น Type 2 (Flip to Imagine) · หน้าที่หมุนไปทางซ้ายทุกรอบ</li>
   <li>ส่งประโยคไปตรวจละเอียดได้ที่ <a href="${LIFELINE_URL}" target="_blank" rel="noopener">Eco-Crisis Lifeline ↗</a></li></ol></div></div>`;
 }
 function endHTML(){
   const total=S.stars+S.grammar;
-  return `<div class="setup"><div class="card endbox"><div class="label">ทีม ${esc(S.team)}</div><div class="big" style="color:${S.win?"var(--ok)":"var(--danger)"}">${S.win?"🌍 กู้โลกสำเร็จ!":"🥵 Crisis Meter เต็ม"}</div>
-  <p class="muted" style="margin:0">${S.win?"ทุกคนช่วยกันจนครบ 3 ภารกิจ No Hero Left Behind!":"ลองเล่นใหม่ ใช้ Hero Wish กับภารกิจที่ลด Crisis ให้เร็วขึ้น"}</p>
-  <div class="sumgrid"><div class="chip"><span class="label">Mission ⭐</span><b>${S.stars}</b></div><div class="chip"><span class="label">Grammar</span><b>${S.grammar}</b></div><div class="chip"><span class="label">รวม</span><b>${total}</b></div><div class="chip"><span class="label">Crisis</span><b>${S.crisis}/5</b></div></div></div>
+  return `<div class="setup"><div class="card endbox"><div class="label">ทีม ${esc(S.team)}</div><div class="big" style="color:${S.win?"var(--ok)":"var(--danger)"}">${S.win?"🌍 กู้โลกสำเร็จ!":"🥵 Disaster Meter เต็ม"}</div>
+  <p class="muted" style="margin:0">${S.win?"ทุกคนช่วยกันจนครบ 3 ภารกิจ No Hero Left Behind!":"ลองเล่นใหม่ ใช้ Hero Wish กับภารกิจที่ลด Disaster Meter ให้เร็วขึ้น"}</p>
+  <div class="sumgrid"><div class="chip"><span class="label">Mission ⭐</span><b>${S.stars}</b></div><div class="chip"><span class="label">Grammar</span><b>${S.grammar}</b></div><div class="chip"><span class="label">รวม</span><b>${total}</b></div><div class="chip"><span class="label">Disaster</span><b>${S.crisis}/5</b></div></div></div>
   <div class="card records"><div class="label" style="margin-bottom:6px">Game Record</div>${recordsHTML()}</div>
   <p class="muted" id="cloud" style="text-align:center;margin:0">${S.saved==="ok"?"☁️ บันทึกผลทีมขึ้นระบบออนไลน์แล้ว":S.saved==="fail"?"บันทึกผลออนไลน์ไม่สำเร็จ (ผลยังอยู่ในเครื่องนี้)":"กำลังบันทึกผลออนไลน์…"}</p>
   <div class="row" style="justify-content:center"><button class="btn-main" id="again">🔄 เล่นใหม่</button><a class="btn-main" href="../test/?f=post&again=1" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">📝 แบบทดสอบหลังเรียน</a></div></div>`;
 }
 function playHTML(){
   return `<div class="top"><div class="brand"><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>ทีม ${esc(S.team)} · รอบ ${S.round}/${S.maxRounds} · ${S.round===S.maxRounds?"Type 2 · Hero round":"Type 1"}</p></div>
-  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Crisis Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div>
+  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Disaster Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div>
   <div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div><div class="chip"><span class="label">${ic("book")} Grammar</span><b>${S.grammar}</b></div>
   <div class="chip" style="gap:4px"><button class="btn-sm" id="pause" ${S.cur.disaster&&S.step<5&&S.timeLeft>0?"":"disabled"}>${S.running?"⏸ พัก":"▶ เดินต่อ"}</button><button class="btn-sm" id="sound">${soundOn?"🔊":"🔇"}</button></div></div></div>
   <div class="main"><div class="card board">${boardSVG()}${creditsHTML()}<div class="legend">${ZORDER.map(z=>`<div><i style="background:${ZONES[z].color}"></i>${ZONES[z].th} · ${S.tokens[z]} ⚠</div>`).join("")}</div></div>
@@ -1024,7 +1024,7 @@ function newBuilder(cfg){
   S={mode:"builder",phase:"play",level:cfg.level,team:cfg.team,players:cfg.players,round:1,maxRounds:3,crisis:cfg.start,crisisMax:5,challenge:cfg.challenge,roundSecs:cfg.secs,
      tokens:{forest:0,ocean:0,river:0,polar:0,wild:0,city:0},stars:0,grammar:0,records:[],log:[],deck:shuffle(DISASTERS.map((_,i)=>i)),usedMissions:[],
      timeLeft:cfg.secs,running:false,cur:{hit:null,delta:{crisis:0,res:{}}},step:1,b:null};
-  log(`ทีม ${cfg.team} เริ่ม Level ${cfg.level} · Crisis Meter ที่ช่อง ${cfg.start}`);
+  log(`ทีม ${cfg.team} เริ่ม Level ${cfg.level} · Disaster Meter ที่ช่อง ${cfg.start}`);
   startBRound();
 }
 function startBRound(){S.b={bstep:1,disaster:null,mission:null,req:S.round===S.maxRounds?2:1,mat:1,hand:[],faces:{},slots:[null,null,null,null,null,null],conj:"base",sel:null,res:null,attempts:0,penal:false,timedOut:false,done:false};S.cur={hit:null,delta:{crisis:0,res:{}}};S.timeLeft=S.roundSecs;S.running=false}
@@ -1163,7 +1163,7 @@ function builderHTML(){
     </div>`;
   }
   return `<div class="top"><div class="brand"><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>ทีม ${esc(S.team)} · Level ${S.level} ${S.level===1?"Copy &amp; Change":"Build"} · รอบ ${S.round}/${S.maxRounds}</p></div>
-  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Crisis Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div><div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div>
+  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Disaster Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div><div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div>
   <div class="chip" style="gap:4px"><button class="btn-sm" id="pause" ${d&&b.bstep<3&&S.timeLeft>0?"":"disabled"}>${S.running?"⏸ พัก":"▶ เดินต่อ"}</button><button class="btn-sm" id="sound">${soundOn?"🔊":"🔇"}</button></div></div></div>
   <div class="main bmain"><div class="stack bleft"><div class="card board">${boardSVG()}${creditsHTML()}</div>${d?disasterCard(d):""}<div class="card"><div class="label" style="margin-bottom:6px">หน้าที่รอบนี้</div>${rolesHTML()}</div></div>
   <div class="stack">${main}<div class="card records"><div class="label" style="margin-bottom:6px">Game Record</div>${recordsHTML()}</div><div class="row"><button class="btn-sm" id="reset">เริ่มเกมใหม่</button></div></div></div>`;
