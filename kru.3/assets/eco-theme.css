@@ -132,3 +132,6 @@ body.eco-doc .top,body.eco-doc .doc,.eco-old{width:calc(100% - 28px);max-width:1
 @media print{body.eco-doc .doc{width:auto;max-width:none}}
 body[data-page]>.wrap{width:calc(100% - 28px);max-width:1072px;box-sizing:border-box}
 body[data-page="todo"]>.wrap{padding-left:0;padding-right:0}
+/* ชุดสีกลางของทั้งระบบ (ตรงกับ eco-app.css): To-do และหน้าเอกสารผูกตัวแปรสีของหน้าเข้ากับชุดเดียวกัน */
+body[data-page]{--eco-g:#2a8047;--eco-gd:#1f6f3a;--eco-g2:#e3f4e8;--eco-ink:#21352a;--eco-mut:#4c6153;--eco-line:#cfe3d5;--eco-red:#b3372a;--eco-amb:#b7791f;--eco-blue:#2a6f97;
+  --green:var(--eco-g);--g2:var(--eco-g2);--ink:var(--eco-ink);--muted:var(--eco-mut);--line:var(--eco-line);--red:var(--eco-red);--amber:var(--eco-amb);--blue:var(--eco-blue)}
