@@ -158,7 +158,7 @@ table.t th{font-family:'Kanit';font-weight:500;color:#173e8a;background:#fff6e0}
 <div class="gh-bg" aria-hidden="true"></div>
 <script>(()=>{const b=document.querySelector('.gh-bg');const n=matchMedia('(prefers-reduced-motion: reduce)').matches?0:7;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='gh-leaf';const s=.7+Math.random()*.9;e.style.cssText=`left:${Math.random()*100}%;transform:scale(${s});animation-duration:${16+Math.random()*14}s;animation-delay:${-Math.random()*26}s;--dx:${(Math.random()-.3)*120}px;opacity:${.4+Math.random()*.4}`;b.appendChild(e)}})()</script>
 <div class="wrap">
-  <div class="top"><img class="glogo" src="img/gh/logo.webp" alt="Green Hero"><img class="gglobe" src="img/gh/globe2.webp" alt=""><div><div class="ttl">ECO-CRISIS <b>LIFELINE</b> · หน้าครู</div><small>Live Board · วิเคราะห์ · เส้นทางทีม · รายงาน PA · จัดการข้อมูล — Eco-Heroes ม.4</small></div></div>
+  <div class="top"><img class="glogo" src="img/gh/logo.webp?v=2" alt="Green Hero"><img class="gglobe" src="img/gh/globe2.webp?v=2" alt=""><div><div class="ttl">ECO-CRISIS <b>LIFELINE</b> · หน้าครู</div><small>Live Board · วิเคราะห์ · เส้นทางทีม · รายงาน PA · จัดการข้อมูล — Eco-Heroes ม.4</small></div></div>
   <div class="ctl">
     <label><span class="lb">ห้อง </span><select id="fRoom"><option value="">ทุกห้อง</option></select></label>
     <label><span class="lb">ช่วงเวลา </span><select id="fSpan"><option value="today">วันนี้</option><option value="7">7 วัน</option><option value="30">30 วัน</option><option value="all">ทั้งหมด</option></select></label>
@@ -169,11 +169,11 @@ table.t th{font-family:'Kanit';font-weight:500;color:#173e8a;background:#fff6e0}
     <a class="btn g" href="./" style="text-decoration:none">📱 หน้านักเรียน</a>
   </div>
   <div class="tabs" id="tabs">
-    <button data-t="live" class="on"><img class="gi" src="img/gh/ped-video.webp" alt="">Live Board</button>
-    <button data-t="ana"><img class="gi" src="img/gh/ped-quiz.webp" alt="">วิเคราะห์</button>
-    <button data-t="path"><img class="gi" src="img/gh/ped-projects.webp" alt="">เส้นทางทีม</button>
-    <button data-t="rep"><img class="gi" src="img/gh/ped-resources.webp" alt="">รายงาน PA</button>
-    <button data-t="mg"><img class="gi" src="img/gh/ped-events.webp" alt="">จัดการข้อมูล</button>
+    <button data-t="live" class="on"><img class="gi" src="img/gh/ped-video.webp?v=2" alt="">Live Board</button>
+    <button data-t="ana"><img class="gi" src="img/gh/ped-quiz.webp?v=2" alt="">วิเคราะห์</button>
+    <button data-t="path"><img class="gi" src="img/gh/ped-projects.webp?v=2" alt="">เส้นทางทีม</button>
+    <button data-t="rep"><img class="gi" src="img/gh/ped-resources.webp?v=2" alt="">รายงาน PA</button>
+    <button data-t="mg"><img class="gi" src="img/gh/ped-events.webp?v=2" alt="">จัดการข้อมูล</button>
   </div>
   <section class="pane on" id="p-live"></section>
   <section class="pane" id="p-ana"></section>
@@ -189,7 +189,7 @@ const SUPA='https://rwvgunkkcrddijkxguej.supabase.co',PK='sb_publishable_pKnRXFN
 const SBX=(()=>{try{return window.supabase.createClient(SUPA,PK)}catch(e){return null}})();
 const LT='eh_lifeline_logs',BUCKET='eh-lifeline-photos';
 const TEAMS=[['ocean','Ocean Savers'],['forest','Forest Guardians'],['wind','Air Defenders'],['recycle','Recycle Rangers'],['solar','Solar Squad'],['grow','Wildlife Watch'],['water','Water Warriors'],['earth','Earth Keepers']];
-const gimg=(k,c='gi s')=>`<img class="${c}" src="img/gh/${k}.webp" alt="">`;
+const gimg=(k,c='gi s')=>`<img class="${c}" src="img/gh/${k}.webp?v=2" alt="">`;
 const ICF={ocean:'ic-ocean',forest:'ic-forest',wind:'ic-city',recycle:'ic-recycle',solar:'ic-energy',grow:'ic-plant',water:'ic-water',earth:'ic-life',energy:'ic-energy'};
 const TE=Object.fromEntries(TEAMS.map(([e,n])=>[n,gimg(ICF[e])]));
 const ZN=['SAFE','WARNING','CRITICAL','CRISIS'],ZC=['#2e9a52','#e0a400','#d8432f','#222'];
