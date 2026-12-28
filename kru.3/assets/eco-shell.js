@@ -14,6 +14,11 @@
   var base = me.src.replace(/assets\/eco-shell\.js.*$/, '');
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
+  /* เลขเวอร์ชันของเว็บ: แก้ที่นี่ที่เดียวทุกครั้งที่อัปเดต แสดงท้ายทุกหน้า */
+  var VER = 'เวอร์ชัน 2.0 · อัปเดต 28 ธ.ค. 2569';
+  /* ไอคอนแท็บและไอคอนบนหน้าจอโทรศัพท์ ชุดเดียวทุกหน้า */
+  [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) { l.remove(); });
+  [['icon', 'app-32'], ['apple-touch-icon', 'app-180']].forEach(function (x) { var l = document.createElement('link'); l.rel = x[0]; l.href = icon(x[1]); document.head.appendChild(l); });
   /* ปุ่มหน้าหลักสองบทบาท ท้ายทุกหน้า */
   var homes = '<div class="eco-homes"><a href="' + base + 'student/"><img src="' + icon('gradcap') + '" alt="">หน้าหลักนักเรียน</a><a class="t" href="' + base + '"><img src="' + icon('key') + '" alt="">หน้าหลักครู</a></div>';
   /* แบบฝึก เกม แบบสอบถาม อยู่ในเมนูนักเรียนเมื่อส่งหลังเรียนแล้ว 1 ครั้ง (test/ บันทึก eh_done) · เปิดจากลิงก์/QR ตรงยังได้ */
@@ -95,7 +100,7 @@
     addEventListener('hashchange', function () { drawApp(); if (location.hash === '#teacher') scrollTo(0, 0); });
     addEventListener('load', function () { if (location.hash === '#teacher') setTimeout(function () { scrollTo(0, 0); }, 60); });
     document.addEventListener('DOMContentLoaded', function () {
-      b.insertAdjacentHTML('beforeend', '<footer class="ea-foot">' + homes + '<span>ครูปรัชญา ทรงบรรพต</span> · <span>โรงเรียนวรราชาทินัดดามาตุวิทยา</span></footer>');
+      b.insertAdjacentHTML('beforeend', '<footer class="ea-foot">' + homes + '<span>ครูปรัชญา ทรงบรรพต</span> · <span>โรงเรียนวรราชาทินัดดามาตุวิทยา</span><span class="eco-ver">' + VER + '</span></footer>');
     });
   }
 
@@ -164,6 +169,6 @@
   b.classList.add('eco-shell');
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('.eco-foot'), function (f) { f.remove(); });
-    b.insertAdjacentHTML('beforeend', '<footer class="eco-foot">' + homes + '<a href="' + base + 'todo.html">To-do</a> · <a href="' + base + '../">Dashboard ครูปรัชญา</a><br>นางสาวปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา · ไอคอน Fluent Emoji (Microsoft, MIT)</footer>');
+    b.insertAdjacentHTML('beforeend', '<footer class="eco-foot">' + homes + '<a href="' + base + 'todo.html">To-do</a> · <a href="' + base + '../">Dashboard ครูปรัชญา</a><br>นางสาวปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา<span class="eco-ver">' + VER + '</span></footer>');
   });
 })();
