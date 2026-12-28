@@ -75,6 +75,9 @@ section{scroll-margin-top:90px}
 .ck{list-style:none;margin:6px 0 0;padding:0}
 .ck li{display:flex;gap:8px;font-size:14.5px;line-height:1.55;margin:6px 0}
 .ck li b{font-family:'Kanit';font-weight:500}
+.ck.wait li:before{content:''!important;background:#fff!important;border:2px solid #e3b85c;box-sizing:border-box}
+.next small.late{color:#b3261e;font-family:Kanit}.next small{line-height:1}
+.who b{text-wrap:balance;display:block}
 .ck li:before{content:'✓';flex:none;width:20px;height:20px;border-radius:7px;background:#e2f3e6;color:#2a8047;display:grid;place-items:center;font-size:12px;margin-top:2px}
 
 /* instruments */
@@ -127,7 +130,7 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
 <div class="app">
   <main>
     <section id="home">
-      <p class="who"><b>First Conditional VS. Second Conditional (+ Unless / If I were you)</b><br>แผนการสอน สื่อ และเครื่องมือวัดผล แบบ 5E ร่วมกับ Guided Discovery · อ31208 ไวยากรณ์น่ารู้ 2 · ม.4 · นางสาวปรัชญา ทรงบรรพต</p>
+      <p class="who"><b>First Conditional VS. Second Conditional (+ Unless / If I were you)</b>แผนการสอน สื่อ และเครื่องมือวัดผล แบบ 5E ร่วมกับ Guided Discovery · อ31208 ไวยากรณ์น่ารู้ 2 · ม.4 · <span style="white-space:nowrap">นางสาวปรัชญา ทรงบรรพต</span></p>
       <div class="row3">
         <div class="glass quick">
           <h3><img src="assets/icons/rocket.png" alt="">เริ่มที่นี่</h3>
@@ -158,7 +161,7 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
     </section>
 
     <section id="media">
-      <div class="sec-h"><img src="assets/icons/dice.png" alt=""><div><h2>สื่อและเอกสาร</h2><p>เปิดดูและใช้ได้ทุกชิ้น</p></div></div>
+      <div class="sec-h"><img src="assets/icons/books.png" alt=""><div><h2>สื่อและเอกสาร</h2><p>เปิดดูและใช้ได้ทุกชิ้น</p></div></div>
       <div id="mediaGrid"></div>
     </section>
 
@@ -187,7 +190,7 @@ details.arch summary{cursor:pointer;font-family:'Kanit';color:#5b6e62;padding:8p
             <li><span>ไม่ถูกลงโทษทางวินัยหนักกว่าภาคทัณฑ์ ย้อนหลัง 4 ปี</span></li>
           </ul></div>
         <div class="glass card" style="--tint:#fff5d6"><div class="hd"><span class="ic"><img src="assets/icons/folder.png" alt=""></span><div><h4>เอกสารที่ต้องยื่น</h4><span class="chip c-now">ร่างแล้ว · รอเติมข้อมูล</span></div></div>
-          <ul class="ck">
+          <ul class="ck wait">
             <li><span><b>บันทึกข้อความ</b>ขอยื่นคำขอ ถึงผู้อำนวยการ</span></li>
             <li><span><b>แบบคำขอเลื่อนวิทยฐานะ</b> (คู่มือ ว 9/2564 หน้า 115–125)</span></li>
             <li><span><b>PA 1/ส</b> และผลการประเมิน 3 รอบ</span></li>
@@ -220,7 +223,7 @@ function card(x){return '<div class="glass card" style="--tint:'+x.tint+'"><div 
 /* ---------- สื่อและเอกสาร ---------- */
 var MEDIA=[
  ['แผนการจัดการเรียนรู้',[
-  {ic:'plan',tint:'#e6f5ea',t:'แผนชุดที่ 1 · ฉบับส่งประเมิน',d:'ครบ 11 หัวข้อ พร้อมเครื่องมือวัดผลในภาคผนวก',b:[['docs/M4-plan1-PA.pdf','PDF'],['docs/M4-plan1-PA.docx','Word',1]]},
+  {ic:'plan',tint:'#e6f5ea',t:'แผนชุดที่ 1 · ฉบับส่งประเมิน',d:'ครบ 11 หัวข้อ · ยังมีข้อมูลจำลอง รอผลจริงก่อนยื่น',b:[['docs/M4-plan1-PA.pdf','PDF'],['docs/M4-plan1-PA.docx','Word',1]]},
   {ic:'mic',tint:'#e8f0ff',t:'แผนชุดที่ 2 · บทพูดครู',d:'เตรียม · ทำ · พูด (ไทย–อังกฤษ) ทุกขั้น',b:[['docs/M4-plan2-teacher-script.pdf','PDF'],['docs/M4-plan2-teacher-script.docx','Word',1]]},
   {ic:'bookmark',tint:'#fff0d9',t:'เอกสารอ้างอิงและงานวิจัย',d:'APA 7 · แหล่งข้อมูลของ 6 มิชชัน',b:[['docs/references.html','เปิดดู']]}
  ]],
@@ -266,8 +269,8 @@ document.getElementById('dpa2').innerHTML=DPA2.map(card).join('');
 
 /* ---------- เรื่องที่รอครูเลือก ---------- */
 var DEC=[
- ['สคริปต์คลิปแรงบันดาลใจ (มี 3 ฉบับ)',['สไลด์ inspiration + โน้ตผู้บรรยาย','ฉบับ ม.4 ล่าสุด · แก้กลุ่ม 8/18/9 แล้ว'],['สคริปต์ 18 พ.ย. / บทพูดสภาพปัญหา 17 พ.ย.','ยังเป็น ม.3 · บทพูดฉบับหลังใช้ "กระผมนาย…ครับ"'],0,'ถ้าอยากได้สคริปต์ฉบับพิมพ์ ฉันทำฉบับ ม.4 จากโน้ตสไลด์ให้ได้'],
- ['ชุดเอกสาร IOC',['M4-IOC.docx + หนังสือเชิญจากชุดเก่า','แก้ติดตามผลเป็น 2 สัปดาห์ และตัดผลประเมินจำลองออก'],['ชุดเอกสาร IOC 11 ธ.ค. ทั้งชุด','ติดตามผล 4 สัปดาห์ · มีผลประเมินจำลองของผู้เชี่ยวชาญ (ห้ามส่ง)'],0,''],
+ ['สคริปต์คลิปแรงบันดาลใจ',['สไลด์ inspiration + โน้ตผู้บรรยาย','ฉบับ ม.4 ล่าสุด · แก้กลุ่ม 8/18/9 แล้ว'],['สคริปต์ 18 พ.ย. / บทพูดสภาพปัญหา 17 พ.ย.','ยังเป็น ม.3 · ลบออกจากเว็บแล้ว ต้องเขียนใหม่ถ้าจะใช้'],0,'ถ้าอยากได้สคริปต์ฉบับพิมพ์ ฉันทำฉบับ ม.4 จากโน้ตสไลด์ให้ได้'],
+ ['ชุดเอกสาร IOC',['M4-IOC.docx + ร่างหนังสือเชิญใหม่ฉบับ ม.4','ติดตามผล 2 สัปดาห์ · ไม่มีผลประเมินจำลอง · หนังสือเชิญยังไม่มี'],['ชุดเอกสาร IOC 11 ธ.ค. ทั้งชุด','ลบออกจากเว็บแล้ว · มีผลประเมินจำลอง (ห้ามส่ง)'],0,''],
  ['เกณฑ์ทีม Full Track',['ทีมที่มีกลุ่มอ่อน ≥ 2 คน หรือก่อนเรียนเฉลี่ย < 14/20','ตามที่เขียนในแผนตอนนี้ (ข้อสมมติ)'],['ใช้คะแนนก่อนเรียนอย่างเดียว','ต้องรอผลสอบก่อนเรียน'],0,'ยืนยันหลังสอบก่อนเรียน'],
  ['สาระท้องถิ่น',['ไม่ใส่ (บริบทปัญหาโลก)','แผนตอนนี้เป็นแบบนี้'],['เชื่อมเฉพาะงาน A2 My Green Choice ที่บ้านและชุมชน','เพิ่ม 1–2 บรรทัดในแผน'],-1,'ครูเลือกได้ทั้งสองทาง'],
  ['ใบงานที่แผนอ้างถึงแต่ยังไม่มีไฟล์พิมพ์ (4 ชิ้น)',['ให้ทำครบชุด ธีมเดียวกับ Mission Pack','ใบสืบค้นก่อนเรียน · Mission Record Book (เป้าหมายดาว + Record Sheet) · แบบบันทึก Green Choice A2 · ใบ 3-2-1'],['ครูทำเอง หรือใช้โพสต์อิทและสมุด','ยังต้องมีแบบ Record Sheet และแบบบันทึก A2 ในภาคผนวกของแผน เพราะ IOC ประเมินสองชิ้นนี้'],0,'ควรเสร็จก่อนส่ง IOC ให้ผู้เชี่ยวชาญ'],
@@ -295,9 +298,10 @@ function progress(todos){
   var undone=todos.filter(function(t){return !t.done;}).sort(function(a,b){return (a.due||'')<(b.due||'')?-1:1;});
   document.getElementById('ppct').textContent=pct+'%';
   document.getElementById('pnote').textContent='ชิ้นงานหลักเสร็จ '+CORE_DONE+' ชิ้น · To-do เสร็จ '+(todos.length-undone.length)+'/'+todos.length+' · งานถัดไป:';
-  document.getElementById('nextList').innerHTML=undone.slice(0,3).map(function(t){return '<li><span><small style="color:#2a8047;font-family:Kanit">'+th(t.due)+'</small> · '+esc(t.t)+'</span></li>';}).join('')||'<li>ทุกงานเสร็จแล้ว 🎉</li>';
+  document.getElementById('nextList').innerHTML=undone.slice(0,3).map(function(t){return '<li><span><small style="color:#2a8047;font-family:Kanit">'+th(t.due)+'</small>'+(t.due&&t.due<TODAY?' <small class="late">เลยกำหนด</small>':'')+' · '+esc(t.t)+'</span></li>';}).join('')||'<li>ทุกงานเสร็จแล้ว 🎉</li>';
   setTimeout(function(){document.getElementById('pfill').style.width=pct+'%';},150);
 }
+var TODAY=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 progress(SEED);
 try{
   var cfg=window.TP_SUPABASE_CONFIG;

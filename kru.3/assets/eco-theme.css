@@ -90,13 +90,13 @@ body.eco-doc th{background:#e4f4e8}
 @media (max-width:980px){.eco-top .pills a{padding:5px 8px 5px 6px;font-size:13px}}
 @media (max-width:860px){
   .eco-top .pills{display:none}
-  .eco-top{border-radius:0;padding:8px 14px}
+  .eco-top{border-radius:0 0 18px 18px;padding:8px 14px}
   .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 4px;position:sticky;top:58px;z-index:25;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chips a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:#1d6b3a;font-family:'Kanit',sans-serif;font-size:14px;background:rgba(255,255,255,.9);border:1px solid #cfe6d4;border-radius:999px;padding:5px 12px 5px 6px;box-shadow:0 3px 8px rgba(40,110,70,.1)}
   .chips a.on{background:linear-gradient(180deg,#3d9b57,#2a8047);color:#fff;border-color:#2a8047}
   .chips a img{width:24px;height:24px}
-  .eco-hero{margin:8px 12px 0;border-radius:22px}
+  .eco-hero{margin:8px auto 0;border-radius:22px}
 }
 @media (max-width:640px){
   .eco-top .dash{padding:6px 10px;font-size:13px}.eco-top .dash img{display:none}
