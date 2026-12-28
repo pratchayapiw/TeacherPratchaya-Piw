@@ -136,3 +136,5 @@ body[data-page]{--eco-g:#2a8047;--eco-gd:#1f6f3a;--eco-g2:#e3f4e8;--eco-ink:#213
   --green:var(--eco-g);--g2:var(--eco-g2);--ink:var(--eco-ink);--muted:var(--eco-mut);--line:var(--eco-line);--red:var(--eco-red);--amber:var(--eco-amb);--blue:var(--eco-blue)}
 /* แถบหัวหน้ารองบนมือถือ: ปุ่มอยู่เหนือชื่อหน้า ไม่ทับภาพตัวละคร */
 @media(max-width:700px){.eco-hero.slim>img{height:96px}.eco-hero .crumb{flex-direction:column;align-items:flex-start;gap:5px;right:42%}.eco-hero .crumb b{max-width:100%;font-size:16px;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* มือถือแนวตั้ง: พื้นหลังแนวตั้ง */
+@media(max-width:700px) and (orientation:portrait){body.eco-shell::before{background-image:url(eco-bg-phone.jpg)}}

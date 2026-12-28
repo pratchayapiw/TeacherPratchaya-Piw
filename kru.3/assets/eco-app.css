@@ -100,3 +100,5 @@ body[data-key="game"] h1,body[data-key="game"] h2,body[data-key="game"] h3{font-
 body[data-key="lifeline"] .rooms button.on{color:var(--eco-gd)!important;transform:none!important}
 body[data-key="lifeline"] .teams button.on{box-shadow:0 0 0 3px rgba(42,128,71,.2)!important}
 @media(max-width:700px){.ea-hero>img{height:96px}.ea-hero div{flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;right:42%}.ea-hero a{min-height:36px}.ea-hero b{font-size:16px}}
+/* มือถือแนวตั้ง: พื้นหลังแนวตั้ง */
+@media(max-width:700px) and (orientation:portrait){.ea-bgd{background-image:linear-gradient(180deg,rgba(246,251,255,.42),rgba(246,252,244,.55) 50%,rgba(240,249,236,.62)),url(eco-bg-phone.jpg)}body[data-key="lifeline"] .gh-bg{background-image:linear-gradient(180deg,rgba(246,251,255,.42),rgba(246,252,244,.55) 50%,rgba(240,249,236,.62)),url(eco-bg-phone.jpg)!important}}
