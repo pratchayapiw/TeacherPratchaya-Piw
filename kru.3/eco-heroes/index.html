@@ -349,21 +349,21 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 .lftitle2{flex:1;font-family:'Kanit';font-size:16px}
 .cin{flex:1;min-width:260px;width:100%;resize:none;overflow:hidden;line-height:1.35;padding:10px 14px;box-sizing:border-box;font-family:'Nunito'!important;font-weight:700;font-size:21px!important;border:3px solid #9fd2ff!important;border-radius:12px!important;color:#123}
 .lfin textarea{min-height:52px!important;font-size:22px!important}
-.pstage{position:relative;width:min(100%,calc((min(94vh,760px) - 225px)*1.471));min-width:300px;margin:10px auto 0;aspect-ratio:1774/1206;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);user-select:none}
+.pstage{position:relative;width:min(100%,calc((min(94vh,760px) - 225px)*1.5));min-width:300px;margin:10px auto 0;aspect-ratio:3/2;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);user-select:none}
 .pimg{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none}
 .pdim{position:absolute;inset:0;pointer-events:none}
 .pdim .dz{position:absolute;background:rgba(5,20,45,.62);border-radius:1.4cqw;transition:opacity .45s}
 .pdim .gl{position:absolute;border-radius:1.6cqw;box-shadow:0 0 0 .45cqw #fff,0 0 2.4cqw 1cqw var(--g);animation:glw 1.6s ease-in-out infinite;transition:.45s}
 @keyframes glw{50%{box-shadow:0 0 0 .45cqw #fff,0 0 3.6cqw 1.8cqw var(--g)}}
 .pdim .hl{position:absolute;border-radius:1cqw;background:var(--g);mix-blend-mode:screen;opacity:.35;animation:halo 2s ease-in-out infinite}
-.ptrack{position:absolute;z-index:30;left:8.6%;width:85.6%;top:19.8%;height:8.4%;cursor:pointer;touch-action:none}
+.ptrack{position:absolute;z-index:30;left:8.46%;width:83.2%;top:19.7%;height:8.4%;cursor:pointer;touch-action:none}
 .ptrack .turtle{position:absolute;top:50%;left:9.5%;width:8.6cqw;height:auto;transform:translate(-50%,-47%);transition:left .7s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.45));z-index:3;cursor:grab}
 .ptrack .turtle.drag{transition:none;cursor:grabbing}
 .ptrack .turtle.bob{animation:pbob 2.4s ease-in-out infinite}
 .ptrack .turtle.shake{animation:pshake .5s ease-in-out 3}
 @keyframes pbob{0%,100%{transform:translate(-50%,-47%)}50%{transform:translate(-50%,-57%) rotate(-3deg)}}
 @keyframes pshake{0%,100%{transform:translate(-50%,-47%)}25%{transform:translate(-56%,-47%) rotate(-7deg)}75%{transform:translate(-44%,-47%) rotate(7deg)}}
-.plock{position:absolute;left:36.6%;width:26.8%;top:29.6%;height:6.6%;border-radius:3cqw;background:#fbf3e3;display:none;align-items:center;justify-content:center;font-family:'Kanit';font-weight:600;font-size:1.9cqw;color:#222;box-shadow:inset 0 0 0 .25cqw #e8d9b5;animation:lockin .6s cubic-bezier(.3,1.6,.5,1)}
+.plock{position:absolute;left:39%;width:22%;top:31.4%;height:5.2%;border-radius:3cqw;background:#fbf3e3;display:none;align-items:center;justify-content:center;font-family:'Kanit';font-weight:600;font-size:1.6cqw;color:#222;box-shadow:inset 0 0 0 .25cqw #e8d9b5;animation:lockin .6s cubic-bezier(.3,1.6,.5,1)}
 .plock.show{display:flex}
 @keyframes lockin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .pin{position:absolute;width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw;border-radius:50%;cursor:pointer;z-index:4}
@@ -552,7 +552,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
             <div class="qrov" id="qrov"><div><div id="qrbox"></div><b>สแกนเพื่อเปิด ECO-CRISIS LIFELINE</b><a href="https://pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/lifeline/" target="_blank" rel="noopener">pratchayapiw.github.io/TeacherPratchaya-Piw/kru.3/lifeline/</a><small>แตะที่ใดก็ได้เพื่อปิด</small></div></div>
           </div>
           <div class="pstage" id="pstage">
-            <img src="img/lifeline-poster.jpg" class="pimg" alt="THE ECO-CRISIS LIFELINE poster" draggable="false">
+            <img src="img/lifeline-poster.jpg?v=3" class="pimg" alt="THE ECO-CRISIS LIFELINE poster" draggable="false">
             <div class="pdim" id="pdim"></div>
             <div class="ptrack" id="track"><img src="img/turtle.png" id="turtle" class="turtle" alt="turtle" draggable="false"></div>
             <div class="plock" id="lfLock"></div>
@@ -560,7 +560,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
           </div>
           <details class="tdet"><summary>👩‍🏫 รายละเอียดจุดผิดที่ระบบพบ (สำหรับครู — ไม่เฉลยให้นักเรียน)</summary><div id="cIss" class="issues"></div></details>
         </div>
-        <div class="posterov" id="posterOv"><img src="img/lifeline-poster.jpg" alt="Eco-Crisis Lifeline poster"></div>
+        <div class="posterov" id="posterOv"><img src="img/lifeline-poster.jpg?v=3" alt="Eco-Crisis Lifeline poster"></div>
       </section>
 
       <!-- Tree -->
@@ -1233,18 +1233,18 @@ function analyze(raw){
 }
 let lfHits=new Map(),lfManual=new Set(),lfZone=-1;
 function zoneOf(set){let z=0;set.forEach(n=>{z=Math.max(z,CP_ZONE[n])});return z}
-const PZ_CARD=[{l:.75,w:23.45},{l:24.7,w:23.4},{l:48.5,w:25.6},{l:74.4,w:25}];
-const PZ_HEAD=[{l:8.6,w:17.4},{l:26.0,w:24.1},{l:50.1,w:26.1},{l:76.2,w:18}];
-const PZ_SEP=[20.3,48.5,79.0],PZ_CTR=[10.15,34.4,63.75,89.5];
+const PZ_CARD=[{l:.5,w:25},{l:25.5,w:24.4},{l:50,w:24.4},{l:74.5,w:25}];
+const PZ_HEAD=[{l:8.5,w:17.6},{l:26.5,w:22.3},{l:49.1,w:23.4},{l:72.8,w:19}];
+const PZ_SEP=[21.4,48.7,77.2],PZ_CTR=[10.7,35.1,62.9,88.6];
 const PZ_GLOW=['rgba(110,230,120,.95)','rgba(255,205,60,.95)','rgba(255,95,70,.95)','rgba(255,255,255,.85)'];
-const PIN={1:[26.2,83.8],2:[26.2,86.3],3:[26.2,90.6],4:[50.5,83.2],5:[50.5,85.7],6:[50.5,90.6],7:[76.1,84.7],8:[76.1,91.2]};
+const PIN={1:[28.3,76.6],2:[28.3,80.9],3:[28.3,85.3],4:[52.7,78.6],5:[52.7,80.9],6:[52.7,85.3],7:[77.2,83.0],8:[77.2,87.3]};
 function lfRenderZones(){
   const all=new Set([...lfHits.keys(),...lfManual]);
   const dim=$('#pdim');
   dim.innerHTML=lfZone<0?'':PZ_CARD.map((c,i)=>i===lfZone
-     ?`<div class="gl" style="left:${c.l}%;width:${c.w}%;top:42.3%;height:52.5%;--g:${PZ_GLOW[i]}"></div>`
-     :`<div class="dz" style="left:${c.l}%;width:${c.w}%;top:42.3%;height:52.5%"></div>`).join('')
-     +`<div class="hl" style="left:${PZ_HEAD[lfZone].l}%;width:${PZ_HEAD[lfZone].w}%;top:10.5%;height:9.5%;--g:${PZ_GLOW[lfZone]}"></div>`;
+     ?`<div class="gl" style="left:${c.l}%;width:${c.w}%;top:43.7%;height:47.5%;--g:${PZ_GLOW[i]}"></div>`
+     :`<div class="dz" style="left:${c.l}%;width:${c.w}%;top:43.7%;height:47.5%"></div>`).join('')
+     +`<div class="hl" style="left:${PZ_HEAD[lfZone].l}%;width:${PZ_HEAD[lfZone].w}%;top:11.4%;height:9.2%;--g:${PZ_GLOW[lfZone]}"></div>`;
   $('#ppins').innerHTML=Object.entries(PIN).map(([n,[x,y]])=>`<div class="pin ${all.has(+n)?'hit':''}" data-cp="${n}" title="พิกัด ${CP_NO[n]}" style="left:${x}%;top:${y}%"></div>`).join('');
   $$('#ppins .pin').forEach(el=>el.onclick=e=>{e.stopPropagation();const n=+el.dataset.cp;lfManual.has(n)?lfManual.delete(n):lfManual.add(n);
     const all2=new Set([...lfHits.keys(),...lfManual]);setZone(all2.size?zoneOf(all2):Math.max(lfZone,0),true)});
