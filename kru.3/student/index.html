@@ -19,6 +19,10 @@ h2{font:500 1.12rem Kanit,sans-serif;margin:22px 4px 8px}
 .auth h2{margin:0 0 4px;font-size:1.25rem}
 .auth p{margin:0 0 6px;line-height:1.6;color:#3f5547}
 .auth .hint{font-size:.93rem;margin-top:8px}
+.auth .hint a{color:#1f6f3a;font-weight:600}
+.pwf{position:relative;display:block}.pwf input{padding-right:84px}
+.eye{position:absolute;right:4px;top:4px;bottom:4px;min-width:72px;border:0;border-radius:9px;background:#eef6f0;color:#1f6f3a;font:600 .92rem Sarabun,sans-serif;cursor:pointer}
+.eye:focus-visible{outline:2px solid #2a8047}
 .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
 label{display:block;font-weight:600;margin:10px 0 4px}
 input,select{width:100%;font:inherit;min-height:48px;padding:9px 12px;border:1.5px solid #cfe3d5;border-radius:12px;background:#fff}
@@ -49,8 +53,8 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
     <h2>เข้าระบบนักเรียน</h2>
     <p>เข้าครั้งเดียว ใช้ได้ทั้งแบบทดสอบ แบบฝึก เกม และแบบสอบถาม</p>
     <label for="sid">รหัสประจำตัวนักเรียน (5 หลัก)</label><input id="sid" inputmode="numeric" maxlength="5" autocomplete="username" placeholder="เช่น 12345">
-    <label for="pw">รหัสผ่าน</label><input id="pw" type="password" maxlength="60" autocomplete="current-password">
-    <p class="hint">เข้าครั้งแรก ใช้รหัสผ่านที่ครูแจ้ง แล้วตั้งรหัสผ่านของตัวเอง</p>
+    <label for="pw">รหัสผ่าน</label><span class="pwf"><input id="pw" type="password" maxlength="60" autocomplete="current-password"><button type="button" class="eye" data-eye="pw" aria-label="แสดงรหัสผ่าน" aria-pressed="false">👁 ดู</button></span>
+    <p class="hint">เข้าครั้งแรก ใช้รหัสผ่านที่ครูแจ้ง แล้วตั้งรหัสผ่านของตัวเอง · <a href="#" id="toFg">ลืมรหัสผ่าน?</a></p>
     <p class="e" id="e" role="alert"></p>
     <button class="btn">เข้าระบบ</button>
   </form>
@@ -59,8 +63,9 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
   <form class="card auth" id="reg" hidden novalidate>
     <h2>ตั้งรหัสผ่านของตัวเอง</h2>
     <p>รหัสประจำตัว <b id="rsid"></b> เข้าใช้ครั้งแรก ตั้งรหัสผ่านใหม่และกรอกข้อมูลครั้งเดียว</p>
-    <label for="np">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><input id="np" type="password" maxlength="60" autocomplete="new-password">
-    <label for="np2">พิมพ์รหัสผ่านใหม่อีกครั้ง</label><input id="np2" type="password" maxlength="60" autocomplete="new-password">
+    <label for="np">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><span class="pwf"><input id="np" type="password" maxlength="60" autocomplete="new-password"><button type="button" class="eye" data-eye="np" aria-label="แสดงรหัสผ่าน" aria-pressed="false">👁 ดู</button></span>
+    <label for="np2">พิมพ์รหัสผ่านใหม่อีกครั้ง</label><span class="pwf"><input id="np2" type="password" maxlength="60" autocomplete="new-password"><button type="button" class="eye" data-eye="np2" aria-label="แสดงรหัสผ่าน" aria-pressed="false">👁 ดู</button></span>
+    <label for="em">อีเมล (ใช้ยืนยันตัวเมื่อลืมรหัสผ่าน)</label><input id="em" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com">
     <div class="row">
       <div><label for="fname">ชื่อ (First name)</label><input id="fname" maxlength="35" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
       <div><label for="lname">นามสกุล (Last name)</label><input id="lname" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" lang="en" placeholder="English only"></div>
@@ -73,10 +78,23 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
       <div><label for="no">เลขที่</label><input id="no" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="พิมพ์เลขที่"></div>
       <div><label for="team">ทีม</label><select id="team"><option value="">ยังไม่มีทีม</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
     </div>
-    <p class="hint">จำรหัสผ่านใหม่ไว้ ครั้งต่อไปใช้รหัสนี้ ถ้าลืมให้แจ้งครู</p>
+    <p class="hint">จำรหัสผ่านใหม่และอีเมลที่กรอกไว้ ครั้งต่อไปใช้รหัสผ่านนี้</p>
     <p class="e" id="e2" role="alert"></p>
     <button class="btn">บันทึกและเข้าระบบ</button>
     <button type="button" class="btn lite" id="back">← ย้อนกลับ</button>
+  </form>
+
+  <!-- ลืมรหัสผ่าน: ยืนยันด้วยอีเมลที่กรอกไว้ตอนตั้งรหัส -->
+  <form class="card auth" id="forgot" hidden novalidate>
+    <h2>ลืมรหัสผ่าน</h2>
+    <p>ใส่รหัสประจำตัวและอีเมลที่กรอกไว้ตอนตั้งรหัสผ่าน แล้วตั้งรหัสผ่านใหม่</p>
+    <label for="fsid">รหัสประจำตัวนักเรียน (5 หลัก)</label><input id="fsid" inputmode="numeric" maxlength="5" autocomplete="username">
+    <label for="fem">อีเมลที่กรอกไว้</label><input id="fem" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false">
+    <label for="fnp">รหัสผ่านใหม่ (อย่างน้อย 6 ตัว)</label><span class="pwf"><input id="fnp" type="password" maxlength="60" autocomplete="new-password"><button type="button" class="eye" data-eye="fnp" aria-label="แสดงรหัสผ่าน" aria-pressed="false">👁 ดู</button></span>
+    <p class="hint">จำอีเมลไม่ได้ หรือไม่เคยกรอกอีเมล ให้แจ้งครูรีเซ็ตรหัสผ่าน</p>
+    <p class="e" id="e3" role="alert"></p>
+    <button class="btn">ตั้งรหัสผ่านใหม่และเข้าระบบ</button>
+    <button type="button" class="btn lite" id="back2">← ย้อนกลับ</button>
   </form>
 
   <!-- เข้าระบบแล้ว -->
@@ -88,9 +106,9 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
       <a class="card" href="../test/?f=pre"><img src="../assets/icons/memo.png" alt=""><span><b>แบบทดสอบก่อนเรียน</b><span>20 ข้อ ประมาณ 15 นาที ไม่นำไปตัดสินผล</span><i id="sPre">กำลังตรวจสอบ…</i></span></a>
     </div>
 
-    <h2>2. ทบทวน</h2>
+    <h2>2. ใบงาน</h2>
     <div class="g">
-      <a class="card" href="../handouts/Eco-Heroes-student-handout.pdf" target="_blank" rel="noopener"><img src="../assets/icons/books.png" alt=""><span><b>ใบความรู้ (PDF)</b><span>ใช้ทบทวนหลังเรียน</span></span></a>
+      <a class="card" href="../handouts/Eco-Heroes-student-handout.pdf" target="_blank" rel="noopener"><img src="../assets/icons/books.png" alt=""><span><b>ใบงานประกอบการเรียนการสอน (PDF)</b><span>ใช้ประกอบการเรียนในคาบและทบทวน</span></span></a>
     </div>
 
     <h2>3. หลังเรียน</h2>
@@ -116,10 +134,10 @@ const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';re
 const done=on=>{store.set('eh_done',on?{room:me.room,no:me.no}:null);dispatchEvent(new Event('eh-done'));$('#open').hidden=!on;$('#lock').hidden=on;};
 const chip=(id,t,c)=>{const e=$(id);e.textContent=t;e.className=c||'';};
 let me=store.get('eh_me'); if(me&&!(me.sid&&me.token)) me=null;   // ข้อมูลเข้าระบบแบบเก่า (ไม่มีรหัส) ใช้ไม่ได้แล้ว
-let regSid='';
+let regSid='',fg=false;
 
 function show(){
-  $('#login').hidden=!!me||!!regSid;$('#reg').hidden=!!me||!regSid;$('#home').hidden=!me;
+  $('#login').hidden=!!me||!!regSid||fg;$('#reg').hidden=!!me||!regSid;$('#forgot').hidden=!!me||!fg;$('#home').hidden=!me;
   if(!me){done(false);return;}
   $('#nm').textContent=me.name;$('#cls').textContent='รหัส '+me.sid+' · '+me.room+' เลขที่ '+me.no+(me.team?' · ทีม '+me.team:'');
   const d=store.get('eh_done');$('#open').hidden=!d;$('#lock').hidden=!!d;
@@ -135,14 +153,15 @@ async function status(){
   done(u>0);
 }
 function enter(d){
-  me={sid:d.sid,token:d.token,name:d.name,room:d.room,no:d.no,team:d.team||''};store.set('eh_me',me);store.set('eh_done',null);regSid='';
-  $('#login').reset();$('#reg').reset();
+  me={sid:d.sid,token:d.token,name:d.name,room:d.room,no:d.no,team:d.team||''};store.set('eh_me',me);store.set('eh_done',null);regSid='';fg=false;
+  $('#login').reset();$('#reg').reset();$('#forgot').reset();hideAll();
   if(next)return location.replace('../'+next);
   show();scrollTo(0,0);
 }
 const busy=(f,on)=>{f.querySelector('.btn').disabled=on;};
 const call=async(fn,args)=>{if(!SB)return null;try{const r=await SB.rpc(fn,args);return r.error?null:r.data}catch(e){return null}};
-const WHY={bad:'รหัสประจำตัวหรือรหัสผ่านไม่ถูกต้อง',locked:'ใส่รหัสผิดหลายครั้ง รอ 5 นาทีแล้วลองใหม่',format:'ตรวจข้อมูลอีกครั้ง (รหัสประจำตัว 5 หลัก · ชื่อ–นามสกุลภาษาอังกฤษ)',
+const MAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const WHY={email:'พิมพ์อีเมลให้ถูกต้อง',nomatch:'รหัสประจำตัวหรืออีเมลไม่ตรงกับที่ลงทะเบียนไว้',noemail:'รหัสประจำตัวนี้ไม่ได้กรอกอีเมลไว้ ให้แจ้งครูรีเซ็ตรหัสผ่าน',bad:'รหัสประจำตัวหรือรหัสผ่านไม่ถูกต้อง',locked:'ใส่รหัสผิดหลายครั้ง รอ 5 นาทีแล้วลองใหม่',format:'ตรวจข้อมูลอีกครั้ง (รหัสประจำตัว 5 หลัก · ชื่อ–นามสกุลภาษาอังกฤษ)',
   weak:'รหัสผ่านใหม่ต้องยาวอย่างน้อย 6 ตัว และห้ามใช้รหัสเริ่มต้น',exists:'รหัสประจำตัวนี้ตั้งรหัสผ่านแล้ว ย้อนกลับแล้วเข้าด้วยรหัสผ่านของตัวเอง',taken:'ชั้น ห้อง เลขที่นี้มีคนลงทะเบียนแล้ว ตรวจอีกครั้ง หรือแจ้งครู'};
 
 $('#sid').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
@@ -159,17 +178,35 @@ $('#login').onsubmit=async e=>{e.preventDefault();
 ['#fname','#lname'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value.replace(/[’‘]/g,"'"),c=v.replace(/[^A-Za-z .'-]/g,'');if(c!==e.target.value)e.target.value=c;$('#e2').textContent=c!==v?'พิมพ์ชื่อ–นามสกุลเป็นภาษาอังกฤษเท่านั้น':'';}));
 $('#no').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
 $('#back').onclick=()=>{regSid='';show();};
+// ปุ่มดู/ซ่อนรหัสผ่านขณะพิมพ์
+const hideAll=()=>document.querySelectorAll('.eye').forEach(b=>{$('#'+b.dataset.eye).type='password';b.textContent='👁 ดู';b.setAttribute('aria-pressed','false');});
+document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'🙈 ซ่อน':'👁 ดู';b.setAttribute('aria-pressed',on);i.focus();});
+// ลืมรหัสผ่าน
+$('#toFg').onclick=e=>{e.preventDefault();fg=true;$('#fsid').value=$('#sid').value;show();scrollTo(0,0);};
+$('#back2').onclick=()=>{fg=false;show();};
+$('#fsid').addEventListener('input',e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;});
+$('#forgot').onsubmit=async e=>{e.preventDefault();
+  const sid=$('#fsid').value.trim(),em=$('#fem').value.trim(),np=$('#fnp').value,say=t=>$('#e3').textContent=t;
+  if(!/^\d{5}$/.test(sid))return say('พิมพ์รหัสประจำตัวนักเรียน 5 หลัก');
+  if(!MAIL.test(em))return say('พิมพ์อีเมลให้ถูกต้อง');
+  if(np.length<6||np==='wnm12345')return say(WHY.weak);
+  say('');busy(e.target,true);const d=await call('eh_student_forgot',{p_sid:sid,p_email:em,p_new:np});busy(e.target,false);
+  if(!d)return say('เชื่อมต่อไม่ได้ ลองอีกครั้ง');
+  if(!d.ok)return say(WHY[d.reason]||WHY.nomatch);
+  enter(d);
+};
 $('#reg').onsubmit=async e=>{e.preventDefault();
   const tidy=id=>$(id).value.trim().replace(/\s+/g,' '),say=t=>$('#e2').textContent=t;
   const np=$('#np').value,fname=tidy('#fname'),lname=tidy('#lname'),grade=$('#grade').value,sec=$('#sec').value,no=+$('#no').value;
   if(np.length<6||np==='wnm12345')return say(WHY.weak);
   if(np!==$('#np2').value)return say('รหัสผ่านใหม่สองช่องไม่ตรงกัน');
+  const em=$('#em').value.trim();if(!MAIL.test(em))return say('พิมพ์อีเมลให้ถูกต้อง');
   if(!/^[A-Za-z]/.test(fname))return say('พิมพ์ชื่อเป็นภาษาอังกฤษ');
   if(!/^[A-Za-z.'-]/.test(lname))return say('พิมพ์นามสกุลเป็นภาษาอังกฤษ');
   if(!grade||!sec)return say('เลือกชั้นและห้อง');
   if(!(no>=1&&no<=60))return say('พิมพ์เลขที่ 1–60');
   say('');busy(e.target,true);
-  const d=await call('eh_student_register',{p_sid:regSid,p_pass:np,p_name:fname+' '+lname,p_room:grade+'/'+sec,p_no:no,p_team:$('#team').value?+$('#team').value:null});busy(e.target,false);
+  const d=await call('eh_student_register',{p_sid:regSid,p_pass:np,p_name:fname+' '+lname,p_room:grade+'/'+sec,p_no:no,p_team:$('#team').value?+$('#team').value:null,p_email:em});busy(e.target,false);
   if(!d)return say('เชื่อมต่อไม่ได้ ลองอีกครั้ง');
   if(!d.ok)return say(WHY[d.reason]||'บันทึกไม่ได้ ลองอีกครั้ง');
   enter(d);
