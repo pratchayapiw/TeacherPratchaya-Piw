@@ -11,7 +11,7 @@ body{margin:0;min-height:100vh;font-size:17px}
 .wrap{max-width:1000px;margin:0 auto;padding:16px 14px 30px}
 h1{font:600 clamp(1.35rem,3.4vw,1.8rem)/1.3 Kanit,sans-serif;margin:6px 4px 2px}
 .lead{margin:0 4px 6px;line-height:1.6;color:#3f5547}
-h2{font:500 1.12rem Kanit,sans-serif;margin:22px 4px 8px}
+h2{font:500 1.12rem Kanit,sans-serif;margin:22px 0 8px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
 [hidden]{display:none!important}
 /* เข้าระบบ */
@@ -34,8 +34,8 @@ input:focus,select:focus{outline:none;border-color:#2a8047}
 #who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;margin-top:10px}
 #who div{flex:1;min-width:200px;line-height:1.5}#who b{display:block;font:500 1.12rem Kanit,sans-serif;color:#1f6f3a}
 #out{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2a8047;background:#fff;color:#1f6f3a;font:500 1rem Kanit,sans-serif;cursor:pointer}
-a.card{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;color:#21352a;min-height:92px;transition:transform .15s}
-a.card:hover{transform:translateY(-2px)}a.card:focus-visible,#out:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
+a.card{display:flex;align-items:center;gap:14px;padding:16px;text-decoration:none;color:#21352a;min-height:92px;height:100%;box-sizing:border-box;transition:box-shadow .15s}
+a.card:hover{box-shadow:0 12px 28px rgba(40,110,70,.2)}a.card:focus-visible,#out:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 a.card img{width:52px;height:52px;flex:none}
 a.card b{display:block;font:500 1.1rem/1.35 Kanit,sans-serif;color:#1f6f3a}
 a.card span span{display:block;font-size:.95rem;line-height:1.5;color:#4c6153}
