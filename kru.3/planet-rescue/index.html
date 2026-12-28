@@ -585,6 +585,19 @@ button{border-radius:999px}
 .hero.gx>button{margin:0!important;border-radius:0 0 10px 10px!important}
 .hero.gx.used{opacity:.5}
 
+/* Disaster Meter แบบภาพ: ช่องที่ยังไม่ถึงถูกฝ้าขาวบัง ช่องปัจจุบันมีกรอบขาวเรือง */
+.meter{display:block;position:relative;width:min(300px,100%);aspect-ratio:2155/666;background:url("meter.webp") center/100% 100% no-repeat}
+.meter span,.meter span.on{position:absolute;top:28.53%;height:37.54%;width:auto;padding:0;border-radius:9px;opacity:1;background:none;box-shadow:none;animation:none}
+.meter span i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.meter span:not(.on){background:rgba(255,255,255,.66)}
+.meter span.now{box-shadow:0 0 0 2.5px #fff,0 0 12px 4px rgba(255,236,130,.95);animation:mnow 1.8s ease-in-out infinite}
+.meter .m1,.meter .m1.on{border-radius:22px 9px 9px 22px}.meter .m5,.meter .m5.on{border-radius:9px 22px 22px 9px}
+.meter .m1{left:21.07%;width:10.67%}.meter .m2{left:31.74%;width:11.93%}.meter .m3{left:43.67%;width:12.11%}.meter .m4{left:55.78%;width:11.88%}.meter .m5{left:67.66%;width:11.04%}
+@keyframes mnow{50%{box-shadow:0 0 0 2.5px #fff,0 0 4px 1px rgba(255,236,130,.6)}}
+.chip.mchip{padding:4px 8px;flex:0 1 316px}
+@media (min-width:1000px){.top:has(.mchip){grid-template-columns:minmax(200px,auto) minmax(0,1fr)!important}.hud:has(.mchip){flex-wrap:nowrap}}
+@media (max-width:760px){.hud:has(.mchip) .chip:not(.mchip){flex:1 1 0;min-width:0;padding:6px}.chip.mchip{flex:1 1 100%}.meter{margin:auto;width:min(330px,100%)}}
+@media (prefers-reduced-motion:reduce){.meter span.now{animation:none}}
 /* ===== พื้นหลังใช้ภาพกลางของเว็บ (assets/eco-app.css) · ภาพประกอบสองข้างเฉพาะจอกว้าง ===== */
 @media (min-width:1180px) and (min-aspect-ratio:5/4){body::before,body::after{content:"";position:fixed;top:0;bottom:0;width:43.1vh;z-index:-2;pointer-events:none}
 body::before{left:0;background:url("side-left.webp") left top/auto 100% no-repeat}
@@ -860,7 +873,7 @@ function hintSentence(s,type){
 }
 
 /* ---------- render ---------- */
-function meterHTML(){let h='<div class="meter" aria-label="Disaster Meter">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""}"><i>${i}</i></span>`;return h+"</div>"}
+function meterHTML(){let h='<div class="meter" role="img" aria-label="Disaster Meter ระดับ '+S.crisis+' จาก 5">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""} ${i===S.crisis?"now":""}"><i>${i}</i></span>`;return h+"</div>"}
 function boardSVG(){
   /* wheel.webp: the teacher's painted wheel, re-drawn as a perfect circle with six equal 60° zones */
   const cx=380,cy=380,R=376;
@@ -972,7 +985,7 @@ function endHTML(){
 }
 function playHTML(){
   return `<div class="top"><div class="brand"><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>ทีม ${esc(S.team)} · รอบ ${S.round}/${S.maxRounds} · ${S.round===S.maxRounds?"Type 2 · Hero round":"Type 1"}</p></div>
-  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Disaster Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div>
+  <div class="hud"><div class="chip mchip">${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div>
   <div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div><div class="chip"><span class="label">${ic("book")} Grammar</span><b>${S.grammar}</b></div>
   <div class="chip" style="gap:4px"><button class="btn-sm" id="pause" ${S.cur.disaster&&S.step<5&&S.timeLeft>0?"":"disabled"}>${S.running?"⏸ พัก":"▶ เดินต่อ"}</button><button class="btn-sm" id="sound">${soundOn?"🔊":"🔇"}</button></div></div></div>
   <div class="main"><div class="card board">${boardSVG()}${creditsHTML()}<div class="legend">${ZORDER.map(z=>`<div><i style="background:${ZONES[z].color}"></i>${ZONES[z].th} · ${S.tokens[z]} ⚠</div>`).join("")}</div></div>
@@ -1148,7 +1161,7 @@ function builderHTML(){
     </div>`;
   }
   return `<div class="top"><div class="brand"><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>ทีม ${esc(S.team)} · Level ${S.level} ${S.level===1?"Copy &amp; Change":"Build"} · รอบ ${S.round}/${S.maxRounds}</p></div>
-  <div class="hud"><div class="chip"><span class="label">${ic("gauge")} Disaster Meter</span>${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div><div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div>
+  <div class="hud"><div class="chip mchip">${meterHTML()}</div><div class="chip timer ${S.timeLeft<=30?"low":""}"><span class="label">${ic("clock")} เวลา</span><b id="tm">${fmt(S.timeLeft)}</b></div><div class="chip"><span class="label">${ic("star")} ดาว</span><b>${S.stars}</b></div>
   <div class="chip" style="gap:4px"><button class="btn-sm" id="pause" ${d&&b.bstep<3&&S.timeLeft>0?"":"disabled"}>${S.running?"⏸ พัก":"▶ เดินต่อ"}</button><button class="btn-sm" id="sound">${soundOn?"🔊":"🔇"}</button></div></div></div>
   <div class="main bmain"><div class="stack bleft"><div class="card board">${boardSVG()}${creditsHTML()}</div>${d?disasterCard(d):""}<div class="card"><div class="label" style="margin-bottom:6px">หน้าที่รอบนี้</div>${rolesHTML()}</div></div>
   <div class="stack">${main}<div class="card records"><div class="label" style="margin-bottom:6px">Game Record</div>${recordsHTML()}</div><div class="row"><button class="btn-sm" id="reset">เริ่มเกมใหม่</button></div></div></div>`;
