@@ -48,10 +48,10 @@ a{color:var(--green)}
 .eco-hero img{display:block;width:100%;object-fit:cover;object-position:center}
 .eco-hero.big img{height:clamp(220px,27vw,390px)}
 .eco-hero.mid img{height:clamp(150px,17vw,240px)}
-.eco-hero .ttl{position:absolute;left:52%;top:50%;transform:translate(-50%,-52%);width:min(46%,600px);text-align:center}
+.eco-hero .ttl{position:absolute;left:21.5%;top:50%;transform:translate(-50%,-52%);width:min(36%,600px);text-align:center}
 .eco-hero .h1{font-family:'Fredoka','Kanit',sans-serif;font-weight:700;color:#1f7a3c;line-height:1;letter-spacing:.3px;
   text-shadow:0 2px 0 #fff,0 0 12px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.85)}
-.eco-hero.big .h1{font-size:clamp(30px,5vw,70px)}
+.eco-hero.big .h1{font-size:clamp(30px,4.6vw,56px)}
 .eco-hero.mid .h1{font-size:clamp(24px,3.4vw,46px)}
 .eco-hero .h1 span{display:block;font-size:.62em;color:#2e8f4c;margin-top:2px}
 .eco-hero .ribbon{display:inline-block;margin-top:10px;background:linear-gradient(90deg,#2c8a4b,#46a75c);color:#fff;font-family:'Kanit',sans-serif;font-size:clamp(12px,1.25vw,16.5px);
@@ -61,8 +61,8 @@ a{color:var(--green)}
 
 /* ---------- แบนเนอร์เล็กของหน้าย่อย: ปุ่มกลับหน้าหลัก + ชื่อหน้า ---------- */
 .eco-hero.slim{border-radius:22px;border-width:2px}
-.eco-hero.slim>img{height:clamp(76px,8vw,104px);filter:saturate(1.05)}
-.eco-hero.slim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.72) 38%,rgba(255,255,255,.08) 78%)}
+.eco-hero.slim{background:#f3faf0}.eco-hero.slim>img{width:48%;margin-left:auto;object-position:50% 18%;height:clamp(76px,8vw,104px);filter:saturate(1.05)}
+.eco-hero.slim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f3faf0 52%,rgba(243,250,240,.55) 64%,rgba(243,250,240,0) 78%)}
 .eco-hero .crumb{position:absolute;z-index:1;left:16px;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;min-width:0}
 .eco-hero .crumb a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:#1f6f3a;font-family:'Kanit',sans-serif;font-size:14.5px;background:#fff;border:1px solid #cfe6d4;border-radius:999px;padding:5px 14px 5px 7px;box-shadow:0 3px 10px rgba(40,110,70,.14)}
 .eco-hero .crumb a img{width:24px;height:24px}
@@ -100,9 +100,8 @@ body.eco-doc th{background:#e4f4e8}
 }
 @media (max-width:640px){
   .eco-top .dash{padding:6px 10px;font-size:13px}.eco-top .dash img{display:none}
-  .eco-hero img{object-position:42% center}
-  .eco-hero.big img{height:210px}.eco-hero.mid img{height:150px}
-  .eco-hero .ttl{left:58%;width:62%}
+  .eco-hero.big img{height:auto;aspect-ratio:1100/580}.eco-hero.big{background:#f7fcf4}.eco-hero.mid img{height:150px}
+  .eco-hero .ttl{position:static;transform:none;width:auto;padding:12px 14px 16px}
   .eco-hero.big .h1{font-size:32px}.eco-hero.mid .h1{font-size:25px}
   .eco-hero .ribbon{white-space:normal;line-height:1.35;padding:4px 10px;font-size:11.5px}
   .eco-hero .tag{display:none}
@@ -135,3 +134,5 @@ body[data-page="todo"]>.wrap{padding-left:0;padding-right:0}
 /* ชุดสีกลางของทั้งระบบ (ตรงกับ eco-app.css): To-do และหน้าเอกสารผูกตัวแปรสีของหน้าเข้ากับชุดเดียวกัน */
 body[data-page]{--eco-g:#2a8047;--eco-gd:#1f6f3a;--eco-g2:#e3f4e8;--eco-ink:#21352a;--eco-mut:#4c6153;--eco-line:#cfe3d5;--eco-red:#b3372a;--eco-amb:#b7791f;--eco-blue:#2a6f97;
   --green:var(--eco-g);--g2:var(--eco-g2);--ink:var(--eco-ink);--muted:var(--eco-mut);--line:var(--eco-line);--red:var(--eco-red);--amber:var(--eco-amb);--blue:var(--eco-blue)}
+/* แถบหัวหน้ารองบนมือถือ: ปุ่มอยู่เหนือชื่อหน้า ไม่ทับภาพตัวละคร */
+@media(max-width:700px){.eco-hero.slim>img{height:96px}.eco-hero .crumb{flex-direction:column;align-items:flex-start;gap:5px;right:42%}.eco-hero .crumb b{max-width:100%;font-size:16px;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}

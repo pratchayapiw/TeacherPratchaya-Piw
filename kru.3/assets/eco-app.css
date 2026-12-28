@@ -18,8 +18,8 @@
 .ea-role img{width:22px;height:22px}
 .ea-top a:focus-visible,.ea-hero a:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 .ea-hero{position:relative;max-width:1152px;margin:12px auto 0;width:calc(100% - 28px);border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.92);box-shadow:0 12px 28px rgba(40,110,70,.16);box-sizing:border-box}
-.ea-hero>img{display:block;width:100%;height:clamp(76px,9vw,112px);object-fit:cover}
-.ea-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(255,255,255,.74) 45%,rgba(255,255,255,.08) 85%)}
+.ea-hero{background:#f3faf0}.ea-hero>img{display:block;width:48%;margin-left:auto;height:clamp(76px,9vw,112px);object-fit:cover;object-position:50% 18%}
+.ea-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f3faf0 52%,rgba(243,250,240,.55) 64%,rgba(243,250,240,0) 78%)}
 .ea-hero div{position:absolute;z-index:1;inset:0 16px;display:flex;align-items:center;gap:12px;font-family:Kanit,sans-serif}
 .ea-hero a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;background:#fff;border:1px solid #cfe6d4;color:#1f6f3a;font-size:14.5px;text-decoration:none;box-sizing:border-box}
 .ea-hero a img{width:24px;height:24px}
@@ -99,3 +99,4 @@ body[data-key="game"] .btn-main:disabled{background:#a9c5b3;box-shadow:none}
 body[data-key="game"] h1,body[data-key="game"] h2,body[data-key="game"] h3{font-family:Kanit,sans-serif}
 body[data-key="lifeline"] .rooms button.on{color:var(--eco-gd)!important;transform:none!important}
 body[data-key="lifeline"] .teams button.on{box-shadow:0 0 0 3px rgba(42,128,71,.2)!important}
+@media(max-width:700px){.ea-hero>img{height:96px}.ea-hero div{flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;right:42%}.ea-hero a{min-height:36px}.ea-hero b{font-size:16px}}
