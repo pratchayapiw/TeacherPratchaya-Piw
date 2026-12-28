@@ -101,21 +101,10 @@ a.card i.ok{background:#e3f4e8;color:#1f6b3c}a.card i.wait{background:#fff5e2;co
   <div id="home" hidden>
     <div class="card" id="who"><div><b id="nm"></b><span id="cls"></span></div><button type="button" id="out">ออกจากระบบ</button></div>
 
-    <h2>1. ก่อนเรียน</h2>
+    <h2>แบบทดสอบ</h2>
     <div class="g">
       <a class="card" href="../test/?f=pre"><img src="../assets/icons/memo.png" alt=""><span><b>แบบทดสอบก่อนเรียน</b><span>20 ข้อ ประมาณ 15 นาที ไม่นำไปตัดสินผล</span><i id="sPre">กำลังตรวจสอบ…</i></span></a>
-    </div>
-
-    <h2>2. หลังเรียน</h2>
-    <div class="g">
       <a class="card" href="../test/?f=post"><img src="../assets/icons/target.png" alt=""><span><b>แบบทดสอบหลังเรียน</b><span>ทำได้เมื่อทำก่อนเรียนแล้ว และครูเปิดสอบ</span><i id="sPost">กำลังตรวจสอบ…</i></span></a>
-    </div>
-
-    <h2 id="h3" hidden>3. ฝึกแบบเกมและประเมิน</h2>
-    <div class="g" id="open" hidden>
-      <a class="card" href="../lifeline/?from=test"><img src="../assets/icons/turtle.png" alt=""><span><b>Eco-Crisis Lifeline</b><span>เขียนประโยคแล้วตรวจว่าอยู่โซนไหน</span></span></a>
-      <a class="card" href="../planet-rescue/?from=test"><img src="../assets/icons/dice.png" alt=""><span><b>เกม Eco Hero Planet Rescue</b><span>ต่อประโยคช่วยโลก เล่นเป็นทีม</span></span></a>
-      <a class="card" href="../survey/"><img src="../assets/icons/survey.png" alt=""><span><b>แบบสอบถามความพึงพอใจ</b><span>20 ข้อ ไม่ต้องใส่ชื่อ</span></span></a>
     </div>
   </div>
 </main>
@@ -125,7 +114,7 @@ const SB=window.supabase&&supabase.createClient('https://rwvgunkkcrddijkxguej.su
 const $=s=>document.querySelector(s), MAXP=3;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const next=(()=>{const n=new URLSearchParams(location.search).get('next')||'';return /^(test|lifeline|planet-rescue|survey)\/[^:\\]*$/.test(n)&&!n.includes('..')?n:'';})();
-const done=on=>{store.set('eh_done',on?{room:me.room,no:me.no}:null);dispatchEvent(new Event('eh-done'));$('#open').hidden=!on;$('#h3').hidden=!on;};
+const done=on=>{store.set('eh_done',on?{room:me.room,no:me.no}:null);dispatchEvent(new Event('eh-done'));};
 const chip=(id,t,c)=>{const e=$(id);e.textContent=t;e.className=c||'';};
 let me=store.get('eh_me'); if(me&&!(me.sid&&me.token)) me=null;   // ข้อมูลเข้าระบบแบบเก่า (ไม่มีรหัส) ใช้ไม่ได้แล้ว
 let regSid='',fg=false;
@@ -134,7 +123,6 @@ function show(){
   $('#login').hidden=!!me||!!regSid||fg;$('#reg').hidden=!!me||!regSid;$('#forgot').hidden=!!me||!fg;$('#home').hidden=!me;
   if(!me){done(false);return;}
   $('#nm').textContent=me.name;$('#cls').textContent='รหัส '+me.sid+' · '+me.room+' เลขที่ '+me.no+(me.team?' · ทีม '+me.team:'');
-  const d=store.get('eh_done');$('#open').hidden=!d;$('#h3').hidden=!d;
   status();
 }
 async function status(){
