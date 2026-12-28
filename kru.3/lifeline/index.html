@@ -195,7 +195,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
     <div class="pzi" id="pzi">
       <img src="img/lifeline-poster.jpg" alt="THE ECO-CRISIS LIFELINE">
       <div class="dim" id="dim"></div>
-      <div class="trk"><img src="img/turtle.png" id="turtle" alt=""></div>
+      <div class="trk"><img src="img/turtle.png?v=2" id="turtle" alt=""></div>
       <div class="lock" id="lock"></div>
       <div id="pins"></div>
     </div>
@@ -499,13 +499,14 @@ async function upPhoto(){if(!lastPhoto||!SBX)return null;const bl=lastPhoto;last
   try{const img=await loadImg(URL.createObjectURL(bl));const k=Math.min(1,1200/img.width),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     const small=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));const path=`m4-${room}/${team.replace(/\W+/g,'-')}/${Date.now()}.jpg`;
     const {error}=await SBX.storage.from('eh-lifeline-photos').upload(path,small,{contentType:'image/jpeg'});return error?null:path}catch(e){return null}}
-async function save(row){const m=mine();m.push({...row,t:Date.now()});store.set('mine',m.slice(-200));hist();
-  try{if(!SBX)throw 0;if(lastPhoto)row.photo_path=await upPhoto();const {error}=await SBX.from(LT).insert(row);if(error)throw error;flush()}catch(e){const a=q();a.push(row);qs(a)}}
-async function flush(){const a=q();if(!a.length||!SBX)return;try{const {error}=await SBX.from(LT).insert(a);if(!error)qs([])}catch(e){}}
+let saving=0;
+async function save(row){saving++;const m=mine();m.push({...row,t:Date.now()});store.set('mine',m.slice(-200));hist();
+  try{if(!SBX)throw 0;if(lastPhoto)row.photo_path=await upPhoto();const {error}=await SBX.from(LT).insert(row);if(error)throw error;flush()}catch(e){const a=q();a.push(row);qs(a)}saving--;hist()}
+async function flush(){const a=q();if(!a.length||!SBX)return;try{const {error}=await SBX.from(LT).insert(a);if(!error){qs([]);hist()}}catch(e){}}
 function hist(){const today=new Date();today.setHours(0,0,0,0);
   const m=mine().filter(r=>r.team===team&&r.room===room&&r.t>=today.getTime());
   const s=m.filter(r=>r.zone===0).length;
-  $('#stat').innerHTML=m.length?`<span>📝 ส่งแล้ว ${m.length} ครั้ง</span><span>🛡️ SAFE ${s} ครั้ง</span><span>${q().length?'📴 รอส่ง '+q().length:'☁️ บันทึกแล้ว'}</span>`:'';
+  $('#stat').innerHTML=m.length?`<span>📝 ส่งแล้ว ${m.length} ครั้ง</span><span>🛡️ SAFE ${s} ครั้ง</span><span>${saving?'⏳ กำลังบันทึก':q().length?'📴 รอส่ง '+q().length:'☁️ บันทึกแล้ว'}</span>`:'';
   $('#hist').innerHTML=m.length?m.slice().reverse().map(r=>`<li><span class="zb" style="background:${ZC[r.zone]}">${ZN[r.zone]}</span><span class="s">${r.sentence.replace(/</g,'&lt;')}</span></li>`).join(''):'<li>ยังไม่มีประโยค ลองส่งประโยคแรกเลย!</li>'}
 addEventListener('online',flush);
 

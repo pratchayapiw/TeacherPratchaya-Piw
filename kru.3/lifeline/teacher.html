@@ -260,7 +260,7 @@ function renderLive(){const r=$('#fRoom').value;const G=groups(ROWS);
   if(!show.length){$('#p-live').innerHTML=head+`<div class="empty">ยังไม่มีทีมส่งประโยค · เลือกห้องด้านบนเพื่อแสดงครบ 8 ทีม</div>`;bindFs();return}
   $('#p-live').innerHTML=head+`<div class="lanes">${show.map(g=>{const z=g.last?g.last.zone:-1;const won=g.mis&&g.mis.every(Boolean);
     return `<div class="lane ${won?'won':''}"><h4>${TE[g.team]||gimg('ic-life')} <span class="tn">${esc(g.team)}${r?'':` · ม.4/${g.room}`}</span><span class="n">${g.fixes?`🏅×${g.fixes} · `:''}${g.n?`ส่ง ${g.n} · SAFE ${g.safe||0}`:'ยังไม่ส่ง'}</span></h4>
-    <div class="track">${ZN.map((n,i)=>`<span style="left:${i*25}%">${['🛡️','⚠️','🚨','☠️'][i]}<em> ${n}</em></span>`).join('')}<img src="img/turtle.png" style="left:${z<0?12.5:PCTR[z]}%;${z<0?'opacity:.25;filter:grayscale(1)':''}" alt=""></div>
+    <div class="track">${ZN.map((n,i)=>`<span style="left:${i*25}%">${['🛡️','⚠️','🚨','☠️'][i]}<em> ${n}</em></span>`).join('')}<img src="img/turtle.png?v=2" style="left:${z<0?12.5:PCTR[z]}%;${z<0?'opacity:.25;filter:grayscale(1)':''}" alt=""></div>
     <div class="ms">${['T1','T2','Main'].map((t,i)=>`<i class="${g.mis[i]?'d':''}">${g.mis[i]?'<svg class="svi" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'<svg class="svi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg>'} ${t}</i>`).join('')}${won?'<i class="d w">สำเร็จ</i>':''}</div>
     <div class="last">${g.last?`${zb(g.last.zone)} ${esc(g.last.sentence)}`:''}</div></div>`}).join('')}</div>
 `;bindFs();fitLive()}
