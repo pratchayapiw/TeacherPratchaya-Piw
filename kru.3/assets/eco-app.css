@@ -32,8 +32,9 @@
   .ea-hero{margin-top:10px}
 }
 /* หน้าที่ใช้พื้นหลังกลาง: เมนู แบนเนอร์ และเนื้อหา กว้างเท่ากัน ขอบซ้าย–ขวาตรงกัน
-   (--ea-w = ความกว้างคอลัมน์ของหน้า ค่าเริ่มต้น 1000px · เนื้อหาใช้ .wrap{max-width:var(--ea-w);padding 14px}) */
-body.ea-bg .ea-top,body.ea-bg .ea-hero{width:calc(100% - 28px);max-width:calc(var(--ea-w,1000px) - 28px)}
+   (--ea-w = ความกว้างคอลัมน์ของหน้า ทั้งระบบใช้ 1100px เท่ากันทุกหน้า · เนื้อหาใช้ .wrap{max-width:var(--ea-w);padding 14px}) */
+.ea-top,.ea-hero{width:calc(100% - 28px);max-width:1072px}
+body.ea-bg .wrap{max-width:1100px;padding-left:14px;padding-right:14px;box-sizing:border-box}
 body.ea-bg .ea-top{border-top:0}
 body.eco-nohome .ea-top,body.eco-nohome .ea-hero,body.eco-nohome .ea-foot,:fullscreen .ea-top{display:none}
 @media print{.ea-top,.ea-hero,.ea-foot,.ea-bgd{display:none!important}}
@@ -53,3 +54,8 @@ body.ea-bg .btn{border-radius:999px}
 .eco-homes img{width:26px;height:26px}
 .eco-homes a:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 @media print{.eco-homes{display:none}}
+
+/* แอปที่ใช้ธีมของตัวเอง (Lifeline · เกม): คอลัมน์เนื้อหากว้างเท่าเมนู 1072px · โหมดจอกระดานสด/เต็มจอของ Lifeline ยังเต็มจอ */
+body[data-key="lifeline"]:not(.live):not(.fs) .wrap{max-width:1100px;padding-left:14px;padding-right:14px;box-sizing:border-box}
+body[data-key="game"] #app{padding-left:14px;padding-right:14px;box-sizing:border-box}
+body[data-key="game"] .wrap,body[data-key="game"] .setup{max-width:1072px}

@@ -123,3 +123,12 @@ body.eco-doc th{background:#e4f4e8}
 .eco-homes img{width:26px;height:26px}
 .eco-homes a:focus-visible{outline:3px solid #46a75c;outline-offset:2px}
 @media print{.eco-homes{display:none}}
+
+/* ---------- หนึ่งคอลัมน์ทั้งระบบ (28 ธ.ค.): เมนู แบนเนอร์ และเนื้อหา กว้าง 1072px ขอบซ้าย–ขวาตรงกันทุกหน้า ---------- */
+.eco-top,.eco-hero{width:calc(100% - 28px);max-width:1072px;box-sizing:border-box}
+body[data-page] .app{max-width:1100px;padding-left:14px;padding-right:14px;box-sizing:border-box}
+body.eco-doc .top,body.eco-doc .doc,.eco-old{width:calc(100% - 28px);max-width:1072px;box-sizing:border-box}
+@media (max-width:640px){body.eco-doc .doc{width:100%}}
+@media print{body.eco-doc .doc{width:auto;max-width:none}}
+body[data-page]>.wrap{width:calc(100% - 28px);max-width:1072px;box-sizing:border-box}
+body[data-page="todo"]>.wrap{padding-left:0;padding-right:0}
