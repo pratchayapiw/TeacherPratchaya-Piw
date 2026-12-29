@@ -15,7 +15,7 @@
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
   /* เลขเวอร์ชันของเว็บ: แก้ที่นี่ที่เดียวทุกครั้งที่อัปเดต แสดงท้ายทุกหน้า */
-  var VER = 'เวอร์ชัน 3.4 · อัปเดต 29 ธ.ค. 2569';
+  var VER = 'เวอร์ชัน 3.5 · อัปเดต 29 ธ.ค. 2569';
   /* ไอคอนแท็บและไอคอนบนหน้าจอโทรศัพท์ ชุดเดียวทุกหน้า */
   [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) { l.remove(); });
   [['icon', 'app-32'], ['apple-touch-icon', 'app-180']].forEach(function (x) { var l = document.createElement('link'); l.rel = x[0]; l.href = icon(x[1]); document.head.appendChild(l); });
@@ -88,7 +88,7 @@
         '<header class="ea-top"><a class="ea-brand" href="' + base + m.home + '"><img src="' + icon('seedling') + '" alt=""><span><b>Eco Hero</b><small>' + m.label + '</small></span></a>' +
         '<nav class="ea-nav" aria-label="เมนู' + m.label + '">' + m.items.filter(function (x) { return m !== MENUS.student || done() || x[0] === key || !/^(lifeline|game|survey)$/.test(x[0]); }).map(function (x) { return a(x, x[0] === key); }).join('') + '</nav>' +
         '<a class="ea-role" href="' + base + m.other[0] + '"><img src="' + icon(m.other[2]) + '" alt="">' + m.other[1] + '</a></header>' +
-        (own ? '' : '<div class="ea-hero"><img src="' + base + 'assets/eco-banner-s.jpg?v=2" alt=""><div>' + (key === 'home' ? '' : '<a href="' + base + m.home + '"><img src="' + icon('house') + '" alt="">' + m.items[0][1] + '</a>') + '<b>' + (location.hash === '#teacher' ? 'ผล' : '') + title + '</b></div></div>'));
+        (own ? '' : '<div class="ea-hero"><img src="' + base + 'assets/eco-banner-s.jpg?v=3" alt=""><div>' + (key === 'home' ? '' : '<a href="' + base + m.home + '"><img src="' + icon('house') + '" alt="">' + m.items[0][1] + '</a>') + '<b>' + (location.hash === '#teacher' ? 'ผล' : '') + title + '</b></div></div>'));
       var nv = document.querySelector('.ea-nav'), cur = nv.querySelector('.on');
       if (cur) nv.scrollLeft = cur.offsetLeft - nv.offsetLeft - 60;
       var f = document.querySelector('.eco-home'); if (f) f.href = base + m.home;
@@ -150,11 +150,11 @@
     }).join('');
   }
   var hero = home
-    ? '<div class="eco-hero big"><picture><source media="(max-width:700px)" srcset="' + base + 'assets/eco-banner-m.jpg?v=2"><img src="' + base + 'assets/eco-banner.jpg?v=2" alt="ภาพประกอบโลกสีเขียวและฮีโร่ผู้พิทักษ์โลก"></picture>' +
+    ? '<div class="eco-hero big"><picture><source media="(max-width:700px)" srcset="' + base + 'assets/eco-banner-m.jpg?v=3"><img src="' + base + 'assets/eco-banner.jpg?v=2" alt="ภาพประกอบโลกสีเขียวและฮีโร่ผู้พิทักษ์โลก"></picture>' +
       '<div class="ttl"><div class="h1">Eco Hero<span>Planet Rescue</span></div>' +
       '<div class="ribbon">' + (sub || 'สื่อและผลงานประเมินครูชำนาญการพิเศษ') + '</div>' +
       '<div class="tag">Learn English · Think Green · Act for a Better Planet</div></div></div>'
-    : '<div class="eco-hero slim"><img src="' + base + 'assets/eco-banner-s.jpg?v=2" alt="">' +
+    : '<div class="eco-hero slim"><img src="' + base + 'assets/eco-banner-s.jpg?v=3" alt="">' +
       '<div class="crumb"><a href="' + base + '"><img src="' + icon('house') + '" alt="">หน้าหลักครู</a><b>' + sub + '</b></div></div>';
   b.insertAdjacentHTML('afterbegin',
     '<header class="eco-top">' +
