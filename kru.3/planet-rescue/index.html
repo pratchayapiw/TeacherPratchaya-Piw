@@ -886,7 +886,7 @@ function boardSVG(){
   const EDGE={forest:[-150,-90],ocean:[-90,-30],river:[-30,30],polar:[30,90],wild:[90,150],city:[150,210]};
   const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
   let s=`<svg viewBox="-14 -14 788 788" role="img" aria-label="กระดานเกม 6 โซน · Disaster ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.webp" x="0" y="0" width="760" height="760"/>`;
+  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.webp?v=2" x="0" y="0" width="760" height="760"/>`;
   ZORDER.forEach(z=>{
     const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);
     const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`;
@@ -897,7 +897,7 @@ function boardSVG(){
   });
   s+=`<circle cx="${cx}" cy="${cy}" r="${R+4}" fill="none" stroke="#fff" stroke-width="6"/>`;
   const CC=["#2e9b4f","#8bbd2f","#e9b520","#ea7a1d","#d6372f"][S.crisis-1];
-  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="${CC}" stroke-width="10"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="44">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">DISASTER ${S.crisis}/5</text></g>`;
+  s+=`<g class="crisis-badge"><circle cx="${cx}" cy="${cy}" r="66" fill="#fff" stroke="${CC}" stroke-width="10"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="44">${S.crisis>=4?"🥵":S.crisis>=3?"😟":"🌍"}</text><text x="${cx}" y="${cy+36}" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2f6b" font-family="Kanit,sans-serif">DISASTER ${S.crisis}/5</text></g>`;
   return s+"</svg>";
 }
 function creditsHTML(){return ""}
@@ -961,7 +961,7 @@ function recordsHTML(){if(!S.records.length)return `<p class="muted" style="marg
 
 function setupHTML(){
   const ex=["ต้น","ฝน","บอส","มิว","นัท"];
-  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.webp')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
+  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.webp?v=2')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
   <div class="tiles"><div>${ic("book")}<span>Level 1<br><small>Copy &amp; Change</small></span></div><div>${ic("build")}<span>Level 2<br><small>Build</small></span></div><div>${ic("trophy")}<span>Level 3<br><small>Challenge</small></span></div><div>${ic("globe")}<span>6 โซน<br><small>กู้โลก</small></span></div></div></div>
   <div class="card stack"><div><div class="label" style="margin-bottom:6px">เลือกระดับ</div><div class="levels">
   <label><span><input type="radio" name="lvl" value="1"> <b>Level 1 · Copy &amp; Change</b></span><span class="muted" style="font-size:.88rem">มีประโยคตัวอย่าง วางการ์ด If กับ Result ไว้ให้แล้ว ทีมเติมส่วนที่เหลือบนแผ่นต่อประโยค</span></label>
