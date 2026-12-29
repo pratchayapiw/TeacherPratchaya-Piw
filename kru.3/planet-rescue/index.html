@@ -320,6 +320,12 @@ button{border-radius:12px;background:var(--surface);border-color:var(--line)}
 .res div{background:var(--surface);border-color:var(--line)}
 .res div .ic{width:26px;height:26px;color:var(--nf-dark,#2f5d3a)}
 .res div span{display:block;line-height:1}
+.res div{position:relative;padding:0;border:0;background:none;box-shadow:none}
+.res img,.rpick img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(47,93,58,.22))}
+.res div b,.rpick b{position:absolute;bottom:-7px;right:-4px;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:#fff;color:#1f6f3a;border:2px solid #2a8047;font:700 1rem/24px var(--display);text-align:center;box-sizing:border-box}
+.res{padding-bottom:8px;max-width:520px}
+.res .zero img,.rpick:disabled img{filter:grayscale(1);opacity:.45}
+.rpick{position:relative;width:min(78px,calc(20% - 9px));margin-bottom:8px;padding:0;border:0;background:none;box-shadow:none;border-radius:12px;cursor:pointer}
 /* zone icons on coloured headers */
 .disaster .head .ic,.mission .mh .ic,.pill .ic{color:#fff}
 .legend i{border-radius:50%}
@@ -900,7 +906,7 @@ function stepsHTML(){return `<div class="steps">${STEP_NAMES.map((n,i)=>`<div cl
 function disasterCard(d,small){const z=ZONES[d.z];return `<div class="disaster gx" style="--fc:${z.color}"><div class="gart" style="background-image:url('cards/z-${d.z}.jpg')"><span class="gtab">DISASTER</span><i class="gbd">${z.icon}</i><h3 class="gtt">${d.n}</h3><span class="gzn">${z.name} · ${z.th}</span></div>
  <div class="body"><div><b>ผลในเกม:</b> ${S.mode==="builder"?`วาง Warning Token 1 อันที่ <b>${z.name}</b> · ทีมต้องกู้โซนนี้`:d.fx.token?`วาง Warning Token 1 อันที่ <b>${z.name}</b>`:d.fx.res?`ทีมทิ้ง Resource ${d.fx.res} ใบจากกองกลาง`:esc(d.fx.cards)}${S.challenge?" · Disaster +1":""}${d.sev&&S.mode!=="builder"?` · <span class="severe">⚠ SEVERE DISASTER Disaster +${d.sev}</span>`:""}</div>
  ${small?"":`<div class="trouble"><b>😈 TROUBLE!</b> คนพูดคนถัดไป: ${esc(d.t)}<div class="muted" style="font-size:.85rem">พูดตลกแค่ไหนก็ได้ แต่ประโยคต้องถูกไวยากรณ์</div></div>`}</div></div>`}
-function discardPicker(){if(S.cur.pendingDiscard<=0)return"";return `<div class="card" style="border-color:var(--warn)"><b>ทีมเลือกทิ้ง Resource อีก ${S.cur.pendingDiscard} ใบ</b><div class="row" style="margin-top:8px">${Object.keys(RES).map(k=>`<button class="btn-sm" data-discard="${k}" ${S.res[k]?"":"disabled"}>${RES[k].i} ${RES[k].n} (${S.res[k]})</button>`).join("")}</div></div>`}
+function discardPicker(){if(S.cur.pendingDiscard<=0)return"";return `<div class="card" style="border-color:var(--warn)"><b>ทีมเลือกทิ้ง Resource อีก ${S.cur.pendingDiscard} ใบ</b><div class="row" style="margin-top:8px">${Object.keys(RES).map(k=>`<button class="rpick" data-discard="${k}" ${S.res[k]?"":"disabled"}><img src="res/${k}.webp" width="300" height="464" alt="${RES[k].n}"><b>${S.res[k]}</b></button>`).join("")}</div></div>`}
 function missionCard(m,i){const z=ZONES[m.z];const used=S.usedMissions.includes(i);const aff=canAfford(m);
  const fail=[m.fail.crisis?`Disaster +${m.fail.crisis}`:"",m.fail.res?`ทิ้ง Resource ${m.fail.res}`:"",m.fail.disaster?"เปิด Disaster เพิ่ม 1 ใบ":"",m.fail.cards||""].filter(Boolean).join(" · ");
  return `<button class="mission gx ${used?"used":""}" style="--fc:${z.color}" data-mission="${i}" ${used||!aff?"disabled":""}><div class="gart" style="background-image:url('cards/z-${m.z}.jpg')"><span class="gtab">MISSION</span><i class="gbd">${z.icon}</i><h3 class="gtt">${m.n}</h3><span class="gzn">${"⭐".repeat(m.star)}</span></div>
@@ -947,7 +953,7 @@ function heroesHTML(){
   S.heroes.forEach((x,i)=>{const H=HEROES.find(y=>y.id===x.id);h+=`<div class="hero gx ${x.used?"used":""}" style="--fc:${ZONES[H.z].color}"><div class="gart" style="background-image:url('cards/z-${H.z}.jpg')"><span class="gtab">HERO</span><i class="gbd">${H.i}</i><h3 class="gtt">${H.n}</h3><span class="gzn">${ZONES[H.z].name}</span></div><p><b>${esc(S.players[x.owner])}</b></p><p class="muted">${H.p}</p><button class="btn-sm" data-hero="${i}" ${x.used||S.phase!=="play"?"disabled":""}>${x.used?"ใช้แล้ว":"✨ Hero Wish"}</button></div>`});
   if(wishFor!==null){const x=S.heroes[wishFor];const H=HEROES.find(y=>y.id===x.id);h+=`<div class="wish"><b>${esc(S.players[x.owner])} ลุกขึ้นพูด Hero Wish (Type 2) แล้วพิมพ์ลงช่องนี้</b><div class="muted">If + I <b style="color:var(--danger)">were</b> a ${H.w}, I <b>would</b> + V.1 …</div><input id="wishIn" autocomplete="off" placeholder="If I were a ${H.w}, I would protect …"><ul class="hints" id="wishHints"></ul><div class="row"><button class="btn-main" id="wishGo">ตรวจ + ใช้พลัง</button><button id="wishCancel">ยกเลิก</button></div></div>`}
   if(pick==="ranger"){h+=`<div class="wish"><b>Forest Ranger: เลือกโซนที่จะเอา Warning Token ออก</b><div class="row">${ZORDER.map(z=>`<button class="btn-sm" data-ranger="${z}" ${S.tokens[z]?"":"disabled"}>${ZONES[z].icon} ${ZONES[z].name} (${S.tokens[z]})</button>`).join("")}<button class="btn-sm" data-ranger="none">ไม่มีโซนให้เอาออก</button></div></div>`}
-  if(pick==="engineer"){h+=`<div class="wish"><b>Green Engineer: เลือก Resource ที่จะรับ 1 ใบ</b><div class="row">${Object.keys(RES).map(k=>`<button class="btn-sm" data-eng="${k}">${RES[k].i} ${RES[k].n}</button>`).join("")}</div></div>`}
+  if(pick==="engineer"){h+=`<div class="wish"><b>Green Engineer: เลือก Resource ที่จะรับ 1 ใบ</b><div class="row">${Object.keys(RES).map(k=>`<button class="rpick" data-eng="${k}"><img src="res/${k}.webp" width="300" height="464" alt="${RES[k].n}"></button>`).join("")}</div></div>`}
   return h+"</div>";
 }
 function recordsHTML(){if(!S.records.length)return `<p class="muted" style="margin:0">ประโยคของทีมจะขึ้นที่นี่หลังจบแต่ละรอบ พร้อมแถบหน้าที่ C · A · E · R · G</p>`;
@@ -990,7 +996,7 @@ function playHTML(){
   <div class="chip" style="gap:4px"><button class="btn-sm" id="pause" ${S.cur.disaster&&S.step<5&&S.timeLeft>0?"":"disabled"}>${S.running?"⏸ พัก":"▶ เดินต่อ"}</button><button class="btn-sm" id="sound">${soundOn?"🔊":"🔇"}</button></div></div></div>
   <div class="main"><div class="card board">${boardSVG()}${creditsHTML()}<div class="legend">${ZORDER.map(z=>`<div><i style="background:${ZONES[z].color}"></i>${ZONES[z].th} · ${S.tokens[z]} ⚠</div>`).join("")}</div></div>
   <div class="card panel">${panelHTML()}</div></div>
-  <div class="bottom"><div class="stack"><div class="card"><div class="label" style="margin-bottom:8px">Resource กองกลาง</div><div class="res">${Object.keys(RES).map(k=>`<div><span style="font-size:1.2rem">${RES[k].i}</span><b>${S.res[k]}</b><small style="color:${RES[k].c}">${RES[k].n}</small></div>`).join("")}</div></div>
+  <div class="bottom"><div class="stack"><div class="card"><div class="label" style="margin-bottom:8px">Resource กองกลาง</div><div class="res">${Object.keys(RES).map(k=>`<div class="${S.res[k]?"":"zero"}"><img src="res/${k}.webp" width="300" height="464" alt="${RES[k].n}"><b>${S.res[k]}</b></div>`).join("")}</div></div>
   <div class="card"><div class="label" style="margin-bottom:6px">บันทึกเหตุการณ์</div><ol class="log">${S.log.map(l=>`<li>${esc(l)}</li>`).join("")}</ol><div class="row" style="margin-top:8px"><button class="btn-sm" id="reset">เริ่มเกมใหม่</button></div></div></div>
   <div class="stack"><div class="card"><div class="label" style="margin-bottom:8px">Hero · ใช้พลังได้คนละ 1 ครั้งทั้งเกม ต้องพูด Hero Wish ให้ถูกก่อน</div>${heroesHTML()}</div>
   <div class="card records"><div class="label" style="margin-bottom:6px">Game Record</div>${recordsHTML()}</div></div></div>`;
