@@ -683,7 +683,7 @@ const HEROES=[
  {id:"engineer",n:"Green Engineer",i:"⚡",z:"city",p:"รับ Resource 1 ใบ เลือกประเภทได้",w:"green engineer"},
  {id:"vet",n:"Wildlife Vet",i:"🐾",z:"wild",p:"ใช้ Lifeline ครั้งถัดไปฟรี",w:"wildlife vet"}
 ];
-const ROLE_ART={C:"she",A:"he",E:"we",R:"you",G:"people"};
+const ROLE_ART={C:"she-w",A:"he-w",E:"we",R:"you",G:"people"};
 const ROLES=[
  {k:"C",n:"Condition Keeper",d:"การ์ด If…",c:"#e2a41a"},
  {k:"A",n:"Action Keeper",d:"ผันกริยา",c:"#d13a32"},
@@ -881,15 +881,16 @@ function hintSentence(s,type){
 /* ---------- render ---------- */
 function meterHTML(){let h='<div class="meter" role="img" aria-label="Disaster Meter ระดับ '+S.crisis+' จาก 5">';for(let i=1;i<=5;i++)h+=`<span class="m${i} ${i<=S.crisis?"on":""} ${i===S.crisis?"now":""}"><i>${i}</i></span>`;return h+"</div>"}
 function boardSVG(){
-  /* wheel.webp: the teacher's painted wheel, re-drawn as a perfect circle with six equal 60° zones */
+  /* wheel.webp: the teacher's painted wheel, a globe with six curved zones; ZPATH follows the painted borders */
+  const ZPATH={"forest": "M382,372 C375,366 356,348 340,338 C324,327 304,319 286,308 C268,297 250,283 232,271 C214,260 195,248 177,238 C159,228 137,217 123,211 C109,205 103,203 93,202 C83,201 71,203 63,205 C54,208 45,215 41,217 A376,376 0 0 1 380,4 C381,9 378,28 381,36 C384,45 394,47 398,54 C402,62 405,68 405,82 C404,95 401,116 397,136 C394,156 386,181 382,202 C378,223 375,243 374,262 C373,281 376,298 377,317 C379,335 381,363 382,372 Z", "ocean": "M382,372 C381,363 379,335 377,317 C376,298 373,281 374,262 C375,243 378,223 382,202 C386,181 394,156 397,136 C401,116 404,95 405,82 C405,68 402,62 398,54 C394,47 384,45 381,36 C378,28 381,9 380,4 A376,376 0 0 1 723,227 C721,226 715,222 708,220 C700,219 689,217 677,219 C666,221 653,226 641,232 C629,238 618,248 605,256 C592,264 581,271 563,280 C545,289 518,300 497,311 C476,321 456,333 436,344 C417,354 391,367 382,372 Z", "river": "M382,372 C391,367 417,354 436,344 C456,333 476,321 497,311 C518,300 545,289 563,280 C581,271 592,264 605,256 C618,248 629,238 641,232 C653,226 666,221 677,219 C689,217 700,219 708,220 C715,222 721,226 723,227 A376,376 0 0 1 726,527 C720,528 703,532 693,534 C682,535 675,538 665,537 C655,536 643,532 632,526 C621,520 612,508 599,500 C587,493 572,487 557,481 C542,474 527,470 512,464 C497,458 482,452 467,444 C452,437 433,428 421,419 C409,410 401,397 394,389 C388,381 384,375 382,372 Z", "polar": "M382,372 C384,375 388,381 394,389 C401,397 409,410 421,419 C433,428 452,437 467,444 C482,452 497,458 512,464 C527,470 542,474 557,481 C572,487 587,493 599,500 C612,508 621,520 632,526 C643,532 655,536 665,537 C675,538 682,535 693,534 C703,532 720,528 726,527 A376,376 0 0 1 377,756 C378,750 378,727 379,717 C380,707 384,705 383,696 C383,688 380,677 376,666 C372,655 362,643 358,630 C354,617 353,604 353,588 C354,572 357,552 361,534 C365,515 372,497 376,479 C380,461 382,443 383,425 C384,407 382,381 382,372 Z", "wild": "M382,372 C382,381 384,407 383,425 C382,443 380,461 376,479 C372,497 365,515 361,534 C357,552 354,572 353,588 C353,604 354,617 358,630 C362,643 372,655 376,666 C380,677 383,688 383,696 C384,705 380,707 379,717 C378,727 378,750 377,756 A376,376 0 0 1 46,553 C48,550 52,543 56,537 C59,530 60,523 66,515 C72,508 82,498 93,491 C104,484 118,479 132,473 C146,468 160,463 177,458 C195,453 218,448 238,443 C258,438 280,434 298,428 C315,422 331,415 343,408 C355,402 364,395 370,389 C377,383 380,375 382,372 Z", "city": "M382,372 C380,375 377,383 370,389 C364,395 355,402 343,408 C331,415 315,422 298,428 C280,434 258,438 238,443 C218,448 195,453 177,458 C160,463 146,468 132,473 C118,479 104,484 93,491 C82,498 72,508 66,515 C60,523 59,530 56,537 C52,543 48,550 46,553 A376,376 0 0 1 41,217 C45,215 54,208 63,205 C71,203 83,201 93,202 C103,203 109,205 123,211 C137,217 159,228 177,238 C195,248 214,260 232,271 C250,283 268,297 286,308 C304,319 324,327 340,338 C356,348 375,366 382,372 Z"};
   const cx=380,cy=380,R=376;
   const EDGE={forest:[-150,-90],ocean:[-90,-30],river:[-30,30],polar:[30,90],wild:[90,150],city:[150,210]};
   const P=(r,deg)=>{const a=deg*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
   let s=`<svg viewBox="-14 -14 788 788" role="img" aria-label="กระดานเกม 6 โซน · Disaster ${S.crisis}/5"><defs><filter id="glowR" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.webp?v=3" x="0" y="0" width="760" height="760"/>`;
+  <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#fff"/><image href="wheel.webp?v=5" x="0" y="0" width="760" height="760"/>`;
   ZORDER.forEach(z=>{
-    const [d0,d1]=EDGE[z];const [x0,y0]=P(R,d0),[x1,y1]=P(R,d1);
-    const dP=`M${cx},${cy} L${x0},${y0} A${R},${R} 0 0 1 ${x1},${y1} Z`;
+    const [d0,d1]=EDGE[z];
+    const dP=ZPATH[z];
     const hit=S.cur&&S.cur.hit===z&&(S.mode==="builder"?(S.b&&S.b.bstep<3):S.step<=2);
     s+=`<path class="zone-hit ${hit?"on":""}" d="${dP}"/>`;
     const n=S.tokens[z],am=(d0+d1)/2;
@@ -912,7 +913,7 @@ function missionCard(m,i){const z=ZONES[m.z];const used=S.usedMissions.includes(
  return `<button class="mission gx ${used?"used":""}" style="--fc:${z.color}" data-mission="${i}" ${used||!aff?"disabled":""}><div class="gart" style="background-image:url('cards/z-${m.z}.jpg')"><span class="gtab">MISSION</span><i class="gbd">${z.icon}</i><h3 class="gtt">${m.n}</h3><span class="gzn">${"⭐".repeat(m.star)}</span></div>
  <div class="mb"><div class="muted">solution to ${esc(m.goal)}</div>${m.cost?`<div>ใช้: ${Object.keys(m.cost).map(k=>RES[k].i+" "+RES[k].n).join(", ")}</div>`:""}
  <div class="ok-t">สำเร็จ: ⭐${m.star} · ${Object.entries(m.gain).map(([k,v])=>`+${v} ${RES[k].n}`).join(" ")}${m.crisis?" · Disaster −1":""}</div><div class="bad-t">ไม่สำเร็จ: ${fail}</div>${!aff&&!used?'<div class="bad-t">Resource ไม่พอ</div>':""}</div></button>`}
-function rolesHTML(){return `<div class="roles">${rolesNow().map(({p,role})=>{const R=ROLES[role];const nm=S.players.length===4&&role===0?"Condition + Eco Keeper":R.n;return `<div class="role gx" style="--fc:${R.c}"><div class="gart" style="background-image:url('cards/${ROLE_ART[R.k]}.jpg')"><span class="gtab">ROLE · ${R.k}</span><h3 class="gtt">${nm}</h3></div><div class="pn">${esc(S.players[p])}</div><div class="muted" style="font-size:.8rem">${S.players.length===4&&role===0?"การ์ด If… + Environment":R.d}</div></div>`}).join("")}</div>`}
+function rolesHTML(){return `<div class="roles">${rolesNow().map(({p,role})=>{const R=ROLES[role];const nm=S.players.length===4&&role===0?"Condition + Eco Keeper":R.n;return `<div class="role gx" style="--fc:${R.c}"><div class="gart" style="background-image:url('cards/${ROLE_ART[R.k]}.jpg?v=2')"><span class="gtab">ROLE · ${R.k}</span><h3 class="gtt">${nm}</h3></div><div class="pn">${esc(S.players[p])}</div><div class="muted" style="font-size:.8rem">${S.players.length===4&&role===0?"การ์ด If… + Environment":R.d}</div></div>`}).join("")}</div>`}
 
 function panelHTML(){
   const st=S.step;let h=stepsHTML();
@@ -961,7 +962,7 @@ function recordsHTML(){if(!S.records.length)return `<p class="muted" style="marg
 
 function setupHTML(){
   const ex=["ต้น","ฝน","บอส","มิว","นัท"];
-  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.webp?v=3')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
+  return `<div class="setup"><div class="heroban" style="--ph:url('wheel.webp?v=5')"><div class="brand"><span class="kicker">${ic("leaf")} Green Learning · Conditionals</span><h1><span class="e">ECO</span> <span class="h">HERO</span> PLANET RESCUE</h1><p>เรียนรู้เพื่อโลกที่ดีกว่า · First &amp; Second Conditionals · 3 รอบ = 3 ประโยค</p></div>
   <div class="tiles"><div>${ic("book")}<span>Level 1<br><small>Copy &amp; Change</small></span></div><div>${ic("build")}<span>Level 2<br><small>Build</small></span></div><div>${ic("trophy")}<span>Level 3<br><small>Challenge</small></span></div><div>${ic("globe")}<span>6 โซน<br><small>กู้โลก</small></span></div></div></div>
   <div class="card stack"><div><div class="label" style="margin-bottom:6px">เลือกระดับ</div><div class="levels">
   <label><span><input type="radio" name="lvl" value="1"> <b>Level 1 · Copy &amp; Change</b></span><span class="muted" style="font-size:.88rem">มีประโยคตัวอย่าง วางการ์ด If กับ Result ไว้ให้แล้ว ทีมเติมส่วนที่เหลือบนแผ่นต่อประโยค</span></label>
@@ -1128,16 +1129,16 @@ function instrHTML(){
   return `<div class="instr"><span class="dot" style="background:${R.c};width:16px;height:16px"></span><span class="who">${esc(S.players[who.p])}</span> ${R.n}: หาการ์ด ${catName(SLOT_CAT[i])} ใส่ช่อง “${slotLabel(i,b.mat)}”</div>`;
 }
 const CAT_ICON={C:"🍃",R:"💧",A:"♻️",E:"🌍"};
-const ART_C={"If I":"i","If we":"we","If they":"they","If you":"you","If people":"people","If everyone":"people","If my school":"she","If our community":"people","If she":"she","If our class":"we","If our friends":"they","If teachers":"people","If farmers":"he","If factories":"world","If governments":"world","If students":"we"};
-const ART_R={I:"i",we:"we",they:"they",you:"you",everyone:"people","my school":"she",he:"he",people:"people"};
-const ART_A={protect:"world",save:"world",reduce:"i",recycle:"she",reuse:"you",keep:"people",prevent:"they",preserve:"world",clean:"they",plant:"he",use:"i",help:"we",be:"people","take out":"they"};
+const ART_C={"If I":"i","If we":"we","If they":"they","If you":"you","If people":"people","If everyone":"people","If my school":"recycle","If our community":"people","If she":"she","If our class":"we","If our friends":"they","If teachers":"people","If farmers":"plant","If factories":"world","If governments":"world","If students":"we"};
+const ART_R={I:"i",we:"we",they:"they",you:"you",everyone:"people","my school":"recycle",he:"he",people:"people"};
+const ART_A={protect:"world",save:"world",reduce:"i",recycle:"recycle",reuse:"you",keep:"people",prevent:"they",preserve:"world",clean:"they",plant:"plant",use:"i",help:"we",be:"people","take out":"they"};
 function cardArt(id){const [c,k]=[id[0],id.slice(2)];
   if(c==="C")return ART_C[k]||"we";if(c==="R")return ART_R[k]||"people";if(c==="A")return ART_A[k]||"we";
   const z=Object.keys(ENVZ).find(z=>ENVZ[z].includes(k));return "z-"+(z||"forest")}
 function wcardHTML(id,inSlot,i){
   const b=S.b;const face=b.faces[id];const flippable=id[0]==="A"||id[0]==="R";
   const txt=cardText(id,face,inSlot&&i===1?b.conj:null);
-  return `<div class="wcard gc ${face==="b"?"back":""} ${txt.length>12?"long":""}" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small><i class="gb" aria-hidden="true">${CAT_ICON[id[0]]}</i><span class="tx">${esc(txt)}</span><span class="art" style="background-image:url('cards/${cardArt(id)}.jpg')"></span>${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
+  return `<div class="wcard gc ${face==="b"?"back":""} ${txt.length>12?"long":""}" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small><i class="gb" aria-hidden="true">${CAT_ICON[id[0]]}</i><span class="tx">${esc(txt)}</span><span class="art" style="background-image:url('cards/${cardArt(id)}.jpg?v=3')"></span>${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
 }
 function matHTML(){
   const b=S.b;const T=b.mat;const res=b.res;
