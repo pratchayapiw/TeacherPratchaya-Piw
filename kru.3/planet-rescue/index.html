@@ -1138,7 +1138,7 @@ function cardArt(id){const [c,k]=[id[0],id.slice(2)];
 function wcardHTML(id,inSlot,i){
   const b=S.b;const face=b.faces[id];const flippable=id[0]==="A"||id[0]==="R";
   const txt=cardText(id,face,inSlot&&i===1?b.conj:null);
-  return `<div class="wcard gc ${face==="b"?"back":""} ${txt.length>12?"long":""}" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small><i class="gb" aria-hidden="true">${CAT_ICON[id[0]]}</i><span class="tx">${esc(txt)}</span><span class="art" style="background-image:url('cards/${cardArt(id)}.jpg?v=3')"></span>${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
+  return `<div class="wcard gc ${face==="b"?"back":""} ${txt.length>12?"long":""}" style="--wc:${cardColor(id,face)}"${inSlot?"":` role="button" tabindex="0" data-pl="${esc(id)}"`}><small>${catName(id[0])}</small><i class="gb" aria-hidden="true">${CAT_ICON[id[0]]}</i><span class="tx">${esc(txt)}</span><span class="art" style="background-image:url('cards/${cardArt(id)}.jpg?v=4')"></span>${flippable&&!(b.bstep===3)?`<button class="fl" data-fl="${esc(id)}" aria-label="พลิกการ์ด">↻</button>`:""}</div>`;
 }
 function matHTML(){
   const b=S.b;const T=b.mat;const res=b.res;
