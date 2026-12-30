@@ -438,7 +438,7 @@ body.noanim .lays,body.noanim .lfx,body.noanim .fx{display:none}
 <body>
 <div class="app">
   <div class="top">
-    <a class="brand" href="../" title="กลับหน้าหลัก Eco Hero Planet Rescue" style="text-decoration:none;color:inherit">🌍 Eco-Heroes <small>M.4 · First &amp; Second Conditionals · 50 นาที</small></a>
+    <a class="brand" href="../" title="กลับหน้าหลัก Eco Hero Planet Rescue" style="text-decoration:none;color:inherit">🌍 Eco-Heroes <small>M.4 · First &amp; Second Conditionals · 60 นาที</small></a>
     <div class="phases" id="phases"></div>
     <div class="clock" title="เวลาคาบเรียน">
       <span>⏱</span><span class="t" id="lt">00:00</span>
@@ -635,8 +635,8 @@ const PH = {
   engage:{name:'Engage',th:'สร้างความสนใจ',min:5,c:'var(--engage)'},
   explore:{name:'Explore',th:'สำรวจค้นหา',min:7,c:'var(--explore)'},
   explain:{name:'Explain',th:'อธิบาย/ค้นพบกฎ',min:8,c:'var(--explain)'},
-  elaborate:{name:'Elaborate',th:'ขยายความรู้',min:22,c:'var(--elaborate)'},
-  evaluate:{name:'Evaluate',th:'ประเมินผล',min:8,c:'var(--evaluate)'}
+  elaborate:{name:'Elaborate',th:'ขยายความรู้',min:28,c:'var(--elaborate)'},
+  evaluate:{name:'Evaluate',th:'ประเมินผล',min:12,c:'var(--evaluate)'}
 };
 const PH_ORDER=['engage','explore','explain','elaborate','evaluate'];
 
@@ -749,18 +749,18 @@ const S = [
   goal:'ชื่นชมและทบทวนกระบวนการ Observe → Compare → Discover → Analyze → Build',
   say:['Congratulations! You discovered the secret grammar by yourselves.','You are now ready for the Green Hero Cases!'],
   tools:['score']},
- {img:'s18',ph:'elaborate',min:12,title:'Green Hero Challenge (Think–Pair–Share)',
+ {img:'s18',ph:'elaborate',min:15,title:'Green Hero Challenge (Think–Pair–Share)',
   goal:'นำกฎไปแต่งประโยคของตนเอง',
   say:['Think alone for 1 minute.','Pair up and compare for 2 minutes.','Share with the class!'],
   do:['จับเวลา Think 1′ → Pair 2′ → Share 2′','สุ่มคู่ออกมาแชร์ แล้วตรวจด้วย Sentence Checker ให้ทั้งห้องดู'],
   ans:'If we plant more trees, the air will be cleaner. · If I were a Green Hero, I would stop plastic waste.',
   tools:['timer','picker','check']},
- {img:'s07b',ph:'elaborate',min:10,title:'The Eco-Crisis Lifeline',
+ {img:'s07b',ph:'elaborate',min:13,title:'The Eco-Crisis Lifeline',
   goal:'ฝึกเขียนประโยคเป็นกลุ่ม + ตรวจแก้ (Commander checks)',
   say:['Your Commander will check your sentences!','Look at the clue for your zone. Fix the errors to bring the Turtle back to the SAFE ZONE!'],
   do:['แต่ละกลุ่มเขียนประโยค Type 1 + Type 2 เรื่องสิ่งแวดล้อม อย่างน้อย 2 ประโยค','ครูตรวจประโยคด้วย 🐢 Eco-Crisis Lifeline แล้วเลื่อนเต่าล็อกระดับ SAFE / WARNING / CRITICAL / CRISIS — นักเรียนดูคำใบ้และพิกัดการตรวจ 7 จุด แล้วแก้เอง (ครูไม่บอกคำตอบ)','กลุ่มที่เต่าเข้า SAFE ZONE ได้รับคะแนน','ถ้าเวลาพอ/คาบต่อเนื่อง: เล่น Eco Hero Sentence Race หรือบอร์ดเกม Eco Hero Planet Rescue (ดู 📦 สื่อการสอน)'],
   tools:['check','lfa','score','timer','media']},
- {img:'s23n',ph:'evaluate',min:6,title:'Eco Hero Tree — 3-2-1 Exit Ticket',
+ {img:'s23n',ph:'evaluate',min:10,title:'Eco Hero Tree — 3-2-1 Exit Ticket',
   goal:'ประเมินรายบุคคลด้วย 3-2-1 Exit Ticket: 3 สิ่งที่เพิ่งรู้ · 2 ประโยคที่เขียนเอง · 1 คำสัญญาช่วยโลก (ประโยค Conditional) — โน้ตเหลือง 2 + เขียว 1 คือ P1',
   say:['Time for our 3-2-1 Exit Ticket!','On the pink note, write 3 things you learned today.','On the yellow note, write 2 conditional sentences you can write by yourself.','On the green note, write 1 promise to help the world — use a First or Second Conditional sentence.','Then stick your notes on the Eco Hero Tree!'],
   do:['แจกโพสต์อิท 3 สี/คน (ชมพู · เหลือง · เขียว) จับเวลา 5 นาที','โน้ตสีเขียวคือหลักฐานการเขียนประโยค Conditional รายบุคคล ตรวจด้วย Lifeline ได้','พิมพ์ตัวอย่างบางใบลงต้นไม้ดิจิทัลเพื่ออ่านหน้าชั้น'],
@@ -1046,7 +1046,7 @@ document.addEventListener('keydown',e=>{
 
 /* lesson clock */
 let lt={run:false,el:store.get('lt',0),last:0};
-function ltDraw(){$('#lt').textContent=mmss(lt.el);$('#lt').classList.toggle('over',lt.el>50*60);$('#ltBtn').textContent=lt.run?'หยุด':(lt.el?'ต่อ':'เริ่มคาบ')}
+function ltDraw(){$('#lt').textContent=mmss(lt.el);$('#lt').classList.toggle('over',lt.el>60*60);$('#ltBtn').textContent=lt.run?'หยุด':(lt.el?'ต่อ':'เริ่มคาบ')}
 $('#ltBtn').onclick=()=>{lt.run=!lt.run;lt.last=Date.now();ltDraw()};
 $('#ltReset').onclick=()=>{lt.run=false;lt.el=0;store.set('lt',0);ltDraw()};
 setInterval(()=>{if(lt.run){const n=Date.now();lt.el+=(n-lt.last)/1000;lt.last=n;store.set('lt',lt.el);ltDraw()}},500);
@@ -1063,7 +1063,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeTool()});
 
 /* --- Timer --- */
 let tm={total:120,left:120,run:false,last:0};
-[[30,'30 วิ'],[60,'1 นาที'],[120,'2 นาที'],[180,'3 นาที'],[300,'5 นาที'],[360,'6 นาที'],[600,'10 นาที']].forEach(([s,l])=>{
+[[30,'30 วิ'],[60,'1 นาที'],[120,'2 นาที'],[180,'3 นาที'],[300,'5 นาที'],[360,'6 นาที'],[480,'8 นาที'],[600,'10 นาที'],[900,'15 นาที']].forEach(([s,l])=>{
   const b=document.createElement('button');b.className='btn alt';b.textContent=l;b.onclick=()=>{tm={total:s,left:s,run:false};tDraw()};$('#tPresets').appendChild(b)});
 function tDraw(){const d=$('#tDisp');d.textContent=mmss(tm.left);d.classList.toggle('warn',tm.left<=10&&tm.left>0);d.classList.toggle('end',tm.left<=0);
   $('#tBar').style.width=(100*tm.left/tm.total)+'%';$('#tBar').style.background=tm.left<=10?'var(--red)':'var(--green)';$('#tStart').textContent=tm.run?'⏸ Pause':'▶ Start'}
