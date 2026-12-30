@@ -71,7 +71,7 @@ td.l,th.l{text-align:left}
     <div class="card">
       <div class="bar noprint" style="margin-bottom:12px">
         <label>ห้อง <select id="room"><option>ม.4/1</option><option>ม.4/2</option><option>ม.4/3</option><option selected>ม.4/4</option><option>ม.4/5</option><option>ม.4/6</option><option>ม.5/1</option><option>ม.5/2</option><option>ม.5/3</option><option>ม.5/4</option><option>ม.5/5</option><option>ม.5/6</option><option>ม.6/1</option><option>ม.6/2</option><option>ม.6/3</option><option>ม.6/4</option><option>ม.6/5</option><option>ม.6/6</option></select></label>
-        <label>จำนวนนักเรียนในห้อง <input id="n" type="number" value="35" style="width:80px"></label>
+        <label>จำนวนนักเรียนในห้อง <input id="n" type="number" value="34" style="width:80px"></label>
         <button class="btn lite" id="reload">รีเฟรช</button>
         <label><input type="checkbox" id="auto" checked> อัปเดตอัตโนมัติทุก 10 วินาที</label>
         <button class="btn lite" id="csv">ดาวน์โหลด CSV</button>
@@ -161,7 +161,7 @@ function posts(){ // หลังเรียน: ครั้งแรกใช
 }
 const firstOf=m=>Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.first]));
 function render(){
-  const all=posts(),pre=latest('pre'),post=firstOf(all),N=+$('#n').value||35;
+  const all=posts(),pre=latest('pre'),post=firstOf(all),N=+$('#n').value||34;
   const P=Object.values(pre),Q=Object.values(post);
   const both=Object.keys(post).filter(k=>pre[k]);
   const k=(arr,f)=>arr.filter(f).length;
