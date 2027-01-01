@@ -15,7 +15,7 @@
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
   /* เลขเวอร์ชันของเว็บ: แก้ที่นี่ที่เดียวทุกครั้งที่อัปเดต แสดงท้ายทุกหน้า */
-  var VER = 'เวอร์ชัน 4.3 · อัปเดต 30 ธ.ค. 2569';
+  var VER = 'เวอร์ชัน 4.4 · อัปเดต 1 ม.ค. 2570';
   /* ไอคอนแท็บและไอคอนบนหน้าจอโทรศัพท์ ชุดเดียวทุกหน้า */
   [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) { l.remove(); });
   [['icon', 'app-32'], ['apple-touch-icon', 'app-180']].forEach(function (x) { var l = document.createElement('link'); l.rel = x[0]; l.href = icon(x[1]); document.head.appendChild(l); });
