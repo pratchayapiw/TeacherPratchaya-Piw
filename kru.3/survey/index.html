@@ -83,12 +83,10 @@ tr.tot td{background:#1f4d36;color:#fff;font-family:'Kanit';font-weight:600}
 .ids{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ids label{font-family:'Kanit';font-size:15px;color:var(--muted)}.ids select{display:block;width:100%;margin-top:4px;color:var(--ink)}
 .goal{display:flex;gap:4px;justify-content:center}.goal button{border:0;background:none;font-size:42px;line-height:1;width:58px;min-height:58px;padding:0;color:#d9d5c6}.goal button.on{color:#f0ae22}
 .gt{text-align:center;font-family:'Kanit';color:var(--green);min-height:24px}
-.lvs{display:grid;gap:8px}.lvs button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16.5px;color:var(--ink);line-height:1.4;min-height:54px}
-.lvs b{flex:0 0 104px;color:#e0a020;font-size:18px;letter-spacing:1px;white-space:nowrap}.lvs button.on{border-color:var(--green);background:var(--g2)}
+.it{border-bottom:1px dashed var(--line);padding:12px 0 8px}.it:last-child{border-bottom:0}.it p{margin:0;font-size:16.5px;line-height:1.45}.it p b{display:inline-block;background:var(--g2);color:var(--green);border-radius:8px;padding:0 8px;margin-right:6px;font-family:'Kanit';font-size:14px}.it.miss p{color:var(--red)}.is{display:flex;align-items:center}.is button{border:0;background:none;font-size:32px;line-height:1;width:50px;min-height:48px;padding:0;color:#d9d5c6}.is button.on{color:#f0ae22}.is span{font-family:'Kanit';font-size:14px;color:var(--muted);margin-left:8px}
 .cmp{border-radius:14px;padding:10px 14px;margin-top:12px;font-family:'Kanit';font-size:16px;background:#fff6dc;color:#7a5a00}.cmp.yes{background:var(--g2);color:var(--green)}
 input.full{width:100%}.miss>.qt,.miss>h2{color:var(--red)}
 .grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}.grp div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;font-size:15px;line-height:1.5}.grp b{display:block;font-family:'Kanit';color:var(--green)}
-@media (max-width:520px){.lvs b{flex-basis:92px;font-size:16px}}
 </style>
 </head>
 <body data-shell="app" data-role="student" data-key="survey" data-sub="ประเมินหลังเรียน" data-home-pos="bl">
@@ -115,7 +113,7 @@ input.full{width:100%}.miss>.qt,.miss>h2{color:var(--red)}
       </div>
     </div>
     <div class="card" id="c1"><h2>1. ก่อนเรียน ทีมของฉันตั้งเป้าหมายกี่ดาว</h2><div class="goal" id="goal"></div><div class="gt" id="goalT"></div></div>
-    <div class="card" id="c2"><h2>2. หลังเรียน ฉันให้ดาวตนเอง</h2><div class="lvs" id="lvs"></div><div class="cmp hidden" id="cmp"></div></div>
+    <div class="card" id="c2"><h2>2. หลังเรียน ฉันให้ดาวตนเองตามจุดประสงค์</h2><div class="muted">5 ทำได้เองและช่วยเพื่อนได้ · 4 ทำได้เอง · 3 ทำได้เมื่อดูตัวช่วย · 2 ทำได้เมื่อมีคนช่วย · 1 ยังทำไม่ได้</div><div id="lvs"></div><div class="cmp hidden" id="cmp"></div></div>
     <div class="card" id="c3"><h2>3. เรื่องที่ฉันจะฝึกต่อ</h2><div class="muted" style="margin-bottom:8px">เลือกได้มากกว่า 1 เรื่อง</div><div class="row" id="prac"></div>
       <div class="qt" style="margin-top:14px">My next step (ไม่บังคับ)</div><input class="full" id="next" maxlength="300" placeholder="เช่น ฝึกประโยค Second กับ Lifeline 5 ประโยค"></div>
     <div style="text-align:center;margin-top:16px"><button class="btn" id="sendSelf">ส่ง แล้วไปตอนที่ 2</button><div class="err" id="serr"></div></div>
@@ -182,9 +180,10 @@ input.full{width:100%}.miss>.qt,.miss>h2{color:var(--red)}
       <h2>ตอนที่ 1 ประเมินตนเอง 5 ดาว</h2>
       <div class="stats">
         <div class="stat"><b id="aN">0</b><span>นักเรียนที่ส่ง (คน)</span></div>
-        <div class="stat"><b id="aM">–</b><span>ดาวเฉลี่ย (เต็ม 5)</span></div>
+        <div class="stat"><b id="aM">–</b><span>ดาวเฉลี่ยทุกจุดประสงค์ (เต็ม 5)</span></div>
         <div class="stat"><b id="aR">–</b><span>ให้ดาวตนเองถึงเป้าหมายทีม</span></div>
       </div>
+      <h3 style="font-family:Kanit;font-weight:600;font-size:17px;margin:16px 0 6px">ผลตามจุดประสงค์</h3><div style="overflow-x:auto"><table id="aO"></table></div>
       <div class="grp" id="aG"></div>
       <div style="overflow-x:auto"><table id="aT"></table></div>
       <div class="muted" style="margin-top:8px">ถ้าส่งหลายครั้ง ใช้ครั้งล่าสุด · ผลของทีมว่าถึงเป้าหมายจริงหรือไม่ ให้ดูจากคะแนน Record Sheet</div>
@@ -243,7 +242,7 @@ const SECTIONS=[
   'ครูเปิดโอกาสให้นักเรียนทุกคนมีส่วนร่วมอย่างทั่วถึง']],
  ['ด้านที่ 4 การวัดและประเมินผล',[
   'ครูแจ้งวิธีการและเกณฑ์การประเมินให้ทราบ',
-  'การประเมินตนเอง (Self-check) และ 2 Stars & 1 Wish ช่วยให้ฉันรู้ว่าควรฝึกอะไรต่อ',
+  'แบบประเมินตนเองตามจุดประสงค์ และ 2 Stars & 1 Wish ช่วยให้ฉันรู้ว่าควรฝึกอะไรต่อ',
   'ฉันรู้ผลทันทีว่าตอบถูกหรือผิด และรู้วิธีแก้ไข']],
  ['ด้านที่ 5 ประโยชน์ที่ได้รับ',[
   'ฉันใช้ First, Second, unless และ If I were you ได้ถูกต้องตามหน้าที่',
@@ -284,33 +283,41 @@ $('#send').onclick=async()=>{
   if(error){er.textContent='ส่งไม่สำเร็จ: '+error.message+' — ลองอีกครั้ง หรือแจ้งครู';return}
   $('#student').classList.add('hidden');$('#steps').classList.add('hidden');$('#thanks').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 };
-$('#again').onclick=()=>{ans.fill(0);gender='';$$('.on').forEach(x=>x.classList.remove('on'));$('#sug').value='';$('#room').value='';prog();SF.goal=SF.stars=0;SF.pr.clear();['#sNo','#sTeam','#next'].forEach(i=>$(i).value='');paintSelf();$$('.ok').forEach(x=>x.classList.remove('ok'));$('#steps').classList.toggle('hidden',!!ONLY);setStep(ONLY==='sat'?'sat':'self');window.scrollTo({top:0})};
+$('#again').onclick=()=>{ans.fill(0);gender='';$$('.on').forEach(x=>x.classList.remove('on'));$('#sug').value='';$('#room').value='';prog();SF.goal=0;SF.it.fill(0);SF.pr.clear();['#sNo','#sTeam','#next'].forEach(i=>$(i).value='');paintSelf();$$('.ok').forEach(x=>x.classList.remove('ok'));$('#steps').classList.toggle('hidden',!!ONLY);setStep(ONLY==='sat'?'sat':'self');window.scrollTo({top:0})};
 
 /* ---------- ตอนที่ 1 ประเมินตนเอง ---------- */
 const hourOnly=()=>{const d=new Date();d.setMinutes(0,0,0);return d.toISOString()}; // ปัดเป็นชั่วโมง ไม่ให้เทียบเวลากับตอนที่ 1 แล้วรู้ว่าใครตอบ
-const LV=[[5,'เขียนประโยคได้เอง และอธิบายให้เพื่อนเข้าใจได้'],[4,'เขียนประโยคได้เอง'],[3,'เขียนได้เมื่อดู Sentence Mat'],[2,'เขียนได้เมื่อเพื่อนหรือครูช่วย'],[1,'ยังไม่เข้าใจ']];
+const OBJ=[ // ตามจุดประสงค์ในแผนชุดที่ 1
+ ['K1','ฉันเลือกรูปกริยาและคำเชื่อม if / unless ได้ถูกต้อง'],
+ ['K1','ฉันบอกหน้าที่ของประโยคได้ (Predict, Imagine, Advise, Warn)'],
+ ['P1','ฉันเขียนประโยคเงื่อนไขของตนเองได้ 3 ประโยค'],
+ ['P2','ฉันช่วยทีมต่อประโยคในเกมให้ผ่าน Check Card 5 ข้อ'],
+ ['P3','ฉันช่วยทีมเขียนและนำเสนอ Green Proposal โดยใช้ข้อมูลที่สืบค้น'],
+ ['A1','ฉันทำงานตามบทบาท รับฟังเหตุผล และเสนอทางเลือกที่ดีต่อสิ่งแวดล้อม'],
+ ['A2','ฉันพร้อมทำ Green Choice ของตนเองต่อเนื่อง 2 สัปดาห์']];
+const WORD=['','ยังทำไม่ได้','มีคนช่วย','ดูตัวช่วย','ทำได้เอง','ช่วยเพื่อนได้'];
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const PR=['First','Second','Unless','If I were you'];
-const star=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-const SF={goal:0,stars:0,pr:new Set()};
+const SF={goal:0,it:Array(7).fill(0),pr:new Set()};
 const ONLY=new URLSearchParams(location.search).get('p'); // ?p=self หรือ ?p=sat = เปิดตอนเดียว
 let step=ONLY==='sat'?'sat':'self',sentSelf=false;
 function setStep(v){step=v;$('#self').classList.toggle('hidden',v!=='self');$('#student').classList.toggle('hidden',v!=='sat');$$('#steps button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));$('#thanks').classList.add('hidden')}
 function paintSelf(){
   $('#serr').textContent='';
   $$('#goal button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=SF.goal);b.setAttribute('aria-pressed',+b.dataset.v===SF.goal)});$('#goalT').textContent=SF.goal?SF.goal+' ดาว':'แตะเลือก 1–5 ดาว';
-  $$('#lvs button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SF.stars));
+  $$('#lvs button').forEach(b=>{const v=SF.it[+b.dataset.i];b.classList.toggle('on',+b.dataset.v<=v);b.setAttribute('aria-pressed',+b.dataset.v===v)});$$('#lvs .is span').forEach((e,i)=>e.textContent=WORD[SF.it[i]]);
   $$('#prac button').forEach(b=>b.classList.toggle('on',SF.pr.has(b.dataset.v)));
-  const c=$('#cmp'),ok=SF.stars>=SF.goal;c.classList.toggle('hidden',!(SF.goal&&SF.stars));c.classList.toggle('yes',ok);
-  c.textContent=ok?'ถึงเป้าหมายที่ทีมตั้งไว้แล้ว เก่งมาก':`อีก ${SF.goal-SF.stars} ดาวจะถึงเป้าหมาย เลือกเรื่องที่จะฝึกต่อได้เลย`;
+  const full=SF.it.every(Boolean),m=avg(SF.it),st=Math.round(m),c=$('#cmp'),ok=st>=SF.goal;c.classList.toggle('hidden',!(SF.goal&&full));c.classList.toggle('yes',ok);
+  c.textContent=`เฉลี่ย ${m.toFixed(1)} คิดเป็น ${st} ดาว `+(ok?'ถึงเป้าหมายที่ทีมตั้งไว้แล้ว':`อีก ${SF.goal-st} ดาวจะถึงเป้าหมายที่ทีมตั้งไว้`);
 }
 function buildSelf(){
   const op=(id,n)=>$(id).insertAdjacentHTML('beforeend',Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join(''));
   op('#sRoom',12);op('#sNo',50);op('#sTeam',10);
   $('#goal').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} ดาว">★</button>`).join('');
-  $('#lvs').innerHTML=LV.map(([v,t])=>`<button data-v="${v}"><b>${star(v)}</b><span>${t}</span></button>`).join('');
+  $('#lvs').innerHTML=OBJ.map(([k,t],i)=>`<div class="it" id="it${i}"><p><b>${k}</b>${t}</p><div class="is">${[1,2,3,4,5].map(v=>`<button data-i="${i}" data-v="${v}" aria-label="${v} ดาว">★</button>`).join('')}<span></span></div></div>`).join('');
   $('#prac').innerHTML=PR.map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('');
   $$('#goal button').forEach(b=>b.onclick=()=>{SF.goal=+b.dataset.v;$('#c1').classList.remove('miss');paintSelf()});
-  $$('#lvs button').forEach(b=>b.onclick=()=>{SF.stars=+b.dataset.v;$('#c2').classList.remove('miss');paintSelf()});
+  $$('#lvs button').forEach(b=>b.onclick=()=>{SF.it[+b.dataset.i]=+b.dataset.v;$('#it'+b.dataset.i).classList.remove('miss');paintSelf()});
   $$('#prac button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;SF.pr.has(v)?SF.pr.delete(v):SF.pr.add(v);$('#c3').classList.remove('miss');paintSelf()});
   try{const m=JSON.parse(localStorage.getItem('eh_me'));if(m){$('#sRoom').value=m.room||'';$('#sNo').value=m.no||'';$('#sTeam').value=m.team||''}}catch(e){}
   $$('#steps button').forEach(b=>b.onclick=()=>setStep(b.dataset.s));
@@ -320,11 +327,11 @@ function buildSelf(){
 }
 $('#sendSelf').onclick=async()=>{
   if(busy)return;const er=$('#serr');er.textContent='';$$('#self .miss').forEach(x=>x.classList.remove('miss'));
-  const bad=(!$('#sRoom').value||!$('#sNo').value||!$('#sTeam').value)?['c0','กรุณาเลือกห้อง เลขที่ และทีม']:!SF.goal?['c1','กรุณาเลือกเป้าหมายของทีม']:!SF.stars?['c2','กรุณาให้ดาวตนเอง']:!SF.pr.size?['c3','กรุณาเลือกเรื่องที่จะฝึกต่ออย่างน้อย 1 เรื่อง']:null;
+  const bad=(!$('#sRoom').value||!$('#sNo').value||!$('#sTeam').value)?['c0','กรุณาเลือกห้อง เลขที่ และทีม']:!SF.goal?['c1','กรุณาเลือกเป้าหมายของทีม']:SF.it.includes(0)?['it'+SF.it.indexOf(0),'กรุณาให้ดาวตนเองให้ครบ 7 ข้อ']:!SF.pr.size?['c3','กรุณาเลือกเรื่องที่จะฝึกต่ออย่างน้อย 1 เรื่อง']:null;
   if(bad){er.textContent=bad[1];const c=$('#'+bad[0]);c.classList.add('miss');c.scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!sb){er.textContent='เชื่อมต่อระบบไม่ได้ ลองรีเฟรชหน้าอีกครั้ง';return}
   const B=$('#sendSelf'),tx=B.textContent;busy=true;B.disabled=true;B.textContent='กำลังส่ง…';
-  const {error}=await sb.rpc('eh_self_submit',{p_room:$('#sRoom').value,p_no:+$('#sNo').value,p_team:+$('#sTeam').value,p_goal:SF.goal,p_stars:SF.stars,p_practice:[...SF.pr],p_next:$('#next').value});
+  const {error}=await sb.rpc('eh_self_submit',{p_room:$('#sRoom').value,p_no:+$('#sNo').value,p_team:+$('#sTeam').value,p_goal:SF.goal,p_items:SF.it,p_practice:[...SF.pr],p_next:$('#next').value});
   busy=false;B.disabled=false;B.textContent=tx;
   if(error){er.textContent='ส่งไม่สำเร็จ ลองอีกครั้ง หรือแจ้งครู';return}
   sentSelf=true;$('#steps button[data-s=self]').classList.add('ok');
@@ -345,14 +352,15 @@ async function loadSelf(){
 const selfRows=()=>$('#fRoom').value?selfD.filter(r=>r.room===$('#fRoom').value):selfD;
 function renderSelf(){
   const A=selfRows(),n=A.length,lab=r=>($('#fRoom').value?'':`ม.4/${r.room} `)+'เลขที่ '+r.no;
-  $('#aN').textContent=n;$('#aM').textContent=n?f2(A.reduce((a,r)=>a+r.stars,0)/n):'–';
+  $('#aN').textContent=n;$('#aM').textContent=n?f2(avg(A.map(r=>avg(r.items)))):'–';
   const ok=A.filter(r=>r.stars>=r.goal).length;$('#aR').textContent=n?`${ok}/${n}`:'–';
-  $('#aG').innerHTML=[['1–2 ดาว สอนซ่อม',1,2],['3 ดาว ฝึกเพิ่มกับ Sentence Mat',3,3],['4–5 ดาว งานต่อยอด',4,5]].map(([t,a,b])=>{const g=A.filter(r=>r.stars>=a&&r.stars<=b);return `<div><b>${t} (${g.length} คน)</b>${g.map(lab).join(', ')||'–'}</div>`}).join('')+
+  $('#aO').innerHTML='<tr><th>จุดประสงค์</th><th class="n">เฉลี่ย</th><th class="n">4–5 ดาว</th><th class="n">3 ดาว</th><th class="n">1–2 ดาว</th></tr>'+OBJ.map(([k,t],i)=>{const v=A.map(r=>r.items[i]),c=(a,b)=>v.filter(x=>x>=a&&x<=b).length;return `<tr><td><b>${k}</b> ${t.replace(/^ฉัน/,'')}</td><td class="n">${n?f2(avg(v)):'–'}</td><td class="n">${c(4,5)}</td><td class="n">${c(3,3)}</td><td class="n">${c(1,2)}</td></tr>`}).join('');
+  $('#aG').innerHTML=[['P1 เขียนเอง 1–2 ดาว สอนซ่อม',1,2],['P1 เขียนเอง 3 ดาว ฝึกเพิ่มกับ Sentence Mat',3,3],['P1 เขียนเอง 4–5 ดาว งานต่อยอด',4,5]].map(([t,a,b])=>{const g=A.filter(r=>r.items[2]>=a&&r.items[2]<=b);return `<div><b>${t} (${g.length} คน)</b>${g.map(lab).join(', ')||'–'}</div>`}).join('')+
     `<div><b>เรื่องที่อยากฝึกต่อ</b>${PR.map(p=>`${p} ${A.filter(r=>r.practice.includes(p)).length} คน`).join('<br>')}</div>`;
-  $('#aT').innerHTML='<tr><th>ห้อง</th><th class="n">เลขที่</th><th class="n">ทีม</th><th class="n">เป้าหมาย</th><th class="n">ให้ตนเอง</th><th>ฝึกต่อ</th><th>My next step</th></tr>'+(n?A.map(r=>`<tr><td>ม.4/${esc(r.room)}</td><td class="n">${r.no}</td><td class="n">${r.team}</td><td class="n">${r.goal}</td><td class="n" style="color:${r.stars>=r.goal?'#1f7a35':'#b3372a'}">${r.stars}</td><td>${r.practice.map(esc).join(', ')}</td><td>${esc(r.next_step||'')}</td></tr>`).join(''):'<tr><td colspan="7">ยังไม่มีข้อมูล</td></tr>');
+  $('#aT').innerHTML='<tr><th>ห้อง</th><th class="n">เลขที่</th><th class="n">ทีม</th><th class="n">เป้าหมาย</th>'+['K1 รูปกริยา','K1 หน้าที่','P1','P2','P3','A1','A2'].map(x=>`<th class="n">${x}</th>`).join('')+'<th class="n">รวม</th><th>ฝึกต่อ</th><th>My next step</th></tr>'+(n?A.map(r=>`<tr><td>ม.4/${esc(r.room)}</td><td class="n">${r.no}</td><td class="n">${r.team}</td><td class="n">${r.goal}</td>${r.items.map(x=>`<td class="n"${x<3?' style="color:#b3372a"':''}>${x}</td>`).join('')}<td class="n" style="color:${r.stars>=r.goal?'#1f7a35':'#b3372a'}">${r.stars}</td><td>${r.practice.map(esc).join(', ')}</td><td>${esc(r.next_step||'')}</td></tr>`).join(''):'<tr><td colspan="14">ยังไม่มีข้อมูล</td></tr>');
 }
 function saveCsv(lines,name){const blob=new Blob(['﻿'+lines.map(a=>a.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
-$('#csvSelf').onclick=()=>saveCsv([['เวลา','ห้อง','เลขที่','ทีม','เป้าหมาย','ให้ตนเอง','ถึงเป้าหมาย','ฝึกต่อ','My next step'],...selfRows().map(r=>[new Date(r.created_at).toLocaleString('th-TH'),'ม.4/'+r.room,r.no,r.team,r.goal,r.stars,r.stars>=r.goal?'ถึง':'ยังไม่ถึง',r.practice.join(', '),r.next_step||''])],'eco-hero-self-assessment-m4.csv');
+$('#csvSelf').onclick=()=>saveCsv([['เวลา','ห้อง','เลขที่','ทีม','เป้าหมาย',...['K1 รูปกริยา','K1 หน้าที่','P1','P2','P3','A1','A2'],'เฉลี่ย','ดาวรวม','ถึงเป้าหมาย','ฝึกต่อ','My next step'],...selfRows().map(r=>[new Date(r.created_at).toLocaleString('th-TH'),'ม.4/'+r.room,r.no,r.team,r.goal,...r.items,f2(avg(r.items)),r.stars,r.stars>=r.goal?'ถึง':'ยังไม่ถึง',r.practice.join(', '),r.next_step||''])],'eco-hero-self-assessment-m4.csv');
 
 let rows=[],timer=null;
 async function load(){
