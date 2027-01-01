@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แบบประเมินความพึงพอใจ · Eco Hero Planet Rescue (ม.4)</title>
+<title>ประเมินตนเองและความพึงพอใจ · Eco Hero Planet Rescue (ม.4)</title>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -75,28 +75,62 @@ tr.tot td{background:#1f4d36;color:#fff;font-family:'Kanit';font-weight:600}
 @media (max-width:520px){.hero h1{font-size:20px}.lik button i{font-size:21px}.lik button small{font-size:11px}th,td{font-size:13.5px;padding:6px 4px}}
 .hero{background:rgba(255,255,255,.93);color:#21352a;box-shadow:0 10px 26px rgba(50,120,80,.12)}.hero::after{display:none}.hero h1{color:#1f6f3a}
 .bar{background:rgba(250,253,250,.96)}.prog{background:#e3eee6}.btn.alt{background:#e7f4ec;box-shadow:none}th{background:#e4f4e8}
+/* ประเมินตนเอง */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-family:'Kanit';font-size:16px;color:var(--muted);min-height:52px;line-height:1.25}
+.steps button.on{border-color:var(--green);background:var(--g2);color:var(--green);font-weight:600}
+.steps button.ok::before{content:'✓ '}
+.ids{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ids label{font-family:'Kanit';font-size:15px;color:var(--muted)}.ids select{display:block;width:100%;margin-top:4px;color:var(--ink)}
+.goal{display:flex;gap:4px;justify-content:center}.goal button{border:0;background:none;font-size:42px;line-height:1;width:58px;min-height:58px;padding:0;color:#d9d5c6}.goal button.on{color:#f0ae22}
+.gt{text-align:center;font-family:'Kanit';color:var(--green);min-height:24px}
+.lvs{display:grid;gap:8px}.lvs button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16.5px;color:var(--ink);line-height:1.4;min-height:54px}
+.lvs b{flex:0 0 104px;color:#e0a020;font-size:18px;letter-spacing:1px;white-space:nowrap}.lvs button.on{border-color:var(--green);background:var(--g2)}
+.cmp{border-radius:14px;padding:10px 14px;margin-top:12px;font-family:'Kanit';font-size:16px;background:#fff6dc;color:#7a5a00}.cmp.yes{background:var(--g2);color:var(--green)}
+input.full{width:100%}.miss>.qt,.miss>h2{color:var(--red)}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}.grp div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;font-size:15px;line-height:1.5}.grp b{display:block;font-family:'Kanit';color:var(--green)}
+@media (max-width:520px){.lvs b{flex-basis:92px;font-size:16px}}
 </style>
 </head>
-<body data-shell="app" data-role="student" data-key="survey" data-sub="แบบสอบถาม" data-home-pos="bl">
+<body data-shell="app" data-role="student" data-key="survey" data-sub="ประเมินหลังเรียน" data-home-pos="bl">
 <script src="../assets/eco-shell.js"></script>
 <div class="wrap">
 
   <div class="hero">
-    <h1>แบบประเมินความพึงพอใจต่อการจัดการเรียนรู้</h1>
+    <h1>แบบประเมินตนเองและความพึงพอใจต่อการจัดการเรียนรู้</h1>
     <p>เรื่อง First Conditional VS. Second Conditional (+ Unless / If I were you) · Eco Hero Planet Rescue</p>
     <p>ชั้นมัธยมศึกษาปีที่ 4 · ภาคเรียนที่ 2/2569 · ครูปรัชญา ทรงบรรพต · โรงเรียนวรราชาทินัดดามาตุวิทยา</p>
   </div>
 
-  <!-- ===== STUDENT FORM ===== -->
+  <div class="steps" id="steps"><button data-s="self">1 ประเมินตนเอง</button><button data-s="sat">2 ความพึงพอใจ</button></div>
+
+  <!-- ===== ตอนที่ 1 ประเมินตนเอง ===== -->
+  <div id="self">
+    <div class="card" id="c0">
+      <h2>ข้อมูลของฉัน</h2>
+      <div class="muted">ใช้เลขที่ ไม่ต้องใส่ชื่อ · ดาวที่ให้ตนเองไม่มีผลต่อคะแนน</div>
+      <div class="ids" style="margin-top:10px">
+        <label>ห้อง ม.4/<select id="sRoom"><option value="">เลือก</option></select></label>
+        <label>เลขที่<select id="sNo"><option value="">เลือก</option></select></label>
+        <label>ทีมที่<select id="sTeam"><option value="">เลือก</option></select></label>
+      </div>
+    </div>
+    <div class="card" id="c1"><h2>1. ก่อนเรียน ทีมของฉันตั้งเป้าหมายกี่ดาว</h2><div class="goal" id="goal"></div><div class="gt" id="goalT"></div></div>
+    <div class="card" id="c2"><h2>2. หลังเรียน ฉันให้ดาวตนเอง</h2><div class="lvs" id="lvs"></div><div class="cmp hidden" id="cmp"></div></div>
+    <div class="card" id="c3"><h2>3. เรื่องที่ฉันจะฝึกต่อ</h2><div class="muted" style="margin-bottom:8px">เลือกได้มากกว่า 1 เรื่อง</div><div class="row" id="prac"></div>
+      <div class="qt" style="margin-top:14px">My next step (ไม่บังคับ)</div><input class="full" id="next" maxlength="300" placeholder="เช่น ฝึกประโยค Second กับ Lifeline 5 ประโยค"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn" id="sendSelf">ส่ง แล้วไปตอนที่ 2</button><div class="err" id="serr"></div></div>
+  </div>
+
+  <!-- ===== ตอนที่ 2 ความพึงพอใจ ===== -->
   <div id="student">
     <div class="card">
       <h2>คำชี้แจง</h2>
-      <div class="muted">แตะเลือกระดับความพึงพอใจที่ตรงกับความรู้สึกจริงของนักเรียนทุกข้อ (20 ข้อ) <b>ไม่ต้องใส่ชื่อ</b> คำตอบไม่มีผลต่อคะแนน ครูจะนำไปปรับปรุงการสอนเท่านั้น</div>
+      <div class="muted">แตะเลือกระดับความพึงพอใจที่ตรงกับความรู้สึกจริงของนักเรียนทุกข้อ (20 ข้อ) <b>ไม่ต้องใส่ชื่อ</b> คำตอบตอนนี้เก็บแยกจากตอนที่ 1 ไม่ผูกกับเลขที่ และไม่มีผลต่อคะแนน ครูจะนำไปปรับปรุงการสอนเท่านั้น</div>
       <div class="legend"><span>😍 5 มากที่สุด</span><span>🙂 4 มาก</span><span>😐 3 ปานกลาง</span><span>🙁 2 น้อย</span><span>😞 1 น้อยที่สุด</span></div>
     </div>
 
     <div class="card">
-      <h2>ตอนที่ 1 ข้อมูลทั่วไป</h2>
+      <h2>ข้อมูลทั่วไป</h2>
       <div class="qt">เพศ</div>
       <div class="row" id="gender">
         <button class="chip" data-v="m">👦 ชาย</button><button class="chip" data-v="f">👧 หญิง</button><button class="chip" data-v="x">🙂 ไม่ประสงค์ระบุ</button>
@@ -106,13 +140,13 @@ tr.tot td{background:#1f4d36;color:#fff;font-family:'Kanit';font-weight:600}
     </div>
 
     <div class="card">
-      <h2>ตอนที่ 2 ระดับความพึงพอใจ</h2>
+      <h2>ระดับความพึงพอใจ</h2>
       <div class="bar"><div class="prog"><i id="progI"></i></div><div class="pt" id="progT">ตอบแล้ว 0/20</div></div>
       <div id="qs"></div>
     </div>
 
     <div class="card">
-      <h2>ตอนที่ 3 ข้อเสนอแนะเพิ่มเติม</h2>
+      <h2>ข้อเสนอแนะเพิ่มเติม</h2>
       <textarea id="sug" maxlength="1000" placeholder="พิมพ์ข้อเสนอแนะถึงครู (ไม่บังคับ)"></textarea>
     </div>
 
@@ -124,7 +158,7 @@ tr.tot td{background:#1f4d36;color:#fff;font-family:'Kanit';font-weight:600}
 
   <div id="thanks" class="card done hidden">
     <div class="big">🌳</div>
-    <h2>ขอบคุณมาก Eco-Hero!</h2>
+    <h2>ขอบคุณมาก Eco Hero!</h2>
     <div class="muted">ส่งแบบประเมินเรียบร้อยแล้ว คำตอบของนักเรียนช่วยให้ครูสอนได้ดีขึ้น</div>
     <div style="margin-top:16px"><button class="btn alt" id="again">ตอบใหม่ (เครื่องนี้ใช้ร่วมกับเพื่อน)</button></div>
   </div>
@@ -138,13 +172,27 @@ tr.tot td{background:#1f4d36;color:#fff;font-family:'Kanit';font-weight:600}
           <div class="row" style="margin-top:10px">
             <label>ห้อง <select id="fRoom"><option value="">ทุกห้อง</option></select></label>
             <button class="btn alt" id="refresh" style="font-size:15px;padding:8px 14px">↻ รีเฟรช</button>
-            <button class="btn alt" id="csv" style="font-size:15px;padding:8px 14px">⬇️ CSV</button>
+            <button class="btn alt" id="csv" style="font-size:15px;padding:8px 14px">⬇️ CSV ความพึงพอใจ</button>
           </div>
         </div>
         <div id="qr"></div>
       </div>
     </div>
-    <div class="stats" style="margin-top:14px">
+    <div class="card">
+      <h2>ตอนที่ 1 ประเมินตนเอง 5 ดาว</h2>
+      <div class="stats">
+        <div class="stat"><b id="aN">0</b><span>นักเรียนที่ส่ง (คน)</span></div>
+        <div class="stat"><b id="aM">–</b><span>ดาวเฉลี่ย (เต็ม 5)</span></div>
+        <div class="stat"><b id="aR">–</b><span>ให้ดาวตนเองถึงเป้าหมายทีม</span></div>
+      </div>
+      <div class="grp" id="aG"></div>
+      <div style="overflow-x:auto"><table id="aT"></table></div>
+      <div class="muted" style="margin-top:8px">ถ้าส่งหลายครั้ง ใช้ครั้งล่าสุด · ผลของทีมว่าถึงเป้าหมายจริงหรือไม่ ให้ดูจากคะแนน Record Sheet</div>
+      <button class="btn alt" id="csvSelf" style="font-size:15px;padding:8px 14px;margin-top:10px">⬇️ CSV ประเมินตนเอง</button>
+      <div class="err" id="aerr"></div>
+    </div>
+    <h2 style="font-family:Kanit;font-weight:600;font-size:20px;color:var(--green);margin:20px 4px 0">ตอนที่ 2 ความพึงพอใจ</h2>
+    <div class="stats" style="margin-top:10px">
       <div class="stat"><b id="sN">0</b><span>จำนวนผู้ตอบ (n)</span></div>
       <div class="stat"><b id="sM">–</b><span>ค่าเฉลี่ยรวม (x̄)</span></div>
       <div class="stat"><b id="sSD">–</b><span>S.D. รวม</span></div>
@@ -231,14 +279,81 @@ $('#send').onclick=async()=>{
   if(miss.length){miss.forEach(i=>$('#q'+i).classList.add('miss'));er.textContent=`ยังไม่ได้ตอบ ${miss.length} ข้อ (ข้อ ${miss.map(i=>i+1).join(', ')})`;$('#q'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
   if(!sb){er.textContent='เชื่อมต่อระบบไม่ได้ ลองรีเฟรชหน้าอีกครั้ง';return}
   busy=true;$('#send').disabled=true;$('#send').textContent='กำลังส่ง…';
-  const {error}=await sb.from(TABLE).insert({gender,room:$('#room').value,scores:ans,suggestion:$('#sug').value.trim()||null});
+  const {error}=await sb.from(TABLE).insert({gender,room:$('#room').value,scores:ans,suggestion:$('#sug').value.trim()||null,created_at:hourOnly()});
   busy=false;$('#send').disabled=false;$('#send').textContent='📨 ส่งแบบประเมิน';
   if(error){er.textContent='ส่งไม่สำเร็จ: '+error.message+' — ลองอีกครั้ง หรือแจ้งครู';return}
-  $('#student').classList.add('hidden');$('#thanks').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+  $('#student').classList.add('hidden');$('#steps').classList.add('hidden');$('#thanks').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 };
-$('#again').onclick=()=>{ans.fill(0);gender='';$$('.on').forEach(x=>x.classList.remove('on'));$('#sug').value='';$('#room').value='';prog();$('#thanks').classList.add('hidden');$('#student').classList.remove('hidden');window.scrollTo({top:0})};
+$('#again').onclick=()=>{ans.fill(0);gender='';$$('.on').forEach(x=>x.classList.remove('on'));$('#sug').value='';$('#room').value='';prog();SF.goal=SF.stars=0;SF.pr.clear();['#sNo','#sTeam','#next'].forEach(i=>$(i).value='');paintSelf();$$('.ok').forEach(x=>x.classList.remove('ok'));$('#steps').classList.toggle('hidden',!!ONLY);setStep(ONLY==='sat'?'sat':'self');window.scrollTo({top:0})};
+
+/* ---------- ตอนที่ 1 ประเมินตนเอง ---------- */
+const hourOnly=()=>{const d=new Date();d.setMinutes(0,0,0);return d.toISOString()}; // ปัดเป็นชั่วโมง ไม่ให้เทียบเวลากับตอนที่ 1 แล้วรู้ว่าใครตอบ
+const LV=[[5,'เขียนประโยคได้เอง และอธิบายให้เพื่อนเข้าใจได้'],[4,'เขียนประโยคได้เอง'],[3,'เขียนได้เมื่อดู Sentence Mat'],[2,'เขียนได้เมื่อเพื่อนหรือครูช่วย'],[1,'ยังไม่เข้าใจ']];
+const PR=['First','Second','Unless','If I were you'];
+const star=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const SF={goal:0,stars:0,pr:new Set()};
+const ONLY=new URLSearchParams(location.search).get('p'); // ?p=self หรือ ?p=sat = เปิดตอนเดียว
+let step=ONLY==='sat'?'sat':'self',sentSelf=false;
+function setStep(v){step=v;$('#self').classList.toggle('hidden',v!=='self');$('#student').classList.toggle('hidden',v!=='sat');$$('#steps button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));$('#thanks').classList.add('hidden')}
+function paintSelf(){
+  $('#serr').textContent='';
+  $$('#goal button').forEach(b=>{b.classList.toggle('on',+b.dataset.v<=SF.goal);b.setAttribute('aria-pressed',+b.dataset.v===SF.goal)});$('#goalT').textContent=SF.goal?SF.goal+' ดาว':'แตะเลือก 1–5 ดาว';
+  $$('#lvs button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SF.stars));
+  $$('#prac button').forEach(b=>b.classList.toggle('on',SF.pr.has(b.dataset.v)));
+  const c=$('#cmp'),ok=SF.stars>=SF.goal;c.classList.toggle('hidden',!(SF.goal&&SF.stars));c.classList.toggle('yes',ok);
+  c.textContent=ok?'ถึงเป้าหมายที่ทีมตั้งไว้แล้ว เก่งมาก':`อีก ${SF.goal-SF.stars} ดาวจะถึงเป้าหมาย เลือกเรื่องที่จะฝึกต่อได้เลย`;
+}
+function buildSelf(){
+  const op=(id,n)=>$(id).insertAdjacentHTML('beforeend',Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join(''));
+  op('#sRoom',12);op('#sNo',50);op('#sTeam',10);
+  $('#goal').innerHTML=[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-label="${v} ดาว">★</button>`).join('');
+  $('#lvs').innerHTML=LV.map(([v,t])=>`<button data-v="${v}"><b>${star(v)}</b><span>${t}</span></button>`).join('');
+  $('#prac').innerHTML=PR.map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('');
+  $$('#goal button').forEach(b=>b.onclick=()=>{SF.goal=+b.dataset.v;$('#c1').classList.remove('miss');paintSelf()});
+  $$('#lvs button').forEach(b=>b.onclick=()=>{SF.stars=+b.dataset.v;$('#c2').classList.remove('miss');paintSelf()});
+  $$('#prac button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;SF.pr.has(v)?SF.pr.delete(v):SF.pr.add(v);$('#c3').classList.remove('miss');paintSelf()});
+  try{const m=JSON.parse(localStorage.getItem('eh_me'));if(m){$('#sRoom').value=m.room||'';$('#sNo').value=m.no||'';$('#sTeam').value=m.team||''}}catch(e){}
+  $$('#steps button').forEach(b=>b.onclick=()=>setStep(b.dataset.s));
+  if(ONLY==='self'||ONLY==='sat')$('#steps').classList.add('hidden');
+  if(ONLY==='self')$('#sendSelf').textContent='ส่งแบบประเมินตนเอง';
+  paintSelf();
+}
+$('#sendSelf').onclick=async()=>{
+  if(busy)return;const er=$('#serr');er.textContent='';$$('#self .miss').forEach(x=>x.classList.remove('miss'));
+  const bad=(!$('#sRoom').value||!$('#sNo').value||!$('#sTeam').value)?['c0','กรุณาเลือกห้อง เลขที่ และทีม']:!SF.goal?['c1','กรุณาเลือกเป้าหมายของทีม']:!SF.stars?['c2','กรุณาให้ดาวตนเอง']:!SF.pr.size?['c3','กรุณาเลือกเรื่องที่จะฝึกต่ออย่างน้อย 1 เรื่อง']:null;
+  if(bad){er.textContent=bad[1];const c=$('#'+bad[0]);c.classList.add('miss');c.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(!sb){er.textContent='เชื่อมต่อระบบไม่ได้ ลองรีเฟรชหน้าอีกครั้ง';return}
+  const B=$('#sendSelf'),tx=B.textContent;busy=true;B.disabled=true;B.textContent='กำลังส่ง…';
+  const {error}=await sb.rpc('eh_self_submit',{p_room:$('#sRoom').value,p_no:+$('#sNo').value,p_team:+$('#sTeam').value,p_goal:SF.goal,p_stars:SF.stars,p_practice:[...SF.pr],p_next:$('#next').value});
+  busy=false;B.disabled=false;B.textContent=tx;
+  if(error){er.textContent='ส่งไม่สำเร็จ ลองอีกครั้ง หรือแจ้งครู';return}
+  sentSelf=true;$('#steps button[data-s=self]').classList.add('ok');
+  if(ONLY==='self'){$('#self').classList.add('hidden');$('#thanks').classList.remove('hidden')}
+  else{setStep('sat');if(!$('#room').value)$('#room').value=$('#sRoom').value}
+  scrollTo({top:0,behavior:'smooth'});
+};
 
 /* ---------- teacher ---------- */
+let selfD=[];
+const pinOf=()=>{try{return sessionStorage.getItem('k1pin')}catch(e){return null}};
+async function loadSelf(){
+  const pin=pinOf();if(!sb||!pin)return;
+  const {data,error}=await sb.rpc('eh_self_results',{p_pin:pin,p_room:null});
+  $('#aerr').textContent=error?'โหลดผลประเมินตนเองไม่ได้ ลองเข้าหน้าครูด้วย PIN อีกครั้ง':'';if(error)return;
+  selfD=data||[];renderSelf();
+}
+const selfRows=()=>$('#fRoom').value?selfD.filter(r=>r.room===$('#fRoom').value):selfD;
+function renderSelf(){
+  const A=selfRows(),n=A.length,lab=r=>($('#fRoom').value?'':`ม.4/${r.room} `)+'เลขที่ '+r.no;
+  $('#aN').textContent=n;$('#aM').textContent=n?f2(A.reduce((a,r)=>a+r.stars,0)/n):'–';
+  const ok=A.filter(r=>r.stars>=r.goal).length;$('#aR').textContent=n?`${ok}/${n}`:'–';
+  $('#aG').innerHTML=[['1–2 ดาว สอนซ่อม',1,2],['3 ดาว ฝึกเพิ่มกับ Sentence Mat',3,3],['4–5 ดาว งานต่อยอด',4,5]].map(([t,a,b])=>{const g=A.filter(r=>r.stars>=a&&r.stars<=b);return `<div><b>${t} (${g.length} คน)</b>${g.map(lab).join(', ')||'–'}</div>`}).join('')+
+    `<div><b>เรื่องที่อยากฝึกต่อ</b>${PR.map(p=>`${p} ${A.filter(r=>r.practice.includes(p)).length} คน`).join('<br>')}</div>`;
+  $('#aT').innerHTML='<tr><th>ห้อง</th><th class="n">เลขที่</th><th class="n">ทีม</th><th class="n">เป้าหมาย</th><th class="n">ให้ตนเอง</th><th>ฝึกต่อ</th><th>My next step</th></tr>'+(n?A.map(r=>`<tr><td>ม.4/${esc(r.room)}</td><td class="n">${r.no}</td><td class="n">${r.team}</td><td class="n">${r.goal}</td><td class="n" style="color:${r.stars>=r.goal?'#1f7a35':'#b3372a'}">${r.stars}</td><td>${r.practice.map(esc).join(', ')}</td><td>${esc(r.next_step||'')}</td></tr>`).join(''):'<tr><td colspan="7">ยังไม่มีข้อมูล</td></tr>');
+}
+function saveCsv(lines,name){const blob=new Blob(['﻿'+lines.map(a=>a.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(',')).join('\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('#csvSelf').onclick=()=>saveCsv([['เวลา','ห้อง','เลขที่','ทีม','เป้าหมาย','ให้ตนเอง','ถึงเป้าหมาย','ฝึกต่อ','My next step'],...selfRows().map(r=>[new Date(r.created_at).toLocaleString('th-TH'),'ม.4/'+r.room,r.no,r.team,r.goal,r.stars,r.stars>=r.goal?'ถึง':'ยังไม่ถึง',r.practice.join(', '),r.next_step||''])],'eco-hero-self-assessment-m4.csv');
+
 let rows=[],timer=null;
 async function load(){
   if(!sb){$('#terr').textContent='เชื่อมต่อฐานข้อมูลไม่ได้';return}
@@ -265,13 +380,13 @@ function render(){
     its.forEach(t=>{const st=itemStats[k];h+=`<tr><td class="n">${k+1}</td><td>${t}${bar(st.m)}</td><td class="n">${f2(st.m)}</td><td class="n">${f2(st.sd)}</td><td>${lvTag(st.m)}</td></tr>`;k++})});
   $('#tItem').innerHTML=h;
   const sg=R.filter(r=>r.suggestion);$('#sugN').textContent=sg.length;
-  $('#sugs').innerHTML=sg.length?sg.map(r=>`<div class="sug">${esc(r.suggestion)}<br><small>ม.4/${esc(r.room)} · ${new Date(r.created_at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</small></div>`).join(''):'ยังไม่มีข้อเสนอแนะ';
+  $('#sugs').innerHTML=sg.length?sg.map(r=>`<div class="sug">${esc(r.suggestion)}<br><small>ม.4/${esc(r.room)} · ${new Date(r.created_at).toLocaleDateString('th-TH',{dateStyle:'medium'})}</small></div>`).join(''):'ยังไม่มีข้อเสนอแนะ';
 }
 function csv(){
   const R=$('#fRoom').value?rows.filter(r=>r.room===$('#fRoom').value):rows;
-  const head=['เวลา','เพศ','ห้อง',...ITEMS.map((_,i)=>'ข้อ'+(i+1)),'ข้อเสนอแนะ'];
+  const head=['วันที่','เพศ','ห้อง',...ITEMS.map((_,i)=>'ข้อ'+(i+1)),'ข้อเสนอแนะ'];
   const g={m:'ชาย',f:'หญิง',x:'ไม่ระบุ'};
-  const lines=[head,...R.map(r=>[new Date(r.created_at).toLocaleString('th-TH'),g[r.gender]||r.gender,'ม.4/'+r.room,...r.scores,(r.suggestion||'').replace(/\n/g,' ')])]
+  const lines=[head,...R.map(r=>[new Date(r.created_at).toLocaleDateString('th-TH'),g[r.gender]||r.gender,'ม.4/'+r.room,...r.scores,(r.suggestion||'').replace(/\n/g,' ')])]
     .map(a=>a.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eco-heroes-satisfaction-m4.csv';document.body.appendChild(a);a.click();a.remove();
@@ -280,16 +395,16 @@ function csv(){
 /* ---------- routing ---------- */
 function route(){
   const t=location.hash==='#teacher';
-  $('#teacher').classList.toggle('hidden',!t);$('#student').classList.toggle('hidden',t);$('#thanks').classList.add('hidden');
+  $('#teacher').classList.toggle('hidden',!t);$('#steps').classList.toggle('hidden',t||!!ONLY);if(t){$('#self').classList.add('hidden');$('#student').classList.add('hidden');$('#thanks').classList.add('hidden')}else setStep(step);
   $('#nav').innerHTML=t?'<a href="#">📝 หน้าแบบประเมิน (นักเรียน)</a>':'<a href="#teacher" style="opacity:.6">👩‍🏫 ครู</a>';
   clearInterval(timer);
-  if(t){const link=location.href.split('#')[0];$('#stuLink').textContent=link;
+  if(t){const link=location.href.split(/[?#]/)[0];$('#stuLink').textContent=link;
     if(!$('#qr').dataset.done&&window.QRCode){new QRCode($('#qr'),{text:link,width:170,height:170,colorDark:'#1f4d36'});$('#qr').dataset.done=1}
-    load();timer=setInterval(load,15000)}
+    load();loadSelf();let n=0;timer=setInterval(()=>{if(++n%15===0){load();loadSelf()}else if(!selfD.length&&!renderSelf.pin&&pinOf()){renderSelf.pin=1;loadSelf()}},1000)}
 }
-$('#fRoom').onchange=render;$('#refresh').onclick=load;$('#csv').onclick=csv;
+$('#fRoom').onchange=()=>{render();renderSelf()};$('#refresh').onclick=()=>{load();loadSelf()};$('#csv').onclick=csv;
 addEventListener('hashchange',route);
-buildForm();prog();route();
+buildForm();buildSelf();prog();route();
 </script>
 </body>
 </html>

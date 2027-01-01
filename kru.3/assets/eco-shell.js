@@ -15,7 +15,7 @@
   var b = document.body;
   var icon = function (n) { return base + 'assets/icons/' + n + '.png'; };
   /* เลขเวอร์ชันของเว็บ: แก้ที่นี่ที่เดียวทุกครั้งที่อัปเดต แสดงท้ายทุกหน้า */
-  var VER = 'เวอร์ชัน 5.1 · อัปเดต 1 ม.ค. 2570';
+  var VER = 'เวอร์ชัน 5.2 · อัปเดต 1 ม.ค. 2570';
   /* ไอคอนแท็บและไอคอนบนหน้าจอโทรศัพท์ ชุดเดียวทุกหน้า */
   [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) { l.remove(); });
   [['icon', 'app-32'], ['apple-touch-icon', 'app-180']].forEach(function (x) { var l = document.createElement('link'); l.rel = x[0]; l.href = icon(x[1]); document.head.appendChild(l); });
@@ -75,10 +75,10 @@
     var MENUS = {
       student: { home: 'student/', label: 'นักเรียน', other: ['', 'หน้าหลักครู', 'key'], items: [
         ['home', 'หน้าหลักนักเรียน', 'house', 'student/'], ['test', 'แบบทดสอบ', 'memo', 'test/'], ['lifeline', 'Lifeline', 'turtle', 'lifeline/'],
-        ['game', 'เกม', 'dice', 'planet-rescue/'], ['survey', 'แบบสอบถาม', 'survey', 'survey/']] },
+        ['game', 'เกม', 'dice', 'planet-rescue/'], ['survey', 'ประเมินหลังเรียน', 'survey', 'survey/']] },
       teacher: { home: '', label: 'หน้าครู', other: ['student/', 'หน้าหลักนักเรียน', 'gradcap'], items: [
         ['home', 'หน้าหลักครู', 'house', ''], ['test', 'ผลแบบทดสอบ', 'chart', 'test/teacher.html'], ['lifeline', 'ผล Lifeline', 'turtle', 'lifeline/teacher.html'],
-        ['survey', 'ผลแบบสอบถาม', 'survey', 'survey/#teacher'], ['slides', 'สไลด์สอน', 'videocam', 'eco-heroes/'], ['todo', 'To-do', 'check', 'todo.html']] }
+        ['survey', 'ผลประเมินหลังเรียน', 'survey', 'survey/#teacher'], ['slides', 'สไลด์สอน', 'videocam', 'eco-heroes/'], ['todo', 'To-do', 'check', 'todo.html']] }
     };
     var drawApp = function () {
       [].forEach.call(document.querySelectorAll('.ea-top,.ea-hero'), function (x) { x.remove(); });
